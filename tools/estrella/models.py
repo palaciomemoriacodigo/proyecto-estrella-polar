@@ -417,6 +417,8 @@ class TopMissing(Strict):
     source: Id
     absent_in: Id
     top: Annotated[int, Field(ge=1)] = 1
+    # Además, el elemento debe estar presente (> 0) en todas estas afinidades.
+    also_in: list[Id] = []
     bind: Id
 
 

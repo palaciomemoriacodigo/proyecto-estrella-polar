@@ -42,6 +42,7 @@ ROUTES = [
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
     ("evolución vacía", FULL, "#/evolucion"),
     ("evolución con instantánea", fixture_state("with-snapshot"), "#/evolucion"),
+    ("evolución con pasos", {**fixture_state("with-steps"), "snapshots": [{"id": "s0", "at": "2026-01-01T00:00:00Z", "answers": {}}]}, "#/evolucion"),
     ("pequeños pasos", fixture_state("with-steps"), "#/pasos"),
     ("pequeños pasos vacíos", HALF, "#/pasos"),
     ("grimorio kaizen", FULL, "#/grimorio/kaizen"),

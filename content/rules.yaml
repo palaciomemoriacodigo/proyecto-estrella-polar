@@ -8,6 +8,7 @@
 #   {score: <escala>, lte|lt|gte|gt: n}                       puntuación 0–100
 #   {top_shared: {dims: [...], min: n, top: n, bind: x}}      un elemento está en el top de ≥ min afinidades
 #   {top_missing: {source: d1, absent_in: d2, top: n, bind: x}}  el top de d1 no aparece en d2
+#     (also_in: [d3, …] opcional: y además sí aparece en d3…)
 #   {status: {lens: id, any_of: [open|provisional|complete]}}
 #   {agree: {a: rama.campo, b: rama.campo, bind: x}}          dos lecturas comparten elemento
 #     campos: venn → best, center, near · radar → lowest, highest
@@ -120,10 +121,10 @@ rules:
     priority: 75
     requires_lenses: [ikigai]
     when:
-      top_missing: { source: pasion, absent_in: sustento, top: 1, bind: dominio }
+      top_missing: { source: pasion, absent_in: sustento, also_in: [talento], top: 1, bind: dominio }
     text:
-      es: "Amas {dominio}, pero aún no ves cómo te sostendría."
-      en: "You love {dominio}, but you can't yet see how it would sustain you."
+      es: "Te encanta «{dominio}» y se te da bien, pero aún no ves cómo te sostendría."
+      en: "You love {dominio} and you're good at it, but you can't yet see how it would sustain you."
 
   - id: t.autonomia-carrera
     kind: tension
@@ -142,10 +143,10 @@ rules:
     priority: 65
     requires_lenses: [erizo]
     when:
-      top_missing: { source: talento, absent_in: pasion, top: 1, bind: dominio }
+      top_missing: { source: talento, absent_in: pasion, also_in: [sustento], top: 1, bind: dominio }
     text:
-      es: "Se te da bien {dominio}, pero no te enciende."
-      en: "You are good at {dominio}, but it doesn't light you up."
+      es: "Se te da bien «{dominio}» y hasta te pagarían por ello, pero no te enciende."
+      en: "You are good at {dominio} and could even be paid for it, but it doesn't light you up."
 
   - id: t.vinculo-aislado
     kind: tension

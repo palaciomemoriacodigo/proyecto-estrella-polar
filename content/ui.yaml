@@ -213,3 +213,5 @@ strings:
   steps.grimoire: { es: "De lo que ves a lo que haces", en: "From what you see to what you do" }
   steps.cenital.title: { es: Tu próximo pequeño paso, en: Your next small step }
   steps.tree: { es: "Pequeños pasos ({n})", en: "Small steps ({n})" }
+  evolution.steps: { es: Pasos cumplidos desde entonces, en: Steps completed since then }
+  evolution.steps.none: { es: "Ningún pequeño paso cumplido desde esa instantánea.", en: "No small step completed since that snapshot." }

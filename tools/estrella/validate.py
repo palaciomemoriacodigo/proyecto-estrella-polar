@@ -177,6 +177,8 @@ def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[
         elif isinstance(cond, m.TopMissingCond):
             affinity(cond.top_missing.source)
             affinity(cond.top_missing.absent_in)
+            for d in cond.top_missing.also_in:
+                affinity(d)
             bound.add(cond.top_missing.bind)
         elif isinstance(cond, m.StatusCond):
             if cond.status.lens not in lenses:

@@ -39,6 +39,8 @@
       .filter((l) => lit(then.progress[l.id].status) && lit(now.progress[l.id].status))
       .map((l) => ({ lens: l, from: summarize(l, then.readings[l.id]), to: summarize(l, now.readings[l.id]) }));
   });
+  // Pequeños pasos cumplidos desde la instantánea: lo que hiciste, no solo lo que cambió.
+  const stepsSince = $derived(chosen ? player.steps.filter((s) => s.done && s.done > chosen.at) : []);
   const ruleIds = (d: Derived) => [...d.rules.coincidences, ...d.rules.tensions];
   const appeared = $derived(then ? ruleIds(now).filter((r) => !ruleIds(then).some((x) => x.id === r.id)) : []);
   const faded = $derived(then ? ruleIds(then).filter((r) => !ruleIds(now).some((x) => x.id === r.id)) : []);
@@ -117,6 +119,15 @@
         <p class="muted small">{t('evolution.still')}</p>
       {/if}
 
+      <h2>{t('evolution.steps')}</h2>
+      {#if stepsSince.length}
+        <ul class="panel done-steps">
+          {#each stepsSince as s (s.id)}<li><span class="tick" aria-hidden="true">✓</span> {s.text}</li>{/each}
+        </ul>
+      {:else}
+        <p class="muted small">{t('evolution.steps.none')} <a href={href({ name: 'steps' })}>{t('steps.start')}</a></p>
+      {/if}
+
       {#if appeared.length || faded.length}
         <h2>{t('evolution.rules')}</h2>
         {#each appeared as r}<p class="panel new">＋ {ruleText(r)}</p>{/each}
@@ -144,6 +155,8 @@
 </section>
 
 <style>
+  .done-steps { list-style: none; margin: 0; display: grid; gap: 6px; }
+  .done-steps .tick { color: var(--estrella); font-weight: 700; }
   .field {
     font: inherit; color: var(--pergamino); background: var(--piedra); border: 1px solid var(--grieta);
     border-radius: var(--radio); padding: 10px; min-height: 44px;

@@ -540,7 +540,7 @@ function cond(c: Condition, ctx: Ctx): Result {
   if ('top_missing' in c) {
     const cfg = c.top_missing;
     for (const [k] of topWithTies(aff[cfg.source] ?? {}, cfg.top)) {
-      if ((aff[cfg.absent_in]?.[k] ?? 0) <= EPS) {
+      if ((aff[cfg.absent_in]?.[k] ?? 0) <= EPS && (cfg.also_in ?? []).every((d) => (aff[d]?.[k] ?? 0) > EPS)) {
         return [true, { [cfg.bind]: { catalog: ctx.ix.dims.get(cfg.source)!.catalog!, item: k } }];
       }
     }

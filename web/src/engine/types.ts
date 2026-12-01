@@ -138,7 +138,7 @@ export type Condition =
   | { all: Condition[] }
   | { any: Condition[] }
   | { top_shared: { dims: string[]; min: number; top: number; bind: string } }
-  | { top_missing: { source: string; absent_in: string; top: number; bind: string } }
+  | { top_missing: { source: string; absent_in: string; top: number; also_in?: string[]; bind: string } }
   | { status: { lens: string; any_of: LensStatus[] } }
   | { agree: { a: string; b: string; bind?: string } }
   | { spread: { dims: string[]; gte?: number; lte?: number; bind_high?: string; bind_low?: string } }

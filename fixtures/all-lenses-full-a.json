@@ -1179,15 +1179,6 @@
         {
           "id": "t.salud-ambicion",
           "vars": {}
-        },
-        {
-          "id": "t.talento-oculto",
-          "vars": {
-            "dominio": {
-              "catalog": "domains",
-              "item": "liderar"
-            }
-          }
         }
       ]
     }

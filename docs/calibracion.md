@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.10 · 300 jugadores al azar en modo Viaje · 93 preguntas · 26 nodos.
+Contenido v2026.12.11 · 300 jugadores al azar en modo Viaje · 93 preguntas · 26 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 
@@ -73,13 +73,13 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 | `c.flujo-vivo` | 4 % |
 | `c.lazos-fuertes` | 5 % |
 | `t.salud-ambicion` | 7 % |
-| `t.pasion-sin-sustento` | 43 % |
+| `t.pasion-sin-sustento` | 24 % |
 | `t.autonomia-carrera` | 9 % |
-| `t.talento-oculto` | 31 % |
-| `t.vinculo-aislado` | 2 % |
-| `t.sentido-sin-rumbo` | 18 % |
-| `t.reto-desajustado` | 18 % |
-| `t.crecer-sin-tiempo` | 5 % |
+| `t.talento-oculto` | 16 % |
+| `t.vinculo-aislado` | 3 % |
+| `t.sentido-sin-rumbo` | 20 % |
+| `t.reto-desajustado` | 19 % |
+| `t.crecer-sin-tiempo` | 6 % |
 
 ## 5. Miradas del mundo
 

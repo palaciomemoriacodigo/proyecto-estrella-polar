@@ -210,3 +210,16 @@ def test_small_step_prompts_need_a_lit_reading_and_steps_count_only_valid_done()
     # venn no tiene `best` configurado: esa pregunta no aparece.
     assert d["prompts"] == [{"id": "p.pil", "vars": {"x": {"dim": "x.1"}}}]
     assert d["progression"]["metrics"]["steps_done"] == 1
+
+
+def test_top_missing_also_in_requires_presence_elsewhere():
+    ix = e.Index(CONTENT)
+    profile = {"scales": {}, "affinities": {"p": {"a": 1.0, "b": 0.5}, "t": {"b": 1.0}, "s": {"c": 1.0}}, "selections": {}}
+    base = {"source": "p", "absent_in": "s", "top": 1, "bind": "x"}
+    ok, binds = e._cond({"top_missing": base}, ix, profile, {}, {})
+    assert ok and binds["x"]["item"] == "a"
+    # «a» no está en t: con also_in ya no salta (y «b» no es el top de p).
+    ok, _ = e._cond({"top_missing": {**base, "also_in": ["t"]}}, ix, profile, {}, {})
+    assert not ok
+    ok, binds = e._cond({"top_missing": {**base, "top": 2, "also_in": ["t"]}}, ix, profile, {}, {})
+    assert ok and binds["x"]["item"] == "b"

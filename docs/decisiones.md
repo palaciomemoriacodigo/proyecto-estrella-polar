@@ -267,3 +267,14 @@ Además, una rama puede declararse `sequential: true` y entonces el viaje solo o
 
 **Detalle de interfaz.** En las tarjetas de las zonas del cuadrante, los elementos después del primero van en minúscula («La pareja y tu salud»).
 
+## D30 · Tensiones del Ikigai menos ruidosas y pasos en «Tu evolución»
+
+**Decisión.** `top_missing` admite `also_in`: el elemento, además de faltar en una afinidad, tiene que estar en otras. Lo usan las dos tensiones que la simulación marcaba como ruido:
+
+- «Te encanta «X» y se te da bien, pero aún no ves cómo te sostendría» (pasión sin sustento, y además talento): del 39 % al 24 % de jugadores al azar.
+- «Se te da bien «X» y hasta te pagarían por ello, pero no te enciende» (talento sin pasión, y además sustento): del 30 % al 16 %.
+
+Además, «Tu evolución» muestra los pequeños pasos cumplidos desde la instantánea elegida.
+
+**Por qué.** Quedaron varias rondas pendientes de decidir con el dueño del proyecto; como el cambio es pequeño y reversible, se tomó la lectura más razonable de la guía de calibración (más del ~20 % suele ser ruido). La tensión que queda es más concreta y más útil para decidir: no basta con que algo te guste, también se te da bien. La primera sigue algo por encima del 20 %, pero con personas reales las respuestas no son al azar; conviene volver a mirarla tras las pruebas. Las frases van con el dominio entre comillas para que se lean bien cuando el nombre lleva «y» («organizar y gestionar»).
+

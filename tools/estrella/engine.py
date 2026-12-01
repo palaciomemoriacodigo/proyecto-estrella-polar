@@ -538,7 +538,9 @@ def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) 
         cfg = cond["top_missing"]
         aff = profile["affinities"]
         for k in _top_items(aff.get(cfg["source"], {}), cfg["top"]):
-            if aff.get(cfg["absent_in"], {}).get(k, 0.0) <= EPS:
+            if aff.get(cfg["absent_in"], {}).get(k, 0.0) <= EPS and all(
+                aff.get(d, {}).get(k, 0.0) > EPS for d in cfg.get("also_in", [])
+            ):
                 return True, {cfg["bind"]: {"catalog": ix.dims[cfg["source"]]["catalog"], "item": k}}
         return False, {}
     if "status" in cond:

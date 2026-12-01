@@ -366,7 +366,7 @@ Cada regla es una condición declarativa sobre el perfil y las lecturas, más un
 | --- | --- | --- |
 | `score` | Una escala frente a un umbral (`lte`, `lt`, `gte`, `gt`) | `area.salud` ≤ 30 |
 | `top_shared` | Un elemento está en el top de al menos *min* afinidades; liga una variable | un dominio en el top 2 de 3 de las 4 afinidades |
-| `top_missing` | El top de una afinidad no aparece en otra; liga una variable | lo que amas no está en lo que te pagarían |
+| `top_missing` | El top de una afinidad no aparece en otra (y, con `also_in`, sí en otras); liga una variable | lo que amas y se te da bien no está en lo que te pagarían |
 | `status` | Estado de una rama | Círculo Dorado completo |
 | `agree` | Dos lecturas comparten elemento («rama.campo»); puede ligar una variable | `erizo.best` está en `ikigai.center` |
 | `spread` | Distancia entre la escala más alta y la más baja de una lista; puede ligar ambas | áreas de la Rueda separadas 50 puntos o más |
@@ -386,9 +386,9 @@ Las variables ligadas se usan en el texto («Tres caminos apuntan a {dominio}»)
 | c.timon-y-fuego | Coincidencia | `sdt.autonomia` ≥ 70 y `perma.e` ≥ 70 | «Eliges tu rumbo y te entregas a él.» | 2 % |
 | c.lazos-fuertes | Coincidencia | `area.familia` ≥ 70 y `area.amistad` ≥ 70 | «Tus lazos brillan; tienes gente cerca.» | 8 % |
 | t.salud-ambicion | Tensión | `area.salud` ≤ 30 y `perma.a` ≥ 70 | «Logras mucho, pero tu salud paga la factura.» | 6 % |
-| t.pasion-sin-sustento | Tensión | El top de `pasion` sin afinidad en `sustento` | «Amas {dominio}, pero aún no ves cómo te sostendría.» | 37 % |
+| t.pasion-sin-sustento | Tensión | El top de `pasion` sin afinidad en `sustento` y con afinidad en `talento` | «Te encanta «{dominio}» y se te da bien, pero aún no ves cómo te sostendría.» | 24 % |
 | t.autonomia-carrera | Tensión | `sdt.autonomia` ≤ 30 y `area.carrera` ≤ 40 | «Sientes que tus días los deciden otros.» | 7 % |
-| t.talento-oculto | Tensión | El top de `talento` sin afinidad en `pasion` | «Se te da bien {dominio}, pero no te enciende.» | 49 % |
+| t.talento-oculto | Tensión | El top de `talento` sin afinidad en `pasion` y con afinidad en `sustento` | «Se te da bien «{dominio}» y hasta te pagarían por ello, pero no te enciende.» | 16 % |
 | t.vinculo-aislado | Tensión | `sdt.vinculo` ≤ 30 y `perma.r` ≤ 30 | «Tu camino parece solitario ahora mismo.» | 6 % |
 | t.sentido-sin-rumbo | Tensión | `perma.m` ≤ 35 y Círculo Dorado completo | «Sabes por qué te mueves, pero lo que haces hoy aún no lo refleja.» | 18 % |
 | t.crecer-sin-tiempo | Tensión | `sdt.competencia` ≥ 65 y `area.ocio` ≤ 25 | «Te sientes capaz, pero apenas te queda tiempo para ti.» | 3 % |
@@ -424,7 +424,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Cambiar respuesta | `#/pregunta/<id>` | Una pregunta con su respuesta actual |
 | Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
 | Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
-| Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
+| Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, pequeños pasos cumplidos desde entonces, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
 | Pequeños pasos | `#/pasos` | Preguntas pequeñas nacidas de tus lecturas, hasta 3 pasos en marcha («Hecho» o «Dejarlo», sin culpa) y bitácora de pasos cumplidos (D26) |
 | Ajustes | `#/ajustes` | Rumbo, estilo, exportar, importar, idioma y borrar todo (con confirmación) |
 | Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
@@ -605,7 +605,7 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Zona de Genio con la lectura `quadrant` (D21); los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28), y la dicotomía del control de Epicteto, con un catálogo nuevo de asuntos (D29).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Zona de Genio con la lectura `quadrant` (D21); los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28), la dicotomía del control de Epicteto, con un catálogo nuevo de asuntos (D29), y tensiones del Ikigai menos ruidosas con pasos en «Tu evolución» (D30).
    - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -634,6 +634,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Las tres vías del sentido (Frankl), primera rama de El Santuario (D27)
 - [x] Rumbo al empezar («¿Qué te trae aquí?») y ramas secuenciales (D28)
 - [x] La dicotomía del control (Epicteto) con catálogo propio de asuntos (D29)
+- [x] Tensiones menos ruidosas (`also_in`) y pasos cumplidos en «Tu evolución» (D30)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`
