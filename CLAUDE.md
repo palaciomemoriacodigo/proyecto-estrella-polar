@@ -22,7 +22,7 @@ y su porqué: `docs/decisiones.md`.
 - El motor son funciones puras (contenido, estado) → resultado. El estado guarda solo respuestas, saltos, notas, fuentes abiertas, logros vistos, ajustes, instantáneas y pequeños pasos; todo lo demás se deriva.
 - Estado en formato 3 (`web/src/state/storage.ts`; el 3 añadió los pequeños pasos, `steps`): si cambias su forma, sube `SCHEMA_VERSION`, añade una función en `MIGRATIONS` y un test de migración. Un ajuste nuevo *opcional* que las versiones antiguas ignoran (como `settings.focus`) no sube la versión (D28). Nunca rompas partidas guardadas.
 - `web/sw-plugin.ts` genera el service worker en el build (sin dependencias). Si añades ficheros a `public/` que deban funcionar sin conexión, añádelos a `PUBLIC`.
-- `web/`: Svelte 5 (runes) + TypeScript + Vite. `src/state/game.svelte.ts` es el estado reactivo, `src/screens/` las pantallas y `src/ui/` los componentes SVG (árbol, estrella, radar).
+- `web/`: Svelte 5 (runes) + TypeScript + Vite. `src/state/game.svelte.ts` es el estado reactivo, `src/screens/` las pantallas y `src/ui/` los componentes SVG (mapa del mundo `WorldMap` + `worldLayout.ts`, viñetas de región `SceneStrip`, piezas ilustradas en `ui/scene/`, el guía, radar…).
 - Paridad numérica: en Python las sumas se hacen con un bucle (no con `sum()`, que en 3.12+ compensa errores), las claves se ordenan igual y el desempate usa mulberry32.
 
 ## Comandos

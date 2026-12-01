@@ -473,10 +473,9 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Botones**: gordos, con sombra dura que se hunde al pulsar; el principal, carmín.
 - **Fichas** (`.chip`): la elegida se vuelve turquesa.
 - **HUD**: insignia circular con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios.
-- **Mapa** (`ui/StarTree.svelte`): arriba, la cumbre (montaña con bandera) con el progreso total en su anillo; regiones de color; cada rama, un círculo con su icono; cada nodo, un círculo que se llena del color de su región y se marca al completarse; caminos discontinuos que se colorean al recorrerse, con trazo a mano (filtro de desplazamiento) y el siguiente nodo dando saltitos.
+- **Mapa del mundo** (`ui/WorldMap.svelte`, `ui/worldLayout.ts`): un camino que sube desde un campamento hasta la cumbre nevada; cada región, una franja con su color, su horizonte y un estandarte a la entrada; los nodos en el camino y cada rama como hito con icono, nombre y porcentaje; ilustraciones de su paisaje en los recodos y el búho junto al siguiente nodo (D37).
+- **Viñetas de región** (`ui/SceneStrip.svelte`, `ui/scene/`): la pregunta ocurre en un lugar de su región, con el búho de pie y el bocadillo debajo; cada rama abre con su viñeta como portada.
 - **Guía** (`ui/Guide.svelte`, `ui/Say.svelte`): un búho de tinta con bufanda carmín que formula las preguntas en un bocadillo de pergamino, saluda en la portada, celebra la recompensa y acompaña los estados vacíos.
-- **Paisaje del mapa**: sierra nevada tras la cumbre; la región abierta tiene suelo de su color y decoración de su bioma sembrada entre los caminos, siempre igual.
-- **Portada de rama**: banda con el emblema y una silueta de montañas sobre el color de su región.
 - **Recompensa**: estallido de tinta del color de la región, el icono de la rama, el rótulo «Nodo encendido» que entra de golpe, el búho celebrando, la experiencia que sube como contador y las barras que crecen desde donde estaban.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 

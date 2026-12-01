@@ -13,7 +13,7 @@ añade una nueva entrada que la sustituye; no se borra la anterior.
 1. **Una rama = un fichero YAML.** Añadir un marco es escribir `content/lenses/<id>.yaml` y sus preguntas. No hace falta tocar código salvo que necesite un tipo de lectura nuevo.
 2. **Catálogo cerrado de tipos de lectura.** Las lecturas no se programan por marco, sino por tipo: `radar` (escalas: Rueda, SDT y futuras), `pillars` (PERMA, Logoterapia…), `venn` (afinidades que se cruzan: Ikigai, Erizo, Raison d'être…) y `sentence` (frase plantilla: Círculo Dorado, Misión personal…). Un marco nuevo elige un tipo y lo configura en YAML. Un tipo nuevo es una función en el motor (Python y TS) y un componente de Svelte, y desde ese momento sirve para todos los marcos.
 3. **Dimensiones con espacio de nombres** (`area.*`, `perma.*`, `sdt.*`…) para que 28 marcos convivan sin colisiones, y **catálogos genéricos** (`content/catalogs/`: dominios, valores, estilos) que cualquier marco puede reutilizar o ampliar.
-4. **Constelaciones.** Las ramas se agrupan en `content/groups.yaml`. El árbol se dibuja con un algoritmo (`web/src/ui/treeLayout.ts`): con 8 ramas o menos se despliega todo; con más, solo la constelación elegida y las demás quedan plegadas. Está probado con 4 × 7 = 28 ramas.
+4. **Constelaciones.** Las ramas se agrupan en `content/groups.yaml`. El árbol se dibuja con un algoritmo; desde D37 es un mapa del mundo (`web/src/ui/worldLayout.ts`) que se alarga con cada rama. Está probado con 4 × 7 = 28 ramas.
 5. **Ramas selladas.** Una rama puede existir con su crédito y sus dimensiones pero sin preguntas (`status: sealed`). Aparece en el árbol y en el Grimorio, y se abre cuando tenga banco. Las 5 ramas del MVP que aún no tienen preguntas están así.
 6. **Nodos puente automáticos.** No se marcan a mano: el compilador detecta qué nodos tocan dimensiones de dos o más ramas.
 7. **Coste de cálculo lineal.** El compilador precalcula la evidencia de cada nodo. Elegir el siguiente nodo cuesta nodos × ramas (unos 110 × 28 con todo el contenido), que es instantáneo en el navegador.
@@ -360,4 +360,19 @@ El nombre del juego no cambia; la estrella deja de ser el emblema y su lugar lo 
 **Por qué.** Lo que más distingue un juego de una web con estilo es que algo responde y acompaña: un personaje que habla, un mapa con lugares distintos, acciones con consecuencia visible. La audacia se concentra en el guía y el mapa; el resto sigue sobrio.
 
 **Calidad.** Todo SVG y CSS propios, sin imágenes ni fuentes nuevas. «Reducir movimiento» apaga parpadeo, saltos, contador y barras. El paisaje es el mismo en cada visita, está probado en Vitest (determinista, nunca sobre un camino) y axe sigue en verde en las 35 pantallas.
+
+## D37 · Mapa del mundo ilustrado y viñetas de región (sustituye el árbol de D25 y D35)
+
+**Decisión.** El dueño del proyecto señaló como lo que más sonaba a «web con piel de juego» las ilustraciones y el mapa. El árbol vertical con constelaciones plegables se sustituye por un **mapa del mundo**:
+
+- un camino de tierra que sube serpenteando desde un campamento en el valle hasta la cumbre nevada con bandera; cada región es una franja con su color, su horizonte de colinas y un estandarte con su nombre a la entrada;
+- en el camino, los nodos de cada rama y, tras ellos, la rama como hito con su icono, su nombre y su porcentaje;
+- en cada recodo, del lado libre, una ilustración grande de su paisaje (dos por bioma: arboleda y pinar; lago con embarcadero y sauce; geoda y mina; cruce de caminos y dolmen; árbol en flor y jardín con farol), y en los márgenes piezas pequeñas; luciérnagas, agua que brilla, banderas al viento y brasas que suben;
+- el búho espera junto al siguiente nodo (en la cumbre cuando todo está encendido) y el mapa se abre centrado en él; «Continuar el viaje» se queda fijo abajo mientras se recorre.
+
+Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneStrip`) con el búho de pie y el bocadillo debajo. Cada rama abre con su viñeta como portada y el emblema montado sobre su borde. El fondo solo toma el tinte y el horizonte de la región: los paisajes detallados detrás del texto restaban legibilidad.
+
+**Por qué.** Un mapa por el que se sube hasta la cumbre cuenta el viaje sin palabras y da a cada región identidad propia, que es lo que hace un mapa de juego. Escalar a 28 ramas solo alarga el mapa; no hace falta plegar nada.
+
+**Calidad.** `worldLayout.ts` es puro y está probado: cada nodo y rama en el camino, subiendo sin solaparse; franjas contiguas que contienen sus paradas; paisaje determinista que nunca tapa una parada y no repite seguidas las piezas grandes de una región; y 28 ramas. Solo nodos y ramas son enlaces; el paisaje no se anuncia. La lista de regiones bajo el mapa sigue siendo la alternativa textual. Todo SVG propio, sin imágenes; «reducir movimiento» lo detiene todo; axe en verde en las 35 pantallas. El campo `glyph` de las constelaciones queda sin uso en la interfaz.
 

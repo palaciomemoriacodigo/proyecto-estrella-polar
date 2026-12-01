@@ -9,9 +9,11 @@
   import { t, tx, pct } from '../i18n/i18n';
   import QuestionInput from '../ui/QuestionInput.svelte';
   import Say from '../ui/Say.svelte';
+  import SceneStrip from '../ui/SceneStrip.svelte';
   import Guide from '../ui/Guide.svelte';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
+  import { claimScene } from '../lib/scene.svelte';
   import type { Derived, Draft, Node, Question } from '../engine/types';
 
   type Mode = { kind: 'travel' } | { kind: 'lens'; id: string } | { kind: 'single'; qid: string };
@@ -129,12 +131,16 @@
     after && before ? after.progression.achievements.filter((a) => !before!.progression.achievements.includes(a)) : [],
   );
   const nodeLit = $derived(after && node ? after.nodes[node.id]?.lit : false);
+  const regionGroup = $derived(lens ? content.groups.find((g) => g.id === lens.group) : undefined);
   const regionColor = $derived((lens && content.groups.find((g) => g.id === lens.group)?.color) ?? 'var(--estrella)');
   const levelUp = $derived(after && before && after.progression.level !== before.progression.level);
 
   $effect(() => {
     if (finished && unlocked.length) game.markSeen(unlocked);
   });
+
+  // De fondo, la escena de la región de la rama que se juega.
+  $effect(() => claimScene(lens?.group));
 
   // La experiencia ganada sube como un contador de juego (sin animar si se pide menos movimiento).
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -174,7 +180,12 @@
 
       {#key question.id}
         <div class="rise">
-          <Say><h1 class="q">{tx(question.text)}</h1></Say>
+          {#if regionGroup?.biome}
+            <SceneStrip group={regionGroup} seed={node?.id ?? question.node} owl />
+            <div class="speech"><h1 class="q">{tx(question.text)}</h1></div>
+          {:else}
+            <Say><h1 class="q">{tx(question.text)}</h1></Say>
+          {/if}
         </div>
         <QuestionInput {question} {style} bind:draft />
       {/key}
@@ -283,6 +294,29 @@
     letter-spacing: 0;
   }
   @media (max-width: 420px) { .q { font-size: 1.4rem; } }
+  /* Bocadillo bajo la viñeta: la cola señala al búho. */
+  .speech {
+    position: relative;
+    margin-top: 16px;
+    background: var(--pergamino);
+    color: var(--tinta);
+    border: 3px solid var(--tinta);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 0 var(--tinta);
+  }
+  .speech::before,
+  .speech::after {
+    content: '';
+    position: absolute;
+    left: 34px;
+    top: -17px;
+    border-style: solid;
+    border-width: 0 11px 17px 11px;
+    border-color: transparent transparent var(--tinta) transparent;
+  }
+  .speech::after { top: -11px; left: 37px; border-width: 0 8px 12px 8px; border-color: transparent transparent var(--pergamino) transparent; }
+  .speech .q { margin: 0; color: var(--tinta); text-shadow: none; }
   /* Progreso del nodo: pasos del camino. */
   .dots { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 4px 0; }
   .dots span { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--pergamino); background: var(--tinta); }

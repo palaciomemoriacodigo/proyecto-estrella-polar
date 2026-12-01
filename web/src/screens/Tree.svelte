@@ -3,25 +3,17 @@
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
-  import StarTree from '../ui/StarTree.svelte';
+  import WorldMap from '../ui/WorldMap.svelte';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
-  // Al llegar, se despliega la constelación donde está el siguiente nodo.
-  const groupOfNext = () => {
-    const next = game.derived?.next;
-    return next ? game.content!.lenses.find((l) => l.nodes.some((n) => n.id === next))?.group : undefined;
-  };
-  // Sin siguiente nodo (todo encendido), se abre la constelación del rumbo.
-  let openGroup = $state<string | undefined>(groupOfNext() ?? game.state?.settings.focus);
-
   const statusKey = (s: string) =>
     s === 'complete' ? t('status.complete') : s === 'provisional' ? t('status.provisional') : s === 'sealed' ? t('lens.sealed') : t('status.open');
 </script>
 
 <section class="stack">
   <h1 class="sr-only">{t('tree.title')}</h1>
-  <StarTree bind:openGroup />
+  <WorldMap />
 
   {#if game.state!.settings.focus}
     {@const g = content.groups.find((x) => x.id === game.state!.settings.focus)}
@@ -31,12 +23,12 @@
       </p>
     {/if}
   {/if}
+  {#if d.next}
+    <div class="cta"><a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a></div>
+  {:else}
+    <p class="lore center-text">{t('tree.all-lit')}</p>
+  {/if}
   <div class="row center">
-    {#if d.next}
-      <a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a>
-    {:else}
-      <p class="lore">{t('tree.all-lit')}</p>
-    {/if}
     <a class="btn ghost" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
     {#if game.activeSteps.length}
       <a class="btn ghost" href={href({ name: 'steps' })}>{t('steps.tree', { n: game.activeSteps.length })}</a>
@@ -71,6 +63,10 @@
 
 <style>
   .center { justify-content: center; }
+  /* El botón de seguir viaja con el mapa mientras se recorre. */
+  .cta { position: sticky; bottom: 14px; z-index: 5; display: flex; justify-content: center; pointer-events: none; }
+  .cta a { pointer-events: auto; min-width: 220px; }
+  .center-text { text-align: center; }
   .lenses { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .lens { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
   .lens-body { display: grid; gap: 6px; min-width: 0; }

@@ -1,0 +1,256 @@
+<script lang="ts">
+  // Mapa del mundo ilustrado: se sube desde el valle hasta la cumbre por un camino
+  // que atraviesa las regiones. Cada nodo y cada rama son enlaces; el resto es paisaje.
+  import { onMount } from 'svelte';
+  import { game } from '../state/game.svelte';
+  import { href } from '../lib/router.svelte';
+  import { t, tx, pct } from '../i18n/i18n';
+  import { layoutWorld } from './worldLayout';
+  import { ICONS, hasIcon } from './icons';
+  import { cloud } from './scene/shapes';
+  import Piece, { BIG, SMALL } from './scene/Piece.svelte';
+  import Guide from './Guide.svelte';
+
+  const content = $derived(game.content!);
+  const d = $derived(game.derived!);
+  const groupOf = (gid: string) => content.groups.find((g) => g.id === gid);
+  const w = $derived(layoutWorld(content, (gid) => groupOf(gid)?.biome));
+  const lensById = $derived(new Map(content.lenses.map((l) => [l.id, l])));
+  const nodeById = $derived(new Map(content.lenses.flatMap((l) => l.nodes.map((n) => [n.id, n] as const))));
+  const active = $derived(content.lenses.filter((l) => l.status === 'active'));
+  const overall = $derived(active.length ? active.reduce((s, l) => s + d.progress[l.id].progress, 0) / active.length : 0);
+  const color = (gid: string) => groupOf(gid)?.color ?? '#3ee6cf';
+  const next = $derived(w.stops.find((s) => s.kind === 'node' && s.id === d.next));
+  const R = 11;
+  // El búho se pone del lado del margen (las etiquetas de las ramas van hacia dentro).
+  const owlAt = $derived(
+    next ? { x: next.x > w.width / 2 ? next.x + 14 : next.x - 54, y: next.y - 42 } : { x: w.summit.x - 60, y: w.summit.y + 4 },
+  );
+
+  function arc(fraction: number, cx: number, cy: number, r: number): string {
+    if (fraction <= 0) return '';
+    if (fraction >= 1) fraction = 0.9999;
+    const a = 2 * Math.PI * fraction - Math.PI / 2;
+    return `M ${cx} ${cy - r} A ${r} ${r} 0 ${fraction > 0.5 ? 1 : 0} 1 ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}`;
+  }
+  /** Borde superior ondulado de una región: el cambio de terreno. */
+  function bandPath(y0: number, y1: number, seed: number): string {
+    const pts: string[] = [];
+    for (let x = 0; x <= w.width; x += 20) pts.push(`${x} ${(y0 + Math.sin(x / 38 + seed) * 7 + Math.sin(x / 13 + seed * 2) * 3).toFixed(1)}`);
+    return `M 0 ${y1} L ${pts.join(' L ')} L ${w.width} ${y1} Z`;
+  }
+  function edgePath(y0: number, seed: number): string {
+    return bandPath(y0, y0, seed).replace(/^M 0 [\d.]+ L /, 'M ').replace(/ L [\d.]+ [\d.]+ Z$/, '');
+  }
+  /** Colinas lejanas justo bajo el borde: dan horizonte a cada región. */
+  function hillsPath(y0: number, seed: number): string {
+    const pts: string[] = [];
+    for (let x = 0; x <= w.width; x += 12) pts.push(`${x} ${(y0 + 26 - Math.abs(Math.sin(x / 46 + seed)) * 24).toFixed(1)}`);
+    return `M 0 ${y0 + 60} L ${pts.join(' L ')} L ${w.width} ${y0 + 60} Z`;
+  }
+
+  let owl = $state<SVGGElement>();
+  onMount(() => {
+    // Al llegar, el mapa se coloca donde está el búho (el siguiente nodo).
+    owl?.scrollIntoView({ block: 'center' });
+  });
+</script>
+
+<svg viewBox="0 0 {w.width} {w.height}" class="world" role="group" aria-label={t('tree.aria')}>
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    {#each w.bands as b}
+      <linearGradient id="band-{b.id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color: color-mix(in srgb, {color(b.id)} 22%, #120d18)" />
+        <stop offset="1" style="stop-color: color-mix(in srgb, {color(b.id)} 7%, #120d18)" />
+      </linearGradient>
+    {/each}
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1f3d" stop-opacity="0" />
+      <stop offset="1" stop-color="#2a1f3d" stop-opacity="0.9" />
+    </linearGradient>
+    <!-- Los lados del mapa se funden con el fondo en vez de cortarse en seco. -->
+    <linearGradient id="fade-x" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.06" stop-color="#fff" stop-opacity="1" />
+      <stop offset="0.94" stop-color="#fff" stop-opacity="1" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width={w.width} height={w.height}>
+      <rect x="0" y="0" width={w.width} height={w.height} fill="url(#fade-x)" />
+    </mask>
+    {#each w.stops.filter((s) => s.kind === 'node') as s}
+      <clipPath id="clip-{s.id.replace(/\./g, '-')}"><circle cx={s.x} cy={s.y} r={R - 1.5} /></clipPath>
+    {/each}
+  </defs>
+
+  <g aria-hidden="true">
+    <!-- Cumbre: cielo, sierra, la montaña con nieve, nubes y la bandera. -->
+    {#if w.bands.length}
+      {@const top = w.bands[w.bands.length - 1].y0}
+      <rect x="0" y="0" width={w.width} height={top + 20} fill="url(#sky)" />
+      <path class="range-far" d="M -10 {top + 10} L 40 {top - 70} L 80 {top - 30} L 120 {top - 96} L 150 {top - 50} L 210 {top - 60} L 250 {top - 110} L 290 {top - 40} L 330 {top - 84} L 370 {top + 10} Z" />
+    {/if}
+    <path class="peak" filter="url(#ink)" d="M 40 {w.summit.y + 190} L 150 {w.summit.y + 18} Q 180 {w.summit.y - 22} 210 {w.summit.y + 18} L 320 {w.summit.y + 190} Z" />
+    <path class="peak-light" d="M 180 {w.summit.y - 4} Q 196 {w.summit.y + 4} 210 {w.summit.y + 18} L 320 {w.summit.y + 190} L 230 {w.summit.y + 190} Z" />
+    <path class="snow" filter="url(#ink)" d="M 150 {w.summit.y + 18} Q 180 {w.summit.y - 22} 210 {w.summit.y + 18} L 222 {w.summit.y + 38} L 206 {w.summit.y + 32} L 194 {w.summit.y + 46} L 180 {w.summit.y + 34} L 166 {w.summit.y + 48} L 154 {w.summit.y + 34} L 138 {w.summit.y + 38} Z" />
+    <path class="pole" d="M 180 {w.summit.y - 4} V {w.summit.y - 52}" />
+    <path class="banner wave" d="M 180 {w.summit.y - 52} L 214 {w.summit.y - 42} L 180 {w.summit.y - 30} Z" />
+    <path class="cloud drift" d={cloud(70, w.summit.y + 70, 90)} />
+    <path class="cloud drift slow" d={cloud(300, w.summit.y + 40, 76)} />
+    <path class="cloud drift" d={cloud(250, w.summit.y + 130, 60)} style="animation-delay: -6s" />
+
+    <!-- Regiones: suelo de su color, horizonte de colinas y su paisaje. -->
+    <g mask="url(#fade)">
+    {#each w.bands as b, i}
+      <path d={bandPath(b.y0, b.y1, i * 1.7)} fill="url(#band-{b.id})" />
+      <path d={hillsPath(b.y0, i * 2.3)} class="hills" style:--c={color(b.id)} />
+      <path d={edgePath(b.y0, i * 1.7)} class="edge" style:--c={color(b.id)} />
+    {/each}
+    </g>
+    {#each w.pieces as p}
+      <Piece biome={p.biome} kind={(p.kind === 'big' ? BIG : SMALL)[p.biome][p.variant]} x={p.x} y={p.y} scale={p.scale} flip={p.flip} />
+    {/each}
+
+    <!-- El camino: tierra con bordes de tinta y línea discontinua. -->
+    <path d={w.road} class="road-edge" filter="url(#ink)" />
+    <path d={w.road} class="road" />
+    <path d={w.road} class="road-dash" />
+
+    <!-- Campamento al pie del camino: aquí empieza el viaje. -->
+    <g transform="translate({w.width / 2 - 62} {w.height - 14})">
+      <path class="tent" d="M -26 0 L 0 -38 L 26 0 Z" /><path class="tent-door" d="M -6 0 L 0 -16 L 6 0 Z" />
+      <path class="log" d="M 30 0 l 22 -6 M 32 -6 l 20 6" />
+      <circle class="fire-glow glow" cx="41" cy="-8" r="16" />
+      <path class="flame" d="M 41 -4 C 33 -10, 38 -18, 41 -26 C 44 -18, 50 -12, 41 -4 Z" />
+    </g>
+
+    <!-- Puertas de región: dos postes y un estandarte con su nombre. -->
+    {#each w.bands as b}
+      {@const g = groupOf(b.id)!}
+      {@const gx = b.gate.x}
+      {@const gy = b.gate.y}
+      <g class="gate" style:--c={color(b.id)}>
+        <path class="gate-post" d="M {gx - 70} {gy + 14} V {gy - 34} M {gx + 70} {gy + 14} V {gy - 34}" />
+        <path class="gate-cloth" d="M {gx - 76} {gy - 40} H {gx + 76} L {gx + 68} {gy - 26} L {gx + 76} {gy - 12} H {gx - 76} L {gx - 68} {gy - 26} Z" />
+        <text x={gx} y={gy - 20.5} text-anchor="middle" class="gate-name">{tx(g.name)}</text>
+      </g>
+    {/each}
+  </g>
+
+  <!-- Paradas: nodos y ramas (los únicos enlaces del mapa). -->
+  {#each w.stops as s}
+    {@const c = color(s.group)}
+    {#if s.kind === 'node'}
+      {@const ns = d.nodes[s.id]}
+      {@const node = nodeById.get(s.id)!}
+      {@const frac = ns.lit ? 1 : ns.answered / ns.total}
+      <a href={href({ name: 'lens', id: s.lens })} aria-label="{tx(node.name)} · {ns.lit ? t('node.lit') : `${ns.answered}/${ns.total}`}">
+        <g class="node" class:lit={ns.lit} class:next={d.next === s.id} style:--c={c}>
+          {#if d.next === s.id}<circle cx={s.x} cy={s.y} r={R + 7} class="beacon" />{/if}
+          {#if node.bridge}<circle cx={s.x} cy={s.y} r={R + 5} class="bridge-ring" />{/if}
+          <circle cx={s.x} cy={s.y} r={R} class="node-body" />
+          {#if !ns.lit && frac > 0}
+            <rect x={s.x - R} y={s.y + R - 2 * R * frac} width={2 * R} height={2 * R * frac} class="node-level" clip-path="url(#clip-{s.id.replace(/\./g, '-')})" />
+          {/if}
+          {#if ns.lit}<path d="M {s.x - 5} {s.y + 0.5} l 3.4 3.4 l 6.6 -7" class="tick" />{/if}
+        </g>
+      </a>
+    {:else}
+      {@const lens = lensById.get(s.id)!}
+      {@const lp = d.progress[s.id]}
+      {@const sealed = lens.status === 'sealed'}
+      {@const done = lp.status === 'complete'}
+      {@const right = s.x < w.width / 2}
+      <a href={href(sealed ? { name: 'grimoire', id: s.id } : { name: 'lens', id: s.id })} aria-label="{tx(lens.name)} · {sealed ? t('lens.sealed') : pct(lp.progress)}">
+        <g class="lens" class:sealed class:done style:--c={c}>
+          <circle cx={s.x} cy={s.y + 4} r="27" class="lens-shadow" />
+          <circle cx={s.x} cy={s.y} r="26" class="lens-body" />
+          {#if !sealed && lp.progress > 0 && !done}<path d={arc(lp.progress, s.x, s.y, 26)} class="lens-arc" />{/if}
+        </g>
+      </a>
+      <g class="lens-label" class:sealed class:done aria-hidden="true">
+        {#if hasIcon(lens.icon)}
+          <g transform="translate({s.x - 13} {s.y - 13}) scale(1.08)"><path d={ICONS[lens.icon!]} class="lens-icon" /></g>
+        {/if}
+        <text x={right ? s.x + 34 : s.x - 34} y={s.y - 2} text-anchor={right ? 'start' : 'end'} class="lens-name">{tx(lens.name)}</text>
+        <text x={right ? s.x + 34 : s.x - 34} y={s.y + 14} text-anchor={right ? 'start' : 'end'} class="lens-pct" style:--c={c}>{sealed ? t('lens.sealed') : pct(lp.progress)}</text>
+      </g>
+    {/if}
+  {/each}
+
+  <!-- Cumbre: progreso total -->
+  <g aria-hidden="true">
+    <text x={w.summit.x} y={w.summit.y + 84} text-anchor="middle" class="summit-pct">{pct(overall)}</text>
+  </g>
+
+  <!-- El búho espera en el siguiente nodo (o en la cumbre si ya está todo). -->
+  <g bind:this={owl} class="owl" aria-hidden="true" transform="translate({owlAt.x} {owlAt.y})">
+    <Guide size={40} />
+  </g>
+</svg>
+
+<style>
+  .world { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+  .range-far { fill: #1f172b; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+  .peak { fill: #34284a; stroke: var(--tinta); stroke-width: 3.5; stroke-linejoin: round; }
+  .peak-light { fill: #463862; }
+  .snow { fill: var(--pergamino); stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+  .pole { stroke: var(--pergamino); stroke-width: 3.5; stroke-linecap: round; }
+  .banner { fill: var(--carmin); stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
+  .wave { transform-box: fill-box; transform-origin: left; animation: wave 1.8s ease-in-out infinite; }
+  @keyframes wave { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.84) skewY(-5deg); } }
+  .cloud { fill: #2f2442; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
+  .drift { animation: drift 14s ease-in-out infinite alternate; }
+  .drift.slow { animation-duration: 20s; }
+  @keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+  .summit-pct { font-family: var(--f-titulo); font-weight: 800; font-size: 22px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 6px; stroke-linejoin: round; }
+
+  .tent { fill: #c45a4a; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+  .tent-door { fill: var(--tinta); }
+  .log { stroke: #6b4a35; stroke-width: 5; stroke-linecap: round; }
+  .flame { fill: var(--ambar); stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: bottom; animation: flicker 0.9s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scale(1, 1); } to { transform: scale(0.9, 1.12) skewX(-4deg); } }
+  .fire-glow { fill: var(--ambar); opacity: 0.25; }
+  .glow { animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.34; } }
+  .hills { fill: color-mix(in srgb, var(--c) 14%, #0d0912); opacity: 0.85; }
+  .edge { fill: none; stroke: color-mix(in srgb, var(--c) 55%, var(--tinta)); stroke-width: 3; }
+
+  .road-edge { fill: none; stroke: var(--tinta); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+  .road { fill: none; stroke: #4a3b4c; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+  .road-dash { fill: none; stroke: rgba(239, 230, 216, 0.4); stroke-width: 2; stroke-dasharray: 5 9; stroke-linecap: round; }
+
+  .gate-post { stroke: #6b4a35; stroke-width: 5; stroke-linecap: round; }
+  .gate-cloth { fill: var(--c); stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+  .gate-name { font-family: var(--f-titulo); font-weight: 800; font-size: 15px; fill: var(--tinta); }
+
+  .node-body { fill: var(--tinta); stroke: var(--pergamino); stroke-width: 2.5; }
+  .node-level { fill: var(--c); opacity: 0.7; }
+  .node.lit .node-body { fill: var(--c); stroke: var(--tinta); }
+  .tick { fill: none; stroke: var(--tinta); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bridge-ring { fill: none; stroke: var(--escarcha); stroke-width: 2; stroke-dasharray: 3 3; }
+  .beacon { fill: none; stroke: var(--pergamino); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: beacon 1.6s ease-out infinite; }
+  @keyframes beacon { from { transform: scale(0.7); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  .node.next .node-body { stroke-width: 3.5; }
+
+  .lens-shadow { fill: var(--tinta); }
+  .lens-body { fill: var(--tinta); stroke: var(--c); stroke-width: 4; }
+  .lens-arc { fill: none; stroke: var(--c); stroke-width: 8; stroke-linecap: round; opacity: 0.6; }
+  .lens.done .lens-body { fill: var(--c); stroke: var(--tinta); }
+  .lens.sealed .lens-body { stroke: var(--grieta); stroke-dasharray: 4 4; }
+  .lens-label { pointer-events: none; }
+  .lens-icon { fill: none; stroke: var(--pergamino); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lens-label.done .lens-icon { stroke: var(--tinta); stroke-width: 2.3; }
+  .lens-label.sealed .lens-icon { stroke: var(--grieta); }
+  .lens-name { font-family: var(--f-titulo); font-weight: 700; font-size: 14px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 5px; stroke-linejoin: round; }
+  .lens-pct { font-size: 11.5px; font-weight: 700; fill: var(--c); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--tinta); stroke-width: 4px; stroke-linejoin: round; }
+
+  .owl { pointer-events: none; }
+  a { cursor: pointer; }
+  a:focus-visible { outline: none; }
+  a:focus-visible .node-body, a:focus-visible .lens-body { stroke: #fff; stroke-width: 4.5; }
+</style>
