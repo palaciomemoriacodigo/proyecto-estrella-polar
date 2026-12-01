@@ -480,7 +480,8 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Viaje en el mapa**: al volver de jugar, el búho camina por el camino hasta el siguiente nodo, el nodo encendido estalla y, al cambiar de región, aparece el cartel «Llegas a…» (D38).
 - **Logros**: blasón de nivel al subir y carta de «Región completada»; las regiones completas llevan una marca en su estandarte.
 - **Sonido** (`lib/sound.ts`): efectos sintetizados, apagados por defecto; se encienden en Ajustes.
-- **Voz del búho y presentación** (D39): frase de cada región al llegar (`guide` en `groups.yaml`), frase del momento en la recompensa y una presentación del viaje al empezar (`#/prologo`), de la cumbre al primer nodo, que se puede saltar.
+- **Voz del búho y presentación** (D39, D40): frase de cada región al llegar (`guide` en `groups.yaml`), frase del momento en la recompensa y una presentación del viaje al empezar (`#/prologo`) que va del campamento a la cumbre, región por región, y acaba en tu primer nodo; se puede saltar.
+- **Orientación en el mapa** (D40): rótulos «Campamento» y «Cumbre» y botón «Volver al búho» cuando te alejas de él.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €

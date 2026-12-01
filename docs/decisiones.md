@@ -399,3 +399,15 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** El texto de cada paso se anuncia a los lectores de pantalla (`aria-live`), con indicador «Paso n de m». La cámara usa desplazamiento suave salvo con «reducir movimiento». axe pasa en 36 pantallas (se añade la presentación) y la prueba sin conexión la salta para llegar a la primera pregunta.
 
+## D40 · El mapa se cuenta desde el principio
+
+**Decisión.** El dueño del proyecto notó que el mapa enseñaba primero el final y al final el inicio. El mapa sigue subiendo (campamento abajo, cumbre arriba: la meta en lo alto es el sentido del juego y la convención de los mapas que se escalan), pero ahora todo empieza por el principio:
+
+- la presentación arranca en el campamento, sube región a región en el orden del camino, llega a la cumbre y vuelve a tu primer nodo; el primer encuadre es inmediato, sin recorrer la página desde arriba;
+- el mapa rotula «Campamento» y «Cumbre» (con el progreso total);
+- el árbol se abre en el búho, como antes, y si te alejas aparece un botón «Volver al búho», con una flecha que indica hacia dónde está.
+
+**Por qué.** Lo primero que se ve marca cómo se lee todo lo demás. Dar la vuelta al mapa (empezar arriba y bajar hacia la cumbre) rompería la metáfora de la subida; basta con que la cámara y los rótulos cuenten el viaje desde su inicio.
+
+**Calidad.** El botón tiene nombre accesible y solo aparece cuando el búho sale de pantalla (`IntersectionObserver`). Con «reducir movimiento» los desplazamientos son inmediatos. axe en verde en 36 pantallas.
+

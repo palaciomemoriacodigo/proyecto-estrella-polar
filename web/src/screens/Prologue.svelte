@@ -1,6 +1,7 @@
 <script lang="ts">
-  // Presentación del viaje: el búho recorre el mapa contigo, de la cumbre a tu
-  // primer nodo, región por región. Se avanza a mano (nada pasa solo) y se puede saltar.
+  // Presentación del viaje: el búho recorre el mapa contigo como se juega, de abajo
+  // arriba: del campamento, región por región, hasta la cumbre; y vuelve a tu primer
+  // nodo. Se avanza a mano (nada pasa solo) y se puede saltar.
   import { onMount, tick } from 'svelte';
   import { game } from '../state/game.svelte';
   import { router } from '../lib/router.svelte';
@@ -15,12 +16,13 @@
 
   type Step = { y: number; title?: string; text: string; color?: string };
   const steps: Step[] = (() => {
-    const out: Step[] = [{ y: w.summit.y + 70, text: `${t('guide.tour.summit')} ${t('guide.tour.road', { n: w.bands.length })}` }];
-    // De arriba abajo: como quien baja la vista desde la cumbre hasta el campamento.
-    for (const b of [...w.bands].reverse()) {
+    const out: Step[] = [{ y: w.height - 60, text: t('guide.tour.road', { n: w.bands.length }) }];
+    // Las regiones en el orden en que se suben (la primera, la del campamento).
+    for (const b of w.bands) {
       const g = groupOf(b.id)!;
       out.push({ y: (b.y0 + b.y1) / 2, title: tx(g.name), text: tx(g.guide ?? g.description ?? g.name), color: g.color });
     }
+    out.push({ y: w.summit.y + 70, text: t('guide.tour.summit') });
     const next = w.stops.find((s) => s.kind === 'node' && s.id === game.derived?.next);
     const focus = game.state?.settings.focus;
     const start = next && focus && next.group === focus
@@ -36,7 +38,7 @@
   let caption = $state<HTMLElement>();
 
   /** Lleva la cámara al punto del paso, centrado en lo que deja libre el bocadillo. */
-  function aim() {
+  function aim(instant = false) {
     const svg = document.querySelector<SVGSVGElement>('svg.world');
     if (!svg) return;
     const r = svg.getBoundingClientRect();
@@ -44,7 +46,7 @@
     const free = innerHeight - (caption?.offsetHeight ?? 0);
     const top = window.scrollY + r.top + step.y * scale - free / 2;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
+    window.scrollTo({ top: Math.max(0, top), behavior: calm || instant ? 'auto' : 'smooth' });
   }
 
   async function go(k: number) {
@@ -58,8 +60,8 @@
   }
 
   onMount(() => {
-    // Tras montar el mapa (y el scroll arriba del cambio de ruta), apunta a la cumbre.
-    requestAnimationFrame(() => aim());
+    // Tras montar el mapa, se abre ya en el campamento: el viaje se ve desde su inicio.
+    requestAnimationFrame(() => aim(true));
   });
 </script>
 

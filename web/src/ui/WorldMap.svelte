@@ -74,6 +74,23 @@
     if (mid < innerHeight * 0.35 || mid > innerHeight * 0.65) window.scrollBy(0, mid - innerHeight / 2);
   }
 
+  // ¿Está el búho en pantalla? Si no, aparece un botón para volver a él.
+  let owlSeen = $state(true);
+  let owlAbove = $state(false);
+  $effect(() => {
+    if (tour || !owl || typeof IntersectionObserver !== 'function') return;
+    const io = new IntersectionObserver(([e]) => {
+      owlSeen = e.isIntersecting;
+      owlAbove = e.boundingClientRect.top < 0;
+    });
+    io.observe(owl);
+    return () => io.disconnect();
+  });
+  function toOwl() {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    owl?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  }
+
   onMount(() => {
     if (tour) return;
     const from = trail.from;
@@ -189,6 +206,7 @@
       <circle class="fire-glow glow" cx="41" cy="-8" r="16" />
       <path class="flame" d="M 41 -4 C 33 -10, 38 -18, 41 -26 C 44 -18, 50 -12, 41 -4 Z" />
     </g>
+    <text x={w.width / 2 - 62} y={w.height - 60} text-anchor="middle" class="place">{t('map.start')}</text>
 
     <!-- Puertas de región: dos postes y un estandarte con su nombre. -->
     {#each w.bands as b}
@@ -257,7 +275,8 @@
 
   <!-- Cumbre: progreso total -->
   <g aria-hidden="true">
-    <text x={w.summit.x} y={w.summit.y + 84} text-anchor="middle" class="summit-pct">{pct(overall)}</text>
+    <text x={w.summit.x} y={w.summit.y + 66} text-anchor="middle" class="place">{t('map.summit')}</text>
+    <text x={w.summit.x} y={w.summit.y + 90} text-anchor="middle" class="summit-pct">{pct(overall)}</text>
   </g>
 
   <!-- El búho espera en el siguiente nodo (o en la cumbre si ya está todo). -->
@@ -265,6 +284,13 @@
     <g class:walking={walk} class:landed={landed && !walk}><Guide size={40} mood={landed && !walk ? 'happy' : 'idle'} /></g>
   </g>
 </svg>
+
+{#if !tour && !owlSeen}
+  <button class="to-owl" onclick={toOwl} aria-label={t('map.owl')}>
+    <Guide size={34} />
+    <span class="to-owl-arrow" aria-hidden="true">{owlAbove ? '↑' : '↓'}</span>
+  </button>
+{/if}
 
 <!-- Cartel de llegada a una región nueva, como el título de un nivel. -->
 <div class="arrival-slot" role="status" aria-live="polite">
@@ -297,6 +323,36 @@
   .drift { animation: drift 14s ease-in-out infinite alternate; }
   .drift.slow { animation-duration: 20s; }
   @keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+  .place { font-family: var(--f-titulo); font-weight: 800; font-size: 15px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 5px; stroke-linejoin: round; letter-spacing: 0.02em; }
+  .to-owl {
+    position: fixed;
+    right: max(16px, calc(50vw - 300px));
+    bottom: 88px;
+    z-index: 15;
+    width: 62px;
+    height: 62px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--pergamino);
+    animation: rise 300ms ease both;
+  }
+  .to-owl:hover:not(:disabled) { background: #fff7ea; }
+  .to-owl-arrow {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--carmin);
+    color: var(--tinta);
+    border: 2px solid var(--tinta);
+    font-weight: 800;
+    font-size: 14px;
+  }
   .summit-pct { font-family: var(--f-titulo); font-weight: 800; font-size: 22px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 6px; stroke-linejoin: round; }
 
   .tent { fill: #c45a4a; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
