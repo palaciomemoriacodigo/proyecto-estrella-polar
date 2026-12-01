@@ -44,6 +44,14 @@ strings:
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
   guide.hello: { es: "¿Subimos juntos?", en: "Shall we climb together?" }
+  settings.sound: { es: Sonido, en: Sound }
+  settings.sound.help: { es: "Efectos cortos al responder, encender nodos y subir de nivel. Apagados salvo que los enciendas.", en: "Short effects when answering, lighting nodes and levelling up. Off unless you turn them on." }
+  settings.sound.off: { es: Sin sonido, en: No sound }
+  settings.sound.on: { es: Con sonido, en: With sound }
+  map.enter: { es: "Llegas a {region}", en: "You reach {region}" }
+  reward.level.up: { es: "¡Subes de nivel!", en: "Level up!" }
+  reward.region: { es: "Región completada", en: "Region completed" }
+  map.region.done: { es: "{region}: región completada", en: "{region}: region completed" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

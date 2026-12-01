@@ -477,6 +477,9 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Viñetas de región** (`ui/SceneStrip.svelte`, `ui/scene/`): la pregunta ocurre en un lugar de su región, con el búho de pie y el bocadillo debajo; cada rama abre con su viñeta como portada.
 - **Guía** (`ui/Guide.svelte`, `ui/Say.svelte`): un búho de tinta con bufanda carmín que formula las preguntas en un bocadillo de pergamino, saluda en la portada, celebra la recompensa y acompaña los estados vacíos.
 - **Recompensa**: estallido de tinta del color de la región, el icono de la rama, el rótulo «Nodo encendido» que entra de golpe, el búho celebrando, la experiencia que sube como contador y las barras que crecen desde donde estaban.
+- **Viaje en el mapa**: al volver de jugar, el búho camina por el camino hasta el siguiente nodo, el nodo encendido estalla y, al cambiar de región, aparece el cartel «Llegas a…» (D38).
+- **Logros**: blasón de nivel al subir y carta de «Región completada»; las regiones completas llevan una marca en su estandarte.
+- **Sonido** (`lib/sound.ts`): efectos sintetizados, apagados por defecto; se encienden en Ajustes.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €

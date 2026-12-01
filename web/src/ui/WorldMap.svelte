@@ -5,7 +5,8 @@
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
-  import { layoutWorld } from './worldLayout';
+  import { layoutWorld, roadX } from './worldLayout';
+  import { trail } from '../lib/trail';
   import { ICONS, hasIcon } from './icons';
   import { cloud } from './scene/shapes';
   import Piece, { BIG, SMALL } from './scene/Piece.svelte';
@@ -49,10 +50,67 @@
     return `M 0 ${y0 + 60} L ${pts.join(' L ')} L ${w.width} ${y0 + 60} Z`;
   }
 
+  const regionComplete = (gid: string) => {
+    const ls = active.filter((l) => l.group === gid);
+    return ls.length > 0 && ls.every((l) => d.progress[l.id].status === 'complete');
+  };
+
+  // ---- El viaje del búho al volver de jugar un nodo.
   let owl = $state<SVGGElement>();
+  let walk = $state<{ x: number; y: number } | null>(null);
+  let landed = $state(false);
+  let fresh = $state<string | null>(null);
+  let arrival = $state<string | null>(null);
+  const owlPos = $derived(walk ?? owlAt);
+
+  /** Mantiene al búho en el centro de la pantalla sin dar tirones. */
+  function follow() {
+    const r = owl?.getBoundingClientRect();
+    if (!r) return;
+    const mid = r.top + r.height / 2;
+    if (mid < innerHeight * 0.35 || mid > innerHeight * 0.65) window.scrollBy(0, mid - innerHeight / 2);
+  }
+
   onMount(() => {
-    // Al llegar, el mapa se coloca donde está el búho (el siguiente nodo).
-    owl?.scrollIntoView({ block: 'center' });
+    const from = trail.from;
+    trail.from = undefined;
+    const a = from ? w.stops.find((s) => s.kind === 'node' && s.id === from) : undefined;
+    const b = next;
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (a && d.nodes[a.id]?.lit) fresh = a.id; // el nodo recién encendido estalla
+    const announce = () => {
+      if (a && b && a.group !== b.group) {
+        arrival = b.group;
+        game.sfx('region');
+        setTimeout(() => (arrival = null), 2800);
+      }
+    };
+    if (!a || !b || a.id === b.id || calm || Math.abs(b.d - a.d) > 760) {
+      owl?.scrollIntoView({ block: 'center' });
+      landed = !!(a && b && a.id !== b.id);
+      announce();
+      return;
+    }
+    // Recorre el camino de `a` a `b`: la misma curva que se ve dibujada.
+    const span = b.d - a.d;
+    const ms = Math.min(1900, Math.max(700, Math.abs(span) * 2.4));
+    const at = (dd: number) => ({ x: roadX(dd) - 20, y: w.height - dd - 52 });
+    walk = at(a.d);
+    let t0 = 0;
+    let lastStep = 0;
+    let raf = 0;
+    const tick = (now: number) => {
+      t0 ||= now;
+      const k = Math.min(1, (now - t0) / ms);
+      const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; // entra y frena suave
+      walk = at(a.d + span * e);
+      follow();
+      if (now - lastStep > 190) { game.sfx('walk'); lastStep = now; }
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else { walk = null; landed = true; announce(); }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   });
 </script>
 
@@ -137,6 +195,10 @@
         <path class="gate-post" d="M {gx - 70} {gy + 14} V {gy - 34} M {gx + 70} {gy + 14} V {gy - 34}" />
         <path class="gate-cloth" d="M {gx - 76} {gy - 40} H {gx + 76} L {gx + 68} {gy - 26} L {gx + 76} {gy - 12} H {gx - 76} L {gx - 68} {gy - 26} Z" />
         <text x={gx} y={gy - 20.5} text-anchor="middle" class="gate-name">{tx(g.name)}</text>
+        {#if regionComplete(b.id)}
+          <circle cx={gx + 76} cy={gy - 26} r="11" class="gate-done" />
+          <path d="M {gx + 71} {gy - 26} l 3.6 3.6 l 6.4 -7" class="gate-tick" />
+        {/if}
       </g>
     {/each}
   </g>
@@ -149,8 +211,15 @@
       {@const node = nodeById.get(s.id)!}
       {@const frac = ns.lit ? 1 : ns.answered / ns.total}
       <a href={href({ name: 'lens', id: s.lens })} aria-label="{tx(node.name)} · {ns.lit ? t('node.lit') : `${ns.answered}/${ns.total}`}">
-        <g class="node" class:lit={ns.lit} class:next={d.next === s.id} style:--c={c}>
+        <g class="node" class:lit={ns.lit} class:next={d.next === s.id} class:fresh={fresh === s.id} style:--c={c}>
           {#if d.next === s.id}<circle cx={s.x} cy={s.y} r={R + 7} class="beacon" />{/if}
+          {#if fresh === s.id}
+            <circle cx={s.x} cy={s.y} r={R + 4} class="burst-ring" />
+            {#each Array(8) as _, i}
+              {@const ang = (i * Math.PI) / 4}
+              <circle cx={s.x} cy={s.y} r="3" class="burst-dot" style="--dx: {Math.cos(ang) * 30}px; --dy: {Math.sin(ang) * 30}px" />
+            {/each}
+          {/if}
           {#if node.bridge}<circle cx={s.x} cy={s.y} r={R + 5} class="bridge-ring" />{/if}
           <circle cx={s.x} cy={s.y} r={R} class="node-body" />
           {#if !ns.lit && frac > 0}
@@ -188,10 +257,23 @@
   </g>
 
   <!-- El búho espera en el siguiente nodo (o en la cumbre si ya está todo). -->
-  <g bind:this={owl} class="owl" aria-hidden="true" transform="translate({owlAt.x} {owlAt.y})">
-    <Guide size={40} />
+  <g bind:this={owl} class="owl" aria-hidden="true" transform="translate({owlPos.x} {owlPos.y})">
+    <g class:walking={walk} class:landed={landed && !walk}><Guide size={40} mood={landed && !walk ? 'happy' : 'idle'} /></g>
   </g>
 </svg>
+
+<!-- Cartel de llegada a una región nueva, como el título de un nivel. -->
+<div class="arrival-slot" role="status" aria-live="polite">
+  {#if arrival}
+    {@const g = groupOf(arrival)}
+    {#if g}
+      <div class="arrival" style:--c={color(g.id)}>
+        <span class="arrival-word">{t('map.enter', { region: tx(g.name) })}</span>
+        {#if g.description}<span class="arrival-desc">{tx(g.description)}</span>{/if}
+      </div>
+    {/if}
+  {/if}
+</div>
 
 <style>
   .world { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; overflow: visible; }
@@ -250,6 +332,37 @@
   .lens-pct { font-size: 11.5px; font-weight: 700; fill: var(--c); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--tinta); stroke-width: 4px; stroke-linejoin: round; }
 
   .owl { pointer-events: none; }
+  .walking { animation: waddle 0.38s ease-in-out infinite; }
+  @keyframes waddle { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-5px) rotate(5deg); } }
+  .landed { animation: land 520ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  @keyframes land { 0% { transform: translateY(-14px); } 100% { transform: none; } }
+  .node.fresh { transform-box: fill-box; transform-origin: center; animation: nodepop 600ms cubic-bezier(0.2, 1.8, 0.4, 1) 250ms both; }
+  @keyframes nodepop { from { transform: scale(0.3); } to { transform: none; } }
+  .burst-ring { fill: none; stroke: var(--c); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ring 900ms ease-out 300ms both; }
+  @keyframes ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+  .burst-dot { fill: var(--c); stroke: var(--tinta); stroke-width: 1.5; animation: dot 800ms ease-out 300ms both; }
+  @keyframes dot { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .gate-done { fill: var(--pergamino); stroke: var(--tinta); stroke-width: 3; }
+  .gate-tick { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .arrival-slot { position: fixed; left: 0; right: 0; top: 96px; display: flex; justify-content: center; pointer-events: none; z-index: 20; }
+  .arrival {
+    display: grid; justify-items: center; gap: 2px;
+    padding: 12px 26px 14px;
+    background: var(--c);
+    color: var(--tinta);
+    border: 3px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: 0 6px 0 var(--tinta);
+    animation: arrive 2800ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  .arrival-word { font-family: var(--f-titulo); font-weight: 800; font-size: 1.7rem; line-height: 1.05; }
+  .arrival-desc { font-size: 0.85rem; font-weight: 600; }
+  @keyframes arrive {
+    0% { transform: translateY(-30px) scale(0.8); opacity: 0; }
+    12% { transform: none; opacity: 1; }
+    85% { transform: none; opacity: 1; }
+    100% { transform: translateY(-14px); opacity: 0; }
+  }
   a { cursor: pointer; }
   a:focus-visible { outline: none; }
   a:focus-visible .node-body, a:focus-visible .lens-body { stroke: #fff; stroke-width: 4.5; }

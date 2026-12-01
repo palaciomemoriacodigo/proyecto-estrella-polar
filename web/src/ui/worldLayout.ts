@@ -17,7 +17,8 @@ const LENS_STEP = 60;
 const SUMMIT_BASE = 70;
 const SUMMIT_H = 250;
 
-export interface Stop { kind: 'node' | 'lens'; id: string; lens: string; group: string; x: number; y: number }
+/** `d`: distancia por el eje del camino desde el pie (para recorrerlo con `roadX`). */
+export interface Stop { kind: 'node' | 'lens'; id: string; lens: string; group: string; x: number; y: number; d: number }
 export interface Band { id: string; y0: number; y1: number; gate: { x: number; y: number } }
 export interface Piece { biome: Biome; kind: 'big' | 'small'; variant: 0 | 1; x: number; y: number; scale: number; flip: boolean }
 export interface WorldLayout {
@@ -53,7 +54,7 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 export function layoutWorld(content: Content, biomeOf: (gid: string) => Biome | undefined = () => undefined): WorldLayout {
   const groups = [...content.groups].sort((a, b) => a.order - b.order);
   // Recorrido de abajo arriba, en distancias `d` desde el pie; al final se pasa a `y`.
-  const stops: (Omit<Stop, 'y'> & { d: number })[] = [];
+  const stops: Omit<Stop, 'y'>[] = [];
   const bands: { id: string; d0: number; d1: number; gate: number }[] = [];
   let d = START;
   for (const g of groups) {
@@ -125,7 +126,7 @@ export function layoutWorld(content: Content, biomeOf: (gid: string) => Biome | 
     height: r1(height),
     summit,
     road,
-    stops: stops.map(({ d: dd, ...s }) => ({ ...s, y: y(dd) })),
+    stops: stops.map((s) => ({ ...s, y: y(s.d) })),
     bands: bands.map((b) => ({ id: b.id, y0: y(b.d1), y1: y(b.d0), gate: { x: r1(Math.min(WW - 86, Math.max(86, roadX(b.gate)))), y: y(b.gate) } })),
     pieces,
   };

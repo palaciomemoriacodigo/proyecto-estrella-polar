@@ -3,6 +3,7 @@
   // interfaz, no la puntuación: un slider en modo Explorador son toques.
   import { t, tx } from '../i18n/i18n';
   import type { Draft, Question, Style } from '../engine/types';
+  import { game } from '../state/game.svelte';
 
   let { question, style, draft = $bindable() }: { question: Question; style: Style; draft: Draft } = $props();
 
@@ -13,6 +14,7 @@
   const limit = $derived(question.format === 'dilemma' ? 1 : (question.pick ?? question.options.length));
 
   function toggle(id: string) {
+    game.sfx('pick');
     if (question.format === 'dilemma') {
       draft = { options: [id] };
       return;
@@ -31,7 +33,7 @@
           class="tap"
           role="radio"
           aria-checked={draft.value === v}
-          onclick={() => (draft = { value: v })}
+          onclick={() => { draft = { value: v }; game.sfx('pick'); }}
         >{v}</button>
       {/each}
     </div>

@@ -1,5 +1,6 @@
 // Estado reactivo del juego (Svelte 5 runes). Única fuente de verdad en la UI.
 
+import { play, type Cue } from '../lib/sound';
 import { derive, indexOf, nextNode } from '../engine/engine';
 import type { Content, Derived, Lang, PlayerState, Style } from '../engine/types';
 import { MAX_SNAPSHOTS, MAX_STEPS, clearState, loadState, newState, saveState } from './storage';
@@ -39,6 +40,17 @@ class Game {
     const s = this.state!.settings;
     if (focus) s.focus = focus;
     else delete s.focus;
+  }
+
+  setSound(on: boolean) {
+    const s = this.state!.settings;
+    if (on) s.sound = true;
+    else delete s.sound;
+  }
+
+  /** Efecto de sonido, si el jugador lo tiene encendido. */
+  sfx(cue: Cue) {
+    play(cue, this.state?.settings.sound);
   }
 
   persist() {

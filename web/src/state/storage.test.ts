@@ -57,6 +57,14 @@ describe('estado', () => {
     ]);
   });
 
+  it('el sonido es un ajuste opcional: solo se guarda encendido y lo antiguo lo ignora', () => {
+    const base = newState('es', 'equilibrado', 'v');
+    expect(parseState({ ...base, settings: { ...base.settings, sound: true } }).settings.sound).toBe(true);
+    expect(parseState({ ...base, settings: { ...base.settings, sound: 'sí' } }).settings).not.toHaveProperty('sound');
+    expect(parseState(base).settings).not.toHaveProperty('sound');
+    expect(parseState(base).schemaVersion).toBe(3);
+  });
+
   it('repara campos corruptos sin perder lo válido', () => {
     const s = parseState({
       schemaVersion: 1,

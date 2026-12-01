@@ -14,6 +14,7 @@
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import { claimScene } from '../lib/scene.svelte';
+  import { trail } from '../lib/trail';
   import type { Derived, Draft, Node, Question } from '../engine/types';
 
   type Mode = { kind: 'travel' } | { kind: 'lens'; id: string } | { kind: 'single'; qid: string };
@@ -84,6 +85,7 @@
     if (!question || !valid) return;
     game.answer(question.id, $state.snapshot(draft));
     game.note(question.id, note);
+    game.sfx('step');
     advance();
   }
 
@@ -134,6 +136,26 @@
   const regionGroup = $derived(lens ? content.groups.find((g) => g.id === lens.group) : undefined);
   const regionColor = $derived((lens && content.groups.find((g) => g.id === lens.group)?.color) ?? 'var(--estrella)');
   const levelUp = $derived(after && before && after.progression.level !== before.progression.level);
+  const levelNum = $derived(after ? content.progression.levels.findIndex((l) => l.id === after.progression.level) + 1 : 0);
+  // Regiones que esta partida ha dejado completas (todas sus ramas activas al 100 %).
+  const regionDone = (dd: Derived, gid: string) => {
+    const ls = ix.active.filter((l) => l.group === gid);
+    return ls.length > 0 && ls.every((l) => dd.progress[l.id].status === 'complete');
+  };
+  const regionsDone = $derived(
+    after && before ? content.groups.filter((g) => regionDone(after!, g.id) && !regionDone(before!, g.id)) : [],
+  );
+
+  // Sonido de la recompensa (si está encendido) y rastro para que el búho camine en el mapa.
+  $effect(() => {
+    if (!finished) return;
+    if (node) trail.from = node.id;
+    game.sfx(nodeLit ? 'light' : 'step');
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (levelUp) timers.push(setTimeout(() => game.sfx('level'), 750));
+    if (regionsDone.length) timers.push(setTimeout(() => game.sfx('region'), levelUp ? 1600 : 900));
+    return () => timers.forEach(clearTimeout);
+  });
 
   $effect(() => {
     if (finished && unlocked.length) game.markSeen(unlocked);
@@ -257,8 +279,29 @@
     {#if node?.lore}<p class="lore">{tx(node.lore)}</p>{/if}
     <p class="xp">+{Math.round(xpShown.current)} XP</p>
     {#if levelUp && after}
-      <p class="badge lit">{t('reward.level', { level: levelName(after.progression.level) })}</p>
+      <!-- Subida de nivel: blasón carmín con el número nuevo, que entra de golpe. -->
+      <div class="levelup">
+        <svg viewBox="0 0 120 120" class="crest" aria-hidden="true">
+          <!-- Ramitas a los lados del escudo -->
+          <path class="crest-stem" d="M30 104 C 12 92, 8 66, 16 40 M90 104 C 108 92, 112 66, 104 40" />
+          {#each [[13, 50, -30], [10, 68, -12], [14, 86, 10], [22, 100, 34]] as [lx, ly, rot]}
+            <ellipse class="crest-leaf" cx={lx} cy={ly} rx="9" ry="4.5" transform="rotate({rot} {lx} {ly})" />
+            <ellipse class="crest-leaf" cx={120 - lx} cy={ly} rx="9" ry="4.5" transform="rotate({-rot} {120 - lx} {ly})" />
+          {/each}
+          <path class="crest-shield" d="M60 10 L 96 24 V 58 C 96 84, 78 100, 60 110 C 42 100, 24 84, 24 58 V 24 Z" />
+          <text x="60" y="74" text-anchor="middle" class="crest-num">{levelNum}</text>
+        </svg>
+        <p class="levelup-word">{t('reward.level.up')}</p>
+        <p class="levelup-name">{t('reward.level', { level: levelName(after.progression.level) })}</p>
+      </div>
     {/if}
+    {#each regionsDone as g}
+      <div class="panel region-done" style:--c={g.color ?? 'var(--estrella)'}>
+        <span class="badge region-badge">{t('reward.region')}</span>
+        <strong>{tx(g.name)}</strong>
+        {#if g.description}<span class="muted small">{tx(g.description)}</span>{/if}
+      </div>
+    {/each}
     {#each advanced as a}
       <div class="panel adv">
         <div class="spread"><strong>{tx(a.lens.name)}</strong><span>{pct(a.from)} → {pct(a.to)}</span></div>
@@ -354,6 +397,19 @@
   }
   .banner-node { font-family: var(--f-lore); font-weight: 700; font-size: 1.35rem; color: var(--estrella); }
   @keyframes slam { from { transform: scale(1.8); opacity: 0; } to { transform: none; opacity: 1; } }
-  .adv, .ach { width: 100%; display: grid; gap: 6px; text-align: left; }
+  .adv, .ach, .region-done { width: 100%; display: grid; gap: 6px; text-align: left; }
+  .levelup { display: grid; justify-items: center; gap: 2px; margin: 6px 0; }
+  .crest { width: 112px; height: 112px; overflow: visible; animation: crest 700ms cubic-bezier(0.2, 1.5, 0.4, 1) 350ms both; }
+  @keyframes crest { from { transform: scale(0.1) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .crest-shield { fill: var(--carmin); stroke: var(--tinta); stroke-width: 5; stroke-linejoin: round; }
+  .crest-stem { fill: none; stroke: var(--tinta); stroke-width: 3.5; stroke-linecap: round; }
+  .crest-leaf { fill: var(--estrella); stroke: var(--tinta); stroke-width: 2.5; }
+  .crest-num { font-family: var(--f-titulo); font-weight: 800; font-size: 46px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 6px; stroke-linejoin: round; }
+  .levelup-word { margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: 1.9rem; color: var(--pergamino); text-shadow: 3px 3px 0 var(--carmin), 5px 5px 0 var(--tinta); animation: slam 520ms cubic-bezier(0.2, 1.4, 0.4, 1) 650ms both; }
+  .levelup-name { margin: 0; font-family: var(--f-lore); font-size: 1.15rem; color: var(--ambar); font-weight: 700; }
+  /* Región completada: carta con el color de la región a la izquierda. */
+  .region-done { border-left: 10px solid var(--c); animation: rise 420ms ease 900ms both; }
+  .region-done strong { font-family: var(--f-titulo); font-size: 1.4rem; }
+  .region-badge { background: var(--c); color: var(--tinta); }
   .ok { color: var(--estrella); font-weight: 700; }
 </style>

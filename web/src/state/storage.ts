@@ -91,6 +91,7 @@ export function parseState(raw: unknown): PlayerState {
       style: STYLES.includes(settings.style as Style) ? (settings.style as Style) : 'equilibrado',
       modifiers: strList(settings.modifiers),
       ...(typeof settings.focus === 'string' && settings.focus ? { focus: settings.focus } : {}),
+      ...(settings.sound === true ? { sound: true } : {}),
     },
     seed: typeof s.seed === 'number' && Number.isInteger(s.seed) ? s.seed : randomSeed(),
     answers: Object.fromEntries(

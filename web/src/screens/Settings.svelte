@@ -56,6 +56,13 @@
     {/each}
   </div>
 
+  <h2>{t('settings.sound')}</h2>
+  <p class="muted small">{t('settings.sound.help')}</p>
+  <div class="row">
+    <button class="chip" aria-pressed={!s.settings.sound} onclick={() => game.setSound(false)}>{t('settings.sound.off')}</button>
+    <button class="chip" aria-pressed={!!s.settings.sound} onclick={() => { game.setSound(true); game.sfx('light'); }}>{t('settings.sound.on')}</button>
+  </div>
+
   <h2>{t('settings.data')}</h2>
   <p class="muted small">{t('intro.private')}</p>
   <div class="row">

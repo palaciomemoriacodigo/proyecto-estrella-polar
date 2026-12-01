@@ -224,7 +224,8 @@ export interface PlayerState {
   createdAt: string;
   /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
   /** `focus`: constelación elegida como rumbo (el viaje la recorre primero). */
-  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string };
+  /** `sound`: efectos de sonido (opcional, apagado si falta; solo interfaz). */
+  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean };
   seed: number;
   answers: Record<string, Answer>;
   skipped: string[];

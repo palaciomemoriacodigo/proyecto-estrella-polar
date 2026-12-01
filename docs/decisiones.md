@@ -376,3 +376,15 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** `worldLayout.ts` es puro y está probado: cada nodo y rama en el camino, subiendo sin solaparse; franjas contiguas que contienen sus paradas; paisaje determinista que nunca tapa una parada y no repite seguidas las piezas grandes de una región; y 28 ramas. Solo nodos y ramas son enlaces; el paisaje no se anuncia. La lista de regiones bajo el mapa sigue siendo la alternativa textual. Todo SVG propio, sin imágenes; «reducir movimiento» lo detiene todo; axe en verde en las 35 pantallas. El campo `glyph` de las constelaciones queda sin uso en la interfaz.
 
+## D38 · El búho viaja, los logros tienen su momento y sonido opcional
+
+**Decisión.**
+
+- **El búho camina.** Al volver al mapa tras jugar un nodo, el búho recorre el camino dibujado desde ese nodo hasta el siguiente, con la cámara siguiéndole. El nodo recién encendido estalla y, si el viaje cambia de región, aparece un cartel «Llegas a…» con el color y la descripción de la región. El nodo de partida vive solo en memoria (`lib/trail.ts`): al recargar, el búho simplemente está en su sitio. Si el trayecto es muy largo, o con «reducir movimiento», aparece directamente.
+- **Momentos de logro.** Subir de nivel muestra un blasón carmín con el número nuevo y «¡Subes de nivel!». Completar todas las ramas de una región muestra su carta de «Región completada», y su estandarte en el mapa lleva una marca.
+- **Sonido opcional.** Efectos cortos sintetizados con Web Audio (`lib/sound.ts`): elegir, responder, encender un nodo, subir de nivel, llegar a una región y los pasos del búho. Sin ficheros ni red. Están **apagados por defecto** y se encienden en Ajustes (`settings.sound`). Es un ajuste opcional que las versiones antiguas ignoran, así que no sube el formato del estado (D28); solo se guarda encendido.
+
+**Por qué.** Un juego se siente vivo cuando las acciones tienen consecuencia visible: recorrer el mapa, entrar en una región y celebrar un nivel. El sonido refuerza esa respuesta, pero puede molestar o ser inoportuno; por eso solo suena si el jugador lo pide.
+
+**Calidad.** Los efectos nunca lanzan errores (sin audio, el juego sigue igual). El cartel de llegada se anuncia como estado a los lectores de pantalla. Test de `parseState` para el ajuste nuevo; axe en verde en las 35 pantallas.
+
