@@ -1,0 +1,148 @@
+# Autodeterminación (BORRADOR v0.2, pendiente de revisión). Generado y luego editable a mano.
+# Preguntas propias inspiradas en el marco; no reproducen ítems publicados.
+questions:
+- id: q.sdt.aut.dias
+  node: sdt.timon
+  format: slider
+  text: {es: '¿Hasta qué punto eliges tú cómo pasas tus días?', en: 'To what extent do you choose how you spend
+      your days?'}
+  labels:
+    min: {es: 'Nada, lo deciden otros', en: 'Not at all, others decide'}
+    max: {es: Totalmente, en: Completely}
+  effects:
+  - {dim: sdt.autonomia}
+- id: q.sdt.aut.voz
+  node: sdt.timon
+  format: dilemma
+  text: {es: 'Cuando hay que decidir algo que te afecta, ¿cuánto cuenta tu opinión?', en: 'When something that affects
+      you is being decided, how much does your view count?'}
+  options:
+  - id: n0
+    text: {es: Nada, en: Not at all}
+    effects:
+    - {dim: sdt.autonomia, value: 0.0}
+  - id: n1
+    text: {es: Poco, en: A little}
+    effects:
+    - {dim: sdt.autonomia, value: 0.33}
+  - id: n2
+    text: {es: Bastante, en: Quite a lot}
+    effects:
+    - {dim: sdt.autonomia, value: 0.67}
+  - id: n3
+    text: {es: Mucho, en: A lot}
+    effects:
+    - {dim: sdt.autonomia, value: 1.0}
+- id: q.sdt.aut.coherencia
+  node: sdt.timon
+  format: slider
+  text: {es: '¿Cuánto de lo que haces encaja con lo que de verdad te importa?', en: 'How much of what you do fits
+      with what really matters to you?'}
+  labels:
+    min: {es: Nada, en: None of it}
+    max: {es: Todo, en: All of it}
+  effects:
+  - {dim: sdt.autonomia}
+  - {dim: perma.m}
+- id: q.competencia.bien
+  node: sdt.forja
+  format: slider
+  text: {es: '¿Con qué frecuencia terminas el día sintiendo que has hecho algo bien?', en: 'How often do you end
+      the day feeling you did something well?'}
+  labels:
+    min: {es: Nunca, en: Never}
+    max: {es: Casi siempre, en: Almost always}
+  effects:
+  - {dim: sdt.competencia}
+  - {dim: perma.a}
+- id: q.sdt.comp.dificil
+  node: sdt.forja
+  format: dilemma
+  text: {es: 'Cuando te enfrentas a algo difícil en tu día a día, ¿cómo te sientes?', en: 'When you face something
+      difficult in your daily life, how do you feel?'}
+  options:
+  - id: n0
+    text: {es: Sin recursos, en: Out of my depth}
+    effects:
+    - {dim: sdt.competencia, value: 0.0}
+  - id: n1
+    text: {es: Con dudas, en: Unsure}
+    effects:
+    - {dim: sdt.competencia, value: 0.33}
+  - id: n2
+    text: {es: Capaz, en: Capable}
+    effects:
+    - {dim: sdt.competencia, value: 0.67}
+  - id: n3
+    text: {es: Con soltura, en: At ease}
+    effects:
+    - {dim: sdt.competencia, value: 1.0}
+- id: q.sdt.comp.mejora
+  node: sdt.forja
+  format: slider
+  text: {es: '¿Cuánto sientes que estás mejorando en lo que haces?', en: 'How much do you feel you are getting better
+      at what you do?'}
+  labels:
+    min: {es: Nada, en: Not at all}
+    max: {es: Muchísimo, en: A great deal}
+  effects:
+  - {dim: sdt.competencia}
+  - {dim: area.crecimiento}
+- id: q.sdt.vinc.entienden
+  node: sdt.lazo
+  format: slider
+  text: {es: '¿Cuánto sientes que te entienden las personas con las que pasas tus días?', en: 'How understood do
+      you feel by the people you spend your days with?'}
+  labels:
+    min: {es: Nada, en: Not at all}
+    max: {es: Totalmente, en: Completely}
+  effects:
+  - {dim: sdt.vinculo}
+- id: q.sdt.vinc.grupo
+  node: sdt.lazo
+  format: dilemma
+  text: {es: '¿Sientes que perteneces a algún grupo: familia, amistades, equipo, comunidad?', en: 'Do you feel you
+      belong to a group: family, friends, a team, a community?'}
+  options:
+  - id: n0
+    text: {es: A ninguno, en: None}
+    effects:
+    - {dim: sdt.vinculo, value: 0.0}
+    - {dim: perma.r, value: 0.0}
+  - id: n1
+    text: {es: Poco, en: Barely}
+    effects:
+    - {dim: sdt.vinculo, value: 0.33}
+    - {dim: perma.r, value: 0.33}
+  - id: n2
+    text: {es: A alguno, en: To one}
+    effects:
+    - {dim: sdt.vinculo, value: 0.67}
+    - {dim: perma.r, value: 0.67}
+  - id: n3
+    text: {es: A varios, en: To several}
+    effects:
+    - {dim: sdt.vinculo, value: 1.0}
+    - {dim: perma.r, value: 1.0}
+- id: q.sdt.vinc.cuidar
+  node: sdt.lazo
+  format: dilemma
+  text: {es: '¿Hay alguien que cuente contigo y a quien te guste cuidar?', en: 'Is there someone who counts on you
+      and whom you like to look after?'}
+  options:
+  - id: n0
+    text: {es: 'No', en: 'No'}
+    effects:
+    - {dim: sdt.vinculo, value: 0.0}
+  - id: n1
+    text: {es: No lo sé, en: Not sure}
+    effects:
+    - {dim: sdt.vinculo, value: 0.33}
+  - id: n2
+    text: {es: 'Sí, una persona', en: 'Yes, one person'}
+    effects:
+    - {dim: sdt.vinculo, value: 0.67}
+  - id: n3
+    text: {es: 'Sí, varias', en: 'Yes, several'}
+    effects:
+    - {dim: sdt.vinculo, value: 1.0}

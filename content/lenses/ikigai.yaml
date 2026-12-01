@@ -1,5 +1,5 @@
 id: ikigai
-status: sealed
+status: active
 group: brujula
 order: 1
 name: { es: Ikigai, en: Ikigai }
@@ -9,7 +9,6 @@ byline:
 tagline:
   es: Donde se cruzan lo que amas, lo que sabes hacer, lo que el mundo necesita y por lo que te pagarían.
   en: Where what you love, what you are good at, what the world needs and what you can be paid for meet.
-planned_reading: venn
 
 dimensions:
   pasion: { need: 4 }
@@ -18,6 +17,45 @@ dimensions:
   sustento: { need: 4 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: ikigai.llama
+    name: { es: La llama, en: The flame }
+    lore: { es: Lo que te enciende sin que nadie te lo pida., en: What lights you up without anyone asking. }
+  - id: ikigai.mundo
+    name: { es: El clamor, en: The call }
+    lore: { es: Lo que el mundo te pide a gritos., en: What the world is crying out for. }
+  - id: ikigai.oficio
+    name: { es: El oficio, en: The craft }
+    lore: { es: Lo que alguien valoraría tanto como para pagarlo., en: What someone would value enough to pay for. }
+
+reading:
+  kind: venn
+  scope: global
+  circles: [pasion, talento, necesidad, sustento]
+  top: 3
+  intersections:
+    - id: pasion-zona
+      dims: [pasion, talento]
+      name: { es: Pasión, en: Passion }
+      description: { es: Lo que amas y se te da bien, en: What you love and are good at }
+    - id: mision
+      dims: [pasion, necesidad]
+      name: { es: Misión, en: Mission }
+      description: { es: Lo que amas y el mundo necesita, en: What you love and the world needs }
+    - id: vocacion
+      dims: [necesidad, sustento]
+      name: { es: Vocación, en: Vocation }
+      description: { es: Lo que el mundo necesita y te pagarían, en: What the world needs and you can be paid for }
+    - id: profesion
+      dims: [talento, sustento]
+      name: { es: Profesión, en: Profession }
+      description: { es: Lo que se te da bien y te pagarían, en: What you are good at and can be paid for }
+  labels:
+    center: { es: En el centro de los cuatro círculos, en: At the centre of all four circles }
+    intersections: { es: Las cuatro intersecciones, en: The four overlaps }
+    near: { es: "Casi en el centro: le falta {circle}", en: "Almost at the centre: missing {circle}" }
+    emptiest: { es: El círculo con menos luz, en: The dimmest circle }
 
 credits:
   authors: [Andrés Zuzunaga, Marc Winn]

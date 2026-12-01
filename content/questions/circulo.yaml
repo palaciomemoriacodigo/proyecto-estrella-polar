@@ -1,0 +1,323 @@
+# Círculo Dorado (BORRADOR v0.2, pendiente de revisión). Generado y luego editable a mano.
+# Preguntas propias inspiradas en el marco; no reproducen ítems publicados.
+# q.valores.top pesa 2: el orden que el jugador da a sus valores manda en el «porqué».
+questions:
+- id: q.valores.top
+  node: circulo.porque
+  format: rank
+  pick: 3
+  exact: true
+  text: {es: Ordena los tres valores sin los que no serías tú, en: Rank the three values without which you would
+      not be you}
+  options:
+  - id: libertad
+    text: {es: Libertad, en: Freedom}
+    effects:
+    - {dim: valores, item: libertad, weight: 2}
+  - id: seguridad
+    text: {es: Seguridad, en: Security}
+    effects:
+    - {dim: valores, item: seguridad, weight: 2}
+  - id: familia
+    text: {es: Familia, en: Family}
+    effects:
+    - {dim: valores, item: familia, weight: 2}
+  - id: aprendizaje
+    text: {es: Aprendizaje, en: Learning}
+    effects:
+    - {dim: valores, item: aprendizaje, weight: 2}
+  - id: creatividad
+    text: {es: Creatividad, en: Creativity}
+    effects:
+    - {dim: valores, item: creatividad, weight: 2}
+  - id: justicia
+    text: {es: Justicia, en: Justice}
+    effects:
+    - {dim: valores, item: justicia, weight: 2}
+  - id: honestidad
+    text: {es: Honestidad, en: Honesty}
+    effects:
+    - {dim: valores, item: honestidad, weight: 2}
+  - id: aventura
+    text: {es: Aventura, en: Adventure}
+    effects:
+    - {dim: valores, item: aventura, weight: 2}
+  - id: reconocimiento
+    text: {es: Reconocimiento, en: Recognition}
+    effects:
+    - {dim: valores, item: reconocimiento, weight: 2}
+  - id: servicio
+    text: {es: Servicio, en: Service}
+    effects:
+    - {dim: valores, item: servicio, weight: 2}
+  - id: belleza
+    text: {es: Belleza, en: Beauty}
+    effects:
+    - {dim: valores, item: belleza, weight: 2}
+  - id: excelencia
+    text: {es: Excelencia, en: Excellence}
+    effects:
+    - {dim: valores, item: excelencia, weight: 2}
+  - id: comunidad
+    text: {es: Comunidad, en: Community}
+    effects:
+    - {dim: valores, item: comunidad, weight: 2}
+  - id: tradicion
+    text: {es: Tradición, en: Tradition}
+    effects:
+    - {dim: valores, item: tradicion, weight: 2}
+  - id: independencia
+    text: {es: Independencia, en: Independence}
+    effects:
+    - {dim: valores, item: independencia, weight: 2}
+  - id: salud
+    text: {es: Salud, en: Health}
+    effects:
+    - {dim: valores, item: salud, weight: 2}
+  - id: alegria
+    text: {es: Alegría, en: Joy}
+    effects:
+    - {dim: valores, item: alegria, weight: 2}
+  - id: influencia
+    text: {es: Influencia, en: Influence}
+    effects:
+    - {dim: valores, item: influencia, weight: 2}
+  - id: paz
+    text: {es: Paz, en: Peace}
+    effects:
+    - {dim: valores, item: paz, weight: 2}
+  - id: curiosidad
+    text: {es: Curiosidad, en: Curiosity}
+    effects:
+    - {dim: valores, item: curiosidad, weight: 2}
+- id: q.porque.cambio
+  node: circulo.porque
+  format: chips
+  pick: 2
+  text: {es: '¿Qué te gustaría que la gente dijera que cambiaste en su vida?', en: 'What would you like people to
+      say you changed in their life?'}
+  options:
+  - id: aprendi
+    text: {es: «Aprendí contigo», en: “I learned with you”}
+    effects:
+    - {dim: necesidad, item: ensenar}
+    - {dim: valores, item: aprendizaje}
+  - id: libre
+    text: {es: «Me sentí más libre», en: “I felt freer”}
+    effects:
+    - {dim: necesidad, item: filosofia}
+    - {dim: valores, item: libertad}
+  - id: cuidado
+    text: {es: «Me cuidaste», en: “You took care of me”}
+    effects:
+    - {dim: necesidad, item: cuidar}
+    - {dim: valores, item: servicio}
+  - id: belleza
+    text: {es: «Me hiciste ver la belleza», en: “You showed me beauty”}
+    effects:
+    - {dim: necesidad, item: crear}
+    - {dim: valores, item: belleza}
+  - id: defensa
+    text: {es: «Me defendiste cuando nadie lo hacía», en: “You stood up for me when no one else did”}
+    effects:
+    - {dim: necesidad, item: comunidad}
+    - {dim: valores, item: justicia}
+  - id: oportunidad
+    text: {es: «Me diste una oportunidad», en: “You gave me a chance”}
+    effects:
+    - {dim: necesidad, item: emprender}
+    - {dim: valores, item: independencia}
+  - id: verdad
+    text: {es: «Me dijiste la verdad», en: “You told me the truth”}
+    effects:
+    - {dim: necesidad, item: comunicar}
+    - {dim: valores, item: honestidad}
+  - id: curiosidad
+    text: {es: «Me despertaste la curiosidad», en: “You sparked my curiosity”}
+    effects:
+    - {dim: necesidad, item: ciencia}
+    - {dim: valores, item: curiosidad}
+  - id: risa
+    text: {es: «Me hiciste reír cuando lo necesitaba», en: “You made me laugh when I needed it”}
+    effects:
+    - {dim: necesidad, item: comunidad}
+    - {dim: valores, item: alegria}
+  - id: bien
+    text: {es: «Me enseñaste a hacer las cosas bien», en: “You taught me to do things well”}
+    effects:
+    - {dim: necesidad, item: construir}
+    - {dim: valores, item: excelencia}
+- id: q.valores.renuncia
+  node: circulo.porque
+  format: chips
+  pick: 2
+  text: {es: '¿A qué no renunciarías aunque te pagaran el doble?', en: 'What would you not give up, even for double
+      the pay?'}
+  options:
+  - id: familia
+    text: {es: Al tiempo con tu familia, en: Time with your family}
+    effects:
+    - {dim: valores, item: familia}
+  - id: libertad
+    text: {es: A tu libertad para decidir, en: Your freedom to decide}
+    effects:
+    - {dim: valores, item: libertad}
+  - id: salud
+    text: {es: A tu salud, en: Your health}
+    effects:
+    - {dim: valores, item: salud}
+  - id: principios
+    text: {es: A tus principios, en: Your principles}
+    effects:
+    - {dim: valores, item: honestidad}
+  - id: aprender
+    text: {es: A seguir aprendiendo, en: Keeping on learning}
+    effects:
+    - {dim: valores, item: aprendizaje}
+  - id: tranquilidad
+    text: {es: A tu tranquilidad, en: Your peace of mind}
+    effects:
+    - {dim: valores, item: paz}
+  - id: crear
+    text: {es: A crear cosas a tu manera, en: Creating things your own way}
+    effects:
+    - {dim: valores, item: creatividad}
+  - id: aventura
+    text: {es: A la aventura, en: Adventure}
+    effects:
+    - {dim: valores, item: aventura}
+  - id: comunidad
+    text: {es: A tu gente y tu comunidad, en: Your people and your community}
+    effects:
+    - {dim: valores, item: comunidad}
+  - id: seguridad
+    text: {es: A sentirte a salvo, en: Feeling secure}
+    effects:
+    - {dim: valores, item: seguridad}
+- id: q.estilo.bien
+  node: circulo.como
+  format: chips
+  pick: 2
+  text: {es: 'Cuando algo te sale bien, ¿cómo lo has hecho?', en: 'When something goes well for you, how did you
+      do it?'}
+  options:
+  - id: rigor
+    text: {es: 'Con rigor, revisando cada detalle', en: 'Rigorously, checking every detail'}
+    effects:
+    - {dim: estilo, item: rigor}
+  - id: imaginacion
+    text: {es: 'Con imaginación, probando algo distinto', en: 'Imaginatively, trying something different'}
+    effects:
+    - {dim: estilo, item: imaginacion}
+  - id: cercania
+    text: {es: 'Con cercanía, cuidando a la gente', en: 'Warmly, looking after people'}
+    effects:
+    - {dim: estilo, item: cercania}
+  - id: calma
+    text: {es: 'Con calma, sin prisas', en: 'Calmly, without rushing'}
+    effects:
+    - {dim: estilo, item: calma}
+  - id: energia
+    text: {es: 'Con energía, empujando', en: 'Energetically, pushing ahead'}
+    effects:
+    - {dim: estilo, item: energia}
+  - id: autonomia
+    text: {es: 'Por tu cuenta, a tu ritmo', en: 'On your own, at your pace'}
+    effects:
+    - {dim: estilo, item: autonomia}
+  - id: equipo
+    text: {es: En equipo, en: As a team}
+    effects:
+    - {dim: estilo, item: equipo}
+  - id: curiosidad
+    text: {es: 'Con curiosidad, preguntando', en: 'Curiously, asking questions'}
+    effects:
+    - {dim: estilo, item: curiosidad}
+  - id: metodo
+    text: {es: 'Con método, paso a paso', en: 'Methodically, step by step'}
+    effects:
+    - {dim: estilo, item: metodo}
+  - id: humor
+    text: {es: Con humor, en: With humour}
+    effects:
+    - {dim: estilo, item: humor}
+  - id: valentia
+    text: {es: 'Con valentía, arriesgando', en: 'Bravely, taking risks'}
+    effects:
+    - {dim: estilo, item: valentia}
+  - id: sencillez
+    text: {es: 'Con sencillez, sin complicarlo', en: 'Simply, without overcomplicating'}
+    effects:
+    - {dim: estilo, item: sencillez}
+- id: q.estilo.grupo
+  node: circulo.como
+  format: dilemma
+  text: {es: 'En un proyecto en grupo, ¿qué papel te sale natural?', en: 'In a group project, which role comes naturally
+      to you?'}
+  options:
+  - id: orden
+    text: {es: Quien pone orden y método, en: The one who brings order and method}
+    effects:
+    - {dim: estilo, item: metodo}
+  - id: ideas
+    text: {es: Quien aporta ideas inesperadas, en: The one with unexpected ideas}
+    effects:
+    - {dim: estilo, item: imaginacion}
+  - id: ambiente
+    text: {es: Quien cuida el ambiente, en: The one who looks after the mood}
+    effects:
+    - {dim: estilo, item: cercania}
+  - id: motor
+    text: {es: Quien tira del carro, en: The one who drives things forward}
+    effects:
+    - {dim: estilo, item: energia}
+  - id: pieza
+    text: {es: Quien se encarga de su parte por su cuenta, en: The one who handles their part on their own}
+    effects:
+    - {dim: estilo, item: autonomia}
+  - id: puente
+    text: {es: Quien une las piezas, en: The one who connects the pieces}
+    effects:
+    - {dim: estilo, item: equipo}
+- id: q.estilo.dificil
+  node: circulo.como
+  format: chips
+  pick: 2
+  text: {es: 'Ante un problema difícil, ¿qué haces?', en: 'Faced with a hard problem, what do you do?'}
+  options:
+  - id: pasos
+    text: {es: Lo desmonto paso a paso, en: I break it down step by step}
+    effects:
+    - {dim: estilo, item: metodo}
+  - id: angulo
+    text: {es: Busco un ángulo que nadie ha probado, en: I look for an angle no one has tried}
+    effects:
+    - {dim: estilo, item: imaginacion}
+  - id: calma
+    text: {es: Mantengo la calma, en: I stay calm}
+    effects:
+    - {dim: estilo, item: calma}
+  - id: lanzo
+    text: {es: Me lanzo, en: I dive in}
+    effects:
+    - {dim: estilo, item: valentia}
+  - id: pregunto
+    text: {es: Pregunto y escucho, en: I ask and listen}
+    effects:
+    - {dim: estilo, item: curiosidad}
+  - id: humor
+    text: {es: Le quito hierro con humor, en: I lighten it with humour}
+    effects:
+    - {dim: estilo, item: humor}
+  - id: simplifico
+    text: {es: Lo simplifico, en: I simplify it}
+    effects:
+    - {dim: estilo, item: sencillez}
+  - id: reviso
+    text: {es: Lo reviso hasta que está perfecto, en: I go over it until it's perfect}
+    effects:
+    - {dim: estilo, item: rigor}
+  - id: juntos
+    text: {es: Pido ayuda y lo resolvemos juntos, en: I ask for help and we solve it together}
+    effects:
+    - {dim: estilo, item: equipo}

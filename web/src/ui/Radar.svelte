@@ -28,7 +28,7 @@
   const answered = $derived(values.filter((v) => v.score !== null).length);
 </script>
 
-<svg viewBox="0 0 340 320" class="radar" role="img" aria-label={label}>
+<svg viewBox="-40 0 420 320" class="radar" role="img" aria-label={label}>
   {#each [0.25, 0.5, 0.75, 1] as k}
     <polygon
       points={values.map((_, i) => at(i, R * k).join(',')).join(' ')}

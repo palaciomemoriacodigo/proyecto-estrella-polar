@@ -1,5 +1,5 @@
 id: perma
-status: sealed
+status: active
 group: espejo
 order: 2
 name: { es: PERMA, en: PERMA }
@@ -7,7 +7,6 @@ byline: { es: Martin Seligman, en: Martin Seligman }
 tagline:
   es: Los cinco pilares del bienestar.
   en: The five pillars of well-being.
-planned_reading: pillars
 
 dimensions:
   perma.p: { need: 3 }
@@ -17,6 +16,31 @@ dimensions:
   perma.a: { need: 3 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: perma.chispa
+    name: { es: La chispa, en: The spark }
+    lore: { es: Lo que te alegra y lo que te absorbe., en: What brings you joy and what absorbs you. }
+  - id: perma.raices
+    name: { es: Las raíces, en: The roots }
+    lore: { es: La gente que te sostiene., en: The people who hold you up. }
+  - id: perma.cima
+    name: { es: La cima, en: The summit }
+    lore: { es: Hacia dónde vas y lo que ya has logrado., en: Where you are heading and what you have achieved. }
+
+reading:
+  kind: pillars
+  scope: global
+  pillars: [perma.p, perma.e, perma.r, perma.m, perma.a]
+  labels:
+    strongest: { es: Tu pilar más firme, en: Your strongest pillar }
+    weakest: { es: El pilar que pide atención, en: The pillar asking for attention }
+  reflections:
+    perma.p: { es: "¿Qué pequeño placer podrías devolver a tu semana?", en: "Which small pleasure could you bring back into your week?" }
+    perma.e: { es: "¿Qué actividad te hacía olvidar el reloj y has dejado de lado?", en: "Which activity used to make you forget the time and has fallen by the wayside?" }
+    perma.r: { es: "¿A quién hace tiempo que no llamas y te gustaría escuchar?", en: "Who haven't you called in a while and would like to hear from?" }
+    perma.m: { es: "¿Para quién o para qué es importante lo que haces?", en: "Who or what does your work matter to?" }
+    perma.a: { es: "¿Qué meta pequeña podrías terminar este mes?", en: "Which small goal could you finish this month?" }
 
 credits:
   authors: [Martin Seligman]

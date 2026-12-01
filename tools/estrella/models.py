@@ -87,7 +87,8 @@ class GroupsFile(Strict):
 # ------------------------------------------------------------------------- ramas
 
 ReadingKind = Literal["radar", "pillars", "venn", "sentence"]
-IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar"})
+IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar", "pillars", "venn", "sentence"})
+Scope = Literal["global", "lens"]
 
 
 class DimNeed(Strict):
@@ -139,21 +140,81 @@ class Highlights(Strict):
 class RadarLabels(Strict):
     lowest: Text
     highest: Text
-    balance: Text
+    balance: Text | None = None
 
 
 class RadarReading(Strict):
+    """Escalas en ejes (Rueda de 8, triángulo de la SDT…)."""
+
     kind: Literal["radar"]
-    scope: Literal["global", "lens"] = "global"
+    scope: Scope = "global"
     axes: Annotated[list[Id], Field(min_length=3)]
     highlights: Highlights = Highlights()
     labels: RadarLabels
     balance: Balance | None = None
+    explanations: dict[Id, Text] = {}  # texto llano para el eje más bajo (solo UI)
 
 
-# Cuando se implementen pillars, venn y sentence, se añaden aquí como miembros
-# de la unión discriminada por `kind`.
-Reading = Annotated[Union[RadarReading], Field(discriminator="kind")]
+class PillarsLabels(Strict):
+    strongest: Text
+    weakest: Text
+
+
+class PillarsReading(Strict):
+    """Escalas como columnas: la más fuerte y la más débil (PERMA, Logoterapia…)."""
+
+    kind: Literal["pillars"]
+    scope: Scope = "global"
+    pillars: Annotated[list[Id], Field(min_length=2)]
+    labels: PillarsLabels
+    reflections: dict[Id, Text] = {}  # sugerencia de reflexión por pilar (solo UI)
+
+
+class Intersection(Strict):
+    id: Id
+    dims: Annotated[list[Id], Field(min_length=2)]
+    name: Text
+    description: Text | None = None
+
+
+class VennLabels(Strict):
+    center: Text | None = None
+    intersections: Text | None = None
+    near: Text | None = None  # admite {circle}
+    best: Text | None = None
+    emptiest: Text
+
+
+class VennReading(Strict):
+    """Afinidades que se cruzan entre N círculos (Ikigai, Erizo, Zona de Genio…)."""
+
+    kind: Literal["venn"]
+    scope: Scope = "global"
+    circles: Annotated[list[Id], Field(min_length=2, max_length=5)]
+    top: Annotated[int, Field(ge=1)] = 3
+    intersections: list[Intersection] = []
+    labels: VennLabels
+
+
+class SentencePart(Strict):
+    id: Id
+    dims: Annotated[list[Id], Field(min_length=1)]
+    take: Annotated[int, Field(ge=1)] = 2
+    scope: Scope = "global"
+    name: Text
+
+
+class SentenceReading(Strict):
+    """Frase plantilla rellenada con el top de afinidades y selecciones (Círculo Dorado…)."""
+
+    kind: Literal["sentence"]
+    parts: Annotated[list[SentencePart], Field(min_length=1)]
+    template: Text  # usa {<id de parte>}
+
+
+Reading = Annotated[
+    Union[RadarReading, PillarsReading, VennReading, SentenceReading], Field(discriminator="kind")
+]
 
 
 class Lens(Strict):

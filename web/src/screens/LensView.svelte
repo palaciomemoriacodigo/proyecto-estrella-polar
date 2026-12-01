@@ -3,8 +3,8 @@
   import { href } from '../lib/router.svelte';
   import { indexOf } from '../engine/engine';
   import { t, tx, pct } from '../i18n/i18n';
-  import Radar from '../ui/Radar.svelte';
-  import type { Question, Text } from '../engine/types';
+  import ReadingView from '../ui/ReadingView.svelte';
+  import type { Question } from '../engine/types';
 
   let { id }: { id: string } = $props();
 
@@ -15,7 +15,6 @@
   const p = $derived(lens ? d.progress[lens.id] : null);
   const reading = $derived(lens ? d.readings[lens.id] : null);
   const shown = $derived(p?.status === 'provisional' || p?.status === 'complete');
-  const names = $derived(Object.fromEntries(content.dimensions.map((x) => [x.id, x.name])) as Record<string, Text>);
   const canClimb = $derived(lens ? game.nextFor(lens.id) !== null : false);
 
   function summary(q: Question): string {
@@ -53,32 +52,10 @@
         {/if}
       </div>
 
-      {#if reading?.kind === 'radar' && lens.reading?.kind === 'radar'}
+      {#if reading && lens.reading}
         <h2>{t('lens.reading')}</h2>
-        <Radar
-          values={reading.values}
-          {names}
-          lowest={shown ? reading.lowest : []}
-          highest={shown ? reading.highest : []}
-          label={t('lens.reading')}
-        />
+        <ReadingView {lens} {reading} {shown} />
         {#if shown}
-          <div class="grid2">
-            <div class="panel">
-              <h3>{tx(lens.reading.labels.highest)}</h3>
-              <ul>{#each reading.highest as dim}<li>{tx(names[dim])}</li>{/each}</ul>
-            </div>
-            <div class="panel">
-              <h3>{tx(lens.reading.labels.lowest)}</h3>
-              <ul>{#each reading.lowest as dim}<li>{tx(names[dim])}</li>{/each}</ul>
-            </div>
-          </div>
-          {#if reading.balance && lens.reading.balance}
-            <div class="panel">
-              <h3>{tx(lens.reading.labels.balance)}</h3>
-              <p class="lore">{tx(lens.reading.balance.bands[reading.balance.band].text)}</p>
-            </div>
-          {/if}
           <p class="muted small">{t('lens.mirror')}</p>
         {:else}
           <p class="muted small">{t('lens.reading.pending')}</p>
@@ -95,6 +72,11 @@
               {n.bridge ? t('node.bridge') + ' · ' : ''}{ns.lit ? t('node.lit') : `${ns.answered}/${ns.total}`}
             </span>
           </div>
+          {#if n.bridge}
+            <p class="muted small also">
+              {t('node.also')} {n.lenses.filter((x) => x !== lens.id).map((x) => tx(ix.lenses.get(x)?.name)).join(' · ')}
+            </p>
+          {/if}
           <ul class="qs">
             {#each n.questions as qid}
               {@const q = ix.questions.get(qid)!}
@@ -111,10 +93,8 @@
 {/if}
 
 <style>
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid2 h3 { margin-top: 0; }
-  .grid2 ul { margin: 0; padding-left: 1.1em; }
   .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .qs li { display: grid; gap: 2px; border-top: 1px solid var(--grieta); padding-top: 8px; }
   h3 { margin: 0; }
+  .also { margin: -4px 0 0; color: var(--escarcha); }
 </style>

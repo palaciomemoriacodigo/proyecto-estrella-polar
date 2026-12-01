@@ -48,15 +48,42 @@ export interface Node {
 
 export interface Thresholds { provisional: number; min_dim: number; complete: number }
 
+export type Scope = 'global' | 'lens';
+
 export interface RadarReadingCfg {
   kind: 'radar';
-  scope: 'global' | 'lens';
+  scope: Scope;
   axes: string[];
   highlights: { lowest: number; highest: number };
-  labels: { lowest: Text; highest: Text; balance: Text };
+  labels: { lowest: Text; highest: Text; balance?: Text };
   balance?: { min_answered: number; bands: { max: number; text: Text }[] };
+  explanations: Record<string, Text>;
 }
-export type ReadingCfg = RadarReadingCfg;
+
+export interface PillarsReadingCfg {
+  kind: 'pillars';
+  scope: Scope;
+  pillars: string[];
+  labels: { strongest: Text; weakest: Text };
+  reflections: Record<string, Text>;
+}
+
+export interface VennReadingCfg {
+  kind: 'venn';
+  scope: Scope;
+  circles: string[];
+  top: number;
+  intersections: { id: string; dims: string[]; name: Text; description?: Text }[];
+  labels: { center?: Text; intersections?: Text; near?: Text; best?: Text; emptiest: Text };
+}
+
+export interface SentenceReadingCfg {
+  kind: 'sentence';
+  parts: { id: string; dims: string[]; take: number; scope: Scope; name: Text }[];
+  template: Text;
+}
+
+export type ReadingCfg = RadarReadingCfg | PillarsReadingCfg | VennReadingCfg | SentenceReadingCfg;
 
 export interface Credits {
   authors: string[];
@@ -161,7 +188,33 @@ export interface RadarReading {
   highest: string[];
   balance: { sd: number; band: number } | null;
 }
-export type Reading = RadarReading;
+
+export interface PillarsReading {
+  kind: 'pillars';
+  status: LensStatus;
+  values: { dim: string; score: number | null }[];
+  strongest: string | null;
+  weakest: string | null;
+}
+
+export interface VennReading {
+  kind: 'venn';
+  status: LensStatus;
+  circles: { dim: string; top: { item: string; affinity: number }[]; total: number }[];
+  center: string[];
+  intersections: { id: string; items: string[] }[];
+  near: { item: string; missing: string }[];
+  best: { item: string; score: number } | null;
+  emptiest: string | null;
+}
+
+export interface SentenceReading {
+  kind: 'sentence';
+  status: LensStatus;
+  parts: Record<string, { catalog: string; items: string[] }>;
+}
+
+export type Reading = RadarReading | PillarsReading | VennReading | SentenceReading;
 
 export interface ProgressionResult {
   xp: number;

@@ -238,12 +238,15 @@ def next_node(ix: Index, state: Json, lens_id: str | None = None) -> str | None:
 # -------------------------------------------------------------------- lecturas
 
 
+def _scoped(ix: Index, lens: Json, answers: dict[str, Json], scope: str) -> Json:
+    """Perfil de toda la partida (global) o solo de las preguntas de la rama (lens)."""
+    only = {q for n in lens["nodes"] for q in n["questions"]} if scope == "lens" else None
+    return compute_profile(ix, answers, only)
+
+
 def reading_radar(ix: Index, lens: Json, answers: dict[str, Json], status: str) -> Json:
     cfg = lens["reading"]
-    only = None
-    if cfg["scope"] == "lens":
-        only = {q for n in lens["nodes"] for q in n["questions"]}
-    scales = compute_profile(ix, answers, only)["scales"]
+    scales = _scoped(ix, lens, answers, cfg["scope"])["scales"]
     values = [{"dim": d, "score": scales.get(d)} for d in cfg["axes"]]
     answered = [(i, v["dim"], v["score"]) for i, v in enumerate(values) if v["score"] is not None]
     lowest = [d for _, d, _ in sorted(answered, key=lambda x: (x[2], x[0]))[: cfg["highlights"]["lowest"]]]
@@ -260,7 +263,89 @@ def reading_radar(ix: Index, lens: Json, answers: dict[str, Json], status: str) 
     return {"kind": "radar", "status": status, "values": values, "lowest": lowest, "highest": highest, "balance": balance}
 
 
-READINGS = {"radar": reading_radar}
+def reading_pillars(ix: Index, lens: Json, answers: dict[str, Json], status: str) -> Json:
+    cfg = lens["reading"]
+    scales = _scoped(ix, lens, answers, cfg["scope"])["scales"]
+    values = [{"dim": d, "score": scales.get(d)} for d in cfg["pillars"]]
+    answered = [(i, v["dim"], v["score"]) for i, v in enumerate(values) if v["score"] is not None]
+    strongest = min(answered, key=lambda x: (-x[2], x[0]))[1] if answered else None
+    rest = [x for x in answered if x[1] != strongest]
+    weakest = min(rest, key=lambda x: (x[2], x[0]))[1] if rest else None
+    return {"kind": "pillars", "status": status, "values": values, "strongest": strongest, "weakest": weakest}
+
+
+def reading_venn(ix: Index, lens: Json, answers: dict[str, Json], status: str) -> Json:
+    cfg = lens["reading"]
+    circles = cfg["circles"]
+    aff = _scoped(ix, lens, answers, cfg["scope"])["affinities"]
+
+    tops: dict[str, list[str]] = {}
+    out_circles = []
+    for c in circles:
+        ranked = sorted(((v, k) for k, v in aff.get(c, {}).items() if v > 0), key=lambda x: (-x[0], x[1]))
+        top = ranked[: cfg["top"]]
+        tops[c] = [k for _, k in top]
+        total = _sum(aff.get(c, {}).get(k, 0.0) for k in sorted(aff.get(c, {})))
+        out_circles.append({"dim": c, "top": [{"item": k, "affinity": v} for v, k in top], "total": total})
+
+    def strength(item: str, dims: list[str]) -> float:
+        return _sum(aff.get(d, {}).get(item, 0.0) for d in dims)
+
+    items = sorted({k for c in circles for k in tops[c]})
+    member = {k: [c for c in circles if k in tops[c]] for k in items}
+
+    def ranked_items(dims: list[str]) -> list[str]:
+        hits = [k for k in items if all(k in tops[d] for d in dims)]
+        return sorted(hits, key=lambda k: (-strength(k, dims), k))
+
+    center = ranked_items(circles)
+    intersections = [{"id": it["id"], "items": ranked_items(it["dims"])} for it in cfg.get("intersections", [])]
+    near = []
+    if len(circles) >= 3:
+        for k in sorted(items, key=lambda k: (-strength(k, circles), k)):
+            if len(member[k]) == len(circles) - 1:
+                near.append({"item": k, "missing": next(c for c in circles if c not in member[k])})
+
+    # Erizo: el elemento cuyo círculo más débil es el más fuerte (afinidad mínima máxima).
+    candidates = sorted({k for c in circles for k in aff.get(c, {})})
+    best = None
+    for k in candidates:
+        score = min(aff.get(c, {}).get(k, 0.0) for c in circles)
+        if score > EPS and (best is None or score > best["score"] + EPS):
+            best = {"item": k, "score": score}
+    emptiest = min(out_circles, key=lambda x: x["total"])["dim"] if out_circles else None
+    return {
+        "kind": "venn",
+        "status": status,
+        "circles": out_circles,
+        "center": center,
+        "intersections": intersections,
+        "near": near,
+        "best": best,
+        "emptiest": emptiest,
+    }
+
+
+def reading_sentence(ix: Index, lens: Json, answers: dict[str, Json], status: str) -> Json:
+    cfg = lens["reading"]
+    parts: Json = {}
+    for part in cfg["parts"]:
+        profile = _scoped(ix, lens, answers, part["scope"])
+        scores: dict[str, float] = {}
+        catalog = ix.dims[part["dims"][0]]["catalog"]
+        for d in part["dims"]:
+            kind = ix.dims[d]["kind"]
+            raw = profile["affinities" if kind == "affinity" else "selections"].get(d, {})
+            top = max(raw.values()) if raw else 0.0
+            for k in sorted(raw):
+                if top > 0:
+                    scores[k] = scores.get(k, 0.0) + raw[k] / top
+        ranked = sorted((k for k, v in scores.items() if v > EPS), key=lambda k: (-scores[k], k))
+        parts[part["id"]] = {"catalog": catalog, "items": ranked[: part["take"]]}
+    return {"kind": "sentence", "status": status, "parts": parts}
+
+
+READINGS = {"radar": reading_radar, "pillars": reading_pillars, "venn": reading_venn, "sentence": reading_sentence}
 
 
 def compute_readings(ix: Index, answers: dict[str, Json], progress: Json) -> Json:

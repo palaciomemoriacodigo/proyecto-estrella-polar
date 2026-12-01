@@ -38,6 +38,52 @@ def ui_keys_used(src: Path = ROOT / "web" / "src") -> set[str]:
     return keys
 
 
+def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
+    """Cada tipo de lectura solo puede usar dimensiones de su rama y del tipo adecuado."""
+    r = lens.reading
+    where = f"rama {lens.id}"
+    errors: list[str] = []
+
+    def need(dim: str, kinds: set[str], what: str) -> None:
+        if dim not in lens.dimensions:
+            errors.append(f"{where}: {what} {dim} no es dimensión de la rama")
+        elif dims.get(dim) and dims[dim].kind not in kinds:
+            errors.append(f"{where}: {what} {dim} debe ser {' o '.join(sorted(kinds))}")
+
+    if isinstance(r, m.RadarReading):
+        for axis in r.axes:
+            need(axis, {"scale"}, "el eje")
+        for d in r.explanations:
+            if d not in r.axes:
+                errors.append(f"{where}: explicación para {d}, que no es un eje")
+    elif isinstance(r, m.PillarsReading):
+        for p in r.pillars:
+            need(p, {"scale"}, "el pilar")
+        for d in r.reflections:
+            if d not in r.pillars:
+                errors.append(f"{where}: reflexión para {d}, que no es un pilar")
+    elif isinstance(r, m.VennReading):
+        for c in r.circles:
+            need(c, {"affinity"}, "el círculo")
+        catalogs = {dims[c].catalog for c in r.circles if c in dims}
+        if len(catalogs) > 1:
+            errors.append(f"{where}: los círculos deben compartir catálogo")
+        for inter in r.intersections:
+            for d in inter.dims:
+                if d not in r.circles:
+                    errors.append(f"{where}: la intersección {inter.id} usa {d}, que no es un círculo")
+    elif isinstance(r, m.SentenceReading):
+        for part in r.parts:
+            for d in part.dims:
+                need(d, {"affinity", "selection"}, f"la parte {part.id} usa")
+            if len({dims[d].catalog for d in part.dims if d in dims}) > 1:
+                errors.append(f"{where}: la parte {part.id} mezcla catálogos")
+            for lang in ("es", "en"):
+                if "{" + part.id + "}" not in getattr(r.template, lang):
+                    errors.append(f"{where}: la plantilla ({lang}) no usa {{{part.id}}}")
+    return errors
+
+
 def validate(c: Content) -> tuple[list[str], list[str]]:
     """Devuelve (errores, avisos). Con errores, el build no publica."""
     errors: list[str] = []
@@ -80,12 +126,7 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
         t = lens.thresholds
         if not t.provisional <= t.complete:
             errors.append(f"{where}: el umbral provisional supera al completo")
-        if isinstance(lens.reading, m.RadarReading):
-            for axis in lens.reading.axes:
-                if axis not in lens.dimensions:
-                    errors.append(f"{where}: el eje {axis} no es dimensión de la rama")
-                elif dims.get(axis) and dims[axis].kind != "scale":
-                    errors.append(f"{where}: el eje {axis} no es una escala")
+        errors += _check_reading(lens, dims)
         if lens.reading is not None and lens.reading.kind not in m.IMPLEMENTED_READINGS:
             errors.append(f"{where}: la lectura {lens.reading.kind} aún no está implementada en el motor")
         if lens.status == "sealed" and lens.nodes:

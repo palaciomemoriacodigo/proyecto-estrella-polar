@@ -1,5 +1,5 @@
 id: circulo
-status: sealed
+status: active
 group: brujula
 order: 3
 name: { es: Círculo Dorado, en: Golden Circle }
@@ -7,7 +7,6 @@ byline: { es: Simon Sinek, en: Simon Sinek }
 tagline:
   es: Empieza por el porqué.
   en: Start with why.
-planned_reading: sentence
 
 # Por qué = valores (ordenados dentro de esta rama), cómo = estilo, qué = necesidad y pasión.
 dimensions:
@@ -17,6 +16,35 @@ dimensions:
   pasion: { need: 2 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: circulo.porque
+    name: { es: El porqué, en: The why }
+    lore: { es: El centro de todo lo que haces., en: The centre of everything you do. }
+  - id: circulo.como
+    name: { es: El cómo, en: The how }
+    lore: { es: Tu manera de hacer las cosas., en: Your way of doing things. }
+
+# El "porqué" usa solo las respuestas de esta rama, para respetar su orden (D4).
+reading:
+  kind: sentence
+  parts:
+    - id: porque
+      dims: [valores]
+      take: 2
+      scope: lens
+      name: { es: Por qué, en: Why }
+    - id: como
+      dims: [estilo]
+      take: 2
+      name: { es: Cómo, en: How }
+    - id: que
+      dims: [necesidad, pasion]
+      take: 1
+      name: { es: Qué, en: What }
+  template:
+    es: "Me mueve {porque}. Lo hago {como}. Y lo vuelco en {que}."
+    en: "I am driven by {porque}. I do it {como}. And I pour it into {que}."
 
 credits:
   authors: [Simon Sinek]

@@ -1,0 +1,523 @@
+# Ikigai (BORRADOR v0.2, pendiente de revisión). Generado y luego editable a mano.
+# Preguntas propias inspiradas en el marco; no reproducen ítems publicados.
+questions:
+- id: q.pasion.flow
+  node: ikigai.llama
+  format: chips
+  pick: 3
+  text: {es: '¿Qué actividades te hacen perder la noción del tiempo?', en: 'Which activities make you lose track
+      of time?'}
+  options:
+  - id: explicar
+    text: {es: Explicar algo hasta que el otro lo entiende, en: Explaining something until it clicks}
+    effects:
+    - {dim: pasion, item: ensenar}
+  - id: dibujar
+    text: {es: 'Dibujar, diseñar o decorar', en: 'Drawing, designing or decorating'}
+    effects:
+    - {dim: pasion, item: crear}
+  - id: escribir
+    text: {es: Escribir o contar historias, en: Writing or telling stories}
+    effects:
+    - {dim: pasion, item: comunicar}
+  - id: investigar
+    text: {es: Investigar un tema a fondo, en: Researching a topic in depth}
+    effects:
+    - {dim: pasion, item: analizar}
+  - id: experimentar
+    text: {es: Experimentar y entender cómo funciona la naturaleza, en: Experimenting to understand how nature works}
+    effects:
+    - {dim: pasion, item: ciencia}
+  - id: programar
+    text: {es: Programar o trastear con tecnología, en: Coding or tinkering with technology}
+    effects:
+    - {dim: pasion, item: tecnologia}
+  - id: montar
+    text: {es: 'Montar, arreglar o construir con las manos', en: Building or fixing things with your hands}
+    effects:
+    - {dim: pasion, item: construir}
+  - id: cuidar
+    text: {es: Cuidar de alguien, en: Looking after someone}
+    effects:
+    - {dim: pasion, item: cuidar}
+  - id: planear
+    text: {es: 'Organizar planes, listas o proyectos', en: 'Organising plans, lists or projects'}
+    effects:
+    - {dim: pasion, item: organizar}
+  - id: entrenar
+    text: {es: Entrenar o hacer deporte, en: Training or doing sport}
+    effects:
+    - {dim: pasion, item: cuerpo}
+  - id: monte
+    text: {es: Estar en la naturaleza, en: Being out in nature}
+    effects:
+    - {dim: pasion, item: naturaleza}
+  - id: descubrir
+    text: {es: Descubrir sitios nuevos, en: Discovering new places}
+    effects:
+    - {dim: pasion, item: explorar}
+- id: q.pasion.sabado
+  node: ikigai.llama
+  format: chips
+  pick: 2
+  text: {es: 'Tienes un sábado libre y sin obligaciones. ¿A qué lo dedicas?', en: 'You have a free Saturday with
+      no obligations. What do you do with it?'}
+  options:
+  - id: taller
+    text: {es: Un taller para aprender a hacer algo con las manos, en: A workshop to learn to make something by
+        hand}
+    effects:
+    - {dim: pasion, item: construir}
+  - id: voluntariado
+    text: {es: Echar una mano en una causa de tu barrio, en: Helping out with a cause in your neighbourhood}
+    effects:
+    - {dim: pasion, item: comunidad}
+  - id: ruta
+    text: {es: Una ruta por el monte, en: A hike in the hills}
+    effects:
+    - {dim: pasion, item: naturaleza}
+  - id: museo
+    text: {es: Un museo o una charla de divulgación, en: A museum or a popular-science talk}
+    effects:
+    - {dim: pasion, item: ciencia}
+  - id: negocio
+    text: {es: Avanzar en un proyecto propio que podría ser un negocio, en: Working on your own project that could
+        become a business}
+    effects:
+    - {dim: pasion, item: emprender}
+  - id: pensar
+    text: {es: Leer o pensar sobre las grandes preguntas, en: Reading or thinking about the big questions}
+    effects:
+    - {dim: pasion, item: filosofia}
+  - id: plan
+    text: {es: Montar un plan para el grupo y que salga bien, en: Putting together a plan for the group and making
+        it work}
+    effects:
+    - {dim: pasion, item: liderar}
+  - id: arte
+    text: {es: 'Pintar, tocar música o grabar algo', en: 'Painting, playing music or recording something'}
+    effects:
+    - {dim: pasion, item: crear}
+  - id: cocinar
+    text: {es: Cocinar para la gente que quieres, en: Cooking for the people you love}
+    effects:
+    - {dim: pasion, item: cuidar}
+  - id: escapada
+    text: {es: Una escapada a un sitio que no conoces, en: A trip somewhere you have never been}
+    effects:
+    - {dim: pasion, item: explorar}
+- id: q.pasion.charla
+  node: ikigai.llama
+  format: chips
+  pick: 3
+  text: {es: '¿De qué temas podrías hablar horas sin cansarte?', en: 'Which topics could you talk about for hours?'}
+  options:
+  - id: aprender
+    text: {es: Cómo aprende la gente, en: How people learn}
+    effects:
+    - {dim: pasion, item: ensenar}
+  - id: arte
+    text: {es: 'Arte, diseño y estética', en: 'Art, design and aesthetics'}
+    effects:
+    - {dim: pasion, item: crear}
+  - id: historias
+    text: {es: 'Libros, cine o historias', en: 'Books, films or stories'}
+    effects:
+    - {dim: pasion, item: comunicar}
+  - id: datos
+    text: {es: 'Datos, patrones y por qué pasan las cosas', en: 'Data, patterns and why things happen'}
+    effects:
+    - {dim: pasion, item: analizar}
+  - id: universo
+    text: {es: 'El universo, la vida, la química', en: 'The universe, life, chemistry'}
+    effects:
+    - {dim: pasion, item: ciencia}
+  - id: futuro
+    text: {es: Tecnología y lo que viene, en: Technology and what's coming}
+    effects:
+    - {dim: pasion, item: tecnologia}
+  - id: negocios
+    text: {es: Negocios e ideas para emprender, en: Business and startup ideas}
+    effects:
+    - {dim: pasion, item: emprender}
+  - id: cuerpo
+    text: {es: 'El cuerpo, el deporte y moverse', en: 'The body, sport and movement'}
+    effects:
+    - {dim: pasion, item: cuerpo}
+  - id: ciudad
+    text: {es: Cómo mejorar tu barrio o tu ciudad, en: How to improve your neighbourhood or city}
+    effects:
+    - {dim: pasion, item: comunidad}
+  - id: sentido
+    text: {es: Filosofía y el sentido de la vida, en: Philosophy and the meaning of life}
+    effects:
+    - {dim: pasion, item: filosofia}
+  - id: culturas
+    text: {es: Viajes y otras culturas, en: Travel and other cultures}
+    effects:
+    - {dim: pasion, item: explorar}
+  - id: personas
+    text: {es: 'Las personas: qué sienten y cómo ayudarlas', en: 'People: what they feel and how to help them'}
+    effects:
+    - {dim: pasion, item: cuidar}
+- id: q.pasion.infancia
+  node: ikigai.llama
+  format: chips
+  pick: 2
+  text: {es: 'En tu infancia, ¿a qué dedicabas más horas?', en: 'As a child, what did you spend the most hours on?'}
+  options:
+  - id: profe
+    text: {es: A hacer de profe o explicar juegos, en: Playing teacher or explaining games}
+    effects:
+    - {dim: pasion, item: ensenar}
+  - id: bloques
+    text: {es: 'A construir cosas: bloques, cabañas, maquetas', en: 'Building things: blocks, dens, models'}
+    effects:
+    - {dim: pasion, item: construir}
+  - id: mundos
+    text: {es: A inventar historias o mundos, en: Inventing stories or worlds}
+    effects:
+    - {dim: pasion, item: crear}
+  - id: colecciones
+    text: {es: A coleccionar y clasificar, en: Collecting and sorting}
+    effects:
+    - {dim: pasion, item: organizar}
+  - id: aire
+    text: {es: A explorar al aire libre, en: Exploring outdoors}
+    effects:
+    - {dim: pasion, item: naturaleza}
+  - id: mandar
+    text: {es: A proponer juegos y llevar al grupo, en: Suggesting games and leading the group}
+    effects:
+    - {dim: pasion, item: liderar}
+  - id: tiendas
+    text: {es: A montar tienditas o negocios de mentira, en: Setting up pretend shops or businesses}
+    effects:
+    - {dim: pasion, item: emprender}
+  - id: cuidar
+    text: {es: 'A cuidar de animales, plantas o hermanos', en: 'Looking after animals, plants or siblings'}
+    effects:
+    - {dim: pasion, item: cuidar}
+  - id: deporte
+    text: {es: Al deporte, en: Sport}
+    effects:
+    - {dim: pasion, item: cuerpo}
+  - id: porques
+    text: {es: A preguntar el porqué de todo, en: Asking why about everything}
+    effects:
+    - {dim: pasion, item: analizar}
+- id: q.mundo.problema
+  node: ikigai.mundo
+  format: chips
+  pick: 2
+  text: {es: 'Si pudieras arreglar un problema del mundo, ¿cuál sería?', en: 'If you could fix one problem in the
+      world, which would it be?'}
+  options:
+  - id: educacion
+    text: {es: Que todo el mundo reciba una buena educación, en: Everyone getting a good education}
+    effects:
+    - {dim: necesidad, item: ensenar}
+  - id: cuidados
+    text: {es: Que nadie se quede sin cuidados, en: No one going without care}
+    effects:
+    - {dim: necesidad, item: cuidar}
+  - id: clima
+    text: {es: El clima y la naturaleza, en: The climate and nature}
+    effects:
+    - {dim: necesidad, item: naturaleza}
+  - id: soledad
+    text: {es: La soledad y el aislamiento, en: Loneliness and isolation}
+    effects:
+    - {dim: necesidad, item: comunidad}
+  - id: bulos
+    text: {es: La desinformación, en: Misinformation}
+    effects:
+    - {dim: necesidad, item: comunicar}
+  - id: oportunidades
+    text: {es: La falta de oportunidades para ganarse la vida, en: The lack of opportunities to earn a living}
+    effects:
+    - {dim: necesidad, item: emprender}
+  - id: curas
+    text: {es: Enfermedades que aún no tienen cura, en: Diseases that still have no cure}
+    effects:
+    - {dim: necesidad, item: ciencia}
+  - id: tecnologia
+    text: {es: Que la tecnología sirva a las personas, en: Technology serving people}
+    effects:
+    - {dim: necesidad, item: tecnologia}
+  - id: abusos
+    text: {es: Los abusos de poder, en: Abuses of power}
+    effects:
+    - {dim: necesidad, item: liderar}
+  - id: hogar
+    text: {es: Que todo el mundo tenga un hogar digno, en: Everyone having a decent home}
+    effects:
+    - {dim: necesidad, item: construir}
+  - id: sentido
+    text: {es: La falta de sentido y de propósito, en: A lack of meaning and purpose}
+    effects:
+    - {dim: necesidad, item: filosofia}
+  - id: culturas
+    text: {es: Que nos entendamos mejor entre culturas, en: Understanding each other better across cultures}
+    effects:
+    - {dim: necesidad, item: explorar}
+- id: q.mundo.ayudar
+  node: ikigai.mundo
+  format: chips
+  pick: 2
+  text: {es: '¿A quién te gustaría ayudar?', en: 'Who would you like to help?'}
+  options:
+  - id: estudiantes
+    text: {es: A quien quiere aprender y no puede, en: People who want to learn and can't}
+    effects:
+    - {dim: necesidad, item: ensenar}
+  - id: mayores
+    text: {es: A personas mayores o enfermas, en: Older or sick people}
+    effects:
+    - {dim: necesidad, item: cuidar}
+  - id: emprendedores
+    text: {es: A quien quiere sacar adelante su proyecto, en: People trying to get their project off the ground}
+    effects:
+    - {dim: necesidad, item: emprender}
+  - id: barrio
+    text: {es: A tu barrio o tu pueblo, en: Your neighbourhood or town}
+    effects:
+    - {dim: necesidad, item: comunidad}
+  - id: animales
+    text: {es: A animales y ecosistemas, en: Animals and ecosystems}
+    effects:
+    - {dim: necesidad, item: naturaleza}
+  - id: equipos
+    text: {es: A equipos que necesitan un rumbo, en: Teams that need direction}
+    effects:
+    - {dim: necesidad, item: liderar}
+  - id: empresas
+    text: {es: A organizaciones que quieren funcionar mejor, en: Organisations that want to work better}
+    effects:
+    - {dim: necesidad, item: organizar}
+  - id: ciencia
+    text: {es: 'A la ciencia, para que avance', en: 'Science, so it moves forward'}
+    effects:
+    - {dim: necesidad, item: ciencia}
+  - id: usuarios
+    text: {es: A gente que se pelea con la tecnología, en: People who struggle with technology}
+    effects:
+    - {dim: necesidad, item: tecnologia}
+  - id: cultura
+    text: {es: A que haya más belleza y cultura, en: Bringing more beauty and culture}
+    effects:
+    - {dim: necesidad, item: crear}
+  - id: cuerpo
+    text: {es: A quien quiere sentirse bien en su cuerpo, en: People who want to feel good in their body}
+    effects:
+    - {dim: necesidad, item: cuerpo}
+- id: q.mundo.legado
+  node: ikigai.mundo
+  format: chips
+  pick: 2
+  text: {es: 'Dentro de 20 años, ¿qué te gustaría haber dejado?', en: 'Twenty years from now, what would you like
+      to have left behind?'}
+  options:
+  - id: alumnos
+    text: {es: Gente que aprendió gracias a ti, en: People who learned thanks to you}
+    effects:
+    - {dim: necesidad, item: ensenar}
+  - id: obra
+    text: {es: 'Una obra: un libro, un diseño, algo bello', en: 'A work: a book, a design, something beautiful'}
+    effects:
+    - {dim: necesidad, item: crear}
+  - id: empresa
+    text: {es: Una empresa o un proyecto que da trabajo, en: A company or project that provides jobs}
+    effects:
+    - {dim: necesidad, item: emprender}
+  - id: descubrimiento
+    text: {es: Un descubrimiento o un conocimiento nuevo, en: A discovery or new knowledge}
+    effects:
+    - {dim: necesidad, item: ciencia}
+  - id: herramienta
+    text: {es: Una herramienta que usa mucha gente, en: A tool that lots of people use}
+    effects:
+    - {dim: necesidad, item: tecnologia}
+  - id: comunidad
+    text: {es: Una comunidad más unida, en: A closer community}
+    effects:
+    - {dim: necesidad, item: comunidad}
+  - id: bosque
+    text: {es: Un rincón de naturaleza mejor que como lo encontraste, en: A patch of nature better than you found
+        it}
+    effects:
+    - {dim: necesidad, item: naturaleza}
+  - id: personas
+    text: {es: Personas que estuvieron mejor gracias a tu cuidado, en: People who were better off thanks to your
+        care}
+    effects:
+    - {dim: necesidad, item: cuidar}
+  - id: casa
+    text: {es: Algo construido que sigue en pie, en: Something built that is still standing}
+    effects:
+    - {dim: necesidad, item: construir}
+  - id: ideas
+    text: {es: Ideas que ayudan a otros a vivir mejor, en: Ideas that help others live better}
+    effects:
+    - {dim: necesidad, item: filosofia}
+  - id: respuestas
+    text: {es: Respuestas a preguntas que nadie había resuelto, en: Answers to questions no one had solved}
+    effects:
+    - {dim: necesidad, item: analizar}
+- id: q.sustento.pagado
+  node: ikigai.oficio
+  format: chips
+  pick: 4
+  text: {es: '¿Por cuál de estas cosas ya te han pagado o te pagarían?', en: 'Which of these have you been paid
+      for, or could be?'}
+  options:
+  - id: clases
+    text: {es: Dar clases o formaciones, en: Teaching or running training}
+    effects:
+    - {dim: sustento, item: ensenar}
+  - id: diseno
+    text: {es: 'Diseñar, ilustrar o fotografiar', en: 'Designing, illustrating or photographing'}
+    effects:
+    - {dim: sustento, item: crear}
+  - id: textos
+    text: {es: Escribir o comunicar, en: Writing or communicating}
+    effects:
+    - {dim: sustento, item: comunicar}
+  - id: analisis
+    text: {es: Analizar datos o investigar, en: Analysing data or researching}
+    effects:
+    - {dim: sustento, item: analizar}
+  - id: laboratorio
+    text: {es: Trabajo científico o de laboratorio, en: Scientific or lab work}
+    effects:
+    - {dim: sustento, item: ciencia}
+  - id: software
+    text: {es: Programar o dar soporte técnico, en: Coding or tech support}
+    effects:
+    - {dim: sustento, item: tecnologia}
+  - id: oficios
+    text: {es: 'Reparar, instalar o construir', en: 'Repairing, installing or building'}
+    effects:
+    - {dim: sustento, item: construir}
+  - id: atencion
+    text: {es: Cuidar o atender a personas, en: Caring for or looking after people}
+    effects:
+    - {dim: sustento, item: cuidar}
+  - id: gestion
+    text: {es: 'Gestionar, coordinar o administrar', en: 'Managing, coordinating or administering'}
+    effects:
+    - {dim: sustento, item: organizar}
+  - id: ventas
+    text: {es: Vender o negociar, en: Selling or negotiating}
+    effects:
+    - {dim: sustento, item: emprender}
+  - id: direccion
+    text: {es: Dirigir equipos, en: Leading teams}
+    effects:
+    - {dim: sustento, item: liderar}
+  - id: entrenar
+    text: {es: Entrenar o guiar actividad física, en: Coaching physical activity}
+    effects:
+    - {dim: sustento, item: cuerpo}
+- id: q.sustento.cuenta
+  node: ikigai.oficio
+  format: chips
+  pick: 3
+  text: {es: 'Si mañana tuvieras que ganarte la vida por tu cuenta, ¿qué ofrecerías?', en: 'If tomorrow you had
+      to make a living on your own, what would you offer?'}
+  options:
+  - id: formacion
+    text: {es: Formación o tutorías, en: Training or tutoring}
+    effects:
+    - {dim: sustento, item: ensenar}
+  - id: creativo
+    text: {es: Servicios creativos, en: Creative services}
+    effects:
+    - {dim: sustento, item: crear}
+  - id: contenido
+    text: {es: 'Contenido: textos, vídeos, redes', en: 'Content: writing, video, social media'}
+    effects:
+    - {dim: sustento, item: comunicar}
+  - id: consultoria
+    text: {es: Consultoría y análisis, en: Consulting and analysis}
+    effects:
+    - {dim: sustento, item: analizar}
+  - id: digital
+    text: {es: Servicios técnicos o digitales, en: Technical or digital services}
+    effects:
+    - {dim: sustento, item: tecnologia}
+  - id: manos
+    text: {es: Trabajos manuales u oficios, en: Manual work or a trade}
+    effects:
+    - {dim: sustento, item: construir}
+  - id: personas
+    text: {es: Atención a personas, en: Looking after people}
+    effects:
+    - {dim: sustento, item: cuidar}
+  - id: eventos
+    text: {es: Organizar eventos o gestionar proyectos, en: Organising events or managing projects}
+    effects:
+    - {dim: sustento, item: organizar}
+  - id: producto
+    text: {es: Un producto propio que vender, en: A product of your own to sell}
+    effects:
+    - {dim: sustento, item: emprender}
+  - id: guia
+    text: {es: Guiar viajes o experiencias, en: Guiding trips or experiences}
+    effects:
+    - {dim: sustento, item: explorar}
+  - id: campo
+    text: {es: Algo ligado al campo o a la naturaleza, en: Something linked to the land or nature}
+    effects:
+    - {dim: sustento, item: naturaleza}
+  - id: sentido
+    text: {es: Acompañar a otros en preguntas de sentido, en: Guiding others through questions of meaning}
+    effects:
+    - {dim: sustento, item: filosofia}
+- id: q.sustento.hora
+  node: ikigai.oficio
+  format: chips
+  pick: 2
+  text: {es: 'Si alguien pagara bien por una hora de tu tiempo, ¿qué harías en esa hora?', en: 'If someone paid
+      well for one hour of your time, what would you do in that hour?'}
+  options:
+  - id: explicar
+    text: {es: Explicarle algo que domino, en: Explain something I know well}
+    effects:
+    - {dim: sustento, item: ensenar}
+  - id: idea
+    text: {es: Darle una idea o un diseño, en: Give them an idea or a design}
+    effects:
+    - {dim: sustento, item: crear}
+  - id: mensaje
+    text: {es: Ayudarle a contar lo que quiere decir, en: Help them say what they want to say}
+    effects:
+    - {dim: sustento, item: comunicar}
+  - id: decision
+    text: {es: Analizar su problema con datos, en: Analyse their problem with data}
+    effects:
+    - {dim: sustento, item: analizar}
+  - id: tecnico
+    text: {es: Resolverle un problema técnico, en: Fix a technical problem for them}
+    effects:
+    - {dim: sustento, item: tecnologia}
+  - id: reparar
+    text: {es: Arreglarle algo físico, en: Fix something physical for them}
+    effects:
+    - {dim: sustento, item: construir}
+  - id: escuchar
+    text: {es: Escucharle y acompañarle, en: Listen to them and support them}
+    effects:
+    - {dim: sustento, item: cuidar}
+  - id: ordenar
+    text: {es: Ponerle orden a su caos, en: Bring order to their chaos}
+    effects:
+    - {dim: sustento, item: organizar}
+  - id: estrategia
+    text: {es: Ayudarle a decidir el rumbo, en: Help them choose a direction}
+    effects:
+    - {dim: sustento, item: liderar}
+  - id: negocio
+    text: {es: Ayudarle a vender más, en: Help them sell more}
+    effects:
+    - {dim: sustento, item: emprender}

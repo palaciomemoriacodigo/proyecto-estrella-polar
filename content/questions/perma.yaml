@@ -1,0 +1,245 @@
+# PERMA (BORRADOR v0.2, pendiente de revisión). Generado y luego editable a mano.
+# Preguntas propias inspiradas en el marco; no reproducen ítems publicados.
+questions:
+- id: q.perma.p.momentos
+  node: perma.chispa
+  format: dilemma
+  text: {es: 'Piensa en tu última semana. ¿Cuántos buenos momentos recuerdas?', en: 'Think about your last week.
+      How many good moments do you remember?'}
+  options:
+  - id: n0
+    text: {es: Casi ninguno, en: Hardly any}
+    effects:
+    - {dim: perma.p, value: 0.0}
+  - id: n1
+    text: {es: Alguno, en: A few}
+    effects:
+    - {dim: perma.p, value: 0.33}
+  - id: n2
+    text: {es: Bastantes, en: Quite a few}
+    effects:
+    - {dim: perma.p, value: 0.67}
+  - id: n3
+    text: {es: Muchísimos, en: Loads}
+    effects:
+    - {dim: perma.p, value: 1.0}
+- id: q.perma.p.risa
+  node: perma.chispa
+  format: dilemma
+  text: {es: '¿Cuándo fue la última vez que te reíste a carcajadas?', en: 'When did you last laugh out loud?'}
+  options:
+  - id: n0
+    text: {es: No lo recuerdo, en: I can't remember}
+    effects:
+    - {dim: perma.p, value: 0.0}
+  - id: n1
+    text: {es: Este mes, en: This month}
+    effects:
+    - {dim: perma.p, value: 0.33}
+  - id: n2
+    text: {es: Esta semana, en: This week}
+    effects:
+    - {dim: perma.p, value: 0.67}
+  - id: n3
+    text: {es: Hoy o ayer, en: Today or yesterday}
+    effects:
+    - {dim: perma.p, value: 1.0}
+- id: q.perma.p.ganas
+  node: perma.chispa
+  format: slider
+  text: {es: '¿Con cuántas ganas empiezas un día normal?', en: 'How keen are you to start an ordinary day?'}
+  labels:
+    min: {es: Ningunas, en: Not at all}
+    max: {es: Muchísimas, en: Very keen}
+  effects:
+  - {dim: perma.p}
+- id: q.perma.e.reloj
+  node: perma.chispa
+  format: dilemma
+  text: {es: 'En una semana normal, ¿cuántas veces algo te absorbe tanto que se te olvida el reloj?', en: 'In a
+      normal week, how often are you so into something that you forget the time?'}
+  options:
+  - id: n0
+    text: {es: Nunca, en: Never}
+    effects:
+    - {dim: perma.e, value: 0.0}
+  - id: n1
+    text: {es: Una vez, en: Once}
+    effects:
+    - {dim: perma.e, value: 0.33}
+  - id: n2
+    text: {es: Varias veces, en: Several times}
+    effects:
+    - {dim: perma.e, value: 0.67}
+  - id: n3
+    text: {es: Casi cada día, en: Almost every day}
+    effects:
+    - {dim: perma.e, value: 1.0}
+- id: q.perma.e.reto
+  node: perma.chispa
+  format: slider
+  text: {es: '¿Cuánto te retan, para bien, las cosas que haces a diario?', en: 'How much do your daily activities
+      challenge you, in a good way?'}
+  labels:
+    min: {es: 'Nada, me aburro', en: 'Not at all, I''m bored'}
+    max: {es: Justo lo que necesito, en: Just what I need}
+  effects:
+  - {dim: perma.e}
+- id: q.vinculo.importante
+  node: perma.raices
+  format: dilemma
+  text: {es: '¿Con cuántas personas podrías hablar de algo importante esta semana?', en: 'How many people could
+      you talk to about something important this week?'}
+  options:
+  - id: n0
+    text: {es: Ninguna, en: No one}
+    effects:
+    - {dim: sdt.vinculo, value: 0.0}
+    - {dim: perma.r, value: 0.0}
+    - {dim: area.amistad, value: 0.0}
+  - id: n1
+    text: {es: Una, en: One}
+    effects:
+    - {dim: sdt.vinculo, value: 0.33}
+    - {dim: perma.r, value: 0.33}
+    - {dim: area.amistad, value: 0.33}
+  - id: n2
+    text: {es: Dos o tres, en: Two or three}
+    effects:
+    - {dim: sdt.vinculo, value: 0.67}
+    - {dim: perma.r, value: 0.67}
+    - {dim: area.amistad, value: 0.67}
+  - id: n3
+    text: {es: Más de tres, en: More than three}
+    effects:
+    - {dim: sdt.vinculo, value: 1.0}
+    - {dim: perma.r, value: 1.0}
+    - {dim: area.amistad, value: 1.0}
+- id: q.perma.r.apoyo
+  node: perma.raices
+  format: slider
+  text: {es: 'Si mañana tuvieras un problema serio, ¿cuánto apoyo sentirías a tu alrededor?', en: 'If you had a
+      serious problem tomorrow, how much support would you feel around you?'}
+  labels:
+    min: {es: Ninguno, en: None}
+    max: {es: Muchísimo, en: A great deal}
+  effects:
+  - {dim: perma.r}
+- id: q.perma.r.tal-cual
+  node: perma.raices
+  format: dilemma
+  text: {es: '¿Sientes que la gente cercana te quiere tal como eres?', en: 'Do you feel the people close to you
+      love you as you are?'}
+  options:
+  - id: n0
+    text: {es: Nada, en: Not at all}
+    effects:
+    - {dim: perma.r, value: 0.0}
+  - id: n1
+    text: {es: Un poco, en: A little}
+    effects:
+    - {dim: perma.r, value: 0.33}
+  - id: n2
+    text: {es: Bastante, en: Quite a lot}
+    effects:
+    - {dim: perma.r, value: 0.67}
+  - id: n3
+    text: {es: Totalmente, en: Completely}
+    effects:
+    - {dim: perma.r, value: 1.0}
+- id: q.perma.e.implicacion
+  node: perma.raices
+  format: slider
+  text: {es: 'Cuando trabajas, estudias o creas, ¿cuánto te implicas de verdad?', en: 'When you work, study or create,
+      how fully do you get involved?'}
+  labels:
+    min: {es: Voy en automático, en: On autopilot}
+    max: {es: Me entrego del todo, en: All in}
+  effects:
+  - {dim: perma.e}
+- id: q.perma.m.sentido
+  node: perma.cima
+  format: slider
+  text: {es: '¿Hasta qué punto sientes que lo que haces tiene sentido?', en: 'To what extent do you feel that what
+      you do is meaningful?'}
+  labels:
+    min: {es: Ninguno, en: None}
+    max: {es: Todo el sentido, en: Completely}
+  effects:
+  - {dim: perma.m}
+- id: q.perma.m.mayor
+  node: perma.cima
+  format: dilemma
+  text: {es: '¿Sientes que formas parte de algo más grande que tú?', en: 'Do you feel part of something bigger than
+      yourself?'}
+  options:
+  - id: n0
+    text: {es: Nada, en: Not at all}
+    effects:
+    - {dim: perma.m, value: 0.0}
+  - id: n1
+    text: {es: Un poco, en: A little}
+    effects:
+    - {dim: perma.m, value: 0.33}
+  - id: n2
+    text: {es: Bastante, en: Quite a lot}
+    effects:
+    - {dim: perma.m, value: 0.67}
+  - id: n3
+    text: {es: Mucho, en: Very much}
+    effects:
+    - {dim: perma.m, value: 1.0}
+- id: q.perma.m.rumbo
+  node: perma.cima
+  format: dilemma
+  text: {es: '¿Sabes hacia dónde quieres ir en los próximos años?', en: 'Do you know where you want to head in the
+      coming years?'}
+  options:
+  - id: n0
+    text: {es: Ni idea, en: No idea}
+    effects:
+    - {dim: perma.m, value: 0.0}
+  - id: n1
+    text: {es: Lo intuyo, en: I have a hunch}
+    effects:
+    - {dim: perma.m, value: 0.33}
+  - id: n2
+    text: {es: Bastante claro, en: Fairly clear}
+    effects:
+    - {dim: perma.m, value: 0.67}
+  - id: n3
+    text: {es: Lo tengo claro, en: Very clear}
+    effects:
+    - {dim: perma.m, value: 1.0}
+- id: q.perma.a.metas
+  node: perma.cima
+  format: slider
+  text: {es: '¿Cuánto avanzas en las metas que te pones?', en: 'How much progress do you make on the goals you set
+      yourself?'}
+  labels:
+    min: {es: Nada, en: None}
+    max: {es: Muchísimo, en: A great deal}
+  effects:
+  - {dim: perma.a}
+- id: q.perma.a.orgullo
+  node: perma.cima
+  format: dilemma
+  text: {es: '¿Cuándo fue la última vez que terminaste algo que te llenó de orgullo?', en: 'When did you last finish
+      something that made you proud?'}
+  options:
+  - id: n0
+    text: {es: No lo recuerdo, en: I can't remember}
+    effects:
+    - {dim: perma.a, value: 0.0}
+  - id: n1
+    text: {es: Este año, en: This year}
+    effects:
+    - {dim: perma.a, value: 0.33}
+  - id: n2
+    text: {es: Este mes, en: This month}
+    effects:
+    - {dim: perma.a, value: 0.67}
+  - id: n3
+    text: {es: Esta semana, en: This week}
+    effects:
+    - {dim: perma.a, value: 1.0}

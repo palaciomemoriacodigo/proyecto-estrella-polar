@@ -193,7 +193,18 @@ Ejemplo en YAML:
         - { dim: talento, item: analizar, weight: 1 }
 ```
 
-**v0.1:** la Rueda tiene 8 sliders (uno por área) en dos nodos, *Los cimientos* (salud, dinero, trabajo, crecimiento) y *Los lazos* (familia, pareja, amistad, ocio). Son un borrador pendiente de revisión.
+**Banco actual (v0.2, borrador):** 54 preguntas en 15 nodos.
+
+| Rama | Nodos | Preguntas | Formato principal |
+| --- | --- | --- | --- |
+| Rueda | Los cimientos, Los lazos | 8 | Sliders |
+| Ikigai | La llama, El clamor, El oficio | 10 | Chips de dominios |
+| Erizo | El filo, El motor | 7 | Chips de dominios (el «de los mejores» pesa el doble) |
+| Círculo Dorado | El porqué, El cómo | 6 | Ordenar valores (pesa el doble), chips de valores y estilos |
+| PERMA | La chispa, Las raíces, La cima | 14 | Dilemas de 4 niveles y sliders |
+| SDT | El timón, La forja, El lazo | 9 | Sliders y dilemas |
+
+Preguntas puente explícitas: `q.vinculo.importante` (SDT, PERMA, Rueda), `q.competencia.bien` (SDT, PERMA), `q.sdt.aut.coherencia` (SDT, PERMA), `q.sdt.comp.mejora` (SDT, Rueda), `q.sdt.vinc.grupo` (SDT, PERMA), `q.porque.cambio` (Círculo, Ikigai) y `q.sustento.repetir` (Erizo, pasión). Además, todo lo que alimenta pasión, talento y sustento suma a la vez en Ikigai y Erizo.
 
 ## Herramientas del MVP y créditos: el Grimorio
 
@@ -479,8 +490,8 @@ proyecto-estrella-polar/
 
 ## Roadmap por versiones
 
-1. **v0.1 — Esqueleto (hecho):** repo, CI, pipeline YAML → JSON, motores Python y TS con fixtures, la Rueda jugable de punta a punta, las 5 ramas restantes selladas con su Grimorio, XP, niveles, logros, diario, ajustes y despliegue en Pages.
-2. **v0.2 — Las 6 ramas:** banco de 60–80 preguntas, nodos puente, lecturas `pillars`, `venn` y `sentence`, interfaces propias de cada rama y simulación en notebook.
+1. **v0.1 — Esqueleto (hecha):** repo, CI, pipeline YAML → JSON, motores Python y TS con fixtures, la Rueda jugable de punta a punta, las 5 ramas restantes selladas con su Grimorio, XP, niveles, logros, diario, ajustes y despliegue en Pages.
+2. **v0.2 — Las 6 ramas (hecha, contenido en revisión):** banco de 54 preguntas en 15 nodos con puentes, lecturas `pillars`, `venn` y `sentence` en ambos motores, visuales propios (templo, círculos, anillos, triángulo) y `estrella simulate` con su informe en `docs/calibracion.md`. Pendiente para llegar a 60–80 preguntas: más variedad en PERMA y SDT y equilibrar la exposición de dominios.
 3. **v0.3 — Vista cenital:** radar global, tarjetas, reglas de afinidades, diario integrado y modificadores culturales.
 4. **v0.4 — Juego y estética:** pulido de animaciones, sonido opcional, revisión del inglés y radios arrastrables en la Rueda.
 5. **v1.0 — Lanzamiento:** accesibilidad AA verificada, pruebas con personas reales, revisión de textos y créditos.
@@ -501,10 +512,10 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Conectar el repo, montar la v0.1 y el despliegue en Pages
 - [x] Frontend (Svelte), licencias (MIT + CC BY 4.0), nombre en inglés de la Rueda, `estilo`, orden de valores, Rueda/PERMA (D2–D10)
 - [ ] Activar GitHub Pages con «GitHub Actions» como fuente (lo hace el dueño del repo)
-- [ ] Revisar las 8 preguntas de la Rueda y los textos de su lectura
+- [x] Banco v0.2 de las 6 ramas, lecturas y simulación (D11–D13)
+- [ ] Revisar el banco de preguntas y los textos de las lecturas (borrador)
+- [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`
 - [ ] Cerrar los catálogos: 16 dominios, 20 valores y 12 estilos
-- [ ] Redactar las 60–80 preguntas de la v0.2, marcando los puentes, para revisión
-- [ ] Calibrar `need`, umbrales y pesos con una simulación en notebook
 - [ ] Cerrar los nombres de niveles y la lista de logros
 - [ ] Verificar las atribuciones de los marcos posteriores al MVP antes de abrirlos
 

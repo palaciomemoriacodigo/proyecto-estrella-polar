@@ -57,8 +57,11 @@
     {#each question.options as o, i}
       {@const rank = chosen.indexOf(o.id)}
       <button type="button" class="chip" aria-pressed={rank >= 0} onclick={() => toggle(o.id)}>
-        {#if question.format === 'rank' && rank >= 0}<span class="rank">{rank + 1}</span>{/if}
-        <span class="key" aria-hidden="true">{i + 1}</span>
+        {#if question.format === 'rank' && rank >= 0}
+          <span class="rank" aria-label={t('rank.position', { n: rank + 1 })}>{rank + 1}</span>
+        {:else if i < 9}
+          <span class="key" aria-hidden="true">{i + 1}</span>
+        {/if}
         {tx(o.text)}
       </button>
     {/each}
@@ -80,6 +83,7 @@
   .ends { display: flex; justify-content: space-between; margin-top: 6px; }
   .options { display: flex; flex-wrap: wrap; gap: 8px; }
   .options.single { display: grid; }
+  .options .chip { text-align: left; justify-content: flex-start; }
   .key { font-size: 0.7rem; color: var(--ceniza); border: 1px solid var(--grieta); border-radius: 4px; padding: 0 4px; }
-  .rank { font-weight: 700; color: var(--estrella); }
+  .rank { font-weight: 700; color: #23180a; background: var(--estrella); border-radius: 99px; min-width: 1.5em; text-align: center; }
 </style>

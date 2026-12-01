@@ -9,11 +9,86 @@
       "area.ocio": 1.0,
       "area.salud": 1.0
     },
-    "next": "rueda.lazos",
+    "next": "ikigai.llama",
     "next_by_lens": {
-      "rueda": "rueda.lazos"
+      "circulo": "circulo.porque",
+      "erizo": "erizo.filo",
+      "ikigai": "ikigai.llama",
+      "perma": "perma.chispa",
+      "rueda": "rueda.lazos",
+      "sdt": "sdt.timon"
     },
     "nodes": {
+      "circulo.como": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "circulo.porque": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "erizo.filo": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "erizo.motor": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "ikigai.llama": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "ikigai.mundo": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "ikigai.oficio": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "perma.chispa": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 5
+      },
+      "perma.cima": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 5
+      },
+      "perma.raices": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
       "rueda.cimientos": {
         "answered": 4,
         "lit": true,
@@ -27,6 +102,27 @@
         "lit_at": "2026-12-01T10:07:00Z",
         "skipped": 1,
         "total": 4
+      },
+      "sdt.forja": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "sdt.lazo": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "sdt.timon": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
       }
     },
     "profile": {
@@ -51,7 +147,7 @@
           "valores": 0.0
         },
         "progress": 0.0,
-        "status": "sealed"
+        "status": "open"
       },
       "erizo": {
         "dims": {
@@ -60,7 +156,7 @@
           "talento": 0.0
         },
         "progress": 0.0,
-        "status": "sealed"
+        "status": "open"
       },
       "ikigai": {
         "dims": {
@@ -70,7 +166,7 @@
           "talento": 0.0
         },
         "progress": 0.0,
-        "status": "sealed"
+        "status": "open"
       },
       "perma": {
         "dims": {
@@ -81,7 +177,7 @@
           "perma.r": 0.0
         },
         "progress": 0.0,
-        "status": "sealed"
+        "status": "open"
       },
       "rueda": {
         "dims": {
@@ -104,7 +200,7 @@
           "sdt.vinculo": 0.0
         },
         "progress": 0.0,
-        "status": "sealed"
+        "status": "open"
       }
     },
     "progression": {
@@ -113,7 +209,7 @@
       ],
       "level": "errante",
       "metrics": {
-        "active_lenses_remaining": 1,
+        "active_lenses_remaining": 6,
         "bridge_nodes_lit": 0,
         "lenses_complete": 0,
         "nodes_lit": 2,
@@ -125,6 +221,126 @@
       "xp": 130
     },
     "readings": {
+      "circulo": {
+        "kind": "sentence",
+        "parts": {
+          "como": {
+            "catalog": "styles",
+            "items": []
+          },
+          "porque": {
+            "catalog": "values",
+            "items": []
+          },
+          "que": {
+            "catalog": "domains",
+            "items": []
+          }
+        },
+        "status": "open"
+      },
+      "erizo": {
+        "best": null,
+        "center": [],
+        "circles": [
+          {
+            "dim": "pasion",
+            "top": [],
+            "total": 0.0
+          },
+          {
+            "dim": "talento",
+            "top": [],
+            "total": 0.0
+          },
+          {
+            "dim": "sustento",
+            "top": [],
+            "total": 0.0
+          }
+        ],
+        "emptiest": "pasion",
+        "intersections": [],
+        "kind": "venn",
+        "near": [],
+        "status": "open"
+      },
+      "ikigai": {
+        "best": null,
+        "center": [],
+        "circles": [
+          {
+            "dim": "pasion",
+            "top": [],
+            "total": 0.0
+          },
+          {
+            "dim": "talento",
+            "top": [],
+            "total": 0.0
+          },
+          {
+            "dim": "necesidad",
+            "top": [],
+            "total": 0.0
+          },
+          {
+            "dim": "sustento",
+            "top": [],
+            "total": 0.0
+          }
+        ],
+        "emptiest": "pasion",
+        "intersections": [
+          {
+            "id": "pasion-zona",
+            "items": []
+          },
+          {
+            "id": "mision",
+            "items": []
+          },
+          {
+            "id": "vocacion",
+            "items": []
+          },
+          {
+            "id": "profesion",
+            "items": []
+          }
+        ],
+        "kind": "venn",
+        "near": [],
+        "status": "open"
+      },
+      "perma": {
+        "kind": "pillars",
+        "status": "open",
+        "strongest": null,
+        "values": [
+          {
+            "dim": "perma.p",
+            "score": null
+          },
+          {
+            "dim": "perma.e",
+            "score": null
+          },
+          {
+            "dim": "perma.r",
+            "score": null
+          },
+          {
+            "dim": "perma.m",
+            "score": null
+          },
+          {
+            "dim": "perma.a",
+            "score": null
+          }
+        ],
+        "weakest": null
+      },
       "rueda": {
         "balance": {
           "band": 2,
@@ -172,6 +388,27 @@
           {
             "dim": "area.ocio",
             "score": 20.0
+          }
+        ]
+      },
+      "sdt": {
+        "balance": null,
+        "highest": [],
+        "kind": "radar",
+        "lowest": [],
+        "status": "open",
+        "values": [
+          {
+            "dim": "sdt.autonomia",
+            "score": null
+          },
+          {
+            "dim": "sdt.competencia",
+            "score": null
+          },
+          {
+            "dim": "sdt.vinculo",
+            "score": null
           }
         ]
       }

@@ -23,11 +23,12 @@ y su porqué: `docs/decisiones.md`.
 - Paridad numérica: en Python las sumas se hacen con un bucle (no con `sum()`, que en 3.12+ compensa errores), las claves se ordenan igual y el desempate usa mulberry32.
 
 ## Comandos
-- `cd tools && uv run estrella validate | build | fixtures [--check]` y `uv run pytest`
+- `cd tools && uv run estrella validate | build | fixtures [--check] | simulate [--out ../docs/calibracion.md]` y `uv run pytest`
 - `cd web && npm run dev | check | test | build` (ejecuta antes `uv run estrella build` para tener `content.json`)
 
 ## Forma de trabajar
-- Sigue el roadmap de `docs/definicion.md`. La v0.1 es la Rueda de punta a punta; la v0.2, las 6 ramas.
+- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda) y v0.2 (6 ramas) están hechas; la siguiente es la v0.3 (vista cenital).
+- Tras tocar preguntas o pesos, ejecuta `estrella simulate` y revisa `docs/calibracion.md` (huecos de exposición, ritmo, reglas que no saltan).
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.
 - Si cambias el motor, cámbialo en Python **y** en TS, regenera los fixtures con `uv run estrella fixtures` y revisa el diff.
 - Cambios pequeños y con tests; el CI tiene que quedar en verde.

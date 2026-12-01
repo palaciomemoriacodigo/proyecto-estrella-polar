@@ -9,6 +9,7 @@ exactamente lo mismo. Si cambias el contenido o el motor, regenera con
 from __future__ import annotations
 
 import json
+import random
 from pathlib import Path
 
 from .engine import derive, next_node, Index
@@ -43,7 +44,23 @@ def _state(**kw) -> dict:
 RUEDA = ["salud", "dinero", "carrera", "crecimiento", "familia", "pareja", "amistad", "ocio"]
 
 
-def scenarios() -> dict[str, dict]:
+def random_answers(content: dict, seed: int, share: float) -> dict:
+    """Respuestas reproducibles a una fracción de las preguntas, en todos los formatos."""
+    rng = random.Random(seed)
+    out = {}
+    qs = [q for q in content["questions"] if rng.random() < share]
+    for i, q in enumerate(qs):
+        at = f"2026-12-01T11:{i // 60:02d}:{i % 60:02d}Z"
+        if q["format"] == "slider":
+            out[q["id"]] = {"value": rng.randint(q["min"], q["max"]), "at": at}
+        else:
+            ids = [o["id"] for o in q["options"]]
+            k = 1 if q["format"] == "dilemma" else rng.randint(1, q.get("pick") or len(ids))
+            out[q["id"]] = {"options": rng.sample(ids, k=k), "at": at}
+    return out
+
+
+def scenarios(content: dict) -> dict[str, dict]:
     full = {f"q.rueda.{a}": {"value": v, "at": _at(i)} for i, (a, v) in enumerate(zip(RUEDA, [3, 6, 4, 8, 9, 5, 7, 2]))}
     half = {k: v for k, v in full.items() if k.split(".")[-1] in RUEDA[:4]}
     return {
@@ -66,13 +83,17 @@ def scenarios() -> dict[str, dict]:
             skipped=["q.rueda.dinero", "q.inventada"],
             notes={"q.inventada": "x", "q.rueda.salud": "   "},
         ),
+        "all-lenses-full-a": _state(seed=11, answers=random_answers(content, 1, 1.0)),
+        "all-lenses-full-b": _state(seed=12, answers=random_answers(content, 2, 1.0)),
+        "all-lenses-half": _state(seed=13, answers=random_answers(content, 3, 0.5)),
+        "all-lenses-sparse": _state(seed=14, answers=random_answers(content, 4, 0.2)),
     }
 
 
 def build(content: dict) -> dict[str, dict]:
     ix = Index(content)
     out = {}
-    for name, state in scenarios().items():
+    for name, state in scenarios(content).items():
         expected = derive(content, state)
         expected["next_by_lens"] = {lens["id"]: next_node(ix, state, lens["id"]) for lens in ix.active}
         out[name] = {"state": state, "expected": expected}

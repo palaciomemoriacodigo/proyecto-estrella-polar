@@ -39,6 +39,7 @@ strings:
   status.complete: { es: Completa, en: Complete }
   node.lit: { es: Encendido, en: Lit }
   node.bridge: { es: Puente, en: Bridge }
+  node.also: { es: "También enciende:", en: "Also lights:" }
 
   # Partida
   play.continue: { es: Continuar, en: Continue }
@@ -51,6 +52,7 @@ strings:
   slider.min: { es: Nada, en: Not at all }
   slider.max: { es: Plenamente, en: Completely }
   chips.count: { es: "{n} de {max}", en: "{n} of {max}" }
+  rank.position: { es: "Puesto {n}", en: "Rank {n}" }
 
   # Recompensa
   reward.lit: { es: "Nodo encendido: {node}", en: "Node alight: {node}" }
@@ -74,6 +76,10 @@ strings:
   answer.none: { es: Sin responder, en: Not answered }
   answer.skipped: { es: Saltada, en: Skipped }
   answer.change: { es: Cambiar, en: Change }
+
+  list.and: { es: " y ", en: " and " }
+  venn.no-best: { es: Aún no hay un dominio que brille en todos los círculos., en: No domain shines in every circle yet. }
+  venn.no-center: { es: Todavía ningún dominio está en todos los círculos. Es normal; mira qué falta., en: No domain is in every circle yet. That's normal; look at what's missing. }
 
   # Grimorio
   grimoire.intro: { es: Cada rama nace de la obra de alguien. Aquí está su crédito y por dónde seguir leyendo., en: Every branch comes from someone's work. Here is their credit and where to read further. }

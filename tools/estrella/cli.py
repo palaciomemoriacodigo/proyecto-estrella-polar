@@ -1,4 +1,4 @@
-"""CLI: `estrella validate | build | fixtures [--check]`."""
+"""CLI: `estrella validate | build | fixtures [--check] | simulate`."""
 
 from __future__ import annotations
 
@@ -38,6 +38,9 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("build", help="valida y genera web/public/content.json")
     fx = sub.add_parser("fixtures", help="regenera fixtures/ con el motor de referencia")
     fx.add_argument("--check", action="store_true", help="falla si los fixtures están desactualizados")
+    sim = sub.add_parser("simulate", help="simula jugadores al azar y escribe un informe de calibración")
+    sim.add_argument("--players", type=int, default=300)
+    sim.add_argument("--out", default=None, help="fichero Markdown de salida (por defecto, pantalla)")
     args = parser.parse_args(argv)
 
     content = _load_valid()
@@ -48,6 +51,18 @@ def main(argv: list[str] | None = None) -> None:
     if args.cmd == "build":
         out = write(compiled)
         print(f"ok  {out}")
+        return
+    if args.cmd == "simulate":
+        from .simulate import run
+
+        report = run(compiled, args.players)
+        if args.out:
+            from pathlib import Path
+
+            Path(args.out).write_text(report + "\n", encoding="utf-8")
+            print(f"ok  {args.out}")
+        else:
+            print(report)
         return
     if args.check:
         bad = fixtures.stale(compiled)

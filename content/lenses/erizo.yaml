@@ -1,5 +1,5 @@
 id: erizo
-status: sealed
+status: active
 group: brujula
 order: 2
 name: { es: Erizo, en: Hedgehog Concept }
@@ -7,7 +7,6 @@ byline: { es: Jim Collins, en: Jim Collins }
 tagline:
   es: Una sola gran idea, en el cruce de tres círculos.
   en: One big idea, where three circles meet.
-planned_reading: venn
 
 dimensions:
   pasion: { need: 4 }
@@ -15,6 +14,24 @@ dimensions:
   sustento: { need: 4 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: erizo.filo
+    name: { es: El filo, en: The edge }
+    lore: { es: Aquello en lo que podrías ser de los mejores., en: What you could be among the best at. }
+  - id: erizo.motor
+    name: { es: El motor, en: The engine }
+    lore: { es: Lo que mueve tu economía una y otra vez., en: What drives your economy again and again. }
+
+reading:
+  kind: venn
+  scope: global
+  circles: [pasion, talento, sustento]
+  top: 3
+  labels:
+    best: { es: Tu concepto erizo, en: Your hedgehog concept }
+    center: { es: En los tres círculos a la vez, en: In all three circles at once }
+    emptiest: { es: El círculo que más luz necesita, en: The circle that needs the most light }
 
 credits:
   authors: [Jim Collins]

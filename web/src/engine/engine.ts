@@ -4,7 +4,9 @@
 
 import type {
   Answer, Condition, Content, Derived, Lens, LensProgress, LensStatus, Node, NodeState,
-  PlayerState, Profile, ProgressionResult, Question, RadarReading, Reading,
+  PillarsReading, PillarsReadingCfg, PlayerState, Profile, ProgressionResult, Question,
+  RadarReading, RadarReadingCfg, Reading, Scope, SentenceReading, SentenceReadingCfg,
+  VennReading, VennReadingCfg,
 } from './types';
 
 export const EPS = 1e-9;
@@ -247,10 +249,16 @@ export function nextNode(ix: Index, state: Partial<PlayerState>, lensId?: string
 
 // ---------------------------------------------------------------- lecturas
 
+function scoped(ix: Index, lens: Lens, answers: Answers, scope: Scope): Profile {
+  const only = scope === 'lens' ? new Set(lens.nodes.flatMap((n) => n.questions)) : undefined;
+  return computeProfile(ix, answers, only);
+}
+
+const cmpStr = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
 function readingRadar(ix: Index, lens: Lens, answers: Answers, status: LensStatus): RadarReading {
-  const cfg = lens.reading!;
-  const only = cfg.scope === 'lens' ? new Set(lens.nodes.flatMap((n) => n.questions)) : undefined;
-  const scales = computeProfile(ix, answers, only).scales;
+  const cfg = lens.reading as RadarReadingCfg;
+  const scales = scoped(ix, lens, answers, cfg.scope).scales;
   const values = cfg.axes.map((dim) => ({ dim, score: dim in scales ? scales[dim] : null }));
   const answered = values
     .map((v, i) => [i, v.dim, v.score] as const)
@@ -277,8 +285,90 @@ function readingRadar(ix: Index, lens: Lens, answers: Answers, status: LensStatu
   return { kind: 'radar', status, values, lowest, highest, balance };
 }
 
+function readingPillars(ix: Index, lens: Lens, answers: Answers, status: LensStatus): PillarsReading {
+  const cfg = lens.reading as PillarsReadingCfg;
+  const scales = scoped(ix, lens, answers, cfg.scope).scales;
+  const values = cfg.pillars.map((dim) => ({ dim, score: dim in scales ? scales[dim] : null }));
+  const answered = values
+    .map((v, i) => [i, v.dim, v.score] as const)
+    .filter((x): x is readonly [number, string, number] => x[2] !== null);
+  const strongest = answered.length ? [...answered].sort((a, b) => b[2] - a[2] || a[0] - b[0])[0][1] : null;
+  const rest = answered.filter((x) => x[1] !== strongest);
+  const weakest = rest.length ? [...rest].sort((a, b) => a[2] - b[2] || a[0] - b[0])[0][1] : null;
+  return { kind: 'pillars', status, values, strongest, weakest };
+}
+
+function readingVenn(ix: Index, lens: Lens, answers: Answers, status: LensStatus): VennReading {
+  const cfg = lens.reading as VennReadingCfg;
+  const circles = cfg.circles;
+  const aff = scoped(ix, lens, answers, cfg.scope).affinities;
+  const get = (d: string, k: string) => aff[d]?.[k] ?? 0;
+
+  const tops: Record<string, string[]> = {};
+  const outCircles: VennReading['circles'] = [];
+  for (const c of circles) {
+    const entries = Object.entries(aff[c] ?? {}).filter(([, v]) => v > 0);
+    entries.sort((a, b) => b[1] - a[1] || cmpStr(a[0], b[0]));
+    const top = entries.slice(0, cfg.top);
+    tops[c] = top.map(([k]) => k);
+    const total = sum(sortedKeys(aff[c] ?? {}).map((k) => get(c, k)));
+    outCircles.push({ dim: c, top: top.map(([item, affinity]) => ({ item, affinity })), total });
+  }
+  const strength = (item: string, dims: string[]) => sum(dims.map((d) => get(d, item)));
+  const items = [...new Set(circles.flatMap((c) => tops[c]))].sort();
+  const member = Object.fromEntries(items.map((k) => [k, circles.filter((c) => tops[c].includes(k))]));
+  const rankedItems = (dims: string[]) =>
+    items
+      .filter((k) => dims.every((d) => tops[d].includes(k)))
+      .sort((a, b) => strength(b, dims) - strength(a, dims) || cmpStr(a, b));
+
+  const center = rankedItems(circles);
+  const intersections = (cfg.intersections ?? []).map((it) => ({ id: it.id, items: rankedItems(it.dims) }));
+  const near: VennReading['near'] = [];
+  if (circles.length >= 3) {
+    const byStrength = [...items].sort((a, b) => strength(b, circles) - strength(a, circles) || cmpStr(a, b));
+    for (const k of byStrength) {
+      if (member[k].length === circles.length - 1) near.push({ item: k, missing: circles.find((c) => !member[k].includes(c))! });
+    }
+  }
+  const candidates = [...new Set(circles.flatMap((c) => Object.keys(aff[c] ?? {})))].sort();
+  let best: VennReading['best'] = null;
+  for (const k of candidates) {
+    const score = Math.min(...circles.map((c) => get(c, k)));
+    if (score > EPS && (best === null || score > best.score + EPS)) best = { item: k, score };
+  }
+  let emptiest: string | null = null;
+  let low = Infinity;
+  for (const c of outCircles) if (c.total < low) { low = c.total; emptiest = c.dim; }
+  return { kind: 'venn', status, circles: outCircles, center, intersections, near, best, emptiest };
+}
+
+function readingSentence(ix: Index, lens: Lens, answers: Answers, status: LensStatus): SentenceReading {
+  const cfg = lens.reading as SentenceReadingCfg;
+  const parts: SentenceReading['parts'] = {};
+  for (const part of cfg.parts) {
+    const profile = scoped(ix, lens, answers, part.scope);
+    const scores: Record<string, number> = {};
+    const catalog = ix.dims.get(part.dims[0])!.catalog!;
+    for (const d of part.dims) {
+      const raw = (ix.dims.get(d)!.kind === 'affinity' ? profile.affinities : profile.selections)[d] ?? {};
+      const vals = Object.values(raw);
+      const top = vals.length ? Math.max(...vals) : 0;
+      for (const k of sortedKeys(raw)) if (top > 0) scores[k] = (scores[k] ?? 0) + raw[k] / top;
+    }
+    const ranked = Object.keys(scores)
+      .filter((k) => scores[k] > EPS)
+      .sort((a, b) => scores[b] - scores[a] || cmpStr(a, b));
+    parts[part.id] = { catalog, items: ranked.slice(0, part.take) };
+  }
+  return { kind: 'sentence', status, parts };
+}
+
 const READINGS: Record<string, (ix: Index, lens: Lens, a: Answers, s: LensStatus) => Reading> = {
   radar: readingRadar,
+  pillars: readingPillars,
+  venn: readingVenn,
+  sentence: readingSentence,
 };
 
 export function computeReadings(ix: Index, answers: Answers, progress: Record<string, LensProgress>) {

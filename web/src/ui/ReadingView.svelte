@@ -1,0 +1,156 @@
+<script lang="ts">
+  // Pinta la lectura de cualquier rama según su tipo. Un tipo nuevo se añade aquí.
+  import { t, tx } from '../i18n/i18n';
+  import { dimName, itemName, joinList } from './names';
+  import Radar from './Radar.svelte';
+  import Pillars from './Pillars.svelte';
+  import Venn from './Venn.svelte';
+  import Rings from './Rings.svelte';
+  import type { Lens, Reading, SentenceReading, SentenceReadingCfg, Text } from '../engine/types';
+  import { game } from '../state/game.svelte';
+
+  let { lens, reading, shown }: { lens: Lens; reading: Reading; shown: boolean } = $props();
+
+  const cfg = $derived(lens.reading!);
+  const names = $derived(Object.fromEntries(game.content!.dimensions.map((d) => [d.id, d.name])) as Record<string, Text>);
+  function sentence(r: SentenceReading, c: SentenceReadingCfg): string {
+    let out = tx(c.template);
+    for (const p of c.parts) {
+      const part = r.parts[p.id];
+      const words = part.items.map((k) => itemName(part.catalog, k, part.catalog === 'styles').toLowerCase());
+      out = out.replace(`{${p.id}}`, words.length ? joinList(words) : '…');
+    }
+    return out;
+  }
+  const catalogOf = (dim: string) => game.content!.dimensions.find((d) => d.id === dim)?.catalog ?? 'domains';
+</script>
+
+{#if reading.kind === 'radar' && cfg.kind === 'radar'}
+  <Radar
+    values={reading.values}
+    {names}
+    lowest={shown ? reading.lowest : []}
+    highest={shown ? reading.highest : []}
+    label={t('lens.reading')}
+  />
+  {#if shown}
+    <div class="grid2">
+      <div class="panel">
+        <h3>{tx(cfg.labels.highest)}</h3>
+        <ul>{#each reading.highest as dim}<li>{dimName(dim)}</li>{/each}</ul>
+      </div>
+      <div class="panel">
+        <h3>{tx(cfg.labels.lowest)}</h3>
+        <ul>{#each reading.lowest as dim}<li>{dimName(dim)}</li>{/each}</ul>
+      </div>
+    </div>
+    {#each reading.lowest as dim}
+      {#if cfg.explanations?.[dim]}
+        <p class="panel lore">{tx(cfg.explanations[dim])}</p>
+      {/if}
+    {/each}
+    {#if reading.balance && cfg.balance && cfg.labels.balance}
+      <div class="panel">
+        <h3>{tx(cfg.labels.balance)}</h3>
+        <p class="lore">{tx(cfg.balance.bands[reading.balance.band].text)}</p>
+      </div>
+    {/if}
+  {/if}
+
+{:else if reading.kind === 'pillars' && cfg.kind === 'pillars'}
+  <Pillars
+    values={reading.values}
+    strongest={shown ? reading.strongest : null}
+    weakest={shown ? reading.weakest : null}
+    label={t('lens.reading')}
+  />
+  {#if shown}
+    <div class="grid2">
+      {#if reading.strongest}
+        <div class="panel"><h3>{tx(cfg.labels.strongest)}</h3><p>{dimName(reading.strongest)}</p></div>
+      {/if}
+      {#if reading.weakest}
+        <div class="panel"><h3>{tx(cfg.labels.weakest)}</h3><p>{dimName(reading.weakest)}</p></div>
+      {/if}
+    </div>
+    {#if reading.weakest && cfg.reflections?.[reading.weakest]}
+      <p class="panel lore">{tx(cfg.reflections[reading.weakest])}</p>
+    {/if}
+  {/if}
+
+{:else if reading.kind === 'venn' && cfg.kind === 'venn'}
+  {@const cat = catalogOf(cfg.circles[0])}
+  <Venn {reading} topN={cfg.top} label={t('lens.reading')} lit={cfg.labels.best ? reading.best !== null : reading.center.length > 0} />
+  <div class="circles">
+    {#each reading.circles as c}
+      <div class="panel small">
+        <strong>{dimName(c.dim)}</strong>
+        <div class="muted">{c.top.length ? joinList(c.top.map((x) => itemName(cat, x.item))) : '—'}</div>
+      </div>
+    {/each}
+  </div>
+  {#if shown}
+    {#if cfg.labels.best}
+      <div class="panel hero">
+        <h3>{tx(cfg.labels.best)}</h3>
+        {#if reading.best}
+          <p class="big">{itemName(cat, reading.best.item)}</p>
+        {:else}
+          <p class="muted">{t('venn.no-best')}</p>
+        {/if}
+      </div>
+    {/if}
+    {#if cfg.labels.center}
+      <div class="panel" class:hero={!cfg.labels.best}>
+        <h3>{tx(cfg.labels.center)}</h3>
+        {#if reading.center.length}
+          <p class="big">{joinList(reading.center.map((k) => itemName(cat, k)))}</p>
+        {:else}
+          <p class="muted">{t('venn.no-center')}</p>
+        {/if}
+      </div>
+    {/if}
+    {#if cfg.labels.near && reading.near.length}
+      {#each reading.near.slice(0, 2) as nr}
+        <p class="panel">
+          <strong>{itemName(cat, nr.item)}</strong> · {tx(cfg.labels.near).replace('{circle}', dimName(nr.missing).toLowerCase())}
+        </p>
+      {/each}
+    {/if}
+    {#if cfg.intersections.length}
+      {#if cfg.labels.intersections}<h3>{tx(cfg.labels.intersections)}</h3>{/if}
+      <div class="grid2">
+        {#each cfg.intersections as it}
+          {@const hit = reading.intersections.find((x) => x.id === it.id)}
+          <div class="panel small">
+            <strong>{tx(it.name)}</strong>
+            {#if it.description}<div class="muted">{tx(it.description)}</div>{/if}
+            <div>{hit && hit.items.length ? joinList(hit.items.map((k) => itemName(cat, k))) : '—'}</div>
+          </div>
+        {/each}
+      </div>
+    {/if}
+    {#if reading.emptiest && (cfg.labels.best ? !reading.best : !reading.center.length)}
+      <p class="muted small">{tx(cfg.labels.emptiest)}: <strong>{dimName(reading.emptiest)}</strong></p>
+    {/if}
+  {/if}
+
+{:else if reading.kind === 'sentence' && cfg.kind === 'sentence'}
+  {@const filled = cfg.parts.map((p) => (reading.parts[p.id]?.items.length ?? 0) > 0)}
+  <Rings names={cfg.parts.map((p) => tx(p.name))} {filled} label={t('lens.reading')} />
+  {#if shown}
+    <blockquote class="panel sentence">{sentence(reading, cfg)}</blockquote>
+  {/if}
+{/if}
+
+<style>
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .grid2 h3, .panel h3 { margin-top: 0; }
+  .grid2 ul { margin: 0; padding-left: 1.1em; }
+  .circles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+  .circles .panel, .grid2 .panel.small { padding: 10px 12px; }
+  .hero { border-color: var(--estrella); box-shadow: var(--sombra-luz); margin: 10px 0; }
+  .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--estrella-viva); margin: 0.2em 0; }
+  .sentence { font-family: var(--f-lore); font-size: 1.3rem; line-height: 1.5; color: var(--pergamino); margin: 12px 0; border-color: var(--estrella); }
+  p.panel { margin: 10px 0; }
+</style>

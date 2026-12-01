@@ -84,3 +84,32 @@ Esto no es asesoramiento legal; si el proyecto se monetiza, conviene revisarlo c
 **Decisión.** Los efectos sobre afinidades y selecciones usan `item` (antes `domain`): `{dim: talento, item: ensenar}`.
 
 **Por qué.** El mismo campo sirve para dominios, valores, estilos y cualquier catálogo futuro.
+
+---
+
+## D11 · El orden de los valores pesa el doble en el Círculo Dorado
+
+**Decisión.** Las opciones de `q.valores.top` (ordenar) pesan 2, y el «qué» de la frase toma un solo elemento.
+
+**Por qué.** En la simulación, el valor que el jugador colocaba primero podía quedar fuera de la frase por un empate resuelto alfabéticamente con valores de otras preguntas. Con peso 2, el orden elegido manda. Con un solo «qué», la frase se sigue leyendo bien aunque los nombres de dominio lleven «y».
+
+## D12 · Lecturas `venn`: centro, intersecciones, «casi» y mejor elemento
+
+**Decisión.** Un mismo cálculo sirve para el Ikigai y el Erizo:
+
+- top N por círculo;
+- **centro:** elementos en el top de todos los círculos;
+- **intersecciones** con nombre;
+- **casi:** elementos a los que les falta un círculo;
+- **mejor elemento:** el de mayor afinidad mínima entre círculos (el «concepto erizo»);
+- **círculo más vacío.**
+
+Las etiquetas del YAML deciden qué muestra cada rama: el Ikigai, centro e intersecciones; el Erizo, mejor elemento.
+
+**Por qué.** Es el mismo cálculo con dos lecturas, y servirá igual para Zona de Genio, Raison d'être o Vocación.
+
+## D13 · Calibración con jugadores simulados
+
+**Decisión.** `uv run estrella simulate` hace jugar en modo Viaje a jugadores que responden al azar (de forma reproducible) y escribe `docs/calibracion.md`. El informe recoge el ritmo hasta cada hito, la exposición de cada elemento del catálogo, la distribución de las lecturas y la frecuencia de las reglas.
+
+**Por qué.** Como responden al azar, cualquier sesgo viene de la estructura del banco y no de las personas. La primera pasada encontró dominios sin ninguna opción en `necesidad`, `talento` y `sustento`, y ya se han cubierto.

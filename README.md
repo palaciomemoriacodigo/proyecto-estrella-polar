@@ -10,10 +10,11 @@ una vista cenital: qué dice cada enfoque, dónde coinciden y dónde chocan.
 
 ## Estado
 
-**v0.1 — Esqueleto.** La *Rueda de la vida* se juega de punta a punta. Las otras
-5 ramas del MVP (Ikigai, Erizo, PERMA, Autodeterminación y Círculo Dorado) ya
-aparecen selladas en el árbol, con su crédito en el Grimorio. El objetivo final
-son 28 marcos.
+**v0.2 — Las 6 ramas.** Se juegan las seis ramas del MVP: Rueda de la vida,
+Ikigai, Erizo, Círculo Dorado, PERMA y Autodeterminación. Son 54 preguntas en
+15 nodos, con nodos puente entre ramas y una lectura propia en cada una (radar,
+pilares, círculos que se cruzan y frase del porqué). El banco es un borrador en
+revisión. El objetivo final son 28 marcos.
 
 ## Cómo funciona
 
@@ -39,6 +40,7 @@ uv run estrella validate     # valida content/
 uv run estrella build        # genera web/public/content.json
 uv run pytest                # tests del motor de referencia
 uv run estrella fixtures     # regenera fixtures/ si cambias motor o contenido
+uv run estrella simulate --out ../docs/calibracion.md   # jugadores simulados
 
 cd ../web
 npm install

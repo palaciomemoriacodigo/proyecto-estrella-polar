@@ -1,5 +1,5 @@
 id: sdt
-status: sealed
+status: active
 group: espejo
 order: 3
 name: { es: Autodeterminación, en: Self-Determination }
@@ -7,7 +7,6 @@ byline: { es: Edward L. Deci y Richard M. Ryan, en: Edward L. Deci and Richard M
 tagline:
   es: Las tres necesidades que encienden la motivación.
   en: The three needs that fuel motivation.
-planned_reading: radar
 
 dimensions:
   sdt.autonomia: { need: 3 }
@@ -15,6 +14,36 @@ dimensions:
   sdt.vinculo: { need: 3 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: sdt.timon
+    name: { es: El timón, en: The helm }
+    lore: { es: Quién decide el rumbo de tus días., en: Who sets the course of your days. }
+  - id: sdt.forja
+    name: { es: La forja, en: The forge }
+    lore: { es: Donde te sientes capaz y creces., en: Where you feel capable and grow. }
+  - id: sdt.lazo
+    name: { es: El lazo, en: The bond }
+    lore: { es: Con quién compartes el camino., en: Who you share the road with. }
+
+reading:
+  kind: radar
+  scope: global
+  axes: [sdt.autonomia, sdt.competencia, sdt.vinculo]
+  highlights: { lowest: 1, highest: 1 }
+  labels:
+    lowest: { es: La necesidad menos cubierta, en: The least met need }
+    highest: { es: La necesidad mejor cubierta, en: The best met need }
+  explanations:
+    sdt.autonomia:
+      es: Autonomía es sentir que lo que haces sale de ti y no de una obligación ajena. Cuando falta, hasta lo que te gusta pesa.
+      en: Autonomy is feeling that what you do comes from you, not from someone else's demand. When it is missing, even what you like feels heavy.
+    sdt.competencia:
+      es: Competencia es sentir que eres capaz y que mejoras. Cuando falta, los retos parecen muros en lugar de escalones.
+      en: Competence is feeling capable and improving. When it is missing, challenges look like walls instead of steps.
+    sdt.vinculo:
+      es: Vínculo es sentir que importas a otras personas y que ellas te importan. Cuando falta, todo cuesta más.
+      en: Relatedness is feeling that you matter to others and they matter to you. When it is missing, everything is harder.
 
 credits:
   authors: [Edward L. Deci, Richard M. Ryan]
