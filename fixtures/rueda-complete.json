@@ -209,12 +209,14 @@
       "achievements": [
         "primera-luz",
         "erudito",
-        "rama-completa"
+        "rama-completa",
+        "cartografo"
       ],
       "level": "errante",
       "metrics": {
         "active_lenses_remaining": 5,
         "bridge_nodes_lit": 0,
+        "coincidences": 1,
         "lenses_complete": 1,
         "nodes_lit": 2,
         "notes": 0,
@@ -419,7 +421,10 @@
     },
     "rules": {
       "coincidences": [
-        "c.lazos-fuertes"
+        {
+          "id": "c.lazos-fuertes",
+          "vars": {}
+        }
       ],
       "tensions": []
     }

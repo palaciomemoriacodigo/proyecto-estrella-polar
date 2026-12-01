@@ -149,3 +149,12 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Impresión: la vista cenital en papel claro y sin navegación. */
+@media print {
+  :root { --pergamino: #1a1a1a; --ceniza: #555; --niebla: #fff; --piedra: #eee; --grieta: #bbb; --estrella: #9a6b12; --estrella-viva: #7a520a; }
+  html, body { background: #fff !important; color: #1a1a1a; }
+  .no-print { display: none !important; }
+  .panel { break-inside: avoid; box-shadow: none !important; }
+  a { color: inherit; text-decoration: none; }
+}

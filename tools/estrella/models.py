@@ -339,6 +339,53 @@ class Leaf(Strict):
         return self
 
 
+class TopShared(Strict):
+    """Un elemento está en el top de al menos `min` de estas afinidades. Liga la variable `bind`."""
+
+    dims: Annotated[list[Id], Field(min_length=2)]
+    min: Annotated[int, Field(ge=2)]
+    top: Annotated[int, Field(ge=1)] = 3
+    bind: Id
+
+
+class TopMissing(Strict):
+    """El top de `source` no aparece en `absent_in`. Liga la variable `bind`."""
+
+    source: Id
+    absent_in: Id
+    top: Annotated[int, Field(ge=1)] = 1
+    bind: Id
+
+
+class StatusIs(Strict):
+    lens: Id
+    any_of: Annotated[list[Literal["open", "provisional", "complete"]], Field(min_length=1)]
+
+
+class Agree(Strict):
+    """Dos lecturas señalan lo mismo: `a` y `b` son «rama.campo» (best, center, lowest, highest…)."""
+
+    a: Annotated[str, Field(pattern=r"^[a-z0-9_-]+\.[a-z0-9_.-]+$")]
+    b: Annotated[str, Field(pattern=r"^[a-z0-9_-]+\.[a-z0-9_.-]+$")]
+    bind: Id | None = None
+
+
+class TopSharedCond(Strict):
+    top_shared: TopShared
+
+
+class TopMissingCond(Strict):
+    top_missing: TopMissing
+
+
+class StatusCond(Strict):
+    status: StatusIs
+
+
+class AgreeCond(Strict):
+    agree: Agree
+
+
 class All(Strict):
     all: list["Condition"]
 
@@ -347,7 +394,15 @@ class Any_(Strict):
     any: list["Condition"]
 
 
-Condition = Union[All, Any_, Leaf]
+Condition = Union[All, Any_, Leaf, TopSharedCond, TopMissingCond, StatusCond, AgreeCond]
+
+# Campos de lectura que se pueden comparar con `agree`, por tipo.
+READING_FIELDS: dict[str, frozenset[str]] = {
+    "radar": frozenset({"lowest", "highest"}),
+    "pillars": frozenset({"strongest", "weakest"}),
+    "venn": frozenset({"best", "center", "near"}),
+    "sentence": frozenset(),  # parts.<id>
+}
 All.model_rebuild()
 Any_.model_rebuild()
 
@@ -368,7 +423,8 @@ class RulesFile(Strict):
 # ---------------------------------------------------------------------- progresión
 
 Metric = Literal[
-    "nodes_lit", "bridge_nodes_lit", "notes", "lenses_complete", "active_lenses_remaining", "sources_opened"
+    "nodes_lit", "bridge_nodes_lit", "notes", "lenses_complete", "active_lenses_remaining", "sources_opened",
+    "coincidences",
 ]
 
 

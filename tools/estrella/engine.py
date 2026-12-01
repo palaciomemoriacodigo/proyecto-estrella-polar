@@ -282,11 +282,10 @@ def reading_venn(ix: Index, lens: Json, answers: dict[str, Json], status: str) -
     tops: dict[str, list[str]] = {}
     out_circles = []
     for c in circles:
-        ranked = sorted(((v, k) for k, v in aff.get(c, {}).items() if v > 0), key=lambda x: (-x[0], x[1]))
-        top = ranked[: cfg["top"]]
-        tops[c] = [k for _, k in top]
+        top = top_with_ties(aff.get(c, {}), cfg["top"])
+        tops[c] = [k for k, _ in top]
         total = _sum(aff.get(c, {}).get(k, 0.0) for k in sorted(aff.get(c, {})))
-        out_circles.append({"dim": c, "top": [{"item": k, "affinity": v} for v, k in top], "total": total})
+        out_circles.append({"dim": c, "top": [{"item": k, "affinity": v} for k, v in top], "total": total})
 
     def strength(item: str, dims: list[str]) -> float:
         return _sum(aff.get(d, {}).get(item, 0.0) for d in dims)
@@ -309,10 +308,16 @@ def reading_venn(ix: Index, lens: Json, answers: dict[str, Json], status: str) -
     # Erizo: el elemento cuyo círculo más débil es el más fuerte (afinidad mínima máxima).
     candidates = sorted({k for c in circles for k in aff.get(c, {})})
     best = None
+    best_key = None
     for k in candidates:
         score = min(aff.get(c, {}).get(k, 0.0) for c in circles)
-        if score > EPS and (best is None or score > best["score"] + EPS):
-            best = {"item": k, "score": score}
+        if score <= EPS:
+            continue
+        key = (score, strength(k, circles))  # desempate: el más presente en todos los círculos
+        if best_key is None or key[0] > best_key[0] + EPS or (
+            abs(key[0] - best_key[0]) <= EPS and key[1] > best_key[1] + EPS
+        ):
+            best, best_key = {"item": k, "score": score}, key
     emptiest = min(out_circles, key=lambda x: x["total"])["dim"] if out_circles else None
     return {
         "kind": "venn",
@@ -359,41 +364,141 @@ def compute_readings(ix: Index, answers: dict[str, Json], progress: Json) -> Jso
 # ---------------------------------------------------------------------- reglas
 
 
-def _holds(cond: Json, scales: dict[str, float]) -> bool:
+def top_with_ties(values: dict[str, float], n: int) -> list[tuple[str, float]]:
+    """Los n mejores (valor > 0) y además todos los empatados con el n-ésimo.
+
+    Cortar un empate por orden alfabético favorecería a unos dominios sobre otros
+    sin que nadie los prefiera (lo detectó `estrella simulate`), así que los
+    empates en el corte entran todos. Si eso hace que el top supere 2n, el
+    empate no dice nada y se descarta entero (D14).
+    """
+    ranked = sorted(((k, v) for k, v in values.items() if v > EPS), key=lambda x: (-x[1], x[0]))
+    if len(ranked) <= n:
+        return ranked
+    cut = ranked[n - 1][1]
+    top = [(k, v) for k, v in ranked if v >= cut - EPS]
+    if len(top) > 2 * n:
+        # Perfil plano: demasiados empatados para decir que algo destaca.
+        # Se queda solo con lo que está claramente por encima del corte.
+        top = [(k, v) for k, v in top if v > cut + EPS]
+    return top
+
+
+def _top_items(values: dict[str, float], n: int) -> list[str]:
+    return [k for k, _ in top_with_ties(values, n)]
+
+
+def _reading_field(ix: Index, readings: Json, ref: str) -> tuple[list[str], Json]:
+    """Elementos de «rama.campo» y cómo nombrarlos ({catalog} o {dim: True})."""
+    lens_id, field = ref.split(".", 1)
+    r = readings.get(lens_id)
+    if r is None:
+        return [], {}
+    kind = r["kind"]
+    if kind == "venn":
+        catalog = {"catalog": ix.dims[r["circles"][0]["dim"]]["catalog"]}
+        if field == "best":
+            return ([r["best"]["item"]] if r["best"] else []), catalog
+        if field == "center":
+            return list(r["center"]), catalog
+        if field == "near":
+            return [x["item"] for x in r["near"]], catalog
+    if kind == "radar" and field in ("lowest", "highest"):
+        return list(r[field]), {"dim": True}
+    if kind == "pillars" and field in ("strongest", "weakest"):
+        return ([r[field]] if r[field] else []), {"dim": True}
+    if kind == "sentence" and field.startswith("parts."):
+        part = r["parts"].get(field.split(".", 1)[1])
+        if part:
+            return list(part["items"]), {"catalog": part["catalog"]}
+    return [], {}
+
+
+def _var(ref: Json, item: str) -> Json:
+    return {"dim": item} if ref.get("dim") else {"catalog": ref["catalog"], "item": item}
+
+
+def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) -> tuple[bool, Json]:
+    """Evalúa una condición y devuelve (se cumple, variables ligadas)."""
     if "all" in cond:
-        return all(_holds(c, scales) for c in cond["all"])
+        binds: Json = {}
+        for c in cond["all"]:
+            ok, b = _cond(c, ix, profile, progress, readings)
+            if not ok:
+                return False, {}
+            binds.update(b)
+        return True, binds
     if "any" in cond:
-        return any(_holds(c, scales) for c in cond["any"])
-    s = scales.get(cond["score"])
+        for c in cond["any"]:
+            ok, b = _cond(c, ix, profile, progress, readings)
+            if ok:
+                return True, b
+        return False, {}
+    if "top_shared" in cond:
+        cfg = cond["top_shared"]
+        aff = profile["affinities"]
+        tops = {d: _top_items(aff.get(d, {}), cfg["top"]) for d in cfg["dims"]}
+        count: dict[str, int] = {}
+        for d in cfg["dims"]:
+            for k in tops[d]:
+                count[k] = count.get(k, 0) + 1
+        hits = [k for k in sorted(count) if count[k] >= cfg["min"]]
+        if not hits:
+            return False, {}
+        best = min(hits, key=lambda k: (-count[k], -_sum(aff.get(d, {}).get(k, 0.0) for d in cfg["dims"]), k))
+        return True, {cfg["bind"]: {"catalog": ix.dims[cfg["dims"][0]]["catalog"], "item": best}}
+    if "top_missing" in cond:
+        cfg = cond["top_missing"]
+        aff = profile["affinities"]
+        for k in _top_items(aff.get(cfg["source"], {}), cfg["top"]):
+            if aff.get(cfg["absent_in"], {}).get(k, 0.0) <= EPS:
+                return True, {cfg["bind"]: {"catalog": ix.dims[cfg["source"]]["catalog"], "item": k}}
+        return False, {}
+    if "status" in cond:
+        cfg = cond["status"]
+        return progress[cfg["lens"]]["status"] in cfg["any_of"], {}
+    if "agree" in cond:
+        cfg = cond["agree"]
+        a, ref = _reading_field(ix, readings, cfg["a"])
+        b, _ = _reading_field(ix, readings, cfg["b"])
+        common = [k for k in a if k in b]
+        if not common:
+            return False, {}
+        return True, ({cfg["bind"]: _var(ref, common[0])} if cfg.get("bind") else {})
+    s = profile["scales"].get(cond["score"])
     if s is None:
-        return False
+        return False, {}
     if "lte" in cond:
-        return s <= cond["lte"] + EPS
+        return s <= cond["lte"] + EPS, {}
     if "lt" in cond:
-        return s < cond["lt"] - EPS
+        return s < cond["lt"] - EPS, {}
     if "gte" in cond:
-        return s >= cond["gte"] - EPS
-    return s > cond["gt"] + EPS
+        return s >= cond["gte"] - EPS, {}
+    return s > cond["gt"] + EPS, {}
 
 
-def evaluate_rules(ix: Index, profile: Json, progress: Json, limit: int = 3) -> Json:
-    fired = [
-        r
-        for r in ix.content["rules"]
-        if all(progress[lid]["status"] in LIT_STATUSES for lid in r["requires_lenses"])
-        and _holds(r["when"], profile["scales"])
-    ]
-    fired.sort(key=lambda r: (-r["priority"], r["id"]))
-    return {
-        "coincidences": [r["id"] for r in fired if r["kind"] == "coincidence"][:limit],
-        "tensions": [r["id"] for r in fired if r["kind"] == "tension"][:limit],
-    }
+def evaluate_rules(ix: Index, profile: Json, progress: Json, readings: Json, limit: int = 3) -> Json:
+    fired = []
+    for r in ix.content["rules"]:
+        if not all(progress[lid]["status"] in LIT_STATUSES for lid in r["requires_lenses"]):
+            continue
+        ok, binds = _cond(r["when"], ix, profile, progress, readings)
+        if ok:
+            fired.append((r, binds))
+    fired.sort(key=lambda x: (-x[0]["priority"], x[0]["id"]))
+
+    def pick(kind: str) -> list[Json]:
+        return [{"id": r["id"], "vars": binds} for r, binds in fired if r["kind"] == kind][:limit]
+
+    return {"coincidences": pick("coincidence"), "tensions": pick("tension")}
 
 
 # ------------------------------------------------------------------ progresión
 
 
-def compute_progression(ix: Index, state: Json, answers: dict[str, Json], nodes: Json, progress: Json) -> Json:
+def compute_progression(
+    ix: Index, state: Json, answers: dict[str, Json], nodes: Json, progress: Json, rules: Json
+) -> Json:
     p = ix.content["progression"]
     notes = sum(1 for q, t in (state.get("notes") or {}).items() if q in ix.questions and isinstance(t, str) and t.strip())
     lit = [nid for nid, s in nodes.items() if s["lit"]]
@@ -405,6 +510,7 @@ def compute_progression(ix: Index, state: Json, answers: dict[str, Json], nodes:
         "lenses_complete": len(complete),
         "active_lenses_remaining": len(ix.active) - len(complete),
         "sources_opened": len(set(state.get("sourcesOpened") or [])),
+        "coincidences": len(rules["coincidences"]),
     }
     x = p["xp"]
     xp = (
@@ -442,13 +548,15 @@ def derive(content: Json, state: Json) -> Json:
     evidence = compute_evidence(ix, answers)
     progress = compute_progress(ix, evidence)
     nodes = node_states(ix, answers, skipped)
+    readings = compute_readings(ix, answers, progress)
+    rules = evaluate_rules(ix, profile, progress, readings)
     return {
         "profile": profile,
         "evidence": evidence,
         "progress": progress,
         "nodes": nodes,
-        "readings": compute_readings(ix, answers, progress),
-        "rules": evaluate_rules(ix, profile, progress),
-        "progression": compute_progression(ix, state, answers, nodes, progress),
+        "readings": readings,
+        "rules": rules,
+        "progression": compute_progression(ix, state, answers, nodes, progress, rules),
         "next": next_node(ix, state),
     }

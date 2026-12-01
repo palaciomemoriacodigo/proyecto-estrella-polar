@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.0 · 300 jugadores al azar en modo Viaje · 54 preguntas · 15 nodos.
+Contenido v2026.12.2 · 300 jugadores al azar en modo Viaje · 54 preguntas · 15 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 
@@ -37,8 +37,8 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 
 ## 3. Lecturas al final de la partida
 
-- **ikigai** (venn): centro vacío en el 95 % · mejor elemento más frecuente: cuidar 24, ensenar 17, emprender 13, crear 13 · más presentes en los tops: analizar 432, construir 385, ciencia 383, comunicar 366
-- **erizo** (venn): centro vacío en el 74 % · mejor elemento más frecuente: analizar 39, comunicar 36, construir 32, crear 29 · más presentes en los tops: analizar 408, comunicar 299, construir 283, crear 274
+- **ikigai** (venn): centro vacío en el 94 % · mejor elemento más frecuente: cuidar 24, ensenar 18, crear 13, construir 13 · más presentes en los tops: cuidar 418, crear 390, ensenar 385, emprender 383
+- **erizo** (venn): centro vacío en el 79 % · mejor elemento más frecuente: cuidar 37, analizar 35, construir 31, crear 27 · más presentes en los tops: cuidar 295, crear 292, construir 288, analizar 280
 - **circulo.porque** (sentence): libertad 45, paz 37, aprendizaje 37, salud 34, excelencia 34
 - **circulo.como** (sentence): cercania 84, autonomia 83, curiosidad 77, calma 75, equipo 75
 - **circulo.que** (sentence): ciencia 51, cuidar 40, comunidad 37, construir 29, crear 27
@@ -50,8 +50,18 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 
 | Regla | Salta en |
 | --- | --- |
+| `c.erizo-ikigai` | 5 % |
+| `c.dominio-triple` | 14 % |
+| `c.sentido-proposito` | 14 % |
+| `c.porque-mundo` | 2 % |
+| `c.talento-valorado` | 12 % |
+| `c.timon-y-fuego` | 2 % |
+| `c.lazos-fuertes` | 8 % |
 | `t.salud-ambicion` | 6 % |
+| `t.pasion-sin-sustento` | 37 % |
 | `t.autonomia-carrera` | 7 % |
+| `t.talento-oculto` | 49 % |
 | `t.vinculo-aislado` | 6 % |
-| `c.lazos-fuertes` | 9 % |
+| `t.sentido-sin-rumbo` | 18 % |
+| `t.crecer-sin-tiempo` | 8 % |
 

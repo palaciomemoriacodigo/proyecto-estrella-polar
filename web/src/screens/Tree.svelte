@@ -21,6 +21,7 @@
     {:else}
       <p class="lore">{t('tree.all-lit')}</p>
     {/if}
+    <a class="btn ghost" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
   </div>
 
   {#each content.groups as g}

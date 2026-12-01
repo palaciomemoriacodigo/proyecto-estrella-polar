@@ -113,3 +113,17 @@ Las etiquetas del YAML deciden qué muestra cada rama: el Ikigai, centro e inter
 **Decisión.** `uv run estrella simulate` hace jugar en modo Viaje a jugadores que responden al azar (de forma reproducible) y escribe `docs/calibracion.md`. El informe recoge el ritmo hasta cada hito, la exposición de cada elemento del catálogo, la distribución de las lecturas y la frecuencia de las reglas.
 
 **Por qué.** Como responden al azar, cualquier sesgo viene de la estructura del banco y no de las personas. La primera pasada encontró dominios sin ninguna opción en `necesidad`, `talento` y `sustento`, y ya se han cubierto.
+
+---
+
+## D14 · Tops con empates, sin sesgo alfabético
+
+**Decisión.** Los «top N» de afinidades (círculos de las lecturas `venn` y condiciones de reglas) incluyen todos los elementos empatados con el N-ésimo. Si así el top supera 2N, el empate no dice nada (perfil plano) y solo se queda lo que está claramente por encima. La función es `top_with_ties` en ambos motores. El «mejor elemento» del Erizo desempata por presencia total en los círculos.
+
+**Por qué.** La simulación mostró que, al cortar los empates por orden alfabético, «analizar», «ciencia», «comunicar» y «construir» aparecían en los tops mucho más que el resto sin que ningún jugador los prefiriera. Incluir los empates lo arregla. Descartar los perfiles planos evita que «Tres caminos apuntan a…» salte con respuestas sin dirección (pasó del 89 % al 14 % con jugadores al azar).
+
+## D15 · Lenguaje de reglas con dominios, lecturas y estados
+
+**Decisión.** Además de `score`, las reglas aceptan `top_shared`, `top_missing`, `status` y `agree` (comparar campos de dos lecturas, por ejemplo `erizo.best` con `ikigai.center`). Las condiciones pueden ligar variables que se usan en el texto. El motor devuelve `{id, vars}` por regla y la interfaz pone los nombres en el idioma del jugador. Las reglas se evalúan después de las lecturas.
+
+**Por qué.** Las coincidencias más valiosas («Tres caminos apuntan a enseñar») hablan de *qué*, no de *cuánto*. El lenguaje sigue siendo declarativo y se valida en el build: afinidades existentes, campos válidos por tipo de lectura y variables ligadas. Así se cumple «sin LLM» y escala a 28 marcos, porque un marco nuevo solo añade reglas en YAML.

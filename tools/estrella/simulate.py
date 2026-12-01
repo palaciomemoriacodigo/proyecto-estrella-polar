@@ -143,7 +143,7 @@ def run(content: dict, players: int = 300) -> str:
 
     # 4. Reglas
     w("## 4. Reglas de la vista cenital\n")
-    fired = Counter(rid for f in finals for rid in f["rules"]["coincidences"] + f["rules"]["tensions"])
+    fired = Counter(x["id"] for f in finals for x in f["rules"]["coincidences"] + f["rules"]["tensions"])
     w("| Regla | Salta en |")
     w("| --- | --- |")
     for rule in content["rules"]:

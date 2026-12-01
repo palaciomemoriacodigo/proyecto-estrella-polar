@@ -84,6 +84,73 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
     return errors
 
 
+VAR = re.compile(r"\{([a-z0-9_]+)\}")
+
+
+def _check_rule(r: m.Rule, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
+    where = f"regla {r.id}"
+    errors: list[str] = []
+    for lid in r.requires_lenses:
+        if lid not in lenses:
+            errors.append(f"{where}: rama inexistente {lid}")
+
+    def affinity(d: str) -> None:
+        if d not in dims or dims[d].kind != "affinity":
+            errors.append(f"{where}: {d} no es una afinidad existente")
+
+    def reading_ref(ref: str) -> None:
+        lid, field = ref.split(".", 1)
+        lens = lenses.get(lid)
+        if lens is None or lens.reading is None:
+            errors.append(f"{where}: {ref} apunta a una rama sin lectura")
+            return
+        kind = lens.reading.kind
+        if kind == "sentence":
+            ids = {p.id for p in lens.reading.parts}
+            if not (field.startswith("parts.") and field.split(".", 1)[1] in ids):
+                errors.append(f"{where}: {ref} no es una parte de la frase de {lid}")
+        elif field not in m.READING_FIELDS[kind]:
+            errors.append(f"{where}: {ref}: una lectura {kind} no tiene el campo {field}")
+        if lid not in r.requires_lenses:
+            errors.append(f"{where}: usa la lectura de {lid} pero no la incluye en requires_lenses")
+
+    bound: set[str] = set()
+    stack: list[m.Condition] = [r.when]
+    while stack:
+        cond = stack.pop()
+        if isinstance(cond, m.All):
+            stack += cond.all
+        elif isinstance(cond, m.Any_):
+            stack += cond.any
+        elif isinstance(cond, m.Leaf):
+            d = dims.get(cond.score)
+            if d is None or d.kind != "scale":
+                errors.append(f"{where}: {cond.score} no es una escala existente")
+        elif isinstance(cond, m.TopSharedCond):
+            for d in cond.top_shared.dims:
+                affinity(d)
+            if cond.top_shared.min > len(cond.top_shared.dims):
+                errors.append(f"{where}: min mayor que el número de dimensiones")
+            bound.add(cond.top_shared.bind)
+        elif isinstance(cond, m.TopMissingCond):
+            affinity(cond.top_missing.source)
+            affinity(cond.top_missing.absent_in)
+            bound.add(cond.top_missing.bind)
+        elif isinstance(cond, m.StatusCond):
+            if cond.status.lens not in lenses:
+                errors.append(f"{where}: rama inexistente {cond.status.lens}")
+        elif isinstance(cond, m.AgreeCond):
+            reading_ref(cond.agree.a)
+            reading_ref(cond.agree.b)
+            if cond.agree.bind:
+                bound.add(cond.agree.bind)
+    for lang in ("es", "en"):
+        for var in VAR.findall(getattr(r.text, lang)):
+            if var not in bound:
+                errors.append(f"{where}: el texto ({lang}) usa {{{var}}}, que ninguna condición liga")
+    return errors
+
+
 def validate(c: Content) -> tuple[list[str], list[str]]:
     """Devuelve (errores, avisos). Con errores, el build no publica."""
     errors: list[str] = []
@@ -188,20 +255,7 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
 
     # Reglas
     for r in c.rules:
-        for lid in r.requires_lenses:
-            if lid not in lenses:
-                errors.append(f"regla {r.id}: rama inexistente {lid}")
-        stack: list[m.Condition] = [r.when]
-        while stack:
-            cond = stack.pop()
-            if isinstance(cond, m.All):
-                stack += cond.all
-            elif isinstance(cond, m.Any_):
-                stack += cond.any
-            else:
-                d = dims.get(cond.score)
-                if d is None or d.kind != "scale":
-                    errors.append(f"regla {r.id}: {cond.score} no es una escala existente")
+        errors += _check_rule(r, lenses, dims)
 
     # Progresión
     xs = [lv.xp for lv in c.progression.levels]

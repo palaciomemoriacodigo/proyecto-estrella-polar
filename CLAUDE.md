@@ -27,8 +27,9 @@ y su porqué: `docs/decisiones.md`.
 - `cd web && npm run dev | check | test | build` (ejecuta antes `uv run estrella build` para tener `content.json`)
 
 ## Forma de trabajar
-- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda) y v0.2 (6 ramas) están hechas; la siguiente es la v0.3 (vista cenital).
-- Tras tocar preguntas o pesos, ejecuta `estrella simulate` y revisa `docs/calibracion.md` (huecos de exposición, ritmo, reglas que no saltan).
+- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas) y v0.3 (vista cenital) están hechas; la siguiente es la v0.4 (juego, estética y modificadores culturales).
+- Tras tocar preguntas, pesos o reglas, ejecuta `estrella simulate` y revisa `docs/calibracion.md`. Una regla que salta en más del ~20 % de jugadores al azar probablemente es ruido; una que nunca salta, demasiado estricta.
+- Los «top» de afinidades usan `top_with_ties` (empates incluidos, perfiles planos descartados): no cortes empates por orden alfabético.
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.
 - Si cambias el motor, cámbialo en Python **y** en TS, regenera los fixtures con `uv run estrella fixtures` y revisa el diff.
 - Cambios pequeños y con tests; el CI tiene que quedar en verde.

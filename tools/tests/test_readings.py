@@ -80,11 +80,12 @@ def test_venn_center_intersections_near_and_best():
         "qt": {"options": ["a", "b", "c"]},
         "qs": {"options": ["a", "c"]},
     })["readings"]["venn"]
-    # top 2 por círculo (empates alfabéticos): p={a,b}, t={a,b}, s={a,c}
+    # top 2 por círculo, con empates en el corte: p={a,b}, t={a,b,c}, s={a,c}
     assert [c["dim"] for c in r["circles"]] == ["p", "t", "s"]
     assert r["center"] == ["a"]
     assert r["intersections"] == [{"id": "pt", "items": ["a", "b"]}]
-    assert r["near"] == [{"item": "b", "missing": "s"}]
+    assert r["near"] == [{"item": "b", "missing": "s"}, {"item": "c", "missing": "p"}]
+    assert [x["item"] for x in r["circles"][1]["top"]] == ["a", "b", "c"]
     assert r["best"] == {"item": "a", "score": 1.0}
 
 
@@ -115,3 +116,14 @@ def test_sentence_parts_respect_order_and_scope():
     assert r["parts"]["porque"] == {"catalog": "values", "items": ["libertad", "paz"]}
     # que = p + s normalizados: c = 1 + 1, d = 1 -> c
     assert r["parts"]["que"] == {"catalog": "domains", "items": ["c"]}
+
+
+def test_top_with_ties_keeps_everything_tied_at_the_cut():
+    assert e.top_with_ties({"a": 1.0, "b": 0.5, "c": 0.5, "d": 0.2}, 2) == [("a", 1.0), ("b", 0.5), ("c", 0.5)]
+    assert e.top_with_ties({"a": 1.0, "z": 0.0}, 3) == [("a", 1.0)]
+
+
+def test_top_with_ties_drops_a_flat_tie():
+    flat = {k: 1.0 for k in "abcdefg"}
+    assert e.top_with_ties(flat, 3) == []
+    assert e.top_with_ties({**flat, "z": 2.0}, 3) == [("z", 2.0)]

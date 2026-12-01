@@ -1,45 +1,84 @@
-# Reglas de la vista cenital: condiciones declarativas sobre el perfil.
-# Solo se evalúan si todas las ramas de `requires_lenses` tienen al menos
-# resultado provisional. Se muestran como mucho 3 coincidencias y 3 tensiones,
-# por prioridad. Los textos describen, nunca prescriben.
+# Reglas de la vista cenital (BORRADOR v0.3, pendiente de revisión).
 #
-# Operadores disponibles (v0.1): all, any, y hojas {score: <dim>, lte|lt|gte|gt: n}.
-# Previstos para v0.3: top_shared (dominio en el top de varias afinidades),
-# top_missing, lens_status.
+# Una regla se evalúa solo si todas las ramas de `requires_lenses` tienen al menos
+# lectura provisional. Se muestran como mucho 3 coincidencias y 3 tensiones, por
+# prioridad. Los textos DESCRIBEN, nunca prescriben: no dicen qué hacer con tu vida.
+#
+# Condiciones (se pueden anidar con all / any):
+#   {score: <escala>, lte|lt|gte|gt: n}                       puntuación 0–100
+#   {top_shared: {dims: [...], min: n, top: n, bind: x}}      un elemento está en el top de ≥ min afinidades
+#   {top_missing: {source: d1, absent_in: d2, top: n, bind: x}}  el top de d1 no aparece en d2
+#   {status: {lens: id, any_of: [open|provisional|complete]}}
+#   {agree: {a: rama.campo, b: rama.campo, bind: x}}          dos lecturas comparten elemento
+#     campos: venn → best, center, near · radar → lowest, highest
+#             pillars → strongest, weakest · sentence → parts.<id>
+# Las variables ligadas ({x}) se pueden usar en el texto.
 rules:
-  - id: t.salud-ambicion
-    kind: tension
+  # ------------------------------------------------------------ coincidencias
+  - id: c.erizo-ikigai
+    kind: coincidence
+    priority: 95
+    requires_lenses: [erizo, ikigai]
+    when:
+      agree: { a: erizo.best, b: ikigai.center, bind: dominio }
+    text:
+      es: "El Erizo y el Ikigai señalan el mismo lugar: {dominio}."
+      en: "The Hedgehog and the Ikigai point to the same place: {dominio}."
+
+  - id: c.dominio-triple
+    kind: coincidence
+    priority: 90
+    requires_lenses: [ikigai]
+    when:
+      top_shared: { dims: [pasion, talento, necesidad, sustento], min: 3, top: 2, bind: dominio }
+    text:
+      es: "Tres caminos apuntan a {dominio}."
+      en: "Three paths point to {dominio}."
+
+  - id: c.sentido-proposito
+    kind: coincidence
     priority: 80
-    requires_lenses: [rueda, perma]
+    requires_lenses: [perma, circulo]
     when:
       all:
-        - { score: area.salud, lte: 30 }
-        - { score: perma.a, gte: 70 }
+        - { score: perma.m, gte: 70 }
+        - status: { lens: circulo, any_of: [complete] }
     text:
-      es: Logras mucho, pero tu salud paga la factura.
-      en: You achieve a lot, but your health is paying the bill.
-  - id: t.autonomia-carrera
-    kind: tension
+      es: "Tu porqué no es solo una frase: lo vives."
+      en: "Your why is not just a sentence: you live it."
+
+  - id: c.porque-mundo
+    kind: coincidence
+    priority: 75
+    requires_lenses: [circulo, ikigai]
+    when:
+      agree: { a: circulo.parts.que, b: ikigai.center, bind: dominio }
+    text:
+      es: "Lo que quieres aportar ({dominio}) está también en el centro de tu Ikigai."
+      en: "What you want to give ({dominio}) is also at the centre of your Ikigai."
+
+  - id: c.talento-valorado
+    kind: coincidence
     priority: 70
-    requires_lenses: [rueda, sdt]
+    requires_lenses: [erizo]
     when:
-      all:
-        - { score: sdt.autonomia, lte: 30 }
-        - { score: area.carrera, lte: 40 }
+      top_shared: { dims: [talento, sustento], min: 2, top: 1, bind: dominio }
     text:
-      es: Sientes que tus días los deciden otros.
-      en: You feel that others decide your days.
-  - id: t.vinculo-aislado
-    kind: tension
+      es: "Lo que se te da bien ({dominio}) ya tiene quien lo valore."
+      en: "What you are good at ({dominio}) already has people who value it."
+
+  - id: c.timon-y-fuego
+    kind: coincidence
     priority: 60
     requires_lenses: [sdt, perma]
     when:
       all:
-        - { score: sdt.vinculo, lte: 30 }
-        - { score: perma.r, lte: 30 }
+        - { score: sdt.autonomia, gte: 70 }
+        - { score: perma.e, gte: 70 }
     text:
-      es: Tu camino parece solitario ahora mismo.
-      en: Your path looks lonely right now.
+      es: "Eliges tu rumbo y te entregas a él."
+      en: "You choose your course and give yourself to it."
+
   - id: c.lazos-fuertes
     kind: coincidence
     priority: 50
@@ -49,5 +88,86 @@ rules:
         - { score: area.familia, gte: 70 }
         - { score: area.amistad, gte: 70 }
     text:
-      es: Tus lazos brillan; tienes gente cerca.
-      en: Your bonds shine; you have people close by.
+      es: "Tus lazos brillan; tienes gente cerca."
+      en: "Your bonds shine; you have people close by."
+
+  # ----------------------------------------------------------------- tensiones
+  - id: t.salud-ambicion
+    kind: tension
+    priority: 85
+    requires_lenses: [rueda, perma]
+    when:
+      all:
+        - { score: area.salud, lte: 30 }
+        - { score: perma.a, gte: 70 }
+    text:
+      es: "Logras mucho, pero tu salud paga la factura."
+      en: "You achieve a lot, but your health is paying the bill."
+
+  - id: t.pasion-sin-sustento
+    kind: tension
+    priority: 75
+    requires_lenses: [ikigai]
+    when:
+      top_missing: { source: pasion, absent_in: sustento, top: 1, bind: dominio }
+    text:
+      es: "Amas {dominio}, pero aún no ves cómo te sostendría."
+      en: "You love {dominio}, but you can't yet see how it would sustain you."
+
+  - id: t.autonomia-carrera
+    kind: tension
+    priority: 70
+    requires_lenses: [rueda, sdt]
+    when:
+      all:
+        - { score: sdt.autonomia, lte: 30 }
+        - { score: area.carrera, lte: 40 }
+    text:
+      es: "Sientes que tus días los deciden otros."
+      en: "You feel that others decide your days."
+
+  - id: t.talento-oculto
+    kind: tension
+    priority: 65
+    requires_lenses: [erizo]
+    when:
+      top_missing: { source: talento, absent_in: pasion, top: 1, bind: dominio }
+    text:
+      es: "Se te da bien {dominio}, pero no te enciende."
+      en: "You are good at {dominio}, but it doesn't light you up."
+
+  - id: t.vinculo-aislado
+    kind: tension
+    priority: 60
+    requires_lenses: [sdt, perma]
+    when:
+      all:
+        - { score: sdt.vinculo, lte: 30 }
+        - { score: perma.r, lte: 30 }
+    text:
+      es: "Tu camino parece solitario ahora mismo."
+      en: "Your path looks lonely right now."
+
+  - id: t.sentido-sin-rumbo
+    kind: tension
+    priority: 55
+    requires_lenses: [perma, circulo]
+    when:
+      all:
+        - { score: perma.m, lte: 35 }
+        - status: { lens: circulo, any_of: [complete] }
+    text:
+      es: "Sabes por qué te mueves, pero lo que haces hoy aún no lo refleja."
+      en: "You know what drives you, but what you do today doesn't reflect it yet."
+
+  - id: t.crecer-sin-tiempo
+    kind: tension
+    priority: 45
+    requires_lenses: [rueda, sdt]
+    when:
+      all:
+        - { score: sdt.competencia, gte: 65 }
+        - { score: area.ocio, lte: 25 }
+    text:
+      es: "Te sientes capaz, pero apenas te queda tiempo para ti."
+      en: "You feel capable, but there's hardly any time left for you."

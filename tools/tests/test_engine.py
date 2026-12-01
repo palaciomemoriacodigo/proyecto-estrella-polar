@@ -196,7 +196,7 @@ def test_next_node_retries_skipped_and_ends():
 def test_rules_need_provisional_lenses():
     answers = {"q1": {"value": 9, "at": "1"}, "q2": {"value": 9, "at": "2"}, "q3": {"options": ["bajo"], "at": "3"}}
     d = e.derive(C, state(answers))
-    assert d["rules"]["tensions"] == ["t.x"]  # t.sellada nunca salta
+    assert d["rules"]["tensions"] == [{"id": "t.x", "vars": {}}]  # t.sellada nunca salta
     d = e.derive(C, state({k: v for k, v in answers.items() if k != "q3"}))
     assert d["rules"]["tensions"] == []
 

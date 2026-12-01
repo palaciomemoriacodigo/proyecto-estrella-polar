@@ -289,29 +289,47 @@ Dar crédito no da permiso para copiar: Estrella Polar se inspira en los marcos,
 
 Se calcula solo con reglas fijas, sin LLM: es gratis, reproducible y funciona sin conexión.
 
-- **Radar de dimensiones:** el perfil común del jugador.
-- **Una tarjeta por herramienta:** su lectura propia, marcada como provisional o completa.
-- **Coincidencias:** reglas que detectan cuándo varios enfoques apuntan a lo mismo.
-- **Tensiones:** reglas que detectan choques.
-- **Diario:** las notas de «Matizar», junto a la pregunta que las originó.
+- **Estado:** cuántas ramas tienen lectura y la estrella, que crece con el progreso total. Si hay menos de dos ramas con lectura, se dice qué falta y se invita a seguir.
+- **Coincidencias** y **tensiones:** las reglas que han saltado, con sus variables ya traducidas («Tres caminos apuntan a construir y reparar»). Las tensiones se presentan como lugares donde dos miradas tiran en direcciones distintas, no como fallos.
+- **Una tarjeta por rama:** su lectura resumida en una línea, marcada como provisional o completa.
+- **Perfil común:** los dominios que más se repiten entre las afinidades (con los círculos donde están arriba), los valores y estilos principales, y las escalas de cada rama en barras, sin repetir las que comparten los puentes.
+- **Diario:** los últimos matices, junto a la pregunta que los originó.
+- **Imprimir o guardar en PDF**, con una hoja de estilo clara para papel.
 
-## Catálogo inicial de reglas
+## Catálogo de reglas
 
-Cada regla es una condición declarativa sobre el perfil y un texto. Solo se evalúan si todas sus ramas tienen al menos resultado provisional, y se muestran como mucho 3 coincidencias y 3 tensiones, por prioridad. Los textos describen, nunca prescriben.
+Cada regla es una condición declarativa sobre el perfil y las lecturas, más un texto con huecos. Solo se evalúa si todas sus ramas tienen al menos resultado provisional, y se muestran como mucho 3 coincidencias y 3 tensiones, por prioridad. Los textos describen, nunca prescriben.
 
-| Id | Tipo | Condición | Texto (es) | Estado |
+**Condiciones** (D15), combinables con `all` y `any`:
+
+| Condición | Qué comprueba | Ejemplo |
+| --- | --- | --- |
+| `score` | Una escala frente a un umbral (`lte`, `lt`, `gte`, `gt`) | `area.salud` ≤ 30 |
+| `top_shared` | Un elemento está en el top de al menos *min* afinidades; liga una variable | un dominio en el top 2 de 3 de las 4 afinidades |
+| `top_missing` | El top de una afinidad no aparece en otra; liga una variable | lo que amas no está en lo que te pagarían |
+| `status` | Estado de una rama | Círculo Dorado completo |
+| `agree` | Dos lecturas comparten elemento («rama.campo»); puede ligar una variable | `erizo.best` está en `ikigai.center` |
+
+Las variables ligadas se usan en el texto («Tres caminos apuntan a {dominio}»). El build comprueba que cada variable del texto la liga alguna condición, que las afinidades existen y que cada «rama.campo» existe para ese tipo de lectura.
+
+**Catálogo actual** (borrador v0.3, 14 reglas). La frecuencia es la de 300 jugadores que responden al azar: mide el ruido de fondo, no la frecuencia con personas reales.
+
+| Id | Tipo | Condición | Texto (es) | Al azar |
 | --- | --- | --- | --- | --- |
-| t.salud-ambicion | Tensión | `area.salud` ≤ 30 y `perma.a` ≥ 70 | «Logras mucho, pero tu salud paga la factura.» | En el YAML |
-| t.autonomia-carrera | Tensión | `sdt.autonomia` ≤ 30 y `area.carrera` ≤ 40 | «Sientes que tus días los deciden otros.» | En el YAML |
-| t.vinculo-aislado | Tensión | `sdt.vinculo` ≤ 30 y `perma.r` ≤ 30 | «Tu camino parece solitario ahora mismo.» | En el YAML |
-| c.lazos-fuertes | Coincidencia | `area.familia` ≥ 70 y `area.amistad` ≥ 70 | «Tus lazos brillan; tienes gente cerca.» | En el YAML |
-| c.dominio-triple | Coincidencia | Un dominio en el top 3 de al menos 3 afinidades | «Tres caminos apuntan a {dominio}.» | v0.3 |
-| c.erizo-ikigai | Coincidencia | El concepto erizo coincide con el centro del Ikigai | «El Erizo y el Ikigai señalan el mismo lugar: {dominio}.» | v0.3 |
-| c.sentido-proposito | Coincidencia | `perma.m` ≥ 70 y Círculo Dorado completo | «Tu porqué no es solo una frase: lo vives.» | v0.3 |
-| t.pasion-sin-sustento | Tensión | Top de `pasion` sin afinidad en `sustento` | «Amas {dominio}, pero aún no ves cómo te sostendría.» | v0.3 |
-| t.talento-oculto | Tensión | Top de `talento` sin presencia en `pasion` | «Se te da bien {dominio}, pero no te enciende.» | v0.3 |
-
-Operadores disponibles: `all`, `any` y hojas `{score: <dim>, lte|lt|gte|gt: n}`. En la v0.3 se añadirán `top_shared`, `top_missing` y `lens_status` para las reglas de afinidades.
+| c.erizo-ikigai | Coincidencia | `erizo.best` en `ikigai.center` | «El Erizo y el Ikigai señalan el mismo lugar: {dominio}.» | 5 % |
+| c.dominio-triple | Coincidencia | Un dominio en el top 2 de 3 de las 4 afinidades | «Tres caminos apuntan a {dominio}.» | 14 % |
+| c.sentido-proposito | Coincidencia | `perma.m` ≥ 70 y Círculo Dorado completo | «Tu porqué no es solo una frase: lo vives.» | 14 % |
+| c.porque-mundo | Coincidencia | El «qué» del Círculo está en el centro del Ikigai | «Lo que quieres aportar ({dominio}) está también en el centro de tu Ikigai.» | 2 % |
+| c.talento-valorado | Coincidencia | El top 1 de `talento` y de `sustento` coinciden | «Lo que se te da bien ({dominio}) ya tiene quien lo valore.» | 12 % |
+| c.timon-y-fuego | Coincidencia | `sdt.autonomia` ≥ 70 y `perma.e` ≥ 70 | «Eliges tu rumbo y te entregas a él.» | 2 % |
+| c.lazos-fuertes | Coincidencia | `area.familia` ≥ 70 y `area.amistad` ≥ 70 | «Tus lazos brillan; tienes gente cerca.» | 8 % |
+| t.salud-ambicion | Tensión | `area.salud` ≤ 30 y `perma.a` ≥ 70 | «Logras mucho, pero tu salud paga la factura.» | 6 % |
+| t.pasion-sin-sustento | Tensión | El top de `pasion` sin afinidad en `sustento` | «Amas {dominio}, pero aún no ves cómo te sostendría.» | 37 % |
+| t.autonomia-carrera | Tensión | `sdt.autonomia` ≤ 30 y `area.carrera` ≤ 40 | «Sientes que tus días los deciden otros.» | 7 % |
+| t.talento-oculto | Tensión | El top de `talento` sin afinidad en `pasion` | «Se te da bien {dominio}, pero no te enciende.» | 49 % |
+| t.vinculo-aislado | Tensión | `sdt.vinculo` ≤ 30 y `perma.r` ≤ 30 | «Tu camino parece solitario ahora mismo.» | 6 % |
+| t.sentido-sin-rumbo | Tensión | `perma.m` ≤ 35 y Círculo Dorado completo | «Sabes por qué te mueves, pero lo que haces hoy aún no lo refleja.» | 18 % |
+| t.crecer-sin-tiempo | Tensión | `sdt.competencia` ≥ 65 y `area.ocio` ≤ 25 | «Te sientes capaz, pero apenas te queda tiempo para ti.» | 8 % |
 
 ## Progresión: XP, niveles y logros
 
@@ -319,7 +337,7 @@ La progresión premia explorar y reflexionar, nunca la velocidad.
 
 - **XP:** 10 por respuesta, 5 por cada matiz, 30 por nodo encendido y 150 por rama completa.
 - **Niveles:** Errante (0) → Buscador (300) → Navegante (900) → Guardián de la Estrella (2000).
-- **Logros:** Primera luz, Puente entre mundos, Erudito (abrir una fuente del Grimorio), Cronista (10 matices), Rama encendida y Constelación (todas las ramas abiertas completas). Se definen con métricas en `content/progression.yaml`.
+- **Logros:** Primera luz, Puente entre mundos, Erudito (abrir una fuente del Grimorio), Cronista (10 matices), Rama encendida, Cartógrafo (primera coincidencia en la vista cenital) y Constelación (todas las ramas abiertas completas). Se definen con métricas en `content/progression.yaml`.
 
 ## Experiencia de usuario: pantallas y flujo
 
@@ -341,7 +359,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
 | Diario | `#/diario` | Nivel, XP, logros y notas de «Matizar» |
 | Ajustes | `#/ajustes` | Idioma, estilo, exportar, importar y borrar todo (con confirmación) |
-| Vista cenital | v0.3 | Radar, tarjetas, coincidencias y tensiones |
+| Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, una línea por rama, perfil común (dominios que se repiten, valores, estilo, escalas) y últimos matices; imprimir o guardar en PDF |
 
 La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados.
 
@@ -391,6 +409,20 @@ Oscuridad por defecto y luz como recompensa.
 | `content/rules.yaml` | Coincidencias y tensiones |
 | `content/progression.yaml` | XP, niveles y logros |
 | `content/ui.yaml` | Textos de interfaz |
+
+**Regla (ejemplo)**
+
+```yaml
+- id: c.dominio-triple
+  kind: coincidence
+  priority: 90
+  requires_lenses: [ikigai]
+  when:
+    top_shared: { dims: [pasion, talento, necesidad, sustento], min: 3, top: 2, bind: dominio }
+  text:
+    es: "Tres caminos apuntan a {dominio}."
+    en: "Three paths point to {dominio}."
+```
 
 **Rama (ejemplo abreviado)**
 
@@ -492,8 +524,8 @@ proyecto-estrella-polar/
 
 1. **v0.1 — Esqueleto (hecha):** repo, CI, pipeline YAML → JSON, motores Python y TS con fixtures, la Rueda jugable de punta a punta, las 5 ramas restantes selladas con su Grimorio, XP, niveles, logros, diario, ajustes y despliegue en Pages.
 2. **v0.2 — Las 6 ramas (hecha, contenido en revisión):** banco de 54 preguntas en 15 nodos con puentes, lecturas `pillars`, `venn` y `sentence` en ambos motores, visuales propios (templo, círculos, anillos, triángulo) y `estrella simulate` con su informe en `docs/calibracion.md`. Pendiente para llegar a 60–80 preguntas: más variedad en PERMA y SDT y equilibrar la exposición de dominios.
-3. **v0.3 — Vista cenital:** radar global, tarjetas, reglas de afinidades, diario integrado y modificadores culturales.
-4. **v0.4 — Juego y estética:** pulido de animaciones, sonido opcional, revisión del inglés y radios arrastrables en la Rueda.
+3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
+4. **v0.4 — Juego y estética:** modificadores culturales (Oubaitori, Lagom…) sobre la vista cenital, pulido de animaciones, sonido opcional, revisión del inglés, radios arrastrables en la Rueda y frase del Círculo editable en el diario.
 5. **v1.0 — Lanzamiento:** accesibilidad AA verificada, pruebas con personas reales, revisión de textos y créditos.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -513,7 +545,8 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Frontend (Svelte), licencias (MIT + CC BY 4.0), nombre en inglés de la Rueda, `estilo`, orden de valores, Rueda/PERMA (D2–D10)
 - [ ] Activar GitHub Pages con «GitHub Actions» como fuente (lo hace el dueño del repo)
 - [x] Banco v0.2 de las 6 ramas, lecturas y simulación (D11–D13)
-- [ ] Revisar el banco de preguntas y los textos de las lecturas (borrador)
+- [x] Vista cenital y reglas v0.3 (D14–D15)
+- [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`
 - [ ] Cerrar los catálogos: 16 dominios, 20 valores y 12 estilos
 - [ ] Cerrar los nombres de niveles y la lista de logros

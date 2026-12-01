@@ -114,7 +114,15 @@ export interface Lens {
 export type Condition =
   | { all: Condition[] }
   | { any: Condition[] }
+  | { top_shared: { dims: string[]; min: number; top: number; bind: string } }
+  | { top_missing: { source: string; absent_in: string; top: number; bind: string } }
+  | { status: { lens: string; any_of: LensStatus[] } }
+  | { agree: { a: string; b: string; bind?: string } }
   | { score: string; lte?: number; lt?: number; gte?: number; gt?: number };
+
+/** Variable ligada por una regla: un elemento de catálogo o una dimensión. */
+export type RuleVar = { catalog: string; item: string } | { dim: string };
+export interface FiredRule { id: string; vars: Record<string, RuleVar> }
 
 export interface Rule {
   id: string;
@@ -231,7 +239,7 @@ export interface Derived {
   progress: Record<string, LensProgress>;
   nodes: Record<string, NodeState>;
   readings: Record<string, Reading>;
-  rules: { coincidences: string[]; tensions: string[] };
+  rules: { coincidences: FiredRule[]; tensions: FiredRule[] };
   progression: ProgressionResult;
   next: string | null;
 }

@@ -3,9 +3,9 @@
 // que ambos den exactamente lo mismo. Si tocas uno, toca el otro.
 
 import type {
-  Answer, Condition, Content, Derived, Lens, LensProgress, LensStatus, Node, NodeState,
+  Answer, Condition, Content, Derived, FiredRule, Lens, LensProgress, LensStatus, Node, NodeState,
   PillarsReading, PillarsReadingCfg, PlayerState, Profile, ProgressionResult, Question,
-  RadarReading, RadarReadingCfg, Reading, Scope, SentenceReading, SentenceReadingCfg,
+  RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, SentenceReading, SentenceReadingCfg,
   VennReading, VennReadingCfg,
 } from './types';
 
@@ -256,6 +256,21 @@ function scoped(ix: Index, lens: Lens, answers: Answers, scope: Scope): Profile 
 
 const cmpStr = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+/**
+ * Los n mejores (valor > 0) más los empatados con el n-ésimo; si así se supera
+ * 2n, el empate no dice nada y se queda solo lo que está por encima (D14).
+ */
+export function topWithTies(values: Record<string, number>, n: number): [string, number][] {
+  const ranked = Object.entries(values)
+    .filter(([, v]) => v > EPS)
+    .sort((a, b) => b[1] - a[1] || cmpStr(a[0], b[0]));
+  if (ranked.length <= n) return ranked;
+  const cut = ranked[n - 1][1];
+  let top = ranked.filter(([, v]) => v >= cut - EPS);
+  if (top.length > 2 * n) top = top.filter(([, v]) => v > cut + EPS);
+  return top;
+}
+
 function readingRadar(ix: Index, lens: Lens, answers: Answers, status: LensStatus): RadarReading {
   const cfg = lens.reading as RadarReadingCfg;
   const scales = scoped(ix, lens, answers, cfg.scope).scales;
@@ -307,9 +322,7 @@ function readingVenn(ix: Index, lens: Lens, answers: Answers, status: LensStatus
   const tops: Record<string, string[]> = {};
   const outCircles: VennReading['circles'] = [];
   for (const c of circles) {
-    const entries = Object.entries(aff[c] ?? {}).filter(([, v]) => v > 0);
-    entries.sort((a, b) => b[1] - a[1] || cmpStr(a[0], b[0]));
-    const top = entries.slice(0, cfg.top);
+    const top = topWithTies(aff[c] ?? {}, cfg.top);
     tops[c] = top.map(([k]) => k);
     const total = sum(sortedKeys(aff[c] ?? {}).map((k) => get(c, k)));
     outCircles.push({ dim: c, top: top.map(([item, affinity]) => ({ item, affinity })), total });
@@ -333,9 +346,15 @@ function readingVenn(ix: Index, lens: Lens, answers: Answers, status: LensStatus
   }
   const candidates = [...new Set(circles.flatMap((c) => Object.keys(aff[c] ?? {})))].sort();
   let best: VennReading['best'] = null;
+  let bestStrength = -Infinity;
   for (const k of candidates) {
     const score = Math.min(...circles.map((c) => get(c, k)));
-    if (score > EPS && (best === null || score > best.score + EPS)) best = { item: k, score };
+    if (score <= EPS) continue;
+    const st = strength(k, circles);
+    if (best === null || score > best.score + EPS || (Math.abs(score - best.score) <= EPS && st > bestStrength + EPS)) {
+      best = { item: k, score };
+      bestStrength = st;
+    }
   }
   let emptiest: string | null = null;
   let low = Infinity;
@@ -381,25 +400,102 @@ export function computeReadings(ix: Index, answers: Answers, progress: Record<st
 
 // ------------------------------------------------------------------ reglas
 
-function holds(cond: Condition, scales: Record<string, number>): boolean {
-  if ('all' in cond) return cond.all.every((c) => holds(c, scales));
-  if ('any' in cond) return cond.any.some((c) => holds(c, scales));
-  const s = scales[cond.score];
-  if (s === undefined) return false;
-  if (cond.lte !== undefined) return s <= cond.lte + EPS;
-  if (cond.lt !== undefined) return s < cond.lt - EPS;
-  if (cond.gte !== undefined) return s >= cond.gte - EPS;
-  return s > cond.gt! + EPS;
+function readingField(ix: Index, readings: Record<string, Reading>, ref: string): [string[], { catalog?: string; dim?: boolean }] {
+  const dot = ref.indexOf('.');
+  const lensId = ref.slice(0, dot);
+  const field = ref.slice(dot + 1);
+  const r = readings[lensId];
+  if (!r) return [[], {}];
+  if (r.kind === 'venn') {
+    const catalog = { catalog: ix.dims.get(r.circles[0].dim)!.catalog! };
+    if (field === 'best') return [r.best ? [r.best.item] : [], catalog];
+    if (field === 'center') return [[...r.center], catalog];
+    if (field === 'near') return [r.near.map((x) => x.item), catalog];
+  }
+  if (r.kind === 'radar' && (field === 'lowest' || field === 'highest')) return [[...r[field]], { dim: true }];
+  if (r.kind === 'pillars' && (field === 'strongest' || field === 'weakest')) {
+    const v = r[field];
+    return [v ? [v] : [], { dim: true }];
+  }
+  if (r.kind === 'sentence' && field.startsWith('parts.')) {
+    const part = r.parts[field.slice('parts.'.length)];
+    if (part) return [[...part.items], { catalog: part.catalog }];
+  }
+  return [[], {}];
 }
 
-export function evaluateRules(ix: Index, profile: Profile, progress: Record<string, LensProgress>, limit = 3) {
-  const fired = ix.content.rules
-    .filter((r) => r.requires_lenses.every((l) => LIT.includes(progress[l].status)) && holds(r.when, profile.scales))
-    .sort((a, b) => b.priority - a.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  return {
-    coincidences: fired.filter((r) => r.kind === 'coincidence').map((r) => r.id).slice(0, limit),
-    tensions: fired.filter((r) => r.kind === 'tension').map((r) => r.id).slice(0, limit),
-  };
+type Ctx = { ix: Index; profile: Profile; progress: Record<string, LensProgress>; readings: Record<string, Reading> };
+type Result = [boolean, Record<string, RuleVar>];
+
+function cond(c: Condition, ctx: Ctx): Result {
+  if ('all' in c) {
+    const binds: Record<string, RuleVar> = {};
+    for (const x of c.all) {
+      const [ok, b] = cond(x, ctx);
+      if (!ok) return [false, {}];
+      Object.assign(binds, b);
+    }
+    return [true, binds];
+  }
+  if ('any' in c) {
+    for (const x of c.any) {
+      const r = cond(x, ctx);
+      if (r[0]) return r;
+    }
+    return [false, {}];
+  }
+  const aff = ctx.profile.affinities;
+  if ('top_shared' in c) {
+    const cfg = c.top_shared;
+    const count: Record<string, number> = {};
+    for (const d of cfg.dims) for (const [k] of topWithTies(aff[d] ?? {}, cfg.top)) count[k] = (count[k] ?? 0) + 1;
+    const hits = Object.keys(count).sort().filter((k) => count[k] >= cfg.min);
+    if (!hits.length) return [false, {}];
+    const str = (k: string) => sum(cfg.dims.map((d) => aff[d]?.[k] ?? 0));
+    const best = [...hits].sort((a, b) => count[b] - count[a] || str(b) - str(a) || cmpStr(a, b))[0];
+    return [true, { [cfg.bind]: { catalog: ctx.ix.dims.get(cfg.dims[0])!.catalog!, item: best } }];
+  }
+  if ('top_missing' in c) {
+    const cfg = c.top_missing;
+    for (const [k] of topWithTies(aff[cfg.source] ?? {}, cfg.top)) {
+      if ((aff[cfg.absent_in]?.[k] ?? 0) <= EPS) {
+        return [true, { [cfg.bind]: { catalog: ctx.ix.dims.get(cfg.source)!.catalog!, item: k } }];
+      }
+    }
+    return [false, {}];
+  }
+  if ('status' in c) return [c.status.any_of.includes(ctx.progress[c.status.lens].status), {}];
+  if ('agree' in c) {
+    const [a, ref] = readingField(ctx.ix, ctx.readings, c.agree.a);
+    const [b] = readingField(ctx.ix, ctx.readings, c.agree.b);
+    const common = a.filter((k) => b.includes(k));
+    if (!common.length) return [false, {}];
+    if (!c.agree.bind) return [true, {}];
+    const v: RuleVar = ref.dim ? { dim: common[0] } : { catalog: ref.catalog!, item: common[0] };
+    return [true, { [c.agree.bind]: v }];
+  }
+  const s = ctx.profile.scales[c.score];
+  if (s === undefined) return [false, {}];
+  if (c.lte !== undefined) return [s <= c.lte + EPS, {}];
+  if (c.lt !== undefined) return [s < c.lt - EPS, {}];
+  if (c.gte !== undefined) return [s >= c.gte - EPS, {}];
+  return [s > c.gt! + EPS, {}];
+}
+
+export function evaluateRules(
+  ix: Index, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>, limit = 3,
+) {
+  const ctx: Ctx = { ix, profile, progress, readings };
+  const fired: [Content['rules'][number], Record<string, RuleVar>][] = [];
+  for (const r of ix.content.rules) {
+    if (!r.requires_lenses.every((l) => LIT.includes(progress[l].status))) continue;
+    const [ok, binds] = cond(r.when, ctx);
+    if (ok) fired.push([r, binds]);
+  }
+  fired.sort((a, b) => b[0].priority - a[0].priority || cmpStr(a[0].id, b[0].id));
+  const pick = (kind: string): FiredRule[] =>
+    fired.filter(([r]) => r.kind === kind).map(([r, vars]) => ({ id: r.id, vars })).slice(0, limit);
+  return { coincidences: pick('coincidence'), tensions: pick('tension') };
 }
 
 // -------------------------------------------------------------- progresión
@@ -407,6 +503,7 @@ export function evaluateRules(ix: Index, profile: Profile, progress: Record<stri
 export function computeProgression(
   ix: Index, state: Partial<PlayerState>, answers: Answers,
   nodes: Record<string, NodeState>, progress: Record<string, LensProgress>,
+  rules: { coincidences: FiredRule[]; tensions: FiredRule[] },
 ): ProgressionResult {
   const p = ix.content.progression;
   const notes = Object.entries(state.notes ?? {}).filter(
@@ -421,6 +518,7 @@ export function computeProgression(
     lenses_complete: complete.length,
     active_lenses_remaining: ix.active.length - complete.length,
     sources_opened: new Set(state.sourcesOpened ?? []).size,
+    coincidences: rules.coincidences.length,
   };
   const x = p.xp;
   const xp = x.answer * Object.keys(answers).length + x.nuance * notes + x.node_complete * lit.length
@@ -453,14 +551,16 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
   const evidence = computeEvidence(ix, answers);
   const progress = computeProgress(ix, evidence);
   const nodes = nodeStates(ix, answers, skipped);
+  const readings = computeReadings(ix, answers, progress);
+  const rules = evaluateRules(ix, profile, progress, readings);
   return {
     profile,
     evidence,
     progress,
     nodes,
-    readings: computeReadings(ix, answers, progress),
-    rules: evaluateRules(ix, profile, progress),
-    progression: computeProgression(ix, state, answers, nodes, progress),
+    readings,
+    rules,
+    progression: computeProgression(ix, state, answers, nodes, progress, rules),
     next: nextNode(ix, state),
   };
 }

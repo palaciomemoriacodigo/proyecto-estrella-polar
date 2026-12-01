@@ -6,22 +6,14 @@
   import Pillars from './Pillars.svelte';
   import Venn from './Venn.svelte';
   import Rings from './Rings.svelte';
-  import type { Lens, Reading, SentenceReading, SentenceReadingCfg, Text } from '../engine/types';
+  import type { Lens, Reading, Text } from '../engine/types';
+  import { sentenceText } from './summary';
   import { game } from '../state/game.svelte';
 
   let { lens, reading, shown }: { lens: Lens; reading: Reading; shown: boolean } = $props();
 
   const cfg = $derived(lens.reading!);
   const names = $derived(Object.fromEntries(game.content!.dimensions.map((d) => [d.id, d.name])) as Record<string, Text>);
-  function sentence(r: SentenceReading, c: SentenceReadingCfg): string {
-    let out = tx(c.template);
-    for (const p of c.parts) {
-      const part = r.parts[p.id];
-      const words = part.items.map((k) => itemName(part.catalog, k, part.catalog === 'styles').toLowerCase());
-      out = out.replace(`{${p.id}}`, words.length ? joinList(words) : '…');
-    }
-    return out;
-  }
   const catalogOf = (dim: string) => game.content!.dimensions.find((d) => d.id === dim)?.catalog ?? 'domains';
 </script>
 
@@ -139,7 +131,7 @@
   {@const filled = cfg.parts.map((p) => (reading.parts[p.id]?.items.length ?? 0) > 0)}
   <Rings names={cfg.parts.map((p) => tx(p.name))} {filled} label={t('lens.reading')} />
   {#if shown}
-    <blockquote class="panel sentence">{sentence(reading, cfg)}</blockquote>
+    <blockquote class="panel sentence">{sentenceText(reading, cfg)}</blockquote>
   {/if}
 {/if}
 

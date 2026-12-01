@@ -246,6 +246,7 @@
       "metrics": {
         "active_lenses_remaining": 6,
         "bridge_nodes_lit": 0,
+        "coincidences": 0,
         "lenses_complete": 0,
         "nodes_lit": 0,
         "notes": 0,
@@ -318,6 +319,10 @@
               {
                 "affinity": 0.5,
                 "item": "naturaleza"
+              },
+              {
+                "affinity": 0.5,
+                "item": "organizar"
               }
             ],
             "total": 2.5
@@ -396,6 +401,10 @@
               {
                 "affinity": 0.5,
                 "item": "naturaleza"
+              },
+              {
+                "affinity": 0.5,
+                "item": "organizar"
               }
             ],
             "total": 2.5

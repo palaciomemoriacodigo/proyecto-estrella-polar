@@ -10,11 +10,12 @@ una vista cenital: qué dice cada enfoque, dónde coinciden y dónde chocan.
 
 ## Estado
 
-**v0.2 — Las 6 ramas.** Se juegan las seis ramas del MVP: Rueda de la vida,
-Ikigai, Erizo, Círculo Dorado, PERMA y Autodeterminación. Son 54 preguntas en
-15 nodos, con nodos puente entre ramas y una lectura propia en cada una (radar,
-pilares, círculos que se cruzan y frase del porqué). El banco es un borrador en
-revisión. El objetivo final son 28 marcos.
+**v0.3 — Vista cenital.** Se juegan las seis ramas del MVP (Rueda de la vida,
+Ikigai, Erizo, Círculo Dorado, PERMA y Autodeterminación): 54 preguntas en 15
+nodos, con puentes entre ramas y una lectura propia en cada una. La vista
+cenital junta todas las ramas, con coincidencias y tensiones detectadas por 14
+reglas fijas, tu perfil común y tus matices; se puede imprimir o guardar en PDF.
+El banco y las reglas son un borrador en revisión. El objetivo final son 28 marcos.
 
 ## Cómo funciona
 

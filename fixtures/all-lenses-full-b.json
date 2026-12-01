@@ -278,12 +278,14 @@
         "primera-luz",
         "puente",
         "rama-completa",
+        "cartografo",
         "constelacion"
       ],
       "level": "navegante",
       "metrics": {
         "active_lenses_remaining": 0,
         "bridge_nodes_lit": 10,
+        "coincidences": 2,
         "lenses_complete": 6,
         "nodes_lit": 15,
         "notes": 0,
@@ -343,6 +345,10 @@
               {
                 "affinity": 0.4,
                 "item": "crear"
+              },
+              {
+                "affinity": 0.4,
+                "item": "naturaleza"
               }
             ],
             "total": 2.6
@@ -357,10 +363,6 @@
               {
                 "affinity": 1.0,
                 "item": "ciencia"
-              },
-              {
-                "affinity": 0.5,
-                "item": "comunidad"
               }
             ],
             "total": 4.5
@@ -379,6 +381,10 @@
               {
                 "affinity": 0.5,
                 "item": "analizar"
+              },
+              {
+                "affinity": 0.5,
+                "item": "tecnologia"
               }
             ],
             "total": 3.0
@@ -418,6 +424,10 @@
               {
                 "affinity": 0.4,
                 "item": "crear"
+              },
+              {
+                "affinity": 0.4,
+                "item": "naturaleza"
               }
             ],
             "total": 2.6
@@ -432,10 +442,6 @@
               {
                 "affinity": 1.0,
                 "item": "ciencia"
-              },
-              {
-                "affinity": 0.5,
-                "item": "comunidad"
               }
             ],
             "total": 4.5
@@ -454,6 +460,18 @@
               {
                 "affinity": 1.0,
                 "item": "construir"
+              },
+              {
+                "affinity": 1.0,
+                "item": "emprender"
+              },
+              {
+                "affinity": 1.0,
+                "item": "ensenar"
+              },
+              {
+                "affinity": 1.0,
+                "item": "liderar"
               }
             ],
             "total": 6.0
@@ -472,6 +490,10 @@
               {
                 "affinity": 0.5,
                 "item": "analizar"
+              },
+              {
+                "affinity": 0.5,
+                "item": "tecnologia"
               }
             ],
             "total": 3.0
@@ -488,12 +510,14 @@
           {
             "id": "mision",
             "items": [
-              "analizar"
+              "analizar",
+              "emprender"
             ]
           },
           {
             "id": "vocacion",
             "items": [
+              "ensenar",
               "analizar"
             ]
           },
@@ -613,8 +637,37 @@
       }
     },
     "rules": {
-      "coincidences": [],
-      "tensions": []
+      "coincidences": [
+        {
+          "id": "c.erizo-ikigai",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "analizar"
+            }
+          }
+        },
+        {
+          "id": "c.porque-mundo",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "analizar"
+            }
+          }
+        }
+      ],
+      "tensions": [
+        {
+          "id": "t.talento-oculto",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "ciencia"
+            }
+          }
+        }
+      ]
     }
   },
   "state": {

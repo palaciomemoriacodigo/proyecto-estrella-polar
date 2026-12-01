@@ -9,6 +9,7 @@
   import Grimoire from './screens/Grimoire.svelte';
   import Journal from './screens/Journal.svelte';
   import Settings from './screens/Settings.svelte';
+  import Cenital from './screens/Cenital.svelte';
 
   game.load(`${import.meta.env.BASE_URL}content.json`);
 
@@ -54,16 +55,17 @@
 {:else if !game.state}
   <Welcome />
 {:else}
-  <header class="topbar">
-    <a href={href({ name: 'tree' })} class="brand">✦ {t('app.title')}</a>
+  <header class="topbar no-print">
+    <a href={href({ name: 'tree' })} class="brand" aria-label={t('app.title')}>✦<span class="brand-name"> {t('app.title')}</span></a>
     <nav class="row small">
+      <a href={href({ name: 'cenital' })}>{t('nav.cenital')}</a>
       <a href={href({ name: 'grimoire' })}>{t('nav.grimoire')}</a>
       <a href={href({ name: 'journal' })}>{t('nav.journal')}</a>
       <a href={href({ name: 'settings' })} aria-label={t('nav.settings')}>⚙</a>
     </nav>
   </header>
   {#if level && game.derived}
-    <p class="lvl small muted">{tx(level.name)} · {game.derived.progression.xp} XP</p>
+    <p class="lvl small muted no-print">{tx(level.name)} · {game.derived.progression.xp} XP</p>
   {/if}
 
   <main>
@@ -79,6 +81,8 @@
       <Grimoire id={router.route.id} />
     {:else if router.route.name === 'journal'}
       <Journal />
+    {:else if router.route.name === 'cenital'}
+      <Cenital />
     {:else if router.route.name === 'settings'}
       <Settings />
     {:else}
@@ -86,19 +90,22 @@
     {/if}
   </main>
 
-  <footer class="muted small">
+  <footer class="muted small no-print">
     <p>{t('intro.mirror')} · {t('intro.private')}</p>
     <p><a href="https://github.com/palaciomemoriacodigo/proyecto-estrella-polar" rel="noopener">{t('footer.source')}</a> · v{game.content.version}</p>
   </footer>
 
   {#if toast}
-    <div class="toast panel rise" role="status">✦ {t('reward.achievement')}: <strong>{toast}</strong></div>
+    <div class="toast panel rise no-print" role="status">✦ {t('reward.achievement')}: <strong>{toast}</strong></div>
   {/if}
 {/if}
 
 <style>
-  .brand { font-family: var(--f-titulo); color: var(--estrella); font-weight: 700; letter-spacing: 0.06em; }
-  nav a { color: var(--ceniza); text-decoration: none; padding: 10px 4px; }
+  .brand { font-family: var(--f-titulo); color: var(--estrella); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; font-size: 1.05rem; }
+  nav { flex-wrap: nowrap; }
+  @media (max-width: 460px) { .brand-name { display: none; } .brand { font-size: 1.4rem; } }
+  nav a { color: var(--ceniza); text-decoration: none; padding: 10px 2px; }
+  nav { gap: 8px; }
   nav a:hover { color: var(--pergamino); }
   .lvl { margin: 0 0 8px; }
   footer { margin-top: 48px; text-align: center; border-top: 1px solid var(--grieta); padding-top: 12px; }

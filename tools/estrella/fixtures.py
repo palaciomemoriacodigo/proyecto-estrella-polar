@@ -85,6 +85,10 @@ def scenarios(content: dict) -> dict[str, dict]:
         ),
         "all-lenses-full-a": _state(seed=11, answers=random_answers(content, 1, 1.0)),
         "all-lenses-full-b": _state(seed=12, answers=random_answers(content, 2, 1.0)),
+        # Semillas elegidas para que salten top_shared, status y sus variables (paridad de reglas).
+        "rules-top-shared": _state(seed=5, answers=random_answers(content, 5, 1.0)),
+        "rules-status-coincidence": _state(seed=6, answers=random_answers(content, 6, 1.0)),
+        "rules-status-tension": _state(seed=12, answers=random_answers(content, 12, 1.0)),
         "all-lenses-half": _state(seed=13, answers=random_answers(content, 3, 0.5)),
         "all-lenses-sparse": _state(seed=14, answers=random_answers(content, 4, 0.2)),
     }

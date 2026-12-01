@@ -1,0 +1,214 @@
+<script lang="ts">
+  // Vista cenital: todas las ramas a la vez, con lo que coincide y lo que choca.
+  // Solo reglas fijas (content/rules.yaml); nada se genera con IA.
+  import { game } from '../state/game.svelte';
+  import { href } from '../lib/router.svelte';
+  import { indexOf } from '../engine/engine';
+  import { t, tx, pct } from '../i18n/i18n';
+  import { dimName, itemName } from '../ui/names';
+  import { ruleText, summarize } from '../ui/summary';
+  import Star from '../ui/Star.svelte';
+
+  const content = $derived(game.content!);
+  const ix = $derived(indexOf(content));
+  const d = $derived(game.derived!);
+  const active = $derived(content.lenses.filter((l) => l.status === 'active'));
+  const lit = (s: string) => s === 'provisional' || s === 'complete';
+  const withReading = $derived(active.filter((l) => lit(d.progress[l.id].status)));
+  const overall = $derived(active.length ? active.reduce((s, l) => s + d.progress[l.id].progress, 0) / active.length : 0);
+
+  // Perfil común: escalas por rama.
+  const scaleGroups = $derived(
+    active
+      .map((l) => ({
+        lens: l,
+        dims: Object.keys(l.dimensions).filter((x) => ix.dims.get(x)?.kind === 'scale' && x in d.profile.scales),
+      }))
+      .filter((g) => g.dims.length),
+  );
+  // Evita repetir una escala en dos grupos (los puentes la comparten).
+  const shownScales = $derived.by(() => {
+    const seen = new Set<string>();
+    return scaleGroups.map((g) => ({ ...g, dims: g.dims.filter((x) => !seen.has(x) && seen.add(x)) })).filter((g) => g.dims.length);
+  });
+
+  // Dominios: suma de las afinidades normalizadas de todas las dimensiones de dominios.
+  const domainDims = $derived(content.dimensions.filter((x) => x.kind === 'affinity' && x.catalog === 'domains').map((x) => x.id));
+  const domains = $derived.by(() => {
+    const score: Record<string, number> = {};
+    const where: Record<string, string[]> = {};
+    for (const dim of domainDims) {
+      for (const [k, v] of Object.entries(d.profile.affinities[dim] ?? {})) {
+        score[k] = (score[k] ?? 0) + v;
+        if (v >= 0.999) (where[k] ??= []).push(dim);
+      }
+    }
+    return Object.keys(score)
+      .sort((a, b) => score[b] - score[a] || (a < b ? -1 : 1))
+      .slice(0, 5)
+      .map((k) => ({ id: k, where: where[k] ?? [] }));
+  });
+  const topSel = (dim: string, n: number) =>
+    Object.entries(d.profile.selections[dim] ?? {})
+      .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+      .slice(0, n)
+      .map(([k]) => k);
+  const notes = $derived(
+    Object.entries(game.state!.notes).filter(([q, x]) => ix.questions.has(q) && x.trim()).slice(-3),
+  );
+</script>
+
+<section class="stack rise cenital">
+  <a class="small no-print" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
+  <header class="head">
+    <svg viewBox="0 0 120 110" class="star" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo">
+          <stop offset="0%" stop-color="#f2c46d" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#f2c46d" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <Star x={60} y={55} level={overall} />
+    </svg>
+    <div>
+      <h1>{t('nav.cenital')}</h1>
+      <p class="lore">{t('cenital.intro')}</p>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div class="spread">
+      <span>{t('cenital.readings', { n: withReading.length, total: active.length })}</span>
+      <span class="muted">{pct(overall)}</span>
+    </div>
+    <div class="bar"><span style="width: {overall * 100}%"></span></div>
+    {#if withReading.length < 2}
+      <p class="muted small">{t('cenital.early')}</p>
+      {#if d.next}<a class="btn primary no-print" href={href({ name: 'travel' })}>{t('tree.continue')}</a>{/if}
+    {/if}
+  </div>
+
+  <!-- Coincidencias y tensiones -->
+  <h2>{t('cenital.coincidences')}</h2>
+  {#if d.rules.coincidences.length}
+    <ul class="rules">
+      {#each d.rules.coincidences as r}<li class="panel coincidence">✦ {ruleText(r)}</li>{/each}
+    </ul>
+  {:else}
+    <p class="muted small">{t('cenital.no-coincidences')}</p>
+  {/if}
+
+  <h2>{t('cenital.tensions')}</h2>
+  {#if d.rules.tensions.length}
+    <ul class="rules">
+      {#each d.rules.tensions as r}<li class="panel tension">◆ {ruleText(r)}</li>{/each}
+    </ul>
+    <p class="muted small">{t('cenital.tensions.help')}</p>
+  {:else}
+    <p class="muted small">{t('cenital.no-tensions')}</p>
+  {/if}
+
+  <!-- Cada rama -->
+  <h2>{t('cenital.lenses')}</h2>
+  <div class="cards">
+    {#each active as l}
+      {@const p = d.progress[l.id]}
+      <a class="panel card" href={href({ name: 'lens', id: l.id })}>
+        <div class="spread">
+          <strong>{tx(l.name)}</strong>
+          <span class="badge" class:lit={lit(p.status)}>
+            {p.status === 'complete' ? t('status.complete') : p.status === 'provisional' ? t('status.provisional') : pct(p.progress)}
+          </span>
+        </div>
+        {#if lit(p.status)}
+          <span class="summary">{summarize(l, d.readings[l.id])}</span>
+        {:else}
+          <span class="muted small">{t('cenital.lens-pending')}</span>
+        {/if}
+      </a>
+    {/each}
+  </div>
+
+  <!-- Perfil común -->
+  <h2>{t('cenital.profile')}</h2>
+  {#if domains.length}
+    <h3>{t('cenital.domains')}</h3>
+    <ul class="chips">
+      {#each domains as dom}
+        <li class="badge lit">
+          {itemName('domains', dom.id)}
+          {#if dom.where.length}<span class="muted"> · {dom.where.map(dimName).join(', ')}</span>{/if}
+        </li>
+      {/each}
+    </ul>
+  {/if}
+  {#if topSel('valores', 3).length || topSel('estilo', 2).length}
+    <div class="grid2">
+      {#if topSel('valores', 3).length}
+        <div class="panel"><h3>{dimName('valores')}</h3><p>{topSel('valores', 3).map((k) => itemName('values', k)).join(' · ')}</p></div>
+      {/if}
+      {#if topSel('estilo', 2).length}
+        <div class="panel"><h3>{dimName('estilo')}</h3><p>{topSel('estilo', 2).map((k) => itemName('styles', k)).join(' · ')}</p></div>
+      {/if}
+    </div>
+  {/if}
+  {#each shownScales as g}
+    <div class="panel scales">
+      <h3>{tx(g.lens.name)}</h3>
+      {#each g.dims as dim}
+        {@const v = d.profile.scales[dim]}
+        <div class="scale">
+          <span class="small">{dimName(dim)}</span>
+          <div class="bar" role="img" aria-label="{dimName(dim)}: {Math.round(v / 10)} / 10"><span style="width: {v}%"></span></div>
+          <span class="small num">{(v / 10).toFixed(1).replace(/\.0$/, '')}</span>
+        </div>
+      {/each}
+    </div>
+  {/each}
+  {#if !domains.length && !shownScales.length}
+    <p class="muted small">{t('cenital.profile.empty')}</p>
+  {/if}
+
+  <!-- Diario -->
+  <h2>{t('journal.notes')}</h2>
+  {#if notes.length}
+    {#each notes as [qid, text]}
+      <blockquote class="panel note">
+        <span class="muted small">{tx(ix.questions.get(qid)!.text)}</span>
+        <p class="lore">{text}</p>
+      </blockquote>
+    {/each}
+    <a class="small no-print" href={href({ name: 'journal' })}>{t('cenital.all-notes')}</a>
+  {:else}
+    <p class="muted small">{t('journal.empty')}</p>
+  {/if}
+
+  <div class="row no-print">
+    <button onclick={() => print()}>{t('cenital.print')}</button>
+    <a class="btn ghost" href={href({ name: 'settings' })}>{t('settings.export')}</a>
+  </div>
+  <p class="muted small">{t('lens.mirror')}</p>
+</section>
+
+<style>
+  .head { display: flex; gap: 12px; align-items: center; }
+  .star { width: 96px; height: 88px; flex: none; }
+  .head h1 { margin: 0; }
+  .head .lore { margin: 0.2em 0 0; }
+  .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .coincidence { border-color: var(--escarcha); color: var(--pergamino); }
+  .tension { border-color: var(--brasa); }
+  .cards { display: grid; gap: 10px; }
+  .card { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+  .card strong { font-family: var(--f-titulo); }
+  .summary { font-family: var(--f-lore); font-size: 1.05rem; color: var(--pergamino); }
+  .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .badge { font-size: 0.85rem; padding: 0.35em 0.8em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 h3, .scales h3 { margin-top: 0; }
+  .scales { display: grid; gap: 6px; }
+  .scale { display: grid; grid-template-columns: 9.5em 1fr 2.2em; gap: 8px; align-items: center; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ceniza); }
+  .note { margin: 0 0 8px; }
+  .note .lore { margin: 0.3em 0 0; white-space: pre-wrap; }
+</style>

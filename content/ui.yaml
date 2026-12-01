@@ -28,11 +28,13 @@ strings:
   nav.grimoire: { es: Grimorio, en: Grimoire }
   nav.journal: { es: Diario, en: Journal }
   nav.settings: { es: Ajustes, en: Settings }
+  nav.cenital: { es: Cenital, en: Overview }
   footer.source: { es: Código abierto, en: Open source }
 
   # Árbol
   tree.aria: { es: Árbol de habilidades con la estrella polar en lo alto, en: Skill tree with the pole star at the top }
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
+  tree.cenital: { es: Ver la vista cenital, en: See the overview }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }
@@ -87,6 +89,26 @@ strings:
   grimoire.work: { es: Obra, en: Work }
   grimoire.deeper: { es: Para profundizar, en: Go deeper }
   grimoire.to-branch: { es: Ir a la rama, en: Go to the branch }
+
+  # Vista cenital
+  cenital.intro: { es: "Desde lo alto, todas tus ramas a la vez: dónde coinciden y dónde chocan.", en: "From above, all your branches at once: where they agree and where they clash." }
+  cenital.readings: { es: "Ramas con lectura: {n} de {total}", en: "Branches with a reading: {n} of {total}" }
+  cenital.early: { es: "La vista se aclara a medida que enciendes ramas. Las coincidencias aparecen cuando al menos dos tienen lectura.", en: "The view sharpens as you light branches. Agreements appear once at least two have a reading." }
+  cenital.coincidences: { es: Coincidencias, en: Agreements }
+  cenital.no-coincidences: { es: "Aún no hay coincidencias a la vista.", en: "No agreements in sight yet." }
+  cenital.tensions: { es: Tensiones, en: Tensions }
+  cenital.tensions.help: { es: "Una tensión no es un fallo: es un lugar donde dos miradas tiran en direcciones distintas.", en: "A tension is not a flaw: it is a place where two perspectives pull in different directions." }
+  cenital.no-tensions: { es: "Ninguna tensión a la vista.", en: "No tensions in sight." }
+  cenital.lenses: { es: Cada rama, en: Each branch }
+  cenital.lens-pending: { es: "Aún sin lectura.", en: "No reading yet." }
+  cenital.profile: { es: Tu perfil común, en: Your shared profile }
+  cenital.domains: { es: "Dominios que más se repiten", en: "Domains that recur most" }
+  cenital.profile.empty: { es: "Responde algunas preguntas para ver tu perfil.", en: "Answer a few questions to see your profile." }
+  cenital.all-notes: { es: Ver todo el diario, en: See the whole journal }
+  cenital.print: { es: Imprimir o guardar en PDF, en: Print or save as PDF }
+  summary.center: { es: Centro, en: Centre }
+  summary.near: { es: Casi en el centro, en: Almost at the centre }
+  summary.missing: { es: "falta", en: "missing" }
 
   # Diario
   journal.achievements: { es: Logros, en: Achievements }

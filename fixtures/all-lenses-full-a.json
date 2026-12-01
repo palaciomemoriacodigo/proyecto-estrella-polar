@@ -281,12 +281,14 @@
         "primera-luz",
         "puente",
         "rama-completa",
+        "cartografo",
         "constelacion"
       ],
       "level": "navegante",
       "metrics": {
         "active_lenses_remaining": 0,
         "bridge_nodes_lit": 10,
+        "coincidences": 2,
         "lenses_complete": 6,
         "nodes_lit": 15,
         "notes": 0,
@@ -325,10 +327,12 @@
       },
       "erizo": {
         "best": {
-          "item": "construir",
+          "item": "organizar",
           "score": 0.3333333333333333
         },
-        "center": [],
+        "center": [
+          "organizar"
+        ],
         "circles": [
           {
             "dim": "pasion",
@@ -340,10 +344,6 @@
               {
                 "affinity": 0.75,
                 "item": "organizar"
-              },
-              {
-                "affinity": 0.5,
-                "item": "analizar"
               }
             ],
             "total": 4.25
@@ -362,6 +362,18 @@
               {
                 "affinity": 0.3333333333333333,
                 "item": "comunicar"
+              },
+              {
+                "affinity": 0.3333333333333333,
+                "item": "construir"
+              },
+              {
+                "affinity": 0.3333333333333333,
+                "item": "cuerpo"
+              },
+              {
+                "affinity": 0.3333333333333333,
+                "item": "organizar"
               }
             ],
             "total": 2.6666666666666665
@@ -390,8 +402,8 @@
         "kind": "venn",
         "near": [
           {
-            "item": "organizar",
-            "missing": "talento"
+            "item": "construir",
+            "missing": "pasion"
           }
         ],
         "status": "complete"
@@ -401,7 +413,9 @@
           "item": "organizar",
           "score": 0.3333333333333333
         },
-        "center": [],
+        "center": [
+          "organizar"
+        ],
         "circles": [
           {
             "dim": "pasion",
@@ -413,10 +427,6 @@
               {
                 "affinity": 0.75,
                 "item": "organizar"
-              },
-              {
-                "affinity": 0.5,
-                "item": "analizar"
               }
             ],
             "total": 4.25
@@ -435,6 +445,18 @@
               {
                 "affinity": 0.3333333333333333,
                 "item": "comunicar"
+              },
+              {
+                "affinity": 0.3333333333333333,
+                "item": "construir"
+              },
+              {
+                "affinity": 0.3333333333333333,
+                "item": "cuerpo"
+              },
+              {
+                "affinity": 0.3333333333333333,
+                "item": "organizar"
               }
             ],
             "total": 2.6666666666666665
@@ -453,6 +475,14 @@
               {
                 "affinity": 1.0,
                 "item": "cuidar"
+              },
+              {
+                "affinity": 1.0,
+                "item": "liderar"
+              },
+              {
+                "affinity": 1.0,
+                "item": "organizar"
               }
             ],
             "total": 5.0
@@ -480,19 +510,28 @@
         "intersections": [
           {
             "id": "pasion-zona",
-            "items": []
+            "items": [
+              "organizar"
+            ]
           },
           {
             "id": "mision",
-            "items": []
+            "items": [
+              "organizar"
+            ]
           },
           {
             "id": "vocacion",
-            "items": []
+            "items": [
+              "organizar"
+            ]
           },
           {
             "id": "profesion",
-            "items": []
+            "items": [
+              "organizar",
+              "construir"
+            ]
           }
         ],
         "kind": "venn",
@@ -604,8 +643,46 @@
       }
     },
     "rules": {
-      "coincidences": [],
-      "tensions": []
+      "coincidences": [
+        {
+          "id": "c.erizo-ikigai",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "organizar"
+            }
+          }
+        },
+        {
+          "id": "c.porque-mundo",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "organizar"
+            }
+          }
+        }
+      ],
+      "tensions": [
+        {
+          "id": "t.pasion-sin-sustento",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "explorar"
+            }
+          }
+        },
+        {
+          "id": "t.talento-oculto",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "cuidar"
+            }
+          }
+        }
+      ]
     }
   },
   "state": {
