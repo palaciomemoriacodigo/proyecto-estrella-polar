@@ -32,7 +32,7 @@ La premisa: existe una estrella que nos guía a todos, pero cada persona la ve d
 De arriba abajo: **estrella → constelaciones → ramas → nodos**.
 
 - **Estrella:** crece y gana rayos con el progreso medio de las ramas abiertas.
-- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio) *La Encrucijada* (cerrar el bucle, de lo que ves a lo que decides: Planes Odisea) y *El Santuario* (lo que da sentido: las tres vías de Frankl y la dicotomía del control de Epicteto). Los 28 marcos se repartirán en 4 o 5 constelaciones.
+- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio) *La Encrucijada* (cerrar el bucle, de lo que ves a lo que decides: Planes Odisea) y *El Santuario* (lo que da sentido: las tres vías de Frankl, la dicotomía del control de Epicteto y la vida buena de Aristóteles). Los 28 marcos se repartirán en 4 o 5 constelaciones.
 - **Ramas:** un rombo con la inicial de la rama y su porcentaje. Las ramas **selladas** (aún sin preguntas) se dibujan con borde discontinuo y llevan a su página del Grimorio.
 - **Nodos:** círculos bajo cada rama. Están apagados, a medias (con un arco que muestra cuánto falta) o encendidos (ámbar, con brillo y un ✓). Los **nodos puente** llevan un segundo anillo discontinuo y el nodo que el juego propone a continuación late.
 - **Escala:** la disposición se calcula con un algoritmo, nada se coloca a mano. Con 8 ramas o menos se despliega todo. Con más, las constelaciones forman su propia fila a todo lo ancho, cada una con su inicial (o un signo propio, `glyph`, como la X de La Encrucijada) y el nombre alternando de altura para no pisarse; solo la elegida despliega sus ramas debajo, y al entrar se abre la que contiene el siguiente nodo (D25).
@@ -215,8 +215,9 @@ Ejemplo en YAML:
 | Planes Odisea | La senda conocida, La senda cerrada, La senda libre | 12 | Sliders: cada vida con recursos, agrado, confianza y coherencia |
 | Tres vías del sentido | La obra, El encuentro, La postura | 9 | Sliders y dilemas; dos puentes ligeros con PERMA (sentido y relaciones) |
 | Dicotomía del control | Lo que pesa, Lo que está en tu mano | 6 | Chips sobre un catálogo propio de 12 asuntos (salud, dinero, el futuro, lo que piensan los demás…) |
+| La vida buena | El carácter, La obra, Los amigos | 11 | Sliders y dilemas sobre cinco facetas de la Ética a Nicómaco |
 
-Total: **93 preguntas en 26 nodos**, dentro del objetivo de 60–80.
+Total: **104 preguntas en 29 nodos**, dentro del objetivo de 60–80.
 
 Preguntas puente explícitas: `q.vinculo.importante` (SDT, PERMA, Rueda), `q.competencia.bien` (SDT, PERMA), `q.sdt.aut.coherencia` (SDT, PERMA), `q.sdt.comp.mejora` (SDT, Rueda), `q.sdt.vinc.grupo` (SDT, PERMA), `q.porque.cambio` (Círculo, Ikigai) y `q.sustento.repetir` (Erizo, pasión). Además, todo lo que alimenta pasión, talento y sustento suma a la vez en Ikigai y Erizo.
 
@@ -246,7 +247,7 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 
 | Tipo | Qué calcula | Ramas del MVP | Marcos posteriores que podrían usarlo |
 | --- | --- | --- | --- |
-| `radar` | Escalas en ejes, zonas de luz y de sombra, índice de equilibrio | Rueda (implementado), SDT | Kaizen, Eudaimonía |
+| `radar` | Escalas en ejes, zonas de luz y de sombra, índice de equilibrio | Rueda, SDT, Flow, La vida buena | Cualquier conjunto de facetas puntuables |
 | `pillars` | Escalas como columnas, la más fuerte y la más débil | PERMA, Tres vías del sentido (Frankl) | Eudaimonía |
 | `venn` | Afinidades que se cruzan entre N círculos e intersecciones con nombre | Ikigai (4), Erizo (3) | Zona de Genio, Raison d'être, Vocación |
 | `sentence` | Frase plantilla con el top de selecciones y afinidades | Círculo Dorado | Misión personal, Dharma |
@@ -271,6 +272,13 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 - **Dimensiones:** `sentido.crear`, `sentido.vivir` y `sentido.actitud` (`need` 3), tres preguntas por nodo. Ayudar con lo que sabes suma también en `perma.m` y estar presente con los tuyos, en `perma.r`.
 - **Lectura:** el templo de tres pilares (tipo existente, sin código nuevo), la vía más abierta, la menos transitada y una pregunta de reflexión para esta última.
 - **Cuidado:** Frankl fundó la logoterapia, que es una psicoterapia; esta rama no lo es y así lo dice el Grimorio. Las preguntas no hablan de sufrimiento: la tercera vía se lee como la actitud ante lo que no depende de ti.
+
+### La vida buena · `radar` (constelación El Santuario)
+
+- **Marco** (Aristóteles, *Ética a Nicómaco*): vivir bien (eudaimonía) es encajar los bienes de la vida en un todo y practicar las virtudes, que se adquieren con el hábito, suelen estar en el término medio y piden buen juicio.
+- **Dimensiones:** cinco facetas elegidas por nosotros, `vida.habito`, `vida.medida`, `vida.juicio`, `vida.oficio` y `vida.amistad` (`need` 2), en tres nodos: El carácter, La obra y Los amigos.
+- **Lectura:** radar de cinco ejes, la virtud más asentada y la virtud por cultivar, con una explicación llana de esta última. Alimenta una pregunta pequeña: «¿Qué gesto pequeño, repetido cada día de esta semana, te acercaría a…?».
+- **Nombre:** «La vida buena» es una expresión genérica; el original es de dominio público.
 
 ### La dicotomía del control · `quadrant` (constelación El Santuario)
 
@@ -608,7 +616,7 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Zona de Genio con la lectura `quadrant` (D21); los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28), la dicotomía del control de Epicteto, con un catálogo nuevo de asuntos (D29), tensiones del Ikigai menos ruidosas con pasos en «Tu evolución» (D30), y la mirada Ubuntu y la guía de pruebas con personas, `docs/pruebas.md` (D31).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Las cuatro zonas con la lectura `quadrant` (D21); Tres vidas posibles con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28); la dicotomía del control de Epicteto (D29); tensiones del Ikigai menos ruidosas y pasos en «Tu evolución» (D30); la mirada Ubuntu y la guía de pruebas, `docs/pruebas.md` (D31); nombres propios donde el original es una marca (D32), y la vida buena de Aristóteles (D33).
    - Falta: pruebas con personas reales (guía en `docs/pruebas.md`) y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -617,7 +625,7 @@ proyecto-estrella-polar/
 | --- | --- | --- |
 | Medir de verdad (El Crisol) | ~~Flow~~ y ~~Zona de Genio~~: hechas | Mihaly Csikszentmihalyi (1990); Gay Hendricks (2009), verificados |
 | Cerrar el bucle (La Encrucijada) | ~~Odyssey Plans~~ y ~~Kaizen~~ (como pequeños pasos, no como rama): hechos; Plan de vida | Bill Burnett y Dave Evans (2016) y Robert Maurer (2004), verificados |
-| Propósito y valores (El Santuario) | Misión personal, ~~Logoterapia~~ (hecha como «Las tres vías del sentido»), ~~Estoicismo~~ (hecho como «La dicotomía del control»), Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
+| Propósito y valores (El Santuario) | Misión personal, ~~Logoterapia~~ (hecha como «Las tres vías del sentido»), ~~Estoicismo~~ (hecho como «La dicotomía del control»), ~~Eudaimonía~~ (hecha como «La vida buena»), Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
 | Modificadores culturales | ~~Lagom~~, ~~Oubaitori~~, ~~Wabi-sabi~~, ~~Ubuntu~~ (hechas), Sisu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
 
 Los modificadores culturales no son ramas con preguntas: actúan sobre la vista cenital. Por ejemplo, Oubaitori prohíbe comparar al jugador con otros y Lagom penaliza las lecturas desequilibradas.
@@ -640,6 +648,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Tensiones menos ruidosas (`also_in`) y pasos cumplidos en «Tu evolución» (D30)
 - [x] Guía de pruebas con personas (`docs/pruebas.md`) y mirada Ubuntu (D31)
 - [x] Revisión de marcas: nombres propios para las ramas cuyo nombre original es una marca (D32)
+- [x] La vida buena (Aristóteles), tercera rama de El Santuario (D33)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

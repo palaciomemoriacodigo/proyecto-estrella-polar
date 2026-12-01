@@ -36,6 +36,11 @@ prompts:
     text:
       es: "¿Qué gesto pequeño abriría esta semana la vía de «{x}»?"
       en: "What small gesture would open the path of «{x}» this week?"
+  - id: p.vida
+    source: eudaimonia.lowest
+    text:
+      es: "¿Qué gesto pequeño, repetido cada día de esta semana, te acercaría a «{x}»?"
+      en: "What small gesture, repeated every day this week, would bring you closer to «{x}»?"
   - id: p.sdt
     source: sdt.lowest
     text:

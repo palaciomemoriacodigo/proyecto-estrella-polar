@@ -34,6 +34,7 @@
       "circulo": "circulo.porque",
       "erizo": "erizo.filo",
       "estoico": "estoico.peso",
+      "eudaimonia": "eudaimonia.caracter",
       "flow": "flow.cauce",
       "genio": "genio.zonas",
       "ikigai": "ikigai.llama",
@@ -85,6 +86,27 @@
         "lit_at": "",
         "skipped": 0,
         "total": 3
+      },
+      "eudaimonia.amigos": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "eudaimonia.caracter": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "eudaimonia.obra": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
       },
       "flow.cauce": {
         "answered": 0,
@@ -268,6 +290,17 @@
         "progress": 0.0,
         "status": "open"
       },
+      "eudaimonia": {
+        "dims": {
+          "vida.amistad": 0.0,
+          "vida.habito": 0.0,
+          "vida.juicio": 0.0,
+          "vida.medida": 0.0,
+          "vida.oficio": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
+      },
       "flow": {
         "dims": {
           "flow.control": 0.0,
@@ -365,7 +398,7 @@
       ],
       "level": "errante",
       "metrics": {
-        "active_lenses_remaining": 11,
+        "active_lenses_remaining": 12,
         "bridge_nodes_lit": 0,
         "coincidences": 0,
         "lenses_complete": 0,
@@ -436,6 +469,35 @@
           "fuera": [],
           "soltar": []
         }
+      },
+      "eudaimonia": {
+        "balance": null,
+        "highest": [],
+        "kind": "radar",
+        "lowest": [],
+        "status": "open",
+        "values": [
+          {
+            "dim": "vida.habito",
+            "score": null
+          },
+          {
+            "dim": "vida.medida",
+            "score": null
+          },
+          {
+            "dim": "vida.juicio",
+            "score": null
+          },
+          {
+            "dim": "vida.oficio",
+            "score": null
+          },
+          {
+            "dim": "vida.amistad",
+            "score": null
+          }
+        ]
       },
       "flow": {
         "balance": null,

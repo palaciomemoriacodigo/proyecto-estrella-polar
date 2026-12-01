@@ -306,3 +306,13 @@ Se mantienen Ikigai, Círculo Dorado (no se encontró «Golden Circle» como mar
 
 **Límite.** Solo se miraron registros de EE. UU.; antes de cualquier uso comercial conviene revisar España y la UE (TMview) y consultar a un profesional. Al abrir una rama nueva, comprobar primero si su nombre es una marca (regla añadida a `CLAUDE.md`).
 
+## D33 · La vida buena (Aristóteles)
+
+**Decisión.** Tercera rama de El Santuario: la eudaimonía de la *Ética a Nicómaco*, con el nombre genérico «La vida buena». Reutiliza el tipo `radar` (solo YAML): cinco facetas elegidas por nosotros (hábito, medida justa, buen juicio, hacer bien y amistad), 11 preguntas propias en tres nodos y una pregunta pequeña nueva desde la faceta más baja.
+
+**Por qué.** Completa El Santuario con el marco clásico del florecimiento, de dominio público y sin marcas sobre el nombre que usamos (D32). Encaja con lo que el juego ya hace: la idea de que las virtudes se adquieren con la práctica conecta de forma natural con los pequeños pasos. El crédito aclara que las cinco facetas son una selección nuestra, no una escala de Aristóteles.
+
+**Calibración.** La rama llega hacia el nodo 22 del viaje; las reglas no cambian de forma notable. Con 12 ramas, el juego tiene 104 preguntas en 29 nodos; el rumbo al empezar (D28) evita que quien busca algo concreto tenga que recorrerlas todas.
+
+**Corrección de paso.** Al revisar la rama se vio que su radar, y también los de la SDT y Flow, se ofrecían como «arrastrables» aunque cada eje mezcla un slider con dilemas: arrastrar cambiaba solo el slider y el punto no quedaba donde se soltaba. Ahora un radar solo es editable si cada eje lo alimenta una única pregunta de la rama y es un slider; en la práctica, solo la Rueda del equilibrio.
+

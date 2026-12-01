@@ -48,6 +48,7 @@ Otros marcos citados, sin marca conocida sobre el nombre que usamos:
 - **Flow**: Mihaly Csikszentmihalyi.
 - **Las tres vías del sentido**: Viktor E. Frankl. No es logoterapia.
 - **La dicotomía del control**: Epicteto (obra de dominio público).
+- **La vida buena**: Aristóteles, *Ética a Nicómaco* (dominio público).
 - **Pequeños pasos (kaizen)**: Robert Maurer.
 - **Miradas del mundo**: Lagom, Oubaitori, Wabi-sabi y Ubuntu son palabras y
   tradiciones culturales. «Ubuntu» es además una marca de Canonical para su

@@ -1,0 +1,289 @@
+# La vida buena (BORRADOR, pendiente de revisión). Preguntas propias inspiradas en la Ética a Nicómaco.
+questions:
+- id: q.vida.practica
+  node: eudaimonia.caracter
+  format: slider
+  text:
+    es: Piensa en cómo quieres llegar a ser (más paciente, más valiente, más generoso…). ¿Cuánto lo practicas en
+      tu día a día?
+    en: Think of who you want to become (more patient, braver, more generous…). How much do you practise it day
+      to day?
+  labels:
+    min:
+      es: Casi nada
+      en: Almost never
+    max:
+      es: A diario
+      en: Every day
+  effects:
+  - dim: vida.habito
+- id: q.vida.cambiar
+  node: eudaimonia.caracter
+  format: dilemma
+  text:
+    es: Cuando decides cambiar algo de ti, ¿qué sueles hacer?
+    en: When you decide to change something about yourself, what do you usually do?
+  options:
+  - id: n0
+    text:
+      es: Esperar a sentirme preparado
+      en: Wait until I feel ready
+    effects:
+    - dim: vida.habito
+      value: 0.0
+  - id: n1
+    text:
+      es: Leer o pensar sobre ello
+      en: Read or think about it
+    effects:
+    - dim: vida.habito
+      value: 0.33
+  - id: n2
+    text:
+      es: Probarlo de vez en cuando
+      en: Try it now and then
+    effects:
+    - dim: vida.habito
+      value: 0.67
+  - id: n3
+    text:
+      es: Repetirlo hasta que me sale solo
+      en: Repeat it until it comes naturally
+    effects:
+    - dim: vida.habito
+      value: 1.0
+- id: q.vida.pasarse
+  node: eudaimonia.caracter
+  format: dilemma
+  text:
+    es: En lo que más te importa, ¿hacia dónde tiendes?
+    en: In what matters most to you, which way do you tend to lean?
+  options:
+  - id: n0
+    text:
+      es: Suelo pasarme de la raya
+      en: I tend to overdo it
+    effects:
+    - dim: vida.medida
+      value: 0.2
+  - id: n1
+    text:
+      es: Suelo quedarme corto
+      en: I tend to fall short
+    effects:
+    - dim: vida.medida
+      value: 0.2
+  - id: n2
+    text:
+      es: Depende mucho del día
+      en: It depends a lot on the day
+    effects:
+    - dim: vida.medida
+      value: 0.5
+  - id: n3
+    text:
+      es: Suelo dar con la medida
+      en: I usually find the right measure
+    effects:
+    - dim: vida.medida
+      value: 1.0
+- id: q.vida.medida
+  node: eudaimonia.caracter
+  format: slider
+  text:
+    es: Trabajo, descanso, gasto, firmeza ante los conflictos… ¿Cuánto sientes que das con la medida justa?
+    en: Work, rest, spending, firmness in conflicts… How often do you feel you find the right measure?
+  labels:
+    min:
+      es: Casi nunca
+      en: Hardly ever
+    max:
+      es: Casi siempre
+      en: Almost always
+  effects:
+  - dim: vida.medida
+- id: q.vida.esmero
+  node: eudaimonia.obra
+  format: slider
+  text:
+    es: En lo que haces cada semana, ¿cuánto pones de ti para hacerlo bien, y no solo para terminarlo?
+    en: In what you do each week, how much of yourself do you put into doing it well, not just getting it done?
+  labels:
+    min:
+      es: Poco
+      en: Little
+    max:
+      es: Mucho
+      en: A lot
+  effects:
+  - dim: vida.oficio
+- id: q.vida.salebien
+  node: eudaimonia.obra
+  format: dilemma
+  text:
+    es: Cuando algo te sale bien, ¿qué haces después?
+    en: When something goes well for you, what do you do next?
+  options:
+  - id: n0
+    text:
+      es: Paso a otra cosa
+      en: Move on to something else
+    effects:
+    - dim: vida.oficio
+      value: 0.33
+  - id: n1
+    text:
+      es: Lo repito igual
+      en: Repeat it the same way
+    effects:
+    - dim: vida.oficio
+      value: 0.33
+  - id: n2
+    text:
+      es: Se lo enseño a alguien
+      en: Show someone how
+    effects:
+    - dim: vida.oficio
+      value: 0.67
+  - id: n3
+    text:
+      es: Busco cómo hacerlo un poco mejor
+      en: Look for how to do it a bit better
+    effects:
+    - dim: vida.oficio
+      value: 1.0
+- id: q.vida.decidir
+  node: eudaimonia.obra
+  format: dilemma
+  text:
+    es: Ante una decisión importante, ¿cómo sueles llegar a ella?
+    en: Facing an important decision, how do you usually reach it?
+  options:
+  - id: n0
+    text:
+      es: Me dejo llevar por el impulso
+      en: I follow my impulse
+    effects:
+    - dim: vida.juicio
+      value: 0.0
+  - id: n1
+    text:
+      es: Hago lo que harían otros
+      en: I do what others would do
+    effects:
+    - dim: vida.juicio
+      value: 0.33
+  - id: n2
+    text:
+      es: Sigo una regla fija
+      en: I follow a fixed rule
+    effects:
+    - dim: vida.juicio
+      value: 0.5
+  - id: n3
+    text:
+      es: Miro el caso concreto y sopeso razones
+      en: I look at the specific case and weigh reasons
+    effects:
+    - dim: vida.juicio
+      value: 1.0
+- id: q.vida.confias
+  node: eudaimonia.obra
+  format: slider
+  text:
+    es: Mirando atrás, ¿cuánto confías en las decisiones que has tomado en los últimos meses?
+    en: Looking back, how much do you trust the decisions you've made in recent months?
+  labels:
+    min:
+      es: Poco
+      en: Little
+    max:
+      es: Mucho
+      en: A lot
+  effects:
+  - dim: vida.juicio
+- id: q.vida.sostiene
+  node: eudaimonia.amigos
+  format: dilemma
+  text:
+    es: Piensa en tus amistades más cercanas. ¿Qué las sostiene sobre todo?
+    en: Think of your closest friendships. What mainly holds them together?
+  options:
+  - id: n0
+    text:
+      es: Ahora mismo no tengo amistades cercanas
+      en: Right now I have no close friendships
+    effects:
+    - dim: vida.amistad
+      value: 0.0
+  - id: n1
+    text:
+      es: 'Nos venimos bien: favores, trabajo'
+      en: 'We''re useful to each other: favours, work'
+    effects:
+    - dim: vida.amistad
+      value: 0.33
+  - id: n2
+    text:
+      es: Lo pasamos bien juntos
+      en: We have a good time together
+    effects:
+    - dim: vida.amistad
+      value: 0.5
+  - id: n3
+    text:
+      es: Nos queremos bien tal como somos
+      en: We wish each other well, just as we are
+    effects:
+    - dim: vida.amistad
+      value: 1.0
+- id: q.vida.mejores
+  node: eudaimonia.amigos
+  format: slider
+  text:
+    es: ¿Cuántas personas te ayudan a ser mejor, y tú a ellas?
+    en: How many people help you become better, and you them?
+  labels:
+    min:
+      es: Ninguna
+      en: None
+    max:
+      es: Varias
+      en: Several
+  effects:
+  - dim: vida.amistad
+- id: q.vida.equivoca
+  node: eudaimonia.amigos
+  format: dilemma
+  text:
+    es: Cuando un amigo se equivoca, ¿qué sueles hacer?
+    en: When a friend gets something wrong, what do you usually do?
+  options:
+  - id: n0
+    text:
+      es: Me alejo
+      en: I pull away
+    effects:
+    - dim: vida.amistad
+      value: 0.0
+  - id: n1
+    text:
+      es: Se lo echo en cara
+      en: I throw it in their face
+    effects:
+    - dim: vida.amistad
+      value: 0.2
+  - id: n2
+    text:
+      es: Lo dejo pasar sin decir nada
+      en: I let it go without a word
+    effects:
+    - dim: vida.amistad
+      value: 0.33
+  - id: n3
+    text:
+      es: Se lo digo con cariño
+      en: I tell them, kindly
+    effects:
+    - dim: vida.amistad
+      value: 1.0

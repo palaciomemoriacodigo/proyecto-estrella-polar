@@ -16,15 +16,23 @@
 
   const cfg = $derived(lens.reading!);
   const names = $derived(Object.fromEntries(game.content!.dimensions.map((d) => [d.id, d.name])) as Record<string, Text>);
-  // Radar editable: cada eje con exactamente una pregunta slider de la rama.
+  // Radar editable: cada eje lo alimenta una sola pregunta de la rama, y es un slider.
+  // Si un eje mezcla sliders y dilemas, arrastrar no movería el punto donde se espera.
   const sliderFor = $derived.by(() => {
     const map: Record<string, string> = {};
     if (cfg.kind !== 'radar') return map;
+    const touching: Record<string, string[]> = {};
     for (const n of lens.nodes) {
       for (const qid of n.questions) {
         const q = game.content!.questions.find((x) => x.id === qid);
-        if (q?.format === 'slider' && q.effects.length === 1) map[q.effects[0].dim] = q.id;
+        if (!q) continue;
+        const dims = new Set([...q.effects.map((e) => e.dim), ...q.options.flatMap((o) => o.effects.map((e) => e.dim))]);
+        for (const d of dims) (touching[d] ??= []).push(qid);
       }
+    }
+    for (const [dim, qids] of Object.entries(touching)) {
+      const q = game.content!.questions.find((x) => x.id === qids[0])!;
+      if (qids.length === 1 && q.format === 'slider' && q.effects.length === 1) map[dim] = q.id;
     }
     return map;
   });

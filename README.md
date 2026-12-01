@@ -10,14 +10,15 @@ una vista cenital: qué dice cada enfoque, dónde coinciden y dónde chocan.
 
 ## Estado
 
-**v1.0 en curso.** Se juegan once ramas: la Rueda del equilibrio (Paul J. Meyer),
+**v1.0 en curso.** Se juegan doce ramas: la Rueda del equilibrio (Paul J. Meyer),
 Ikigai, El Foco (Jim Collins), el Círculo Dorado (Simon Sinek), Los cinco pilares
 (Martin Seligman), la Autodeterminación (Deci y Ryan), Flow (Csikszentmihalyi),
 Las cuatro zonas (Gay Hendricks), **Tres vidas posibles** (Burnett y Evans), que
 comparan tres vidas a cinco años para ayudarte a decidir, **Las tres vías del
-sentido** de Viktor Frankl y **La dicotomía del control** de Epicteto. Cuando el
+sentido** de Viktor Frankl, **La dicotomía del control** de Epicteto y **La vida
+buena** de Aristóteles. Cuando el
 nombre original de un marco es una marca, la rama lleva un nombre propio y el
-original solo aparece en el crédito (ver [`NOTICE.md`](NOTICE.md)). Son 93 preguntas en 26 nodos, con
+original solo aparece en el crédito (ver [`NOTICE.md`](NOTICE.md)). Son 104 preguntas en 29 nodos, con
 puentes entre ramas y una lectura propia en cada una. La vista cenital junta
 todas las ramas, con coincidencias y tensiones detectadas por 16 reglas fijas,
 y se puede mirar desde cuatro **miradas del mundo** (Lagom, Oubaitori,

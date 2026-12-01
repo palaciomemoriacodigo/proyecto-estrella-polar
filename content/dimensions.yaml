@@ -73,6 +73,13 @@ dimensions:
   - { id: sentido.vivir, kind: scale, name: { es: Vivir y encontrarse, en: Experiencing and meeting }, description: { es: "Lo que recibes al vivir algo o encontrarte con alguien", en: "What you receive by experiencing something or meeting someone" } }
   - { id: sentido.actitud, kind: scale, name: { es: Actitud, en: Attitude }, description: { es: Cómo eliges responder ante lo que no depende de ti, en: How you choose to respond to what isn't up to you } }
 
+  # --- Escalas: La vida buena (Aristóteles) ---
+  - { id: vida.habito, kind: scale, name: { es: Hábito, en: Habit }, description: { es: Practicar a diario lo que quieres llegar a ser, en: Practising daily what you want to become } }
+  - { id: vida.medida, kind: scale, name: { es: Medida justa, en: Right measure }, description: { es: Ni pasarse ni quedarse corto, en: Neither too much nor too little } }
+  - { id: vida.juicio, kind: scale, name: { es: Buen juicio, en: Good judgement }, description: { es: Ver en cada caso qué es lo mejor, en: Seeing in each case what is best } }
+  - { id: vida.oficio, kind: scale, name: { es: Hacer bien, en: Doing well }, description: { es: Poner lo mejor de ti en lo que haces, en: Putting your best into what you do } }
+  - { id: vida.amistad, kind: scale, name: { es: Amistad, en: Friendship }, description: { es: "Amistades que te hacen mejor, y tú a ellas", en: "Friendships that make you better, and you them" } }
+
   # --- Escalas: Planes Odisea (vida × indicador) ---
   - { id: odisea.a.recursos, kind: scale, name: { es: Vida A · Recursos, en: Life A · Resources } }
   - { id: odisea.a.agrado, kind: scale, name: { es: Vida A · Agrado, en: Life A · Liking } }

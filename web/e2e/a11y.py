@@ -37,7 +37,7 @@ ROUTES = [
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
     ("viaje", HALF, "#/viaje"),
-    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico"]],
+    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico", "eudaimonia"]],
     ("cenital", FULL, "#/cenital"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
     ("evolución vacía", FULL, "#/evolucion"),

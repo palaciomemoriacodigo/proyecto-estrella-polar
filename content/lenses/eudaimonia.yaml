@@ -1,0 +1,64 @@
+id: eudaimonia
+status: active
+group: santuario
+order: 3
+name: { es: La vida buena, en: The good life }
+byline: { es: Aristóteles, en: Aristotle }
+tagline:
+  es: Florecer es practicar, cada día, lo que quieres llegar a ser.
+  en: Flourishing is practising, every day, what you want to become.
+
+dimensions:
+  vida.habito: { need: 2 }
+  vida.medida: { need: 2 }
+  vida.juicio: { need: 2 }
+  vida.oficio: { need: 2 }
+  vida.amistad: { need: 2 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: eudaimonia.caracter
+    name: { es: El carácter, en: Character }
+    lore: { es: Lo que repites acaba siendo quien eres., en: What you repeat ends up being who you are. }
+  - id: eudaimonia.obra
+    name: { es: La obra, en: The work }
+    lore: { es: Hacer bien lo que haces y decidir con tino., en: Doing well what you do and deciding wisely. }
+  - id: eudaimonia.amigos
+    name: { es: Los amigos, en: Friends }
+    lore: { es: Nadie florece a solas., en: No one flourishes alone. }
+
+reading:
+  kind: radar
+  scope: global
+  axes: [vida.habito, vida.medida, vida.juicio, vida.oficio, vida.amistad]
+  highlights: { lowest: 1, highest: 1 }
+  labels:
+    lowest: { es: La virtud por cultivar, en: The virtue to cultivate }
+    highest: { es: Tu virtud más asentada, en: Your most settled virtue }
+  explanations:
+    vida.habito:
+      es: "Para Aristóteles, las virtudes no se aprenden leyendo: se adquieren practicándolas, como un oficio. Lo que repites con constancia acaba saliéndote solo."
+    vida.medida:
+      es: "La virtud suele estar entre dos extremos: el valor, entre la temeridad y la cobardía; la generosidad, entre el derroche y la tacañería. La medida no es la mitad exacta, sino la justa para ti y para el momento."
+    vida.juicio:
+      es: "El buen juicio (lo que Aristóteles llama prudencia) no sale de aplicar reglas fijas, sino de mirar cada caso y ver qué es lo mejor. Se afina con la experiencia."
+    vida.oficio:
+      es: "Vivir bien es hacer bien lo propio. No se trata de ser perfecto, sino de poner lo mejor de ti en lo que haces."
+    vida.amistad:
+      es: "Aristóteles distingue amistades por interés, por placer y por el bien del otro. Las últimas son raras y lentas de construir, y son las que más ayudan a florecer."
+
+credits:
+  authors: [Aristóteles]
+  origin:
+    es: "Aristóteles (siglo IV a. C.) trató la ética en varias obras. La Ética a Nicómaco, probablemente editada por su hijo Nicómaco, empieza preguntando por la eudaimonía (felicidad, florecimiento) y sigue con la areté (virtud, excelencia)."
+    en: "Aristotle (4th century BC) wrote about ethics in several works. The Nicomachean Ethics, probably edited by his son Nicomachus, opens by asking about eudaimonia (happiness, flourishing) and moves on to aretê (virtue, excellence)."
+  work: { es: Ética a Nicómaco, en: Nicomachean Ethics }
+  summary:
+    es: "Vivir bien no es acumular cosas buenas, sino saber encajar la amistad, el placer, la virtud, el reconocimiento y el dinero en un todo. Las virtudes se adquieren con la práctica, suelen estar en el término medio y piden buen juicio para aplicarlas a cada caso."
+    en: "Living well is not piling up good things but knowing how friendship, pleasure, virtue, honour and wealth fit together as a whole. Virtues are acquired through practice, usually lie in the mean and call for good judgement in each case."
+  notice:
+    es: "Obra de dominio público. Las cinco facetas son una selección nuestra de ideas de la Ética a Nicómaco, no una escala suya, y las preguntas son propias."
+  links:
+    - { label: "Aristotle's Ethics (Stanford Encyclopedia of Philosophy)", url: "https://plato.stanford.edu/entries/aristotle-ethics/" }
+    - { label: "Ética nicomáquea (Wikipedia)", url: "https://es.wikipedia.org/wiki/%C3%89tica_nicom%C3%A1quea" }
