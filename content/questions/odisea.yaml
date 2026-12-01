@@ -1,15 +1,16 @@
-# Planes Odisea (BORRADOR, pendiente de revisión). Preguntas propias; no reproducen las hojas de trabajo de Burnett y Evans.
+# Tres vidas posibles (antes «Planes Odisea»; BORRADOR, pendiente de revisión). Preguntas propias; no reproducen las hojas de trabajo de Burnett y Evans.
 # Cada vida se puntúa con los cuatro indicadores del método: recursos, agrado, confianza y coherencia.
 questions:
 - id: q.odisea.a.recursos
   node: odisea.a
   format: slider
   text:
-    es: 'Vida A — La vida que ya llevas, o la idea que llevas tiempo rumiando, dentro de cinco años. ¿Tienes lo
-      que hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con
-      tus palabras.)'
-    en: 'Life A — Your current life, or the idea you''ve been mulling, five years from now. Do you have what it
-      takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
+    es: 'Vida A — Tu camino de ahora, o ese proyecto que te ronda desde hace tiempo, dentro de cinco años. ¿Tienes
+      lo que hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla
+      con tus palabras.)'
+    en: 'Life A — Your path today, or that project that has been on your mind for a while, five years from now.
+      Do you have what it takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in
+      your own words.)'
   labels:
     min:
       es: Me falta casi todo
@@ -68,11 +69,10 @@ questions:
   node: odisea.b
   format: slider
   text:
-    es: 'Vida B — La vida que harías si la primera desapareciera de golpe, dentro de cinco años. ¿Tienes lo que
-      hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con tus
-      palabras.)'
-    en: 'Life B — The life you''d lead if the first one suddenly vanished, five years from now. Do you have what
-      it takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
+    es: 'Vida B — Otro camino, por si el primero se cerrara de golpe, dentro de cinco años. ¿Tienes lo que hace
+      falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con tus palabras.)'
+    en: 'Life B — Another path, in case the first one suddenly closed, five years from now. Do you have what it
+      takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
   labels:
     min:
       es: Me falta casi todo
@@ -131,11 +131,12 @@ questions:
   node: odisea.c
   format: slider
   text:
-    es: 'Vida C — La vida que harías si el dinero y la imagen no importaran, dentro de cinco años. ¿Tienes lo que
-      hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con tus
-      palabras.)'
-    en: 'Life C — The life you''d lead if money and image didn''t matter, five years from now. Do you have what
-      it takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
+    es: 'Vida C — La vida que elegirías sin pensar en el dinero ni en el qué dirán, dentro de cinco años. ¿Tienes
+      lo que hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla
+      con tus palabras.)'
+    en: 'Life C — The life you''d choose without thinking about money or what people say, five years from now. Do
+      you have what it takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your
+      own words.)'
   labels:
     min:
       es: Me falta casi todo

@@ -179,7 +179,7 @@ strings:
   settings.delete.yes: { es: "Sí, borrar todo", en: "Yes, delete everything" }
   settings.version: { es: "Contenido v{v}", en: "Content v{v}" }
 
-  # --- Marcador (opciones × criterios: Planes Odisea) ---
+  # --- Marcador (opciones × criterios: Tres vidas posibles) ---
   scoreboard.title.placeholder: { es: "Un título de unas seis palabras", en: "A title of about six words" }
   scoreboard.criterion: { es: Indicador, en: Indicator }
   scoreboard.total: { es: Media, en: Average }

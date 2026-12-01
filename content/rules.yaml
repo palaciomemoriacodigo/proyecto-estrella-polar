@@ -23,8 +23,8 @@ rules:
     when:
       agree: { a: erizo.best, b: ikigai.center, bind: dominio }
     text:
-      es: "El Erizo y el Ikigai señalan el mismo lugar: {dominio}."
-      en: "The Hedgehog and the Ikigai point to the same place: {dominio}."
+      es: "Tu foco y tu Ikigai señalan el mismo lugar: {dominio}."
+      en: "Your focus and your Ikigai point to the same place: {dominio}."
 
   - id: c.dominio-triple
     kind: coincidence

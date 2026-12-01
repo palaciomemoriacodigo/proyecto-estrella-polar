@@ -2,7 +2,9 @@
 
 1 de diciembre de 2026 · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D10) y refleja lo que hay construido en la v0.1.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D32) y refleja lo que hay construido.
+
+> **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
 ## Visión
 
@@ -637,6 +639,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] La dicotomía del control (Epicteto) con catálogo propio de asuntos (D29)
 - [x] Tensiones menos ruidosas (`also_in`) y pasos cumplidos en «Tu evolución» (D30)
 - [x] Guía de pruebas con personas (`docs/pruebas.md`) y mirada Ubuntu (D31)
+- [x] Revisión de marcas: nombres propios para las ramas cuyo nombre original es una marca (D32)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

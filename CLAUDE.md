@@ -2,8 +2,8 @@
 
 Web gamificada y estática (GitHub Pages) que convierte marcos de propósito en un
 árbol de habilidades de fantasía oscura, con la estrella polar en lo alto. Hay 11 ramas
-jugables (las 6 del MVP: Rueda de la vida, Ikigai, Erizo, PERMA, SDT y Círculo
-Dorado, más Flow, Zona de Genio, Planes Odisea, Las tres vías del sentido y La dicotomía del control) y el objetivo es llegar a 28. Definición completa: `docs/definicion.md`. Decisiones
+jugables (las 6 del MVP: Rueda del equilibrio, Ikigai, El Foco, Los cinco pilares, SDT y Círculo
+Dorado, más Flow, Las cuatro zonas, Tres vidas posibles, Las tres vías del sentido y La dicotomía del control) y el objetivo es llegar a 28. Definición completa: `docs/definicion.md`. Decisiones
 y su porqué: `docs/decisiones.md`.
 
 ## Restricciones que no se negocian
@@ -11,6 +11,7 @@ y su porqué: `docs/decisiones.md`.
 - Vista cenital con reglas fijas declaradas en `content/rules.yaml`. Sin LLM.
 - **Español primero (D16):** casi todos los jugadores usarán español. Todo texto visible vive en `content/*.yaml`; `es` es obligatorio y `en` opcional (si falta, se muestra el español; el build solo avisa). No dediques esfuerzo a pulir el inglés salvo que se pida. En el frontend se usa `t('clave')` con la clave literal; el build falla si falta en `content/ui.yaml`.
 - Cada rama tiene `credits` con autor, obra y al menos un enlace. El crédito nunca se bloquea.
+- **Marcas (D32):** si el nombre de un marco es una marca registrada o solicitada (compruébalo antes de abrir la rama), la rama lleva un nombre propio y el original solo aparece en el crédito, con su aviso en `notice` y en `NOTICE.md`. Los ids internos (`erizo`, `perma`, `genio`, `odisea`…) no se cambian para no romper partidas.
 - Preguntas y diagramas propios: no copiar ítems de cuestionarios publicados ni figuras de libros.
 - Lenguaje de espejo, nunca de diagnóstico. Nada de salud mental, diagnósticos ni ingresos exactos.
 - Escalable a 28 ramas: un marco nuevo es YAML. Solo un *tipo* de lectura nuevo requiere código (ver D1 en `docs/decisiones.md`).
@@ -30,7 +31,7 @@ y su porqué: `docs/decisiones.md`.
 - Con `npx vite preview` en marcha: `cd tools && uv run --with playwright python ../web/e2e/a11y.py` y `../web/e2e/offline.py` (los ejecuta el CI).
 
 ## Forma de trabajar
-- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la v1.0 va por la mitad: hechas la accesibilidad en el CI, el modo sin conexión, «Tu evolución», las ramas Flow, Zona de Genio, Planes Odisea, Tres vías del sentido y Dicotomía del control, el rumbo al empezar y los pequeños pasos (Kaizen, `content/steps.yaml`); faltan pruebas con personas (guía en `docs/pruebas.md`) y la revisión de textos.
+- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la v1.0 va por la mitad: hechas la accesibilidad en el CI, el modo sin conexión, «Tu evolución», las ramas Flow, Las cuatro zonas, Tres vidas posibles, Tres vías del sentido y Dicotomía del control, el rumbo al empezar y los pequeños pasos (Kaizen, `content/steps.yaml`); faltan pruebas con personas (guía en `docs/pruebas.md`) y la revisión de textos.
 - Tras tocar preguntas, pesos o reglas, ejecuta `estrella simulate` y revisa `docs/calibracion.md`. Una regla que salta en más del ~20 % de jugadores al azar probablemente es ruido; una que nunca salta, demasiado estricta.
 - Los «top» de afinidades usan `top_with_ties` (empates incluidos, perfiles planos descartados): no cortes empates por orden alfabético.
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.

@@ -288,3 +288,21 @@ Además, `docs/pruebas.md` recoge cómo probar el juego con 5–10 personas: a q
 
 **Calibración.** Con «cualquiera de los dos bajo» la red floja saltaba en el 30 % de jugadores al azar; con «los dos a 40 o menos», en el 13 %. La red fuerte salta en el 5 %.
 
+## D32 · Nombres propios donde el original es una marca
+
+**Decisión.** Se revisaron los nombres de todos los marcos en registros públicos de marcas de EE. UU. Las ramas cuyo nombre original figura como marca registrada o solicitada pasan a llevar un nombre propio; el original solo aparece en el crédito, con un aviso:
+
+| Antes | Ahora | Motivo |
+| --- | --- | --- |
+| Zona de Genio (zona «Zona de genio») | Las cuatro zonas (zona «Donde brillas») | «Zone of Genius» figura como marca registrada |
+| Erizo («Tu concepto erizo») | El Foco («Tu foco») | «Hedgehog Concept» figura como marca solicitada por Jim Collins |
+| PERMA | Los cinco pilares | PERMA ha figurado como marca registrada a nombre de Martin Seligman |
+| Rueda de la vida | Rueda del equilibrio | «Wheel of Life» figura como marca (ver D9) |
+| Planes Odisea | Tres vidas posibles | El método vive bajo «Designing Your Life», marca registrada; además, se reescribieron las tres frases que describen cada vida para alejarlas de las hojas de trabajo con copyright |
+
+Se mantienen Ikigai, Círculo Dorado (no se encontró «Golden Circle» como marca de Sinek; su nombre solo figura como autoría), Flow, Autodeterminación, Frankl, Epicteto, Kaizen y las miradas (Ubuntu nombra la filosofía, no el software de Canonical). `NOTICE.md` recoge la tabla y corrige un error: PERMA no era marca de la Universidad de Pensilvania, sino de Seligman; la universidad tiene el copyright del PERMA-Profiler, que no usamos.
+
+**Por qué.** El dueño del proyecto quiere no usar nada sin derecho, aunque el juego sea gratuito: la falta de ánimo de lucro no exime por sí sola de la ley de marcas, y el repositorio vive bajo su marca profesional. Las ideas y los métodos no tienen derechos de autor; los nombres comerciales sí pueden ser marca. Citar el nombre original en el crédito para atribuir la idea es un uso referencial; usarlo como título de una sección del juego, no. Los ids internos no cambian, así que ninguna partida guardada se rompe.
+
+**Límite.** Solo se miraron registros de EE. UU.; antes de cualquier uso comercial conviene revisar España y la UE (TMview) y consultar a un profesional. Al abrir una rama nueva, comprobar primero si su nombre es una marca (regla añadida a `CLAUDE.md`).
+

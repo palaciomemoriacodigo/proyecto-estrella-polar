@@ -1,4 +1,4 @@
-# Preguntas de la Rueda de la vida (BORRADOR para revisión).
+# Preguntas de la Rueda del equilibrio (BORRADOR para revisión).
 # Formato slider: el valor elegido se traduce a v = (valor - min) / (max - min).
 # `evidence` (por defecto 1) es cuánto cuenta la pregunta para el `need` de cada
 # dimensión que toca, independientemente de cuántas opciones se elijan.

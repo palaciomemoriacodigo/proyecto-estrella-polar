@@ -2,7 +2,8 @@ id: genio
 status: active
 group: crisol
 order: 2
-name: { es: Zona de Genio, en: Zone of Genius }
+# Nombre propio: «Zone of Genius» figura como marca registrada en EE. UU. (D32).
+name: { es: Las cuatro zonas, en: The four zones }
 byline: { es: Gay Hendricks, en: Gay Hendricks }
 tagline:
   es: Lo que te encanta y además se te da como a casi nadie.
@@ -34,7 +35,7 @@ reading:
     - id: genio
       x: high
       y: high
-      name: { es: Zona de genio, en: Zone of genius }
+      name: { es: Donde brillas, en: Where you shine }
       description: { es: Te encanta y se te da muy bien., en: You love it and you're very good at it. }
     - id: excelencia
       x: high
@@ -60,7 +61,7 @@ credits:
     es: "Distingue cuatro zonas: incompetencia, competencia, excelencia y genio. La de genio está donde se cruzan tu talento único y lo que disfrutas, y propone pasar en ella cada vez más tiempo."
     en: "It distinguishes four zones: incompetence, competence, excellence and genius. The genius zone is where your unique talent and your enjoyment meet, and it proposes spending more and more time there."
   notice:
-    es: "Hendricks describe las zonas por destreza y disfrute; el plano talento × pasión y la zona «Por cultivar» son nuestra forma de dibujarlas."
+    es: "Hendricks describe las zonas por destreza y disfrute y llama «zona de genio» (Zone of Genius) a la más alta, nombre que figura como marca registrada en EE. UU.; aquí la llamamos «Donde brillas» y no estamos afiliados a él. El plano talento × pasión y la zona «Por cultivar» son nuestra forma de dibujarlas."
   links:
     - { label: "Gay Hendricks (web oficial)", url: "https://hendricks.com/" }
     - { label: "Leading From Your Zone of Genius (Toastmasters, 2025)", url: "https://www.toastmasters.org/magazine/magazine-issues/2025/july/leading-from-your-zone-of-genius" }

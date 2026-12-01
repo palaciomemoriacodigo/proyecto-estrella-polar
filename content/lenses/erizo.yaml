@@ -2,7 +2,8 @@ id: erizo
 status: active
 group: brujula
 order: 2
-name: { es: Erizo, en: Hedgehog Concept }
+# Nombre propio: «Hedgehog Concept» figura como marca solicitada por Jim Collins (D32).
+name: { es: El Foco, en: The Focus }
 byline: { es: Jim Collins, en: Jim Collins }
 tagline:
   es: Una sola gran idea, en el cruce de tres círculos.
@@ -29,7 +30,7 @@ reading:
   circles: [pasion, talento, sustento]
   top: 3
   labels:
-    best: { es: Tu concepto erizo, en: Your hedgehog concept }
+    best: { es: Tu foco, en: Your focus }
     center: { es: En los tres círculos a la vez, en: In all three circles at once }
     emptiest: { es: El círculo que más luz necesita, en: The circle that needs the most light }
 
@@ -41,7 +42,7 @@ credits:
     es: Las organizaciones excelentes se centran en la intersección de lo que les apasiona, en qué pueden ser las mejores del mundo y qué mueve su motor económico.
     en: Great organisations focus on the intersection of what they are passionate about, what they can be best in the world at and what drives their economic engine.
   notice:
-    es: Dibujamos nuestros propios círculos; la figura del libro tiene copyright de Jim Collins.
-    en: We draw our own circles; the book's figure is copyrighted by Jim Collins.
+    es: "Collins lo llama «concepto del erizo» (Hedgehog Concept), nombre que figura como marca solicitada a su nombre en EE. UU.; aquí usamos otro nombre y no estamos afiliados a él. Dibujamos nuestros propios círculos; la figura del libro tiene copyright de Jim Collins."
+    en: "Collins calls it the Hedgehog Concept, a name listed as a trademark application in his name in the US; we use another name and are not affiliated with him. We draw our own circles; the book's figure is copyrighted by Jim Collins."
   links:
     - { label: "The Hedgehog Concept (jimcollins.com)", url: "https://jimcollins.com/concepts/the-hedgehog-concept.html" }

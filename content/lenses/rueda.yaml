@@ -2,7 +2,8 @@ id: rueda
 status: active          # active | sealed
 group: espejo
 order: 1
-name: { es: Rueda de la vida, en: Life Balance Wheel }
+# Nombre propio: «Wheel of Life» figura como marca en EE. UU. (D9, D32).
+name: { es: Rueda del equilibrio, en: Life Balance Wheel }
 byline: { es: Paul J. Meyer, en: Paul J. Meyer }
 tagline:
   es: Ocho áreas de tu vida, vistas a la vez.
@@ -70,8 +71,8 @@ credits:
     es: Divide la vida en áreas y puntúa tu satisfacción en cada una. La forma de la rueda muestra dónde está el desequilibrio.
     en: It splits life into areas and rates your satisfaction in each. The shape of the wheel shows where the imbalance is.
   notice:
-    es: «Wheel of Life» figura como marca de Meyer Resource Group. Estrella Polar no está afiliada a ellos; en inglés usamos un nombre genérico.
-    en: “Wheel of Life” is listed as a trademark of Meyer Resource Group. Estrella Polar is not affiliated with them; in English we use a generic name.
+    es: "Se la conoce como «rueda de la vida» (Wheel of Life), nombre que figura como marca en EE. UU., también en variantes de Meyer Resource Group. Estrella Polar no está afiliada a ellos y usa un nombre genérico."
+    en: "It is known as the Wheel of Life, a name listed as a US trademark, also in variants held by Meyer Resource Group. Estrella Polar is not affiliated with them and uses a generic name."
   links:
     - { label: "La rueda de la vida (PositivePsychology.com)", url: "https://www.positivepsychology.com/es/wheel-of-life-coaching/" }
     - { label: "The Wheel of Life (Mindtools)", url: "https://www.mindtools.com/ak6jd6w/thewheeloflife/" }

@@ -35,7 +35,7 @@ Pide que piensen en voz alta. Intervén lo menos posible: si preguntan «¿y aho
 | 5 | «Sigue jugando unos minutos más.» | ¿En qué pregunta dudan, se aburren o se incomodan? Apunta el texto exacto. |
 | 6 | «Busca una vista que lo junte todo.» | ¿Encuentran la vista cenital? ¿Qué coincidencia o tensión les llama la atención? |
 | 7 | «Proponte un pequeño paso.» | ¿Entienden las preguntas pequeñas? ¿El paso que escriben es de verdad pequeño? |
-| 8 | (Si tienen una decisión) «Juega los Planes Odisea.» | ¿Imaginan tres vidas distintas? ¿La tabla les ayuda o les agobia? |
+| 8 | (Si tienen una decisión) «Juega Tres vidas posibles.» | ¿Imaginan tres vidas distintas? ¿La tabla les ayuda o les agobia? |
 
 Si la persona se incomoda con algo, para, quita importancia y pasa a otra cosa. Apunta qué fue.
 

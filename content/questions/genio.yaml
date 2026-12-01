@@ -1,4 +1,4 @@
-# Zona de Genio (BORRADOR, pendiente de revisión). Preguntas propias; no reproducen escalas publicadas.
+# Las cuatro zonas (antes «Zona de Genio»; BORRADOR, pendiente de revisión). Preguntas propias; no reproducen escalas publicadas.
 questions:
 - id: q.genio.horas
   node: genio.zonas

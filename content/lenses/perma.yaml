@@ -2,7 +2,8 @@ id: perma
 status: active
 group: espejo
 order: 2
-name: { es: PERMA, en: PERMA }
+# Nombre propio: PERMA ha figurado como marca registrada en EE. UU. a nombre de Martin Seligman (D32).
+name: { es: Los cinco pilares, en: The five pillars }
 byline: { es: Martin Seligman, en: Martin Seligman }
 tagline:
   es: Los cinco pilares del bienestar.
@@ -50,8 +51,8 @@ credits:
     es: "El bienestar se apoya en cinco pilares medibles por separado: emoción positiva, compromiso, relaciones, sentido y logro."
     en: "Well-being rests on five pillars that can be measured separately: positive emotion, engagement, relationships, meaning and accomplishment."
   notice:
-    es: PERMA™ es un nombre presentado como marca por la Universidad de Pensilvania. Nuestras preguntas son propias; no reutilizamos los ítems del PERMA-Profiler.
-    en: PERMA™ is presented as a trademark by the University of Pennsylvania. Our questions are our own; we do not reuse PERMA-Profiler items.
+    es: "Seligman llama a este modelo PERMA, nombre que ha figurado como marca registrada en EE. UU. a su nombre; aquí usamos otro nombre y no estamos afiliados a él ni a la Universidad de Pensilvania. Nuestras preguntas son propias: no usamos los ítems del PERMA-Profiler, cuyo copyright es de la Universidad de Pensilvania."
+    en: "Seligman calls this model PERMA, a name that has been registered as a US trademark in his name; we use another name and are not affiliated with him or the University of Pennsylvania. Our questions are our own: we do not use the PERMA-Profiler items, copyrighted by the University of Pennsylvania."
   links:
     - { label: "PERMA Theory of Well-Being (Penn)", url: "https://ppc.sas.upenn.edu/node/708" }
     - { label: "The PERMA-Profiler (Butler y Kern, 2016)", url: "https://internationaljournalofwellbeing.org/index.php/ijow/article/view/526" }

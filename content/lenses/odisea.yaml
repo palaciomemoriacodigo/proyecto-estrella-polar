@@ -2,7 +2,8 @@ id: odisea
 status: active
 group: encrucijada
 order: 1
-name: { es: Planes Odisea, en: Odyssey Plans }
+# Nombre propio: el método se llama «Odyssey Plans» en «Designing Your Life» (marca registrada) (D32).
+name: { es: Tres vidas posibles, en: Three possible lives }
 byline: { es: Bill Burnett y Dave Evans, en: Bill Burnett and Dave Evans }
 tagline:
   es: Tres vidas posibles a cinco años, puestas una al lado de la otra.
@@ -31,13 +32,13 @@ sequential: true
 nodes:
   - id: odisea.a
     name: { es: La senda conocida, en: The known path }
-    lore: { es: "La vida que ya llevas, o la idea que llevas tiempo rumiando.", en: "The life you already lead, or the idea you've been mulling for a while." }
+    lore: { es: "Tu camino de ahora, o ese proyecto que te ronda desde hace tiempo.", en: "Your path today, or that project that has been on your mind for a while." }
   - id: odisea.b
     name: { es: La senda cerrada, en: The closed path }
-    lore: { es: "Si la primera desapareciera mañana, ¿qué harías?", en: "If the first one vanished tomorrow, what would you do?" }
+    lore: { es: "Otro camino, por si el primero se cerrara de golpe.", en: "Another path, in case the first one suddenly closed." }
   - id: odisea.c
     name: { es: La senda libre, en: The free path }
-    lore: { es: "Lo que harías si el dinero y la imagen no importaran.", en: "What you'd do if money and image didn't matter." }
+    lore: { es: "La vida que elegirías sin pensar en el dinero ni en el qué dirán.", en: "The life you'd choose without thinking about money or what people say." }
 
 reading:
   kind: scoreboard
@@ -81,7 +82,7 @@ credits:
     es: "Proponen imaginar tres vidas distintas para los próximos cinco años —la que ya llevas, la que harías si esa desapareciera y la que harías si el dinero y la imagen no importaran— y mirarlas con los mismos indicadores: recursos, agrado, confianza y coherencia. No se trata de elegir la ganadora, sino de ver qué te dice cada una, compartirla con gente de confianza y probar versiones pequeñas antes de decidir."
     en: "They suggest imagining three different lives for the next five years —the one you already lead, the one you'd lead if that disappeared, and the one you'd lead if money and image didn't matter— and looking at them with the same gauges: resources, liking, confidence and coherence. The point is not to pick a winner but to see what each one tells you, share them with people you trust and try small versions before deciding."
   notice:
-    es: "Las hojas de trabajo originales son de Burnett, Evans y la Universidad de Stanford. Aquí usamos nuestras propias preguntas y nuestro propio diseño."
+    es: "Burnett y Evans lo llaman «Odyssey Plans» en «Designing Your Life», nombre que figura como marca registrada en EE. UU.; aquí usamos otro nombre y no estamos afiliados a ellos ni a Stanford. Sus hojas de trabajo tienen copyright de Burnett, Evans y la Universidad de Stanford: no las reproducimos; las preguntas y el diseño son propios."
   links:
     - { label: "Designing Your Life (web oficial)", url: "https://designingyour.life/" }
     - { label: "Stanford Life Design Lab · Odyssey Planning", url: "https://lifedesignlab.stanford.edu/resources" }
