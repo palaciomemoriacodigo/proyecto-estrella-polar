@@ -473,14 +473,14 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Botones**: gordos, con sombra dura que se hunde al pulsar; el principal, carmín.
 - **Fichas** (`.chip`): la elegida se vuelve turquesa.
 - **HUD**: insignia circular con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios.
-- **Mapa del mundo** (`ui/WorldMap.svelte`, `ui/worldLayout.ts`): un camino que sube desde un campamento hasta la cumbre nevada; cada región, una franja con su color, su horizonte y un estandarte a la entrada; los nodos en el camino y cada rama como hito con icono, nombre y porcentaje; ilustraciones de su paisaje en los recodos y el búho junto al siguiente nodo (D37).
+- **Mapa del mundo** (`ui/WorldMap.svelte`, `ui/worldLayout.ts`): se lee de arriba abajo (D41). Arriba, el campamento; el camino baja por las regiones (cada una, una franja con su color, su horizonte y un estandarte a la entrada) y al final sube por la ladera de la montaña hasta la cumbre. Los nodos están en el camino y cada rama es un hito con icono, nombre y porcentaje; en los recodos, ilustraciones de su paisaje, y el búho junto al siguiente nodo.
 - **Viñetas de región** (`ui/SceneStrip.svelte`, `ui/scene/`): la pregunta ocurre en un lugar de su región, con el búho de pie y el bocadillo debajo; cada rama abre con su viñeta como portada.
 - **Guía** (`ui/Guide.svelte`, `ui/Say.svelte`): un búho de tinta con bufanda carmín que formula las preguntas en un bocadillo de pergamino, saluda en la portada, celebra la recompensa y acompaña los estados vacíos.
 - **Recompensa**: estallido de tinta del color de la región, el icono de la rama, el rótulo «Nodo encendido» que entra de golpe, el búho celebrando, la experiencia que sube como contador y las barras que crecen desde donde estaban.
 - **Viaje en el mapa**: al volver de jugar, el búho camina por el camino hasta el siguiente nodo, el nodo encendido estalla y, al cambiar de región, aparece el cartel «Llegas a…» (D38).
 - **Logros**: blasón de nivel al subir y carta de «Región completada»; las regiones completas llevan una marca en su estandarte.
 - **Sonido** (`lib/sound.ts`): efectos sintetizados, apagados por defecto; se encienden en Ajustes.
-- **Voz del búho y presentación** (D39, D40): frase de cada región al llegar (`guide` en `groups.yaml`), frase del momento en la recompensa y una presentación del viaje al empezar (`#/prologo`) que va del campamento a la cumbre, región por región, y acaba en tu primer nodo; se puede saltar.
+- **Voz del búho y presentación** (D39–D41): frase de cada región al llegar (`guide` en `groups.yaml`), frase del momento en la recompensa y una presentación del viaje al empezar (`#/prologo`) que va del campamento a la cumbre, región por región, y acaba en tu primer nodo; se puede saltar.
 - **Orientación en el mapa** (D40): rótulos «Campamento» y «Cumbre» y botón «Volver al búho» cuando te alejas de él.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 

@@ -411,3 +411,15 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** El botón tiene nombre accesible y solo aparece cuando el búho sale de pantalla (`IntersectionObserver`). Con «reducir movimiento» los desplazamientos son inmediatos. axe en verde en 36 pantallas.
 
+## D41 · El mapa se lee de arriba abajo (sustituye el sentido de D37 y D40)
+
+**Decisión.** El dueño del proyecto prefiere que el mapa se lea como la página, para que se entienda sin explicación: el **campamento arriba del todo** y la **cumbre abajo del todo**. El camino baja por las regiones en su orden (La Brújula, El Espejo, El Crisol, La Encrucijada, El Santuario) y, al terminar, llega al pie de la montaña y sube por su ladera en zigzag hasta la bandera. Así la cumbre sigue siendo una cima (la meta), aunque esté al final de la página.
+
+- `worldLayout.ts`: `y = d + TOP` (antes `alto − d`). La primera región incluye el campamento; la última llega hasta la montaña. El zigzag sube por la ladera del lado por el que ya llega el camino (`summit.side`) y el rótulo «Cumbre» va al otro lado.
+- La presentación recorre el mapa en el mismo sentido: campamento, regiones, cumbre y, por último, tu primer nodo. Sus textos se ajustan (ya no dicen «sube» ni «allí arriba»).
+- El búho camina hacia abajo; el botón «Volver al búho» y la apertura centrada en él no cambian.
+
+**Por qué.** Quien abre el mapa empieza a leer por arriba: si arriba está el inicio, el recorrido se entiende solo. La subida final por la montaña conserva la idea de cumbre sin obligar a leer la página al revés.
+
+**Calidad.** Los tests del trazado comprueban el nuevo sentido (cada parada más abajo que la anterior, cumbre por debajo de todas, franjas contiguas desde el borde superior). axe en verde en 36 pantallas y prueba sin conexión correcta.
+

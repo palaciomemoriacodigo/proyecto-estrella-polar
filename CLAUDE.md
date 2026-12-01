@@ -1,7 +1,7 @@
 # Estrella Polar
 
 Web gamificada y estática (GitHub Pages) que convierte marcos de propósito en un
-árbol de habilidades de fantasía oscura, con la estrella polar en lo alto. Hay 12 ramas
+mapa de viaje ilustrado (estilo indie): del campamento, arriba, a la cumbre, abajo (D41). Hay 12 ramas
 jugables (las 6 del MVP: Rueda del equilibrio, Ikigai, El Foco, Los cinco pilares, SDT y Círculo
 Dorado, más Flow, Las cuatro zonas, Tres vidas posibles, Las tres vías del sentido, La dicotomía del control y La vida buena) y el objetivo es llegar a 28. Definición completa: `docs/definicion.md`. Decisiones
 y su porqué: `docs/decisiones.md`.

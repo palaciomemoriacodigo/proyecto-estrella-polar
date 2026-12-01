@@ -1,12 +1,12 @@
 <script lang="ts">
-  // Presentación del viaje: el búho recorre el mapa contigo como se juega, de abajo
-  // arriba: del campamento, región por región, hasta la cumbre; y vuelve a tu primer
-  // nodo. Se avanza a mano (nada pasa solo) y se puede saltar.
+  // Presentación del viaje: el búho recorre el mapa contigo como se lee y se juega,
+  // de arriba abajo: del campamento, región por región, hasta la cumbre; y vuelve a tu
+  // primer nodo. Se avanza a mano (nada pasa solo) y se puede saltar.
   import { onMount, tick } from 'svelte';
   import { game } from '../state/game.svelte';
   import { router } from '../lib/router.svelte';
   import { t, tx } from '../i18n/i18n';
-  import { layoutWorld } from '../ui/worldLayout';
+  import { layoutWorld, TOP } from '../ui/worldLayout';
   import WorldMap from '../ui/WorldMap.svelte';
   import Say from '../ui/Say.svelte';
 
@@ -16,19 +16,19 @@
 
   type Step = { y: number; title?: string; text: string; color?: string };
   const steps: Step[] = (() => {
-    const out: Step[] = [{ y: w.height - 60, text: t('guide.tour.road', { n: w.bands.length }) }];
-    // Las regiones en el orden en que se suben (la primera, la del campamento).
+    const out: Step[] = [{ y: TOP + 60, text: t('guide.tour.road', { n: w.bands.length }) }];
+    // Las regiones en el orden del camino (la primera, la del campamento).
     for (const b of w.bands) {
       const g = groupOf(b.id)!;
       out.push({ y: (b.y0 + b.y1) / 2, title: tx(g.name), text: tx(g.guide ?? g.description ?? g.name), color: g.color });
     }
-    out.push({ y: w.summit.y + 70, text: t('guide.tour.summit') });
+    out.push({ y: w.summit.y + 60, text: t('guide.tour.summit') });
     const next = w.stops.find((s) => s.kind === 'node' && s.id === game.derived?.next);
     const focus = game.state?.settings.focus;
     const start = next && focus && next.group === focus
       ? t('guide.tour.focus', { region: tx(groupOf(focus)!.name) })
       : t('guide.tour.start');
-    out.push({ y: next?.y ?? w.height - 40, text: start });
+    out.push({ y: next?.y ?? TOP + 60, text: start });
     return out;
   })();
 
@@ -93,7 +93,7 @@
 </div>
 
 <style>
-  /* Hueco al pie para que el campamento y el primer nodo puedan quedar sobre el bocadillo. */
+  /* Hueco al pie para que la montaña de la cumbre pueda quedar sobre el bocadillo. */
   .prologue { padding-bottom: 300px; }
   .caption {
     position: fixed;

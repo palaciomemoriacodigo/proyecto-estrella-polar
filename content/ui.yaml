@@ -40,7 +40,7 @@ strings:
 
   # Árbol
   tree.title: { es: Tu árbol, en: Your tree }
-  tree.aria: { es: Árbol de habilidades con la estrella polar en lo alto, en: Skill tree with the pole star at the top }
+  tree.aria: { es: "Mapa del viaje: del campamento, arriba, a la cumbre, abajo", en: "Journey map: from the camp at the top to the summit at the bottom" }
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
   guide.hello: { es: "¿Subimos juntos?", en: "Shall we climb together?" }
@@ -53,8 +53,8 @@ strings:
   reward.region: { es: "Región completada", en: "Region completed" }
   map.region.done: { es: "{region}: región completada", en: "{region}: region completed" }
   guide.tour.title: { es: "El viaje", en: "The journey" }
-  guide.tour.summit: { es: "Y esta es la cumbre. No se trata de llegar rápido: cada paso te enseña algo de ti.", en: "And this is the summit. It isn't about getting there fast: every step teaches you something about yourself." }
-  guide.tour.road: { es: "Aquí empieza el viaje, en el campamento. El camino sube por {n} regiones hasta la cumbre; puedes ir en orden o desviarte hacia la que te llame.", en: "The journey starts here, at the camp. The road climbs through {n} regions to the summit; you can go in order or turn towards whichever calls you." }
+  guide.tour.summit: { es: "Y al final, la cumbre. No se trata de llegar rápido: cada paso te enseña algo de ti.", en: "And at the end, the summit. It isn't about getting there fast: every step teaches you something about yourself." }
+  guide.tour.road: { es: "Aquí empieza el viaje, en el campamento. El camino recorre {n} regiones hasta la montaña de la cumbre; puedes ir en orden o desviarte hacia la que te llame.", en: "The journey starts here, at the camp. The road crosses {n} regions down to the summit mountain; you can go in order or turn towards whichever calls you." }
   guide.tour.start: { es: "Tu primer paso está aquí. Es pequeño, como deben ser los primeros. ¿Vamos?", en: "Your first step is here. It's small, as first steps should be. Shall we?" }
   guide.tour.focus: { es: "Empezamos en {region}, por lo que has venido a buscar. Tu primer paso está aquí. ¿Vamos?", en: "We start in {region}, because of what you came looking for. Your first step is here. Shall we?" }
   map.start: { es: "Campamento", en: "Camp" }

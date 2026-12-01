@@ -29,7 +29,7 @@ function fakeContent(groups: number, perGroup: number): Content {
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 
 describe('layoutWorld', () => {
-  it('pone cada nodo y cada rama en el camino, subiendo sin solaparse', () => {
+  it('pone cada nodo y cada rama en el camino, de arriba abajo y sin solaparse', () => {
     const c = fakeContent(5, 3);
     const w = layoutWorld(c);
     const nodes = c.lenses.flatMap((l) => l.nodes.map((n) => n.id));
@@ -38,7 +38,7 @@ describe('layoutWorld', () => {
     for (let i = 1; i < w.stops.length; i++) {
       const a = w.stops[i - 1];
       const b = w.stops[i];
-      expect(b.y).toBeLessThan(a.y); // se sube
+      expect(b.y).toBeGreaterThan(a.y); // se baja: el campamento arriba, la cumbre abajo
       const min = (a.kind === 'lens' ? 26 : 11) + (b.kind === 'lens' ? 26 : 11) + 8;
       expect(dist(a, b)).toBeGreaterThanOrEqual(min);
     }
@@ -46,12 +46,15 @@ describe('layoutWorld', () => {
       expect(s.x).toBeGreaterThanOrEqual(40);
       expect(s.x).toBeLessThanOrEqual(WW - 40);
     }
-    expect(w.summit.y).toBeLessThan(Math.min(...w.stops.map((s) => s.y)));
+    expect(w.summit.y).toBeGreaterThan(Math.max(...w.stops.map((s) => s.y)));
+    expect(w.summitTop).toBeGreaterThan(Math.max(...w.stops.map((s) => s.y)));
   });
 
   it('las regiones se apilan sin huecos y contienen sus paradas', () => {
     const w = layoutWorld(fakeContent(4, 2));
-    for (let i = 1; i < w.bands.length; i++) expect(w.bands[i].y1).toBe(w.bands[i - 1].y0);
+    for (let i = 1; i < w.bands.length; i++) expect(w.bands[i].y0).toBe(w.bands[i - 1].y1);
+    expect(w.bands[0].y0).toBe(0);
+    expect(w.bands[w.bands.length - 1].y1).toBeLessThanOrEqual(w.summitTop);
     for (const s of w.stops) {
       const b = w.bands.find((x) => x.id === s.group)!;
       expect(s.y).toBeGreaterThan(b.y0);
@@ -77,7 +80,7 @@ describe('layoutWorld', () => {
     expect(layoutWorld(c).pieces).toEqual([]);
     // Las piezas grandes seguidas de una misma región no se repiten.
     const big = w.pieces.filter((p) => p.kind === 'big').sort((a, b) => b.y - a.y);
-    const band = (y: number) => w.bands.find((b) => y > b.y0 && y <= b.y1)?.id;
+    const band = (y: number) => w.bands.find((b) => y >= b.y0 && y < b.y1)?.id; // como bandAt en el layout
     for (let i = 1; i < big.length; i++) {
       if (band(big[i].y - 44) === band(big[i - 1].y - 44)) expect(big[i].variant).not.toBe(big[i - 1].variant);
     }

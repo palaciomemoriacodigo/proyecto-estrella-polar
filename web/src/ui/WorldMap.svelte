@@ -5,7 +5,7 @@
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
-  import { layoutWorld, roadX } from './worldLayout';
+  import { layoutWorld, roadX, TOP } from './worldLayout';
   import { trail } from '../lib/trail';
   import { ICONS, hasIcon } from './icons';
   import { cloud } from './scene/shapes';
@@ -28,7 +28,9 @@
   const R = 11;
   // El búho se pone del lado del margen (las etiquetas de las ramas van hacia dentro).
   const owlAt = $derived(
-    next ? { x: next.x > w.width / 2 ? next.x + 14 : next.x - 54, y: next.y - 42 } : { x: w.summit.x - 60, y: w.summit.y + 4 },
+    next
+      ? { x: next.x > w.width / 2 ? next.x + 14 : next.x - 54, y: next.y - 42 }
+      : { x: w.summit.side > 0 ? w.summit.x + 16 : w.summit.x - 56, y: w.summit.y - 46 },
   );
 
   function arc(fraction: number, cx: number, cy: number, r: number): string {
@@ -115,7 +117,7 @@
     // Recorre el camino de `a` a `b`: la misma curva que se ve dibujada.
     const span = b.d - a.d;
     const ms = Math.min(1900, Math.max(700, Math.abs(span) * 2.4));
-    const at = (dd: number) => ({ x: roadX(dd) - 20, y: w.height - dd - 52 });
+    const at = (dd: number) => ({ x: roadX(dd) - 20, y: dd + TOP - 52 });
     walk = at(a.d);
     let t0 = 0;
     let lastStep = 0;
@@ -147,9 +149,9 @@
         <stop offset="1" style="stop-color: color-mix(in srgb, {color(b.id)} 7%, #120d18)" />
       </linearGradient>
     {/each}
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a1f3d" stop-opacity="0" />
-      <stop offset="1" stop-color="#2a1f3d" stop-opacity="0.9" />
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1f3d" />
+      <stop offset="1" stop-color="#16101f" />
     </linearGradient>
     <!-- Los lados del mapa se funden con el fondo en vez de cortarse en seco. -->
     <linearGradient id="fade-x" x1="0" y1="0" x2="1" y2="0">
@@ -167,21 +169,6 @@
   </defs>
 
   <g aria-hidden="true">
-    <!-- Cumbre: cielo, sierra, la montaña con nieve, nubes y la bandera. -->
-    {#if w.bands.length}
-      {@const top = w.bands[w.bands.length - 1].y0}
-      <rect x="0" y="0" width={w.width} height={top + 20} fill="url(#sky)" />
-      <path class="range-far" d="M -10 {top + 10} L 40 {top - 70} L 80 {top - 30} L 120 {top - 96} L 150 {top - 50} L 210 {top - 60} L 250 {top - 110} L 290 {top - 40} L 330 {top - 84} L 370 {top + 10} Z" />
-    {/if}
-    <path class="peak" filter="url(#ink)" d="M 40 {w.summit.y + 190} L 150 {w.summit.y + 18} Q 180 {w.summit.y - 22} 210 {w.summit.y + 18} L 320 {w.summit.y + 190} Z" />
-    <path class="peak-light" d="M 180 {w.summit.y - 4} Q 196 {w.summit.y + 4} 210 {w.summit.y + 18} L 320 {w.summit.y + 190} L 230 {w.summit.y + 190} Z" />
-    <path class="snow" filter="url(#ink)" d="M 150 {w.summit.y + 18} Q 180 {w.summit.y - 22} 210 {w.summit.y + 18} L 222 {w.summit.y + 38} L 206 {w.summit.y + 32} L 194 {w.summit.y + 46} L 180 {w.summit.y + 34} L 166 {w.summit.y + 48} L 154 {w.summit.y + 34} L 138 {w.summit.y + 38} Z" />
-    <path class="pole" d="M 180 {w.summit.y - 4} V {w.summit.y - 52}" />
-    <path class="banner wave" d="M 180 {w.summit.y - 52} L 214 {w.summit.y - 42} L 180 {w.summit.y - 30} Z" />
-    <path class="cloud drift" d={cloud(70, w.summit.y + 70, 90)} />
-    <path class="cloud drift slow" d={cloud(300, w.summit.y + 40, 76)} />
-    <path class="cloud drift" d={cloud(250, w.summit.y + 130, 60)} style="animation-delay: -6s" />
-
     <!-- Regiones: suelo de su color, horizonte de colinas y su paisaje. -->
     <g mask="url(#fade)">
     {#each w.bands as b, i}
@@ -194,19 +181,33 @@
       <Piece biome={p.biome} kind={(p.kind === 'big' ? BIG : SMALL)[p.biome][p.variant]} x={p.x} y={p.y} scale={p.scale} flip={p.flip} />
     {/each}
 
+    <!-- Al pie del mapa, la montaña: el camino llega a su falda y sube por la ladera hasta la cima. -->
+    <g mask="url(#fade)">
+      <path d={bandPath(w.summitTop, w.height, 9.1)} fill="url(#dusk)" />
+      <path d={edgePath(w.summitTop, 9.1)} class="edge" style:--c="#a98bff" />
+    </g>
+    <path class="range-far" d="M -10 {w.height - 8} L 30 {w.summit.y + 70} L 76 {w.summit.y + 112} L 118 {w.summit.y + 40} L 150 {w.summit.y + 92} L 214 {w.summit.y + 84} L 250 {w.summit.y + 30} L 292 {w.summit.y + 104} L 334 {w.summit.y + 58} L 370 {w.height - 8} Z" />
+    <path class="peak" filter="url(#ink)" d="M 40 {w.summit.y + 190} L 150 {w.summit.y + 18} Q 180 {w.summit.y - 22} 210 {w.summit.y + 18} L 320 {w.summit.y + 190} Z" />
+    <path class="peak-light" d="M 180 {w.summit.y - 4} Q 196 {w.summit.y + 4} 210 {w.summit.y + 18} L 320 {w.summit.y + 190} L 230 {w.summit.y + 190} Z" />
+    <path class="snow" filter="url(#ink)" d="M 150 {w.summit.y + 18} Q 180 {w.summit.y - 22} 210 {w.summit.y + 18} L 222 {w.summit.y + 38} L 206 {w.summit.y + 32} L 194 {w.summit.y + 46} L 180 {w.summit.y + 34} L 166 {w.summit.y + 48} L 154 {w.summit.y + 34} L 138 {w.summit.y + 38} Z" />
+    <path class="pole" d="M 180 {w.summit.y - 4} V {w.summit.y - 52}" />
+    <path class="banner wave" d="M 180 {w.summit.y - 52} L 214 {w.summit.y - 42} L 180 {w.summit.y - 30} Z" />
+    <path class="cloud drift" d={cloud(w.summit.side > 0 ? 70 : 290, w.summit.y - 6, 84)} />
+    <path class="cloud drift slow" d={cloud(w.summit.side > 0 ? 300 : 60, w.summit.y + 150, 70)} style="animation-delay: -6s" />
+
     <!-- El camino: tierra con bordes de tinta y línea discontinua. -->
     <path d={w.road} class="road-edge" filter="url(#ink)" />
     <path d={w.road} class="road" />
     <path d={w.road} class="road-dash" />
 
-    <!-- Campamento al pie del camino: aquí empieza el viaje. -->
-    <g transform="translate({w.width / 2 - 62} {w.height - 14})">
+    <!-- Campamento en lo alto del mapa: aquí empieza el viaje. -->
+    <g transform="translate({w.width / 2 - 62} {TOP + 30})">
       <path class="tent" d="M -26 0 L 0 -38 L 26 0 Z" /><path class="tent-door" d="M -6 0 L 0 -16 L 6 0 Z" />
       <path class="log" d="M 30 0 l 22 -6 M 32 -6 l 20 6" />
       <circle class="fire-glow glow" cx="41" cy="-8" r="16" />
       <path class="flame" d="M 41 -4 C 33 -10, 38 -18, 41 -26 C 44 -18, 50 -12, 41 -4 Z" />
     </g>
-    <text x={w.width / 2 - 62} y={w.height - 60} text-anchor="middle" class="place">{t('map.start')}</text>
+    <text x={w.width / 2 - 62} y={TOP - 16} text-anchor="middle" class="place">{t('map.start')}</text>
 
     <!-- Puertas de región: dos postes y un estandarte con su nombre. -->
     {#each w.bands as b}
@@ -275,8 +276,9 @@
 
   <!-- Cumbre: progreso total -->
   <g aria-hidden="true">
-    <text x={w.summit.x} y={w.summit.y + 66} text-anchor="middle" class="place">{t('map.summit')}</text>
-    <text x={w.summit.x} y={w.summit.y + 90} text-anchor="middle" class="summit-pct">{pct(overall)}</text>
+    <!-- El rótulo, del lado contrario a la ladera por la que sube el camino. -->
+    <text x={w.summit.x - w.summit.side * 100} y={w.summit.y - 18} text-anchor="middle" class="place">{t('map.summit')}</text>
+    <text x={w.summit.x - w.summit.side * 100} y={w.summit.y + 8} text-anchor="middle" class="summit-pct">{pct(overall)}</text>
   </g>
 
   <!-- El búho espera en el siguiente nodo (o en la cumbre si ya está todo). -->
