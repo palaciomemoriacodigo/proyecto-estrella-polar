@@ -1,0 +1,61 @@
+# Pequeños pasos (Kaizen). BORRADOR pendiente de revisión.
+# No es una rama con preguntas: convierte lo que ves en el árbol en acciones diminutas.
+# Cada pregunta pequeña nace de una lectura («rama.campo», como en las reglas) cuando
+# esa rama ya es provisional o completa; {x} es el primer elemento de ese campo.
+id: kaizen
+name: { es: Pequeños pasos, en: Small steps }
+byline: { es: Robert Maurer · kaizen, en: Robert Maurer · kaizen }
+tagline:
+  es: Una pregunta pequeña, un paso pequeño, y luego otro.
+  en: A small question, a small step, and then another.
+max_active: 3
+
+prompts:
+  - id: p.odisea
+    source: odisea.best
+    text:
+      es: "Para {x}: ¿cuál es la prueba más pequeña que podrías hacer este mes? Por ejemplo, una charla con alguien que ya viva algo parecido."
+      en: "For {x}: what's the smallest test you could run this month? For example, a chat with someone already living something similar."
+  - id: p.rueda
+    source: rueda.lowest
+    text:
+      es: "¿Qué podrías hacer esta semana, en menos de cinco minutos, por tu {x}?"
+      en: "What could you do this week, in under five minutes, for your {x}?"
+  - id: p.perma
+    source: perma.weakest
+    text:
+      es: "¿Qué gesto diminuto alimentaría mañana el pilar de {x}?"
+      en: "What tiny gesture would feed the pillar of {x} tomorrow?"
+  - id: p.sdt
+    source: sdt.lowest
+    text:
+      es: "¿Qué decisión pequeña te daría mañana un poco más de {x}?"
+      en: "What small decision would give you a little more {x} tomorrow?"
+  - id: p.flow
+    source: flow.lowest
+    text:
+      es: "En tu próxima tarea, ¿qué ajuste mínimo mejoraría la condición «{x}»?"
+      en: "In your next task, what minimal tweak would improve the condition «{x}»?"
+  - id: p.erizo
+    source: erizo.best
+    text:
+      es: "¿Qué podrías hacer en diez minutos esta semana relacionado con «{x}»?"
+      en: "What could you do in ten minutes this week related to «{x}»?"
+  - id: p.genio
+    source: genio.quadrant.cultivar
+    text:
+      es: "Te atrae «{x}» aunque aún no destaca: ¿cuál sería la práctica más pequeña posible, de unos minutos?"
+      en: "«{x}» draws you in though it doesn't stand out yet: what's the smallest possible practice, a few minutes long?"
+
+credits:
+  authors: [Robert Maurer]
+  work: { es: "One Small Step Can Change Your Life: The Kaizen Way", en: "One Small Step Can Change Your Life: The Kaizen Way" }
+  year: 2004
+  summary:
+    es: "Kaizen es mejorar de forma continua a base de pasos muy pequeños. El psicólogo clínico Robert Maurer lo llevó a la vida personal: los cambios grandes asustan y se abandonan; los diminutos apenas despiertan resistencia, y uno lleva al siguiente. Propone empezar con preguntas pequeñas y amables en lugar de grandes propósitos."
+    en: "Kaizen means improving continuously through very small steps. Clinical psychologist Robert Maurer brought it into personal life: big changes are scary and get dropped; tiny ones barely stir resistance, and one leads to the next. He suggests starting with small, kind questions instead of big resolutions."
+  notice:
+    es: "El kaizen se aplica desde hace décadas en la industria japonesa; Maurer lo adaptó a la vida personal. Las preguntas pequeñas de este juego son nuestras."
+  links:
+    - { label: "One Small Step Can Change Your Life (editorial)", url: "https://www.hachettebookgroup.com/titles/robert-maurer-ph-d/one-small-step-can-change-your-life/9780761181347/" }
+    - { label: "Making a change, one small step at a time (Farnam Street)", url: "https://fs.blog/making-a-change-one-small-step/" }

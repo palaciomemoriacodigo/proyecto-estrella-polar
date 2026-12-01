@@ -32,6 +32,7 @@ class Content:
     questions: list[m.Question]
     rules: list[m.Rule]
     modifiers: list[m.Modifier]
+    steps: m.Steps
     progression: m.Progression
     ui: m.UiFile
 
@@ -65,6 +66,7 @@ def load(content_dir: Path = CONTENT) -> Content:
     qfiles = [parse(m.QuestionsFile, p) for p in sorted((content_dir / "questions").glob("*.yaml"))]
     rules = parse(m.RulesFile, content_dir / "rules.yaml")
     modifiers = [parse(m.Modifier, p) for p in sorted((content_dir / "modifiers").glob("*.yaml"))]
+    steps = parse(m.Steps, content_dir / "steps.yaml")
     progression = parse(m.Progression, content_dir / "progression.yaml")
     ui = parse(m.UiFile, content_dir / "ui.yaml")
 
@@ -80,6 +82,7 @@ def load(content_dir: Path = CONTENT) -> Content:
         questions=[q for f in qfiles for q in f.questions],
         rules=rules.rules,
         modifiers=modifiers,
+        steps=steps,
         progression=progression,
         ui=ui,
     )

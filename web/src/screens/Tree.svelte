@@ -28,6 +28,9 @@
       <p class="lore">{t('tree.all-lit')}</p>
     {/if}
     <a class="btn ghost" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
+    {#if game.activeSteps.length}
+      <a class="btn ghost" href={href({ name: 'steps' })}>{t('steps.tree', { n: game.activeSteps.length })}</a>
+    {/if}
   </div>
 
   {#each content.groups as g}

@@ -6,7 +6,7 @@ import type {
   Answer, Condition, Content, Derived, FiredRule, Lens, LensProgress, LensStatus, Node, NodeState,
   PillarsReading, PillarsReadingCfg, PlayerState, QuadrantReading, QuadrantReadingCfg, Profile, ProgressionResult, Question,
   RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, ScoreboardReading, ScoreboardReadingCfg, SentenceReading, SentenceReadingCfg,
-  VennReading, VennReadingCfg,
+  Step, VennReading, VennReadingCfg,
 } from './types';
 
 export const EPS = 1e-9;
@@ -455,7 +455,14 @@ export function computeReadings(ix: Index, answers: Answers, progress: Record<st
 
 // ------------------------------------------------------------------ reglas
 
-function readingField(ix: Index, readings: Record<string, Reading>, ref: string): [string[], { catalog?: string; dim?: boolean }] {
+type FieldRef = { catalog?: string; dim?: boolean; lens?: string; option?: boolean };
+
+function toVar(ref: FieldRef, item: string): RuleVar {
+  if (ref.option) return { lens: ref.lens!, option: item };
+  return ref.dim ? { dim: item } : { catalog: ref.catalog!, item };
+}
+
+function readingField(ix: Index, readings: Record<string, Reading>, ref: string): [string[], FieldRef] {
   const dot = ref.indexOf('.');
   const lensId = ref.slice(0, dot);
   const field = ref.slice(dot + 1);
@@ -474,6 +481,14 @@ function readingField(ix: Index, readings: Record<string, Reading>, ref: string)
   }
   if (r.kind === 'quadrant' && field.startsWith('quadrant.')) {
     return [[...(r.zones[field.slice('quadrant.'.length)] ?? [])], { catalog: r.catalog }];
+  }
+  if (r.kind === 'scoreboard') {
+    const opt = { lens: lensId, option: true };
+    if (field === 'best' && r.ranking.length) {
+      const top = r.totals[r.ranking[0]]!;
+      return [r.ranking.filter((o) => Math.abs(r.totals[o]! - top) < EPS), opt];
+    }
+    if (field.startsWith('leaders.')) return [[...(r.leaders[field.slice('leaders.'.length)] ?? [])], opt];
   }
   if (r.kind === 'sentence' && field.startsWith('parts.')) {
     const part = r.parts[field.slice('parts.'.length)];
@@ -551,8 +566,7 @@ function cond(c: Condition, ctx: Ctx): Result {
     const common = a.filter((k) => b.includes(k));
     if (!common.length) return [false, {}];
     if (!c.agree.bind) return [true, {}];
-    const v: RuleVar = ref.dim ? { dim: common[0] } : { catalog: ref.catalog!, item: common[0] };
-    return [true, { [c.agree.bind]: v }];
+    return [true, { [c.agree.bind]: toVar(ref, common[0]) }];
   }
   const s = ctx.profile.scales[c.score];
   if (s === undefined) return [false, {}];
@@ -599,6 +613,27 @@ export function evaluateModifiers(
 
 // -------------------------------------------------------------- progresión
 
+/** Pequeños pasos cumplidos (los que tienen fecha `done`); ignora basura. */
+export function stepsDone(state: Partial<PlayerState>): number {
+  const steps = (state as { steps?: unknown }).steps;
+  if (!Array.isArray(steps)) return 0;
+  return steps.filter(
+    (s) => typeof s === 'object' && s !== null && typeof (s as Step).id === 'string' && typeof (s as Step).done === 'string',
+  ).length;
+}
+
+/** Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas. */
+export function evaluatePrompts(ix: Index, readings: Record<string, Reading>): FiredRule[] {
+  const out: FiredRule[] = [];
+  for (const p of ix.content.steps?.prompts ?? []) {
+    const r = readings[p.source.split('.', 1)[0]];
+    if (!r || (r.status !== 'provisional' && r.status !== 'complete')) continue;
+    const [items, ref] = readingField(ix, readings, p.source);
+    if (items.length) out.push({ id: p.id, vars: { x: toVar(ref, items[0]) } });
+  }
+  return out;
+}
+
 export function computeProgression(
   ix: Index, state: Partial<PlayerState>, answers: Answers,
   nodes: Record<string, NodeState>, progress: Record<string, LensProgress>,
@@ -619,10 +654,11 @@ export function computeProgression(
     sources_opened: new Set(state.sourcesOpened ?? []).size,
     coincidences: rules.coincidences.length,
     snapshots: Array.isArray(state.snapshots) ? state.snapshots.length : 0,
+    steps_done: stepsDone(state),
   };
   const x = p.xp;
   const xp = x.answer * Object.keys(answers).length + x.nuance * notes + x.node_complete * lit.length
-    + x.branch_complete * complete.length;
+    + x.branch_complete * complete.length + (x.step ?? 0) * metrics.steps_done;
   const reached = p.levels.filter((lv) => xp >= lv.xp);
   const level = reached[reached.length - 1];
   const following = p.levels.find((lv) => lv.xp > xp) ?? null;
@@ -662,6 +698,7 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
     rules,
     modifiers: evaluateModifiers(ix, profile, progress, readings),
     progression: computeProgression(ix, state, answers, nodes, progress, rules),
+    prompts: evaluatePrompts(ix, readings),
     next: nextNode(ix, state),
   };
 }

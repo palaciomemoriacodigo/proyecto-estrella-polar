@@ -380,9 +380,9 @@ Las frecuencias actualizadas de todas las reglas están en `docs/calibracion.md`
 
 La progresión premia explorar y reflexionar, nunca la velocidad.
 
-- **XP:** 10 por respuesta, 5 por cada matiz, 30 por nodo encendido y 150 por rama completa.
+- **XP:** 10 por respuesta, 5 por cada matiz, 30 por nodo encendido, 150 por rama completa y 20 por cada pequeño paso cumplido.
 - **Niveles:** Errante (0) → Buscador (300) → Navegante (900) → Guardián de la Estrella (2000).
-- **Logros:** Primera luz, Puente entre mundos, Erudito (abrir una fuente del Grimorio), Cronista (10 matices), Rama encendida, Cartógrafo (primera coincidencia en la vista cenital) y Constelación (todas las ramas abiertas completas). Se definen con métricas en `content/progression.yaml`.
+- **Logros:** Primera luz, Puente entre mundos, Erudito (abrir una fuente del Grimorio), Cronista (10 matices), Rama encendida, Cartógrafo (primera coincidencia en la vista cenital), Bitácora (primera instantánea), Primer paso y Kaizen (1 y 7 pequeños pasos cumplidos) y Constelación (todas las ramas abiertas completas). Se definen con métricas en `content/progression.yaml`.
 
 ## Experiencia de usuario: pantallas y flujo
 
@@ -404,6 +404,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
 | Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
 | Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
+| Pequeños pasos | `#/pasos` | Preguntas pequeñas nacidas de tus lecturas, hasta 3 pasos en marcha («Hecho» o «Dejarlo», sin culpa) y bitácora de pasos cumplidos (D26) |
 | Ajustes | `#/ajustes` | Idioma, estilo, exportar, importar y borrar todo (con confirmación) |
 | Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
 
@@ -509,11 +510,11 @@ credits:
 
 ## Estado del jugador y versiones del contenido
 
-Vive en `localStorage` bajo la clave `estrella-polar:v1` (la clave no cambia; la versión va dentro, en `schemaVersion`). El formato actual es el **2**, que añade `snapshots` y `settings.modifiers`; las partidas en formato 1 se migran solas al cargarlas (D18).
+Vive en `localStorage` bajo la clave `estrella-polar:v1` (la clave no cambia; la versión va dentro, en `schemaVersion`). El formato actual es el **3**: el 2 añadió `snapshots` y `settings.modifiers` (D18) y el 3 añade `steps`, los pequeños pasos (D26). Las partidas antiguas se migran solas al cargarlas.
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "contentVersion": "2026.12.0",
   "createdAt": "2026-12-01T10:00:00Z",
   "settings": { "lang": "es", "style": "equilibrado" },
@@ -527,6 +528,9 @@ Vive en `localStorage` bajo la clave `estrella-polar:v1` (la clave no cambia; la
   "seenAchievements": ["primera-luz"],
   "snapshots": [
     { "id": "…", "at": "2026-12-01T10:05:00Z", "label": "Antes de cambiar de trabajo", "answers": { "…": "…" } }
+  ],
+  "steps": [
+    { "id": "…", "text": "Caminar diez minutos", "prompt": "p.rueda", "created": "2026-12-01T10:06:00Z", "done": "2026-12-03T19:00:00Z" }
   ]
 }
 ```
@@ -580,7 +584,7 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21), y los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21), los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25) y los pequeños pasos de Kaizen (D26).
    - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -588,7 +592,7 @@ proyecto-estrella-polar/
 | Constelación (provisional) | Marcos | Origen habitual (por verificar) |
 | --- | --- | --- |
 | Medir de verdad (El Crisol) | ~~Flow~~ y ~~Zona de Genio~~: hechas | Mihaly Csikszentmihalyi (1990); Gay Hendricks (2009), verificados |
-| Cerrar el bucle (La Encrucijada) | ~~Odyssey Plans~~: hecha; Kaizen, Plan de vida | Bill Burnett y Dave Evans (2016), verificados; tradición japonesa |
+| Cerrar el bucle (La Encrucijada) | ~~Odyssey Plans~~ y ~~Kaizen~~ (como pequeños pasos, no como rama): hechos; Plan de vida | Bill Burnett y Dave Evans (2016) y Robert Maurer (2004), verificados |
 | Propósito y valores | Misión personal, Logoterapia, Estoicismo, Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
 | Modificadores culturales | Lagom, Oubaitori, Wabi-sabi, Sisu, Ubuntu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
 
@@ -605,6 +609,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Accesibilidad AA en el CI, modo sin conexión e instalable, «Tu evolución» (D18–D20)
 - [x] Flow, Zona de Genio y lectura `quadrant`; tarjeta resumen; fixtures de reglas automáticos (D21–D23)
 - [x] Planes Odisea con la lectura `scoreboard`; árbol plegado con fila de constelaciones (D24–D25)
+- [x] Pequeños pasos (Kaizen) y estado en formato 3 (D26)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

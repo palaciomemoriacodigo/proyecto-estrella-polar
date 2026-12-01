@@ -190,3 +190,23 @@ def test_scoreboard_table_totals_ranking_and_leaders():
     empty = e.derive(c, {"seed": 1, "answers": {}})["readings"]["sb"]
     assert empty["ranking"] == [] and empty["totals"] == {"a": None, "b": None, "c": None}
     assert empty["leaders"] == {"r": [], "g": []}
+
+
+def test_small_step_prompts_need_a_lit_reading_and_steps_count_only_valid_done():
+    c = {**CONTENT, "steps": {"prompts": [
+        {"id": "p.pil", "source": "pil.weakest", "text": text("{x}")},
+        {"id": "p.venn", "source": "venn.best", "text": text("{x}")},
+    ]}}
+    # Solo un pilar respondido: la rama sigue abierta y no hay pregunta pequeña.
+    few = e.derive(c, {"seed": 1, "answers": {"q1": {"value": 3, "at": "1"}}})
+    assert few["prompts"] == []
+    full = {f"q{i}": {"value": v, "at": "1"} for i, v in [(1, 3), (2, 9), (3, 6)]}
+    d = e.derive(c, {"seed": 1, "answers": full, "steps": [
+        {"id": "a", "text": "x", "created": "t", "done": "u"},
+        {"id": "b", "text": "y", "created": "t"},
+        {"id": "c", "text": "z", "created": "t", "done": 5},
+        "basura",
+    ]})
+    # venn no tiene `best` configurado: esa pregunta no aparece.
+    assert d["prompts"] == [{"id": "p.pil", "vars": {"x": {"dim": "x.1"}}}]
+    assert d["progression"]["metrics"]["steps_done"] == 1

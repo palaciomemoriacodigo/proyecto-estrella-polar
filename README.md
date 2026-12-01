@@ -21,7 +21,9 @@ Wabi-sabi). Con **Crear mi tarjeta** obtienes una imagen resumen para guardar o 
 arrastrando sobre el radar. Está pensada en español; el inglés es secundario.
 Funciona sin conexión y se puede instalar en el móvil como una app (en el
 navegador, «Añadir a la pantalla de inicio»). Con **Tu evolución** guardas
-instantáneas y comparas cómo cambia tu perfil con el tiempo.
+instantáneas y comparas cómo cambia tu perfil con el tiempo. Y con los
+**pequeños pasos** (kaizen) conviertes lo que ves en acciones diminutas que tú
+mismo escribes, con su bitácora.
 El contenido es un borrador en revisión. El objetivo final son 28 marcos.
 
 ## Cómo funciona

@@ -477,6 +477,13 @@ def _reading_field(ix: Index, readings: Json, ref: str) -> tuple[list[str], Json
         return ([r[field]] if r[field] else []), {"dim": True}
     if kind == "quadrant" and field.startswith("quadrant."):
         return list(r["zones"].get(field.split(".", 1)[1], [])), {"catalog": r["catalog"]}
+    if kind == "scoreboard":
+        opt = {"lens": lens_id, "option": True}
+        if field == "best" and r["ranking"]:
+            top = r["totals"][r["ranking"][0]]
+            return [o for o in r["ranking"] if abs(r["totals"][o] - top) < EPS], opt
+        if field.startswith("leaders."):
+            return list(r["leaders"].get(field.split(".", 1)[1], [])), opt
     if kind == "sentence" and field.startswith("parts."):
         part = r["parts"].get(field.split(".", 1)[1])
         if part:
@@ -485,6 +492,8 @@ def _reading_field(ix: Index, readings: Json, ref: str) -> tuple[list[str], Json
 
 
 def _var(ref: Json, item: str) -> Json:
+    if ref.get("option"):
+        return {"lens": ref["lens"], "option": item}
     return {"dim": item} if ref.get("dim") else {"catalog": ref["catalog"], "item": item}
 
 
@@ -606,6 +615,27 @@ def evaluate_modifiers(ix: Index, profile: Json, progress: Json, readings: Json,
 # ------------------------------------------------------------------ progresión
 
 
+def steps_done(state: Json) -> int:
+    """Pequeños pasos cumplidos (los que tienen fecha `done`); ignora basura."""
+    steps = state.get("steps")
+    if not isinstance(steps, list):
+        return 0
+    return sum(1 for s in steps if isinstance(s, dict) and isinstance(s.get("id"), str) and isinstance(s.get("done"), str))
+
+
+def evaluate_prompts(ix: Index, readings: Json) -> list[Json]:
+    """Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas."""
+    out = []
+    for p in (ix.content.get("steps") or {}).get("prompts", []):
+        r = readings.get(p["source"].split(".", 1)[0])
+        if r is None or r["status"] not in ("provisional", "complete"):
+            continue
+        items, ref = _reading_field(ix, readings, p["source"])
+        if items:
+            out.append({"id": p["id"], "vars": {"x": _var(ref, items[0])}})
+    return out
+
+
 def compute_progression(
     ix: Index, state: Json, answers: dict[str, Json], nodes: Json, progress: Json, rules: Json
 ) -> Json:
@@ -622,6 +652,7 @@ def compute_progression(
         "sources_opened": len(set(state.get("sourcesOpened") or [])),
         "coincidences": len(rules["coincidences"]),
         "snapshots": len(state.get("snapshots") or []),
+        "steps_done": steps_done(state),
     }
     x = p["xp"]
     xp = (
@@ -629,6 +660,7 @@ def compute_progression(
         + x["nuance"] * notes
         + x["node_complete"] * len(lit)
         + x["branch_complete"] * len(complete)
+        + x.get("step", 0) * metrics["steps_done"]
     )
     level = [lv for lv in p["levels"] if xp >= lv["xp"]][-1]
     following = next((lv for lv in p["levels"] if lv["xp"] > xp), None)
@@ -670,5 +702,6 @@ def derive(content: Json, state: Json) -> Json:
         "rules": rules,
         "modifiers": evaluate_modifiers(ix, profile, progress, readings),
         "progression": compute_progression(ix, state, answers, nodes, progress, rules),
+        "prompts": evaluate_prompts(ix, readings),
         "next": next_node(ix, state),
     }

@@ -16,11 +16,12 @@ describe('estado', () => {
     expect(() => importState('{"schemaVersion": 99}')).toThrow('newer-schema');
   });
 
-  it('migra el formato 1 al 2 sin perder nada', () => {
+  it('migra el formato 1 hasta el actual sin perder nada', () => {
     const v1 = { schemaVersion: 1, settings: { lang: 'es', style: 'cronista' }, answers: { a: { value: 3, at: 'x' } }, seed: 9 };
     const s = parseState(v1);
-    expect(s.schemaVersion).toBe(2);
+    expect(s.schemaVersion).toBe(3);
     expect(s.snapshots).toEqual([]);
+    expect(s.steps).toEqual([]);
     expect(s.answers).toEqual({ a: { value: 3, at: 'x' } });
     expect(s.settings.style).toBe('cronista');
   });
@@ -30,6 +31,30 @@ describe('estado', () => {
     const s = parseState({ schemaVersion: 2, snapshots: [...many, { id: 1 }, 'x', { id: 'ok', at: 't', answers: 'no' }] });
     expect(s.snapshots).toHaveLength(24);
     expect(s.snapshots[0].id).toBe('s6');
+  });
+
+  it('migra el formato 2 al 3 conservando las instantáneas', () => {
+    const v2 = { schemaVersion: 2, seed: 4, snapshots: [{ id: 's', at: 't', answers: {} }] };
+    const s = parseState(v2);
+    expect(s.schemaVersion).toBe(3);
+    expect(s.snapshots.map((x) => x.id)).toEqual(['s']);
+    expect(s.steps).toEqual([]);
+  });
+
+  it('filtra pasos corruptos y conserva los válidos', () => {
+    const s = parseState({
+      schemaVersion: 3,
+      steps: [
+        { id: 'a', text: 'Caminar', created: 't', done: 'u', prompt: 'p.rueda' },
+        { id: 'b', text: 'Leer', created: 't', done: 5 },
+        { id: 3, text: 'x', created: 't' },
+        'basura',
+      ],
+    });
+    expect(s.steps).toEqual([
+      { id: 'a', text: 'Caminar', created: 't', done: 'u', prompt: 'p.rueda' },
+      { id: 'b', text: 'Leer', created: 't' },
+    ]);
   });
 
   it('repara campos corruptos sin perder lo válido', () => {

@@ -494,7 +494,7 @@ READING_FIELDS: dict[str, frozenset[str]] = {
     "venn": frozenset({"best", "center", "near"}),
     "sentence": frozenset(),  # parts.<id>
     "quadrant": frozenset(),  # quadrant.<id>
-    "scoreboard": frozenset(),
+    "scoreboard": frozenset({"best"}),  # y leaders.<criterio>
 }
 All.model_rebuild()
 Any_.model_rebuild()
@@ -539,11 +539,34 @@ class Modifier(Strict):
     reflections: Annotated[list[Reflection], Field(min_length=1)]
 
 
+# ------------------------------------------------------------ pequeños pasos (Kaizen)
+
+
+class StepPrompt(Strict):
+    """Pregunta pequeña que nace de una lectura: «rama.campo» rellena {x}."""
+
+    id: Id
+    source: Annotated[str, Field(pattern=r"^[a-z0-9_]+\.[a-z0-9_.]+$")]
+    text: Text
+
+
+class Steps(Strict):
+    """Pequeños pasos: no es una rama; convierte lo que ves en acciones diminutas."""
+
+    id: Id
+    name: Text
+    byline: Text
+    tagline: Text
+    credits: Credits
+    max_active: Annotated[int, Field(ge=1, le=10)] = 3
+    prompts: list[StepPrompt]
+
+
 # ---------------------------------------------------------------------- progresión
 
 Metric = Literal[
     "nodes_lit", "bridge_nodes_lit", "notes", "lenses_complete", "active_lenses_remaining", "sources_opened",
-    "coincidences", "snapshots",
+    "coincidences", "snapshots", "steps_done",
 ]
 
 
@@ -557,6 +580,7 @@ class XP(Strict):
     nuance: int
     node_complete: int
     branch_complete: int
+    step: int = 0  # por cada pequeño paso cumplido
 
 
 class Level(Strict):

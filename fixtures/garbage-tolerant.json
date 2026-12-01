@@ -303,12 +303,14 @@
         "nodes_lit": 0,
         "notes": 0,
         "snapshots": 0,
-        "sources_opened": 0
+        "sources_opened": 0,
+        "steps_done": 0
       },
       "next_level": "buscador",
       "next_level_xp": 300,
       "xp": 10
     },
+    "prompts": [],
     "readings": {
       "circulo": {
         "kind": "sentence",
@@ -599,7 +601,7 @@
       "q.inventada": "x",
       "q.rueda.salud": "   "
     },
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "seed": 7,
     "seenAchievements": [],
     "settings": {
@@ -611,6 +613,7 @@
       "q.inventada"
     ],
     "snapshots": [],
-    "sourcesOpened": []
+    "sourcesOpened": [],
+    "steps": []
   }
 }

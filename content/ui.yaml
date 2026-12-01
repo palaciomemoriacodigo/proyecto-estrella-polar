@@ -182,3 +182,27 @@ strings:
   scoreboard.tie: { es: "Empate en la media: el marcador no decide por ti, y eso también dice algo.", en: "A tie on average: the score won't decide for you, and that says something too." }
   scoreboard.hidden: { es: "{option} lidera en {criteria} aunque no en la media. ¿Qué le falta para el resto?", en: "{option} leads in {criteria} though not on average. What is it missing for the rest?" }
   scoreboard.none: { es: "Aún no has puntuado ninguna opción.", en: "You haven't scored any option yet." }
+
+  # --- Pequeños pasos (Kaizen) ---
+  steps.intro: { es: "Escoge una pregunta pequeña y escribe el paso más diminuto que se te ocurra: tan pequeño que te dé casi risa no hacerlo.", en: "Pick a small question and write the tiniest step you can think of: so small it's almost silly not to do it." }
+  steps.active: { es: En marcha, en: In progress }
+  steps.since: { es: "Desde el {date}", en: "Since {date}" }
+  steps.complete: { es: Hecho, en: Done }
+  steps.drop: { es: Dejarlo, en: Let it go }
+  steps.drop.help: { es: "Dejar un paso no es fallar: si no encaja, quítalo y prueba uno aún más pequeño.", en: "Letting a step go isn't failing: if it doesn't fit, drop it and try an even smaller one." }
+  steps.none: { es: "Aún no tienes ningún paso en marcha.", en: "You don't have any step in progress yet." }
+  steps.questions: { es: Preguntas pequeñas, en: Small questions }
+  steps.full: { es: "Con {n} pasos a la vez basta. Cumple o deja uno antes de añadir otro.", en: "{n} steps at a time is enough. Finish or drop one before adding another." }
+  steps.no-questions: { es: "Las preguntas pequeñas aparecen cuando una rama tiene ya su lectura. Sigue el viaje o escribe tu propio paso.", en: "Small questions appear once a branch has its reading. Keep travelling or write your own step." }
+  steps.free: { es: "¿O prefieres proponerte otro paso pequeño?", en: "Or would you rather set yourself another small step?" }
+  steps.placeholder: { es: "Mi paso pequeño…", en: "My small step…" }
+  steps.add: { es: Me lo propongo, en: I'll do it }
+  steps.added: { es: "Paso añadido. Que sea fácil.", en: "Step added. Keep it easy." }
+  steps.done.status: { es: "Paso cumplido. ¿Cuál sería el siguiente, igual de pequeño?", en: "Step done. What would the next one be, just as small?" }
+  steps.log: { es: Bitácora de pasos, en: Step log }
+  steps.private: { es: "Tus pasos se guardan solo en este navegador, como el resto de tu partida.", en: "Your steps are stored only in this browser, like the rest of your game." }
+  steps.go: { es: Ir a mis pequeños pasos, en: Go to my small steps }
+  steps.start: { es: Dar un pequeño paso, en: Take a small step }
+  steps.grimoire: { es: "De lo que ves a lo que haces", en: "From what you see to what you do" }
+  steps.cenital.title: { es: Tu próximo pequeño paso, en: Your next small step }
+  steps.tree: { es: "Pequeños pasos ({n})", en: "Small steps ({n})" }

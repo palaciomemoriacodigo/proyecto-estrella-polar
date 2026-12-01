@@ -19,7 +19,8 @@ function fakeContent(groups: number, perGroup: number): Content {
   return {
     version: 'x', default_lang: 'es', langs: ['es', 'en'], catalogs: {}, dimensions: [], questions: [], rules: [], modifiers: [],
     groups: Array.from({ length: groups }, (_, g) => ({ id: `g${g}`, order: g, name: t(`G${g}`) })),
-    lenses, progression: { xp: { answer: 0, nuance: 0, node_complete: 0, branch_complete: 0 }, levels: [], achievements: [] },
+    lenses, progression: { xp: { answer: 0, nuance: 0, node_complete: 0, branch_complete: 0, step: 0 }, levels: [], achievements: [] },
+    steps: { id: 'k', name: t('k'), byline: t(''), tagline: t(''), max_active: 3, prompts: [], credits: { authors: ['x'], work: t(''), summary: t(''), links: [] } },
     ui: {},
   };
 }

@@ -144,7 +144,7 @@ export type Condition =
   | { score: string; lte?: number; lt?: number; gte?: number; gt?: number };
 
 /** Variable ligada por una regla: un elemento de catálogo o una dimensión. */
-export type RuleVar = { catalog: string; item: string } | { dim: string };
+export type RuleVar = { catalog: string; item: string } | { dim: string } | { lens: string; option: string };
 export interface FiredRule { id: string; vars: Record<string, RuleVar> }
 
 export interface Rule {
@@ -167,9 +167,20 @@ export interface Modifier {
   reflections: Reflection[];
 }
 
+/** Pequeños pasos (Kaizen): no es una rama; sus preguntas nacen de las lecturas. */
+export interface StepsCfg {
+  id: string;
+  name: Text;
+  byline: Text;
+  tagline: Text;
+  credits: Credits;
+  max_active: number;
+  prompts: { id: string; source: string; text: Text }[];
+}
+
 export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text }
 export interface Progression {
-  xp: { answer: number; nuance: number; node_complete: number; branch_complete: number };
+  xp: { answer: number; nuance: number; node_complete: number; branch_complete: number; step: number };
   levels: { id: string; xp: number; name: Text }[];
   achievements: Achievement[];
 }
@@ -185,6 +196,7 @@ export interface Content {
   questions: Question[];
   rules: Rule[];
   modifiers: Modifier[];
+  steps: StepsCfg;
   progression: Progression;
   ui: Record<string, Text>;
 }
@@ -198,9 +210,11 @@ export type Draft = { value?: number; options?: string[] };
 
 /** Instantánea de las respuestas en un momento, para comparar con el presente. */
 export interface Snapshot { id: string; at: string; label?: string; answers: Record<string, Answer> }
+/** Un pequeño paso: `done` es la fecha en que se cumplió. */
+export interface Step { id: string; text: string; prompt?: string; created: string; done?: string }
 
 export interface PlayerState {
-  schemaVersion: 2;
+  schemaVersion: 3;
   contentVersion: string;
   createdAt: string;
   /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
@@ -212,6 +226,7 @@ export interface PlayerState {
   sourcesOpened: string[];
   seenAchievements: string[];
   snapshots: Snapshot[];
+  steps: Step[];
 }
 
 // ------------------------------------------------------------- resultados
@@ -300,5 +315,6 @@ export interface Derived {
   rules: { coincidences: FiredRule[]; tensions: FiredRule[] };
   modifiers: Record<string, FiredRule[]>;
   progression: ProgressionResult;
+  prompts: FiredRule[];
   next: string | null;
 }

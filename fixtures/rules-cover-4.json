@@ -462,12 +462,74 @@
         "nodes_lit": 21,
         "notes": 0,
         "snapshots": 0,
-        "sources_opened": 0
+        "sources_opened": 0,
+        "steps_done": 0
       },
       "next_level": null,
       "next_level_xp": null,
       "xp": 2760
     },
+    "prompts": [
+      {
+        "id": "p.odisea",
+        "vars": {
+          "x": {
+            "lens": "odisea",
+            "option": "a"
+          }
+        }
+      },
+      {
+        "id": "p.rueda",
+        "vars": {
+          "x": {
+            "dim": "area.amistad"
+          }
+        }
+      },
+      {
+        "id": "p.perma",
+        "vars": {
+          "x": {
+            "dim": "perma.r"
+          }
+        }
+      },
+      {
+        "id": "p.sdt",
+        "vars": {
+          "x": {
+            "dim": "sdt.autonomia"
+          }
+        }
+      },
+      {
+        "id": "p.flow",
+        "vars": {
+          "x": {
+            "dim": "flow.reto"
+          }
+        }
+      },
+      {
+        "id": "p.erizo",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "comunicar"
+          }
+        }
+      },
+      {
+        "id": "p.genio",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "ensenar"
+          }
+        }
+      }
+    ],
     "readings": {
       "circulo": {
         "kind": "sentence",
@@ -1438,7 +1500,7 @@
     "contentVersion": "2026.12.0",
     "createdAt": "2026-12-01T10:00:00Z",
     "notes": {},
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "seed": 101,
     "seenAchievements": [],
     "settings": {
@@ -1447,6 +1509,7 @@
     },
     "skipped": [],
     "snapshots": [],
-    "sourcesOpened": []
+    "sourcesOpened": [],
+    "steps": []
   }
 }

@@ -9,7 +9,8 @@
   const content = $derived(game.content!);
   const lens = $derived(id ? content.lenses.find((l) => l.id === id) : undefined);
   const mod = $derived(id && !lens ? content.modifiers.find((m) => m.id === id) : undefined);
-  const page = $derived(lens ?? mod);
+  const kaizen = $derived(id && id === content.steps.id ? content.steps : undefined);
+  const page = $derived(lens ?? mod ?? kaizen);
 </script>
 
 <section class="stack rise">
@@ -40,6 +41,8 @@
         <a class="btn" href={href({ name: 'lens', id: lens.id })}>{t('grimoire.to-branch')}</a>
       {:else if mod}
         <a class="btn" href={href({ name: 'cenital' })}>{t('grimoire.to-cenital')}</a>
+      {:else if kaizen}
+        <a class="btn" href={href({ name: 'steps' })}>{t('steps.go')}</a>
       {/if}
     </article>
   {:else}
@@ -54,6 +57,15 @@
           </a>
         </li>
       {/each}
+    </ul>
+    <h2>{t('steps.grimoire')}</h2>
+    <ul class="list">
+      <li>
+        <a class="panel entry" href={href({ name: 'grimoire', id: content.steps.id })}>
+          <strong>{tx(content.steps.name)}</strong>
+          <span class="muted small">{tx(content.steps.byline)} · {tx(content.steps.tagline)}</span>
+        </a>
+      </li>
     </ul>
     <h2>{t('cenital.modifiers')}</h2>
     <p class="muted small">{t('cenital.modifiers.help')}</p>

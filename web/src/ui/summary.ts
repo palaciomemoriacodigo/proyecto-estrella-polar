@@ -27,7 +27,18 @@ export function sentenceText(r: SentenceReading, c: SentenceReadingCfg): string 
 }
 
 export function varName(v: RuleVar): string {
+  if ('option' in v) {
+    const lens = game.content!.lenses.find((l) => l.id === v.lens);
+    return lens ? optionLabel(lens, v.option) : v.option;
+  }
   return 'dim' in v ? dimName(v.dim).toLowerCase() : itemName(v.catalog, v.item).toLowerCase();
+}
+
+/** Texto de una pregunta pequeña (Kaizen) con su {x} rellenado. */
+export function promptText(fired: FiredRule): string {
+  const p = game.content!.steps.prompts.find((x) => x.id === fired.id);
+  if (!p) return '';
+  return tx(p.text).replace(/\{x\}/g, fired.vars.x ? varName(fired.vars.x) : '…');
 }
 
 export function ruleText(fired: FiredRule): string {

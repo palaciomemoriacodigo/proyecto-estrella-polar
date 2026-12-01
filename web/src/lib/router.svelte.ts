@@ -10,6 +10,7 @@ export type Route =
   | { name: 'journal' }
   | { name: 'cenital' }
   | { name: 'evolution' }
+  | { name: 'steps' }
   | { name: 'settings' };
 
 function parse(hash: string): Route {
@@ -22,6 +23,7 @@ function parse(hash: string): Route {
     case 'diario': return { name: 'journal' };
     case 'cenital': return { name: 'cenital' };
     case 'evolucion': return { name: 'evolution' };
+    case 'pasos': return { name: 'steps' };
     case 'ajustes': return { name: 'settings' };
     default: return { name: 'tree' };
   }
@@ -37,6 +39,7 @@ export function href(route: Route): string {
     case 'journal': return '#/diario';
     case 'cenital': return '#/cenital';
     case 'evolution': return '#/evolucion';
+    case 'steps': return '#/pasos';
     case 'settings': return '#/ajustes';
     default: return '#/';
   }

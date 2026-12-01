@@ -24,7 +24,7 @@ TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]
 
 def fixture_state(name: str) -> dict:
     state = json.loads((ROOT / "fixtures" / f"{name}.json").read_text(encoding="utf-8"))["state"]
-    state["seenAchievements"] = ["primera-luz", "puente", "rama-completa", "constelacion", "cartografo", "erudito"]
+    state["seenAchievements"] = ["primera-luz", "puente", "rama-completa", "constelacion", "cartografo", "erudito", "primer-paso"]
     state["settings"]["modifiers"] = ["lagom", "oubaitori", "wabisabi"]
     return state
 
@@ -41,6 +41,9 @@ ROUTES = [
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
     ("evolución vacía", FULL, "#/evolucion"),
     ("evolución con instantánea", fixture_state("with-snapshot"), "#/evolucion"),
+    ("pequeños pasos", fixture_state("with-steps"), "#/pasos"),
+    ("pequeños pasos vacíos", HALF, "#/pasos"),
+    ("grimorio kaizen", FULL, "#/grimorio/kaizen"),
     ("grimorio", FULL, "#/grimorio"),
     ("grimorio ikigai", FULL, "#/grimorio/ikigai"),
     ("grimorio oubaitori", FULL, "#/grimorio/oubaitori"),

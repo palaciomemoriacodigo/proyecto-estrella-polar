@@ -1,18 +1,20 @@
 // Persistencia del estado en localStorage, con migraciones y exportar/importar.
 // El estado guarda solo lo que hizo el jugador; todo lo demás se deriva.
 
-import type { Lang, PlayerState, Snapshot, Style } from '../engine/types';
+import type { Lang, PlayerState, Snapshot, Step, Style } from '../engine/types';
 
 export const STORAGE_KEY = 'estrella-polar:v1';
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const MAX_SNAPSHOTS = 24;
+/** Límite de la bitácora de pequeños pasos (cumplidos y en marcha). */
+export const MAX_STEPS = 200;
 
 const STYLES: Style[] = ['explorador', 'equilibrado', 'cronista'];
 const LANGS: Lang[] = ['es', 'en'];
 
 export function newState(lang: Lang, style: Style, contentVersion: string, seed?: number): PlayerState {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     contentVersion,
     createdAt: new Date().toISOString(),
     settings: { lang, style, modifiers: [] },
@@ -23,6 +25,7 @@ export function newState(lang: Lang, style: Style, contentVersion: string, seed?
     sourcesOpened: [],
     seenAchievements: [],
     snapshots: [],
+    steps: [],
   };
 }
 
@@ -36,6 +39,8 @@ export function randomSeed(): number {
 export const MIGRATIONS: Record<number, (s: Record<string, unknown>) => Record<string, unknown>> = {
   // v1 -> v2: aparecen las instantáneas de «Tu evolución».
   1: (s) => ({ ...s, schemaVersion: 2, snapshots: [] }),
+  // v2 -> v3: aparecen los pequeños pasos (Kaizen).
+  2: (s) => ({ ...s, schemaVersion: 3, steps: [] }),
 };
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -67,8 +72,18 @@ export function parseState(raw: unknown): PlayerState {
       ...(typeof x.label === 'string' && x.label.trim() ? { label: x.label } : {}),
       answers: Object.fromEntries(Object.entries(x.answers as object).filter(([, a]) => isObj(a))) as Snapshot['answers'],
     }));
+  const steps: Step[] = (Array.isArray(s.steps) ? s.steps : [])
+    .filter((x): x is Record<string, unknown> => isObj(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.created === 'string')
+    .slice(-MAX_STEPS)
+    .map((x) => ({
+      id: x.id as string,
+      text: x.text as string,
+      created: x.created as string,
+      ...(typeof x.prompt === 'string' ? { prompt: x.prompt } : {}),
+      ...(typeof x.done === 'string' ? { done: x.done } : {}),
+    }));
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     contentVersion: typeof s.contentVersion === 'string' ? s.contentVersion : '',
     createdAt: typeof s.createdAt === 'string' ? s.createdAt : new Date().toISOString(),
     settings: {
@@ -85,6 +100,7 @@ export function parseState(raw: unknown): PlayerState {
     sourcesOpened: strList(s.sourcesOpened),
     seenAchievements: strList(s.seenAchievements),
     snapshots,
+    steps,
   };
 }
 

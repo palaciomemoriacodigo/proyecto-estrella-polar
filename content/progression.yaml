@@ -4,6 +4,7 @@ xp:
   nuance: 5
   node_complete: 30
   branch_complete: 150
+  step: 20
 
 levels:
   - { id: errante, xp: 0, name: { es: Errante, en: Wanderer } }
@@ -12,7 +13,7 @@ levels:
   - { id: guardian, xp: 2000, name: { es: Guardián de la Estrella, en: Keeper of the Star } }
 
 # Métricas disponibles: nodes_lit, bridge_nodes_lit, notes, lenses_complete,
-# active_lenses_remaining, sources_opened, coincidences, snapshots. Comparadores: gte, lte.
+# active_lenses_remaining, sources_opened, coincidences, snapshots, steps_done. Comparadores: gte, lte.
 achievements:
   - id: primera-luz
     when: { nodes_lit: { gte: 1 } }
@@ -42,6 +43,14 @@ achievements:
     when: { snapshots: { gte: 1 } }
     name: { es: Bitácora, en: Logbook }
     description: { es: Guardaste tu primera instantánea para ver tu evolución., en: You saved your first snapshot to see how you change. }
+  - id: primer-paso
+    when: { steps_done: { gte: 1 } }
+    name: { es: Primer paso, en: First step }
+    description: { es: Cumpliste tu primer pequeño paso., en: You completed your first small step. }
+  - id: kaizen
+    when: { steps_done: { gte: 7 } }
+    name: { es: Kaizen, en: Kaizen }
+    description: { es: "Siete pequeños pasos cumplidos: uno lleva al siguiente.", en: "Seven small steps done: one leads to the next." }
   - id: constelacion
     when: { active_lenses_remaining: { lte: 0 } }
     name: { es: Constelación, en: Constellation }

@@ -226,3 +226,14 @@ En el plano, los dominios que caen en el mismo punto se agrupan en una marca con
 
 **Por qué.** Con 28 ramas en 4–7 constelaciones, cada constelación tiene al menos W/7 de ancho y las ramas abiertas al menos 35 unidades de separación (lo comprueban los tests de `treeLayout`). La inicial queda fuera del enlace para que el nombre accesible coincida con el texto visible.
 
+## D26 · Pequeños pasos (Kaizen) y estado en formato 3
+
+**Decisión.** Kaizen no entra como rama con preguntas, sino como la mecánica que cierra el bucle: **Pequeños pasos** (`#/pasos`), con el crédito a Robert Maurer (*One Small Step Can Change Your Life: The Kaizen Way*, 2004) en el Grimorio.
+
+- `content/steps.yaml` declara preguntas pequeñas que nacen de las lecturas, con la misma referencia «rama.campo» que las reglas (`rueda.lowest`, `odisea.best`, `genio.quadrant.cultivar`…). Aparecen cuando esa rama es provisional o completa, y `{x}` es el primer elemento de ese campo. El motor las calcula (`derived.prompts`) en Python y en TS, con paridad por fixtures.
+- El paso lo escribe el jugador. Hay como mucho 3 en marcha; «Hecho» lo pasa a la bitácora y «Dejarlo» lo quita sin rastro, porque dejar un paso no es fallar.
+- El estado pasa al formato 3 con `steps` (migración 2 → 3 y tests). Cada paso cumplido da 20 XP; hay logros Primer paso (1) y Kaizen (7).
+- La lectura `scoreboard` expone `best` y `leaders.<criterio>` a reglas y pasos; una opción se nombra con su título propio si lo tiene.
+
+**Por qué.** El objetivo práctico del juego es ayudar a decidir y a cambiar algo, y hasta ahora terminaba en la reflexión. Un paso diminuto, escrito por la persona, es la forma menos intrusiva de dar ese salto: no prescribe nada (lenguaje de espejo) y no necesita backend. Las preguntas son propias; la idea de preguntas pequeñas y pasos diminutos es de Maurer.
+

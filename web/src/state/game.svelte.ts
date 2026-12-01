@@ -2,7 +2,7 @@
 
 import { derive, indexOf, nextNode } from '../engine/engine';
 import type { Content, Derived, Lang, PlayerState, Style } from '../engine/types';
-import { MAX_SNAPSHOTS, clearState, loadState, newState, saveState } from './storage';
+import { MAX_SNAPSHOTS, MAX_STEPS, clearState, loadState, newState, saveState } from './storage';
 
 class Game {
   content = $state.raw<Content | null>(null);
@@ -79,6 +79,37 @@ class Game {
   deleteSnapshot(id: string) {
     const s = this.state!;
     s.snapshots = s.snapshots.filter((x) => x.id !== id);
+  }
+
+  /** Pasos en marcha (sin cumplir). */
+  get activeSteps() {
+    return (this.state?.steps ?? []).filter((x) => !x.done);
+  }
+
+  addStep(text: string, prompt?: string): boolean {
+    const s = this.state!;
+    const max = this.content?.steps.max_active ?? 3;
+    if (!text.trim() || this.activeSteps.length >= max) return false;
+    const created = new Date().toISOString();
+    s.steps.push({
+      id: `${created}-${Math.random().toString(36).slice(2, 7)}`,
+      text: text.trim().slice(0, 280),
+      created,
+      ...(prompt ? { prompt } : {}),
+    });
+    if (s.steps.length > MAX_STEPS) s.steps.splice(0, s.steps.length - MAX_STEPS);
+    return true;
+  }
+
+  completeStep(id: string) {
+    const step = this.state!.steps.find((x) => x.id === id);
+    if (step && !step.done) step.done = new Date().toISOString();
+  }
+
+  /** Dejar un paso no es fallar: se quita sin dejar rastro. */
+  dropStep(id: string) {
+    const s = this.state!;
+    s.steps = s.steps.filter((x) => x.id !== id);
   }
 
   toggleModifier(id: string) {

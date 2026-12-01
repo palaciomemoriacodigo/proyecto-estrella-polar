@@ -6,7 +6,7 @@
   import { indexOf } from '../engine/engine';
   import { t, tx, pct } from '../i18n/i18n';
   import { dimName, itemName } from '../ui/names';
-  import { hasSubstance, ruleText, summarize } from '../ui/summary';
+  import { hasSubstance, promptText, ruleText, summarize } from '../ui/summary';
   import Star from '../ui/Star.svelte';
   import { renderCard, shareOrDownload } from '../ui/card';
 
@@ -143,6 +143,19 @@
   {:else}
     <p class="muted small">{t('cenital.no-tensions')}</p>
   {/if}
+
+  <!-- Pequeños pasos: de lo que ves a lo que haces -->
+  <h2>{t('steps.cenital.title')}</h2>
+  {#if game.activeSteps.length}
+    <ul class="rules">
+      {#each game.activeSteps as s (s.id)}<li class="panel">→ {s.text}</li>{/each}
+    </ul>
+  {:else if d.prompts.length}
+    <p class="panel lore">{promptText(d.prompts[0])}</p>
+  {:else}
+    <p class="muted small">{t('steps.no-questions')}</p>
+  {/if}
+  <a class="btn no-print" href={href({ name: 'steps' })}>{game.activeSteps.length ? t('steps.go') : t('steps.start')}</a>
 
   <!-- Miradas del mundo -->
   <h2>{t('cenital.modifiers')}</h2>

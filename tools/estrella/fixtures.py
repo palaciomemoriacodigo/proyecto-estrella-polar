@@ -26,7 +26,7 @@ def _at(i: int) -> str:
 
 def _state(**kw) -> dict:
     base = {
-        "schemaVersion": 2,
+        "schemaVersion": 3,
         "contentVersion": "2026.12.0",
         "createdAt": T0,
         "settings": {"lang": "es", "style": "equilibrado"},
@@ -37,6 +37,7 @@ def _state(**kw) -> dict:
         "sourcesOpened": [],
         "seenAchievements": [],
         "snapshots": [],
+        "steps": [],
     }
     base.update(kw)
     return base
@@ -76,6 +77,16 @@ def scenarios(content: dict) -> dict[str, dict]:
         "with-snapshot": _state(
             answers=full,
             snapshots=[{"id": "s1", "at": _at(0), "label": "Antes", "answers": half}],
+        ),
+        "with-steps": _state(
+            seed=21,
+            answers=random_answers(content, 5, 1.0),
+            steps=[
+                {"id": "k1", "text": "Caminar diez minutos", "prompt": "p.rueda", "created": _at(0), "done": _at(3)},
+                {"id": "k2", "text": "Escribir a una amiga", "created": _at(1)},
+                {"id": "k3", "text": "sin fecha válida", "created": _at(2), "done": 7},
+                "basura",
+            ],
         ),
         "flat-wheel": _state(answers={f"q.rueda.{a}": {"value": 5, "at": _at(i)} for i, a in enumerate(RUEDA)}),
         "garbage-tolerant": _state(

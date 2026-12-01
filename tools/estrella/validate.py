@@ -24,7 +24,7 @@ def question_dims(q: m.Question) -> list[str]:
 def _count_missing_en(c: Content) -> int:
     """Cuenta los textos sin versión inglesa en todo el contenido."""
     n = 0
-    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.progression, c.ui]
+    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.progression, c.ui]
     while stack:
         x = stack.pop()
         if isinstance(x, m.Text):
@@ -117,6 +117,28 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
 VAR = re.compile(r"\{([a-z0-9_]+)\}")
 
 
+def _reading_ref_errors(where: str, ref: str, lenses: dict[str, m.Lens]) -> list[str]:
+    """Comprueba una referencia «rama.campo» a una lectura (reglas y pequeños pasos)."""
+    lid, field = ref.split(".", 1)
+    lens = lenses.get(lid)
+    if lens is None or lens.reading is None:
+        return [f"{where}: {ref} apunta a una rama sin lectura"]
+    kind = lens.reading.kind
+    sub = field.split(".", 1)[1] if "." in field else ""
+    if kind == "quadrant":
+        if not (field.startswith("quadrant.") and sub in {q.id for q in lens.reading.quadrants}):
+            return [f"{where}: {ref} no es una zona del cuadrante de {lid}"]
+    elif kind == "sentence":
+        if not (field.startswith("parts.") and sub in {p.id for p in lens.reading.parts}):
+            return [f"{where}: {ref} no es una parte de la frase de {lid}"]
+    elif kind == "scoreboard" and field.startswith("leaders."):
+        if sub not in {c.id for c in lens.reading.criteria}:
+            return [f"{where}: {ref} no es un criterio del marcador de {lid}"]
+    elif field not in m.READING_FIELDS[kind]:
+        return [f"{where}: {ref}: una lectura {kind} no tiene el campo {field}"]
+    return []
+
+
 def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
     where = f"regla {r.id}"
     errors: list[str] = []
@@ -129,22 +151,8 @@ def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[
             errors.append(f"{where}: {d} no es una afinidad existente")
 
     def reading_ref(ref: str) -> None:
-        lid, field = ref.split(".", 1)
-        lens = lenses.get(lid)
-        if lens is None or lens.reading is None:
-            errors.append(f"{where}: {ref} apunta a una rama sin lectura")
-            return
-        kind = lens.reading.kind
-        if kind == "quadrant":
-            ids = {q.id for q in lens.reading.quadrants}
-            if not (field.startswith("quadrant.") and field.split(".", 1)[1] in ids):
-                errors.append(f"{where}: {ref} no es una zona del cuadrante de {lid}")
-        elif kind == "sentence":
-            ids = {p.id for p in lens.reading.parts}
-            if not (field.startswith("parts.") and field.split(".", 1)[1] in ids):
-                errors.append(f"{where}: {ref} no es una parte de la frase de {lid}")
-        elif field not in m.READING_FIELDS[kind]:
-            errors.append(f"{where}: {ref}: una lectura {kind} no tiene el campo {field}")
+        lid = ref.split(".", 1)[0]
+        errors.extend(_reading_ref_errors(where, ref, lenses))
         if lid not in r.requires_lenses:
             errors.append(f"{where}: usa la lectura de {lid} pero no la incluye en requires_lenses")
 
@@ -305,6 +313,15 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
     for mod in c.modifiers:
         for r in mod.reflections:
             errors += _check_rule(r, lenses, dims)
+
+    # Pequeños pasos (Kaizen)
+    errors += _dupes("pregunta pequeña", [p.id for p in c.steps.prompts])
+    for p in c.steps.prompts:
+        errors += _reading_ref_errors(f"paso {p.id}", p.source, lenses)
+        for lang in ("es", "en"):
+            txt = getattr(p.text, lang)
+            if txt is not None and set(VAR.findall(txt)) - {"x"}:
+                errors.append(f"paso {p.id}: solo admite la variable {{x}}")
 
     # Progresión
     xs = [lv.xp for lv in c.progression.levels]

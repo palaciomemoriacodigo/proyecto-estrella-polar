@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.6 · 300 jugadores al azar en modo Viaje · 78 preguntas · 21 nodos.
+Contenido v2026.12.7 · 300 jugadores al azar en modo Viaje · 78 preguntas · 21 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 

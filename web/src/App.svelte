@@ -11,6 +11,7 @@
   import Settings from './screens/Settings.svelte';
   import Cenital from './screens/Cenital.svelte';
   import Evolution from './screens/Evolution.svelte';
+  import Steps from './screens/Steps.svelte';
 
   game.load(`${import.meta.env.BASE_URL}content.json`);
 
@@ -86,6 +87,8 @@
       <Cenital />
     {:else if router.route.name === 'evolution'}
       <Evolution />
+    {:else if router.route.name === 'steps'}
+      <Steps />
     {:else if router.route.name === 'settings'}
       <Settings />
     {:else}

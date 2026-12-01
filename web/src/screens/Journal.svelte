@@ -35,7 +35,10 @@
     {/if}
   </div>
 
-  <a class="btn ghost" href={href({ name: 'evolution' })}>{t('evolution.title')}</a>
+  <div class="row">
+    <a class="btn ghost" href={href({ name: 'evolution' })}>{t('evolution.title')}</a>
+    <a class="btn ghost" href={href({ name: 'steps' })}>{tx(content.steps.name)}</a>
+  </div>
 
   <h2>{t('journal.achievements')}</h2>
   <ul class="ach">

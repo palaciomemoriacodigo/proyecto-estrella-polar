@@ -18,8 +18,8 @@ y su porqué: `docs/decisiones.md`.
 ## Arquitectura
 - `content/`: YAML. `tools/` (Python 3.12, uv, pydantic v2) lo valida y lo compila a `web/public/content.json`. Ese fichero está en `.gitignore`: se genera.
 - `tools/estrella/engine.py` es el **motor de referencia**. `web/src/engine/engine.ts` es su espejo y los dos deben dar resultados idénticos. `fixtures/` contiene estado → resultado esperado, lo genera Python y lo comprueba Vitest.
-- El motor son funciones puras (contenido, estado) → resultado. El estado guarda solo respuestas, saltos, notas, fuentes abiertas, logros vistos, ajustes e instantáneas; todo lo demás se deriva.
-- Estado en formato 2 (`web/src/state/storage.ts`): si cambias su forma, sube `SCHEMA_VERSION`, añade una función en `MIGRATIONS` y un test de migración. Nunca rompas partidas guardadas.
+- El motor son funciones puras (contenido, estado) → resultado. El estado guarda solo respuestas, saltos, notas, fuentes abiertas, logros vistos, ajustes, instantáneas y pequeños pasos; todo lo demás se deriva.
+- Estado en formato 3 (`web/src/state/storage.ts`; el 3 añadió los pequeños pasos, `steps`): si cambias su forma, sube `SCHEMA_VERSION`, añade una función en `MIGRATIONS` y un test de migración. Nunca rompas partidas guardadas.
 - `web/sw-plugin.ts` genera el service worker en el build (sin dependencias). Si añades ficheros a `public/` que deban funcionar sin conexión, añádelos a `PUBLIC`.
 - `web/`: Svelte 5 (runes) + TypeScript + Vite. `src/state/game.svelte.ts` es el estado reactivo, `src/screens/` las pantallas y `src/ui/` los componentes SVG (árbol, estrella, radar).
 - Paridad numérica: en Python las sumas se hacen con un bucle (no con `sum()`, que en 3.12+ compensa errores), las claves se ordenan igual y el desempate usa mulberry32.
@@ -30,7 +30,7 @@ y su porqué: `docs/decisiones.md`.
 - Con `npx vite preview` en marcha: `cd tools && uv run --with playwright python ../web/e2e/a11y.py` y `../web/e2e/offline.py` (los ejecuta el CI).
 
 ## Forma de trabajar
-- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la v1.0 va por la mitad: hechas la accesibilidad en el CI, el modo sin conexión, «Tu evolución» y las ramas Flow, Zona de Genio y Planes Odisea; faltan pruebas con personas y la revisión de textos.
+- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la v1.0 va por la mitad: hechas la accesibilidad en el CI, el modo sin conexión, «Tu evolución», las ramas Flow, Zona de Genio y Planes Odisea y los pequeños pasos (Kaizen, `content/steps.yaml`); faltan pruebas con personas y la revisión de textos.
 - Tras tocar preguntas, pesos o reglas, ejecuta `estrella simulate` y revisa `docs/calibracion.md`. Una regla que salta en más del ~20 % de jugadores al azar probablemente es ruido; una que nunca salta, demasiado estricta.
 - Los «top» de afinidades usan `top_with_ties` (empates incluidos, perfiles planos descartados): no cortes empates por orden alfabético.
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.

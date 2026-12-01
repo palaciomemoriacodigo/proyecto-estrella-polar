@@ -380,12 +380,32 @@
         "nodes_lit": 0,
         "notes": 0,
         "snapshots": 0,
-        "sources_opened": 0
+        "sources_opened": 0,
+        "steps_done": 0
       },
       "next_level": "navegante",
       "next_level_xp": 900,
       "xp": 320
     },
+    "prompts": [
+      {
+        "id": "p.sdt",
+        "vars": {
+          "x": {
+            "dim": "sdt.competencia"
+          }
+        }
+      },
+      {
+        "id": "p.genio",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "comunidad"
+          }
+        }
+      }
+    ],
     "readings": {
       "circulo": {
         "kind": "sentence",
@@ -992,7 +1012,7 @@
     "contentVersion": "2026.12.0",
     "createdAt": "2026-12-01T10:00:00Z",
     "notes": {},
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "seed": 13,
     "seenAchievements": [],
     "settings": {
@@ -1001,6 +1021,7 @@
     },
     "skipped": [],
     "snapshots": [],
-    "sourcesOpened": []
+    "sourcesOpened": [],
+    "steps": []
   }
 }
