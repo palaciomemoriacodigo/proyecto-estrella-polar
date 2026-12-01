@@ -439,3 +439,15 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** Todo SVG y CSS propios. Las ilustraciones no se anuncian a los lectores de pantalla; la viñeta del Cenital no se imprime. «Reducir movimiento» detiene las animaciones. axe en verde en 36 pantallas y prueba sin conexión correcta.
 
+## D43 · Medallas, iris entre pantallas y el nivel entero
+
+**Decisión.**
+
+- **Medallas coleccionables.** Los logros del Diario pasan a ser una vitrina de medallas (`ui/Medal.svelte`): cinta con dos colas, disco dentado y un icono propio por logro (`icon` en `progression.yaml`, solo interfaz). Las conseguidas van en color (uno de los colores de región, por su orden) con un destello; las que faltan, en silueta apagada, para que se vea qué queda. Encima, «n de 10 medallas». En la recompensa, la medalla ganada entra girando como una moneda. Iconos nuevos: farol, puente, reloj, paso y escalera.
+- **Iris entre pantallas.** Cada pantalla entra con un círculo que se abre, como el cambio de escena de un juego. Se mide en píxeles y se centra en lo que se ve, porque el mapa es muy alto y se desplaza hasta el búho al montarse. Sin animación con «reducir movimiento».
+- **El nombre del nivel no se corta.** En la barra superior pasa a dos líneas si no cabe («Guardián de la Estrella»).
+
+**Por qué.** Coleccionar y ver lo que falta es un motor de juego clásico, y las medallas en silueta invitan sin presionar: sus textos dicen cómo conseguirlas. El iris da sensación de pasar de un lugar a otro en vez de cargar una página.
+
+**Calidad.** Cada medalla lleva su nombre, descripción y estado («conseguido»/«por conseguir») en texto para lectores de pantalla. axe en verde en 36 pantallas; prueba sin conexión correcta.
+

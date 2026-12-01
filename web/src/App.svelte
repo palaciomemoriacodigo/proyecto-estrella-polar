@@ -15,6 +15,7 @@
   import Prologue from './screens/Prologue.svelte';
   import Backdrop from './ui/Backdrop.svelte';
   import Icon from './ui/Icon.svelte';
+  import { cubicOut } from 'svelte/easing';
 
   game.load(`${import.meta.env.BASE_URL}content.json`);
 
@@ -58,6 +59,28 @@
     if (!p || !level) return 0;
     return p.next_level_xp ? (p.xp - level.xp) / (p.next_level_xp - level.xp) : 1;
   });
+  const screenKey = $derived(JSON.stringify(router.route));
+  // El iris se mide en píxeles y se centra en lo que se ve, aunque la pantalla sea
+  // muy alta (el mapa) o se desplace al montarse (el mapa se coloca en el búho).
+  function iris(node: HTMLElement) {
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return {
+      duration: calm ? 0 : 520,
+      easing: cubicOut,
+      tick: (k: number) => {
+        if (k >= 1) {
+          node.style.clipPath = '';
+          return;
+        }
+        const r = node.getBoundingClientRect();
+        const cx = innerWidth / 2 - r.left;
+        const cy = innerHeight * 0.42 - r.top;
+        const R = Math.hypot(innerWidth, innerHeight) * 0.62;
+        node.style.clipPath = `circle(${(k * R).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+      },
+    };
+  }
+
   const NAV = [
     { route: 'cenital', icon: 'cenital', key: 'nav.cenital' },
     { route: 'grimoire', icon: 'grimorio', key: 'nav.grimoire' },
@@ -96,6 +119,9 @@
   </header>
 
   <main>
+    <!-- Cada pantalla entra con un iris que se abre, como entre escenas de un juego. -->
+    {#key screenKey}
+    <div class="screen" in:iris>
     {#if router.route.name === 'travel'}
       {#key router.route}<Play mode={{ kind: 'travel' }} />{/key}
     {:else if router.route.name === 'climb'}
@@ -121,6 +147,8 @@
     {:else}
       <Tree />
     {/if}
+    </div>
+    {/key}
   </main>
 
   <footer class="muted small no-print">
@@ -164,7 +192,8 @@
     text-decoration: none;
   }
   .lvl { display: grid; gap: 3px; min-width: 0; }
-  .lvl-name { font-family: var(--f-titulo); font-weight: 700; color: var(--pergamino); font-size: 1.05rem; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* El nombre del nivel se ve entero: si no cabe, pasa a dos líneas. */
+  .lvl-name { font-family: var(--f-titulo); font-weight: 700; color: var(--pergamino); font-size: 1.02rem; line-height: 1.02; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .xp-bar { display: block; height: 10px; max-width: 170px; background: var(--tinta); border: 2px solid var(--tinta); border-radius: 99px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.15); }
   .xp-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--ambar); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4); }
   .xp { color: var(--ceniza); font-variant-numeric: tabular-nums; }

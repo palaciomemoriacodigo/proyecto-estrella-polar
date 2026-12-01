@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Medal, { medalColor } from '../ui/Medal.svelte';
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
   import { game } from '../state/game.svelte';
@@ -44,16 +45,16 @@
   </div>
 
   <h2>{t('journal.achievements')}</h2>
-  <ul class="ach">
-    {#each content.progression.achievements as a}
+  <p class="muted small">{t('journal.medals', { n: prog.achievements.length, total: content.progression.achievements.length })}</p>
+  <!-- Vitrina de medallas: las conseguidas en color, las demás en silueta. -->
+  <ul class="vitrina">
+    {#each content.progression.achievements as a, i}
       {@const got = prog.achievements.includes(a.id)}
-      <li class="panel" class:got>
-        <span aria-hidden="true">{got ? '●' : '·'}</span>
-        <div>
-          <strong>{tx(a.name)}</strong>
-          <span class="sr-only">{got ? t('journal.unlocked') : t('journal.locked')}</span>
-          <div class="muted small">{tx(a.description)}</div>
-        </div>
+      <li class:got>
+        <Medal icon={a.icon} color={medalColor(i)} {got} size={64} />
+        <strong>{tx(a.name)}</strong>
+        <span class="sr-only">{got ? t('journal.unlocked') : t('journal.locked')}</span>
+        <span class="small desc">{tx(a.description)}</span>
       </li>
     {/each}
   </ul>
@@ -84,11 +85,10 @@
 
 <style>
   .lvl { font-family: var(--f-titulo); color: var(--estrella); font-size: 1.2rem; }
-  .ach { list-style: none; padding: 0; display: grid; gap: 8px; }
-  .ach li { display: flex; gap: 12px; align-items: center; }
-  .ach li:not(.got) { border-style: dashed; box-shadow: none; background: transparent; }
-  .ach li:not(.got) strong { color: var(--ceniza); }
-  .ach li.got { box-shadow: inset 0 0 0 2px var(--estrella), 0 6px 0 var(--tinta); }
-  .ach li.got > span { color: var(--estrella); }
+  .vitrina { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 10px; }
+  .vitrina li { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
+  .vitrina strong { font-family: var(--f-titulo); font-size: 1.05rem; line-height: 1.1; color: var(--pergamino); }
+  .vitrina li:not(.got) strong { color: var(--ceniza); }
+  .desc { color: var(--ceniza); line-height: 1.3; }
   .lore { white-space: pre-wrap; margin: 0.3em 0; }
 </style>

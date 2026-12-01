@@ -183,7 +183,7 @@ export interface StepsCfg {
   prompts: { id: string; source: string; text: Text }[];
 }
 
-export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text }
+export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text; icon?: string }
 export interface Progression {
   xp: { answer: number; nuance: number; node_complete: number; branch_complete: number; step: number };
   levels: { id: string; xp: number; name: Text }[];

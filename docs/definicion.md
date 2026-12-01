@@ -485,6 +485,8 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Pantalla de título** (D42): escena ilustrada con el rótulo, la montaña, el camino entre las cinco regiones, el campamento y el búho.
 - **Respuestas** (D42): losetas con sello de número y color de región, medallas para ordenar, líneas de diálogo para los dilemas y medallón con pista de color para el deslizador.
 - **Lugares** (`ui/PlaceStrip.svelte`, D42): mirador (Cenital), biblioteca (Grimorio), bitácora (Diario), piedras del arroyo (Pequeños pasos), campamento (Ajustes) y reloj de arena (Tu evolución).
+- **Medallas** (`ui/Medal.svelte`, D43): vitrina de logros en el Diario, en color o en silueta, y medalla que entra girando en la recompensa.
+- **Iris** (D43): cada pantalla entra con un círculo que se abre.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €

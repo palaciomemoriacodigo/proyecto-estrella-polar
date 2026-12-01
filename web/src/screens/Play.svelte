@@ -10,6 +10,7 @@
   import QuestionInput from '../ui/QuestionInput.svelte';
   import Say from '../ui/Say.svelte';
   import SceneStrip from '../ui/SceneStrip.svelte';
+  import Medal, { medalColor } from '../ui/Medal.svelte';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import { claimScene } from '../lib/scene.svelte';
@@ -324,10 +325,13 @@
       </div>
     {/each}
     {#each unlocked as id}
-      <div class="panel ach rise">
-        <span class="badge lit">{t('reward.achievement')}</span>
-        <strong>{tx(achievement(id).name)}</strong>
-        <span class="muted small">{tx(achievement(id).description)}</span>
+      <div class="panel ach medal-won">
+        <div class="medal-spin"><Medal icon={achievement(id).icon} color={medalColor(content.progression.achievements.findIndex((x) => x.id === id))} got size={58} /></div>
+        <div class="ach-text">
+          <span class="badge lit">{t('reward.achievement')}</span>
+          <strong>{tx(achievement(id).name)}</strong>
+          <span class="muted small">{tx(achievement(id).description)}</span>
+        </div>
       </div>
     {/each}
     <div class="actions">
@@ -413,6 +417,11 @@
   .banner-node { font-family: var(--f-lore); font-weight: 700; font-size: 1.35rem; color: var(--estrella); }
   @keyframes slam { from { transform: scale(1.8); opacity: 0; } to { transform: none; opacity: 1; } }
   .adv, .ach, .region-done { width: 100%; display: grid; gap: 6px; text-align: left; }
+  /* Medalla ganada: entra girando como una moneda. */
+  .medal-won { grid-template-columns: auto 1fr; align-items: center; gap: 14px; animation: rise 420ms ease 700ms both; }
+  .ach-text { display: grid; gap: 4px; }
+  .medal-spin { animation: coin 900ms cubic-bezier(0.2, 1.2, 0.4, 1) 800ms both; }
+  @keyframes coin { from { transform: rotateY(540deg) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
   .levelup { display: grid; justify-items: center; gap: 2px; margin: 6px 0; }
   .crest { width: 112px; height: 112px; overflow: visible; animation: crest 700ms cubic-bezier(0.2, 1.5, 0.4, 1) 350ms both; }
   @keyframes crest { from { transform: scale(0.1) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }

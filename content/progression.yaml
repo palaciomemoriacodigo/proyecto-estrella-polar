@@ -16,42 +16,52 @@ levels:
 # active_lenses_remaining, sources_opened, coincidences, snapshots, steps_done. Comparadores: gte, lte.
 achievements:
   - id: primera-luz
+    icon: farol
     when: { nodes_lit: { gte: 1 } }
     name: { es: Primera luz, en: First light }
     description: { es: Encendiste tu primer nodo., en: You lit your first node. }
   - id: puente
+    icon: puente
     when: { bridge_nodes_lit: { gte: 1 } }
     name: { es: Puente entre mundos, en: Bridge between worlds }
     description: { es: Encendiste un nodo que une dos ramas., en: You lit a node that joins two branches. }
   - id: erudito
+    icon: grimorio
     when: { sources_opened: { gte: 1 } }
     name: { es: Erudito, en: Scholar }
     description: { es: Abriste una fuente del Grimorio., en: You opened a source from the Grimoire. }
   - id: cronista
+    icon: diario
     when: { notes: { gte: 10 } }
     name: { es: Cronista, en: Chronicler }
     description: { es: Matizaste 10 respuestas., en: You added nuance to 10 answers. }
   - id: rama-completa
+    icon: brote
     when: { lenses_complete: { gte: 1 } }
     name: { es: Rama encendida, en: Branch alight }
     description: { es: Completaste una rama entera., en: You completed a whole branch. }
   - id: cartografo
+    icon: cenital
     when: { coincidences: { gte: 1 } }
     name: { es: Cartógrafo, en: Cartographer }
     description: { es: Descubriste tu primera coincidencia en la vista cenital., en: You found your first agreement in the overview. }
   - id: bitacora
+    icon: reloj
     when: { snapshots: { gte: 1 } }
     name: { es: Bitácora, en: Logbook }
     description: { es: Guardaste tu primera instantánea para ver tu evolución., en: You saved your first snapshot to see how you change. }
   - id: primer-paso
+    icon: paso
     when: { steps_done: { gte: 1 } }
     name: { es: Primer paso, en: First step }
     description: { es: Cumpliste tu primer pequeño paso., en: You completed your first small step. }
   - id: kaizen
+    icon: escalera
     when: { steps_done: { gte: 7 } }
     name: { es: Kaizen, en: Kaizen }
     description: { es: "Siete pequeños pasos cumplidos: uno lleva al siguiente.", en: "Seven small steps done: one leads to the next." }
   - id: constelacion
+    icon: cumbre
     when: { active_lenses_remaining: { lte: 0 } }
     name: { es: Constelación, en: Constellation }
     description: { es: Encendiste todas las ramas abiertas., en: You lit every open branch. }

@@ -73,6 +73,7 @@ strings:
   guide.region: { es: "{region}, recorrida de punta a punta. Mira atrás: ese camino ya es tuyo.", en: "{region}, travelled end to end. Look back: that road is yours now." }
   guide.level: { es: "Ahora eres {level}. Se nota el camino andado.", en: "You are now {level}. The road travelled shows." }
   guide.all: { es: "Has encendido todo lo que hay. Desde aquí arriba se ve lejos.", en: "You have lit everything there is. You can see far from up here." }
+  journal.medals: { es: "{n} de {total} medallas", en: "{n} of {total} medals" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

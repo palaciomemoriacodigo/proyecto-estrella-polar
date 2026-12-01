@@ -608,6 +608,8 @@ class Achievement(Strict):
     when: dict[Metric, Compare]
     name: Text
     description: Text
+    # Icono de su medalla (web/src/ui/icons.ts; solo interfaz).
+    icon: Id | None = None
 
 
 class Progression(Strict):
