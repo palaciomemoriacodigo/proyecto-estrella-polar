@@ -56,6 +56,8 @@
     {/each}
   </div>
 
+  <p><a href={href({ name: 'prologue' })}>{t('guide.tour.again')}</a></p>
+
   <h2>{t('settings.sound')}</h2>
   <p class="muted small">{t('settings.sound.help')}</p>
   <div class="row">

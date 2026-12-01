@@ -25,7 +25,7 @@
 
   function begin() {
     game.start(lang, style, focus ?? undefined);
-    router.go({ name: 'travel' });
+    router.go({ name: 'prologue' });
   }
 </script>
 

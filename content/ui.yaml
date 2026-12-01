@@ -52,6 +52,24 @@ strings:
   reward.level.up: { es: "¡Subes de nivel!", en: "Level up!" }
   reward.region: { es: "Región completada", en: "Region completed" }
   map.region.done: { es: "{region}: región completada", en: "{region}: region completed" }
+  guide.tour.title: { es: "El viaje", en: "The journey" }
+  guide.tour.summit: { es: "Allí arriba está la cumbre. No se trata de llegar rápido: cada paso te enseña algo de ti.", en: "Up there is the summit. It isn't about getting there fast: every step teaches you something about yourself." }
+  guide.tour.road: { es: "El camino cruza {n} regiones. Puedes ir en orden o desviarte hacia la que te llame.", en: "The road crosses {n} regions. You can go in order or turn towards whichever calls you." }
+  guide.tour.start: { es: "Tu primer paso está aquí. Es pequeño, como deben ser los primeros. ¿Vamos?", en: "Your first step is here. It's small, as first steps should be. Shall we?" }
+  guide.tour.focus: { es: "Empezamos en {region}, por lo que has venido a buscar. Tu primer paso está aquí. ¿Vamos?", en: "We start in {region}, because of what you came looking for. Your first step is here. Shall we?" }
+  guide.tour.next: { es: "Seguir", en: "Next" }
+  guide.tour.skip: { es: "Saltar", en: "Skip" }
+  guide.tour.go: { es: "Empezar el viaje", en: "Start the journey" }
+  guide.tour.again: { es: "Ver la presentación del viaje", en: "See the journey introduction" }
+  guide.tour.step: { es: "Paso {n} de {total}", en: "Step {n} of {total}" }
+  guide.node.1: { es: "¡Otro nodo con luz!", en: "Another node lit!" }
+  guide.node.2: { es: "Bien hecho. El camino se ve un poco más claro.", en: "Well done. The road looks a little clearer." }
+  guide.node.3: { es: "Un paso más. Sin prisa, pero sin pausa.", en: "One more step. No rush, no pause." }
+  guide.progress: { es: "Cada respuesta cuenta, aunque el nodo siga a medias.", en: "Every answer counts, even if the node is still half done." }
+  guide.branch: { es: "Has completado {lens}. Su lectura ya está entera: échale un vistazo.", en: "You completed {lens}. Its reading is now whole: take a look." }
+  guide.region: { es: "{region}, recorrida de punta a punta. Mira atrás: ese camino ya es tuyo.", en: "{region}, travelled end to end. Look back: that road is yours now." }
+  guide.level: { es: "Ahora eres {level}. Se nota el camino andado.", en: "You are now {level}. The road travelled shows." }
+  guide.all: { es: "Has encendido todo lo que hay. Desde aquí arriba se ve lejos.", en: "You have lit everything there is. You can see far from up here." }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

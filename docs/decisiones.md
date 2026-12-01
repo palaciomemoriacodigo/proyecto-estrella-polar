@@ -388,3 +388,14 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** Los efectos nunca lanzan errores (sin audio, el juego sigue igual). El cartel de llegada se anuncia como estado a los lectores de pantalla. Test de `parseState` para el ajuste nuevo; axe en verde en las 35 pantallas.
 
+## D39 · El búho habla y presenta el viaje
+
+**Decisión.**
+
+- **Frases propias del búho.** Cada región tiene la suya (`guide` en `groups.yaml`), que el búho dice al llegar a ella (en el cartel «Llegas a…») y en la presentación. En la recompensa dice una frase sobre el momento más importante de la partida, en este orden: región completada, rama completada, subida de nivel, nodo encendido (tres variantes, elegidas por el id del nodo para que no cambien al recargar; otra distinta si ya está todo encendido) y, si no, avance. Los textos viven en `ui.yaml` (`guide.*`) y son borrador para revisión.
+- **Presentación del viaje** (`#/prologo`). Al crear partida, antes de la primera pregunta, el búho recorre el mapa contigo: primero la cumbre, después región por región de arriba abajo con su frase, y por último tu primer nodo. Si elegiste rumbo, lo menciona. Se avanza a mano con «Seguir» (nada pasa solo), se puede saltar en cualquier momento y se vuelve a ver desde Ajustes.
+
+**Por qué.** Un guía que solo aparece no acompaña; uno que comenta lo que acaba de pasar, sí. La presentación enseña el objetivo (la cumbre) y el camino antes de pedir la primera respuesta, que es como empieza un juego, y explica para qué sirve cada región sin un muro de texto.
+
+**Calidad.** El texto de cada paso se anuncia a los lectores de pantalla (`aria-live`), con indicador «Paso n de m». La cámara usa desplazamiento suave salvo con «reducir movimiento». axe pasa en 36 pantallas (se añade la presentación) y la prueba sin conexión la salta para llegar a la primera pregunta.
+

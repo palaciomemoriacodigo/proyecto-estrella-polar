@@ -11,7 +11,8 @@ export type Route =
   | { name: 'cenital' }
   | { name: 'evolution' }
   | { name: 'steps' }
-  | { name: 'settings' };
+  | { name: 'settings' }
+  | { name: 'prologue' };
 
 function parse(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
@@ -25,6 +26,7 @@ function parse(hash: string): Route {
     case 'evolucion': return { name: 'evolution' };
     case 'pasos': return { name: 'steps' };
     case 'ajustes': return { name: 'settings' };
+    case 'prologo': return { name: 'prologue' };
     default: return { name: 'tree' };
   }
 }
@@ -41,6 +43,7 @@ export function href(route: Route): string {
     case 'evolution': return '#/evolucion';
     case 'steps': return '#/pasos';
     case 'settings': return '#/ajustes';
+    case 'prologue': return '#/prologo';
     default: return '#/';
   }
 }

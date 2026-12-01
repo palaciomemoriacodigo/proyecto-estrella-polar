@@ -26,7 +26,9 @@ async def main() -> int:
         await page.reload()
         await page.get_by_role("button", name="Empezar").click(timeout=10000)
         await page.get_by_role("button", name="Encender la primera luz").click(timeout=10000)
-        title = await page.locator("h1").first.inner_text(timeout=10000)
+        # La presentación del viaje (D39) también funciona sin conexión; se salta.
+        await page.get_by_role("button", name="Saltar", exact=True).click(timeout=10000)
+        title = await page.locator("h1.q").first.inner_text(timeout=10000)
         await browser.close()
     ok = title.strip().startswith("¿")
     print(("ok " if ok else "MAL ") + f"sin conexión: {title!r}")

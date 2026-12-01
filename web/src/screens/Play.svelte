@@ -10,11 +10,11 @@
   import QuestionInput from '../ui/QuestionInput.svelte';
   import Say from '../ui/Say.svelte';
   import SceneStrip from '../ui/SceneStrip.svelte';
-  import Guide from '../ui/Guide.svelte';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import { claimScene } from '../lib/scene.svelte';
   import { trail } from '../lib/trail';
+  import { hash } from '../ui/worldLayout';
   import type { Derived, Draft, Node, Question } from '../engine/types';
 
   type Mode = { kind: 'travel' } | { kind: 'lens'; id: string } | { kind: 'single'; qid: string };
@@ -146,6 +146,18 @@
     after && before ? content.groups.filter((g) => regionDone(after!, g.id) && !regionDone(before!, g.id)) : [],
   );
 
+  // Lo que dice el búho: el momento más importante de esta partida.
+  const NODE_LINES = [t('guide.node.1'), t('guide.node.2'), t('guide.node.3')];
+  const owlLine = $derived.by(() => {
+    if (!after || !before) return '';
+    if (regionsDone.length) return t('guide.region', { region: tx(regionsDone[0].name) });
+    const branch = advanced.find((a) => a.status === 'complete' && before!.progress[a.lens.id].status !== 'complete');
+    if (branch) return t('guide.branch', { lens: tx(branch.lens.name) });
+    if (levelUp) return t('guide.level', { level: levelName(after.progression.level) });
+    if (nodeLit) return after.next ? NODE_LINES[Math.floor(hash(node?.id ?? '') * NODE_LINES.length)] : t('guide.all');
+    return t('guide.progress');
+  });
+
   // Sonido de la recompensa (si está encendido) y rastro para que el búho camine en el mapa.
   $effect(() => {
     if (!finished) return;
@@ -237,7 +249,6 @@
 {:else}
   <section class="stack reward center">
     <div class="burst" aria-hidden="true">
-      <div class="cheer"><Guide mood={nodeLit ? 'happy' : 'idle'} size={58} /></div>
       <svg viewBox="0 0 160 160">
         <!-- Estallido de tinta del color de la región, detrás del emblema. -->
         <polygon
@@ -277,6 +288,9 @@
       <h1>{t('reward.progress')}</h1>
     {/if}
     {#if node?.lore}<p class="lore">{tx(node.lore)}</p>{/if}
+    {#if owlLine}
+      <div class="owl-says"><Say mood={nodeLit ? 'happy' : 'idle'} size={54}><p>{owlLine}</p></Say></div>
+    {/if}
     <p class="xp">+{Math.round(xpShown.current)} XP</p>
     {#if levelUp && after}
       <!-- Subida de nivel: blasón carmín con el número nuevo, que entra de golpe. -->
@@ -370,7 +384,8 @@
   .reward .actions { justify-content: center; }
   .burst { position: relative; }
   .burst > svg { width: 160px; height: 160px; overflow: visible; }
-  .cheer { position: absolute; right: -58px; bottom: -4px; }
+  .owl-says { width: 100%; text-align: left; animation: rise 420ms ease 500ms both; }
+  .owl-says p { font-family: var(--f-lore); font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
   /* Barra de progreso de la rama: crece desde donde estaba hasta donde llega. */
   .fill { width: var(--to); animation: fill 1100ms cubic-bezier(0.3, 1.2, 0.5, 1) 450ms both; }
   @keyframes fill { from { width: var(--from); } to { width: var(--to); } }

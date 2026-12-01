@@ -11,7 +11,7 @@ export interface Catalog { id: string; name: Text; items: CatalogItem[] }
 export type DimKind = 'scale' | 'affinity' | 'selection';
 export interface Dimension { id: string; kind: DimKind; name: Text; description?: Text; catalog?: string }
 
-export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text; color?: string; biome?: Biome }
+export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text; color?: string; biome?: Biome; guide?: Text }
 export type Biome = 'bosque' | 'lagos' | 'cristales' | 'senales' | 'flores';
 
 export interface ScaleEffect { dim: string; weight: number; value?: number }

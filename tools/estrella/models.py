@@ -87,6 +87,8 @@ class Group(Strict):
     color: Annotated[str, Field(pattern=r"^#[0-9a-fA-F]{6}$")] | None = None
     # Paisaje de la región en el mapa: qué se dibuja entre sus caminos (solo interfaz).
     biome: Literal["bosque", "lagos", "cristales", "senales", "flores"] | None = None
+    # Lo que dice el búho al llegar a la región y en la presentación del viaje (borrador).
+    guide: Text | None = None
 
 
 class GroupsFile(Strict):

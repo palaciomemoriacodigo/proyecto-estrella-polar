@@ -12,6 +12,9 @@
   import Piece, { BIG, SMALL } from './scene/Piece.svelte';
   import Guide from './Guide.svelte';
 
+  // En la presentación (tour) el mapa no se mueve solo: lo guía la pantalla.
+  let { tour = false }: { tour?: boolean } = $props();
+
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
   const groupOf = (gid: string) => content.groups.find((g) => g.id === gid);
@@ -72,6 +75,7 @@
   }
 
   onMount(() => {
+    if (tour) return;
     const from = trail.from;
     trail.from = undefined;
     const a = from ? w.stops.find((s) => s.kind === 'node' && s.id === from) : undefined;
@@ -82,7 +86,7 @@
       if (a && b && a.group !== b.group) {
         arrival = b.group;
         game.sfx('region');
-        setTimeout(() => (arrival = null), 2800);
+        setTimeout(() => (arrival = null), 4600);
       }
     };
     if (!a || !b || a.id === b.id || calm || Math.abs(b.d - a.d) > 760) {
@@ -269,7 +273,11 @@
     {#if g}
       <div class="arrival" style:--c={color(g.id)}>
         <span class="arrival-word">{t('map.enter', { region: tx(g.name) })}</span>
-        {#if g.description}<span class="arrival-desc">{tx(g.description)}</span>{/if}
+        {#if g.guide}
+          <span class="arrival-say"><Guide size={40} mood="happy" /><span>{tx(g.guide)}</span></span>
+        {:else if g.description}
+          <span class="arrival-desc">{tx(g.description)}</span>
+        {/if}
       </div>
     {/if}
   {/if}
@@ -353,14 +361,16 @@
     border: 3px solid var(--tinta);
     border-radius: 14px;
     box-shadow: 0 6px 0 var(--tinta);
-    animation: arrive 2800ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+    animation: arrive 4600ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+    max-width: min(92vw, 420px);
   }
   .arrival-word { font-family: var(--f-titulo); font-weight: 800; font-size: 1.7rem; line-height: 1.05; }
   .arrival-desc { font-size: 0.85rem; font-weight: 600; }
+  .arrival-say { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 6px; padding: 8px 10px; background: var(--pergamino); border: 2.5px solid var(--tinta); border-radius: 12px; text-align: left; font-family: var(--f-lore); font-weight: 700; font-size: 1rem; line-height: 1.25; }
   @keyframes arrive {
     0% { transform: translateY(-30px) scale(0.8); opacity: 0; }
-    12% { transform: none; opacity: 1; }
-    85% { transform: none; opacity: 1; }
+    8% { transform: none; opacity: 1; }
+    90% { transform: none; opacity: 1; }
     100% { transform: translateY(-14px); opacity: 0; }
   }
   a { cursor: pointer; }

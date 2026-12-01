@@ -36,6 +36,7 @@ ROUTES = [
     ("portada: rumbo y estilo", None, "click:.primary.big"),
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
+    ("presentación del viaje", HALF, "#/prologo"),
     ("viaje", HALF, "#/viaje"),
     *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico", "eudaimonia"]],
     ("cenital", FULL, "#/cenital"),

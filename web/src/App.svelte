@@ -12,6 +12,7 @@
   import Cenital from './screens/Cenital.svelte';
   import Evolution from './screens/Evolution.svelte';
   import Steps from './screens/Steps.svelte';
+  import Prologue from './screens/Prologue.svelte';
   import Backdrop from './ui/Backdrop.svelte';
   import Icon from './ui/Icon.svelte';
 
@@ -113,6 +114,8 @@
       <Evolution />
     {:else if router.route.name === 'steps'}
       <Steps />
+    {:else if router.route.name === 'prologue'}
+      <Prologue />
     {:else if router.route.name === 'settings'}
       <Settings />
     {:else}
