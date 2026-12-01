@@ -158,6 +158,14 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 3px 0 var(--tinta);
   transform: translateY(2px);
 }
+/* Al elegir, la ficha da un saltito (respuesta a la acción, no adorno). */
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] { animation: chip-pop 260ms cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes chip-pop {
+  0% { transform: translateY(2px) scale(0.9); }
+  60% { transform: translateY(0) scale(1.06); }
+  100% { transform: translateY(2px) scale(1); }
+}
 
 .badge {
   display: inline-block;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Say from '../ui/Say.svelte';
   // Pequeños pasos (Kaizen): de lo que ves a una acción diminuta.
   // Las preguntas pequeñas nacen de tus lecturas; el paso lo escribes tú.
   import { game } from '../state/game.svelte';
@@ -55,7 +56,7 @@
     </ul>
     <p class="muted small">{t('steps.drop.help')}</p>
   {:else}
-    <p class="muted small">{t('steps.none')}</p>
+    <Say mood="think" size={52}><p>{t('steps.none')}</p></Say>
   {/if}
 
   <h2>{t('steps.questions')}</h2>

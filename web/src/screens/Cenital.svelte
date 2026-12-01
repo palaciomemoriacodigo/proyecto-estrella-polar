@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Say from '../ui/Say.svelte';
   // Vista cenital: todas las ramas a la vez, con lo que coincide y lo que choca.
   // Solo reglas fijas (content/rules.yaml); nada se genera con IA.
   import { game } from '../state/game.svelte';
@@ -232,7 +233,7 @@
     </div>
   {/each}
   {#if !domains.length && !shownScales.length}
-    <p class="muted small">{t('cenital.profile.empty')}</p>
+    <Say mood="think" size={52}><p>{t('cenital.profile.empty')}</p></Say>
   {/if}
 
   <!-- Diario -->

@@ -2,7 +2,7 @@
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
-  import { layoutTree } from './treeLayout';
+  import { decorations, grounds, layoutTree } from './treeLayout';
   import { ICONS, hasIcon } from './icons';
 
   let { openGroup = $bindable<string | undefined>(undefined) }: { openGroup?: string } = $props();
@@ -14,6 +14,10 @@
   const nodeById = $derived(new Map(content.lenses.flatMap((l) => l.nodes.map((n) => [n.id, n] as const))));
   const active = $derived(content.lenses.filter((l) => l.status === 'active'));
   const overall = $derived(active.length ? active.reduce((s, l) => s + d.progress[l.id].progress, 0) / active.length : 0);
+  const cx = $derived(lay.star.x);
+  const lands = $derived(grounds(lay));
+  const decos = $derived(decorations(lay, (gid) => content.groups.find((g) => g.id === gid)?.biome));
+  const decoColor = (x: number) => groupColor(lay.groups.find((g) => g.open && x >= g.x0 && x <= g.x1)?.id ?? '');
   const groupColor = (gid: string) => content.groups.find((g) => g.id === gid)?.color ?? 'var(--estrella)';
   const lensColor = (lid: string) => groupColor(lensById.get(lid)?.group ?? '');
   const groupLit = (gid: string) =>
@@ -37,6 +41,11 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
       <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
     </filter>
+    <!-- Borde irregular para el suelo de las regiones, como una mancha de acuarela. -->
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
     {#each lay.groups as g}
       {#each g.lenses as l}
         {#each l.nodes as n}
@@ -45,6 +54,49 @@
       {/each}
     {/each}
   </defs>
+
+  <!-- Paisaje (decoración pura): sierra tras la cumbre, suelo de la región abierta y su bioma. -->
+  <g aria-hidden="true" class="scenery">
+    <path
+      class="range"
+      d="M {cx - 150} 112 L {cx - 92} 70 L {cx - 66} 90 L {cx - 34} 52 L {cx} 24 L {cx + 34} 54 L {cx + 62} 88 L {cx + 96} 64 L {cx + 152} 112 Z"
+      filter="url(#ink)"
+    />
+    <path class="snow" d="M {cx - 101} 77 L {cx - 92} 70 L {cx - 83} 77 L {cx - 88} 75 L {cx - 92} 80 L {cx - 96} 75 Z" />
+    <path class="snow" d="M {cx + 87} 71 L {cx + 96} 64 L {cx + 105} 71 L {cx + 100} 69 L {cx + 96} 74 L {cx + 92} 69 Z" />
+    {#each lands as g (g.id)}
+      <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="30" class="land" style:--c={groupColor(g.id)} filter="url(#rough)" />
+    {/each}
+    {#each decos as dc}
+      <g transform="translate({dc.x} {dc.y}) scale({dc.flip ? -dc.scale : dc.scale} {dc.scale})" class="deco {dc.kind}" style:--c={decoColor(dc.x)}>
+        {#if dc.kind === 'bosque' && dc.variant === 0}
+          <path class="fillc" d="M0 -20 L-7 -9 L-4 -9 L-10 1 L10 1 L4 -9 L7 -9 Z" /><path class="stem" d="M0 1 V6" />
+        {:else if dc.kind === 'bosque'}
+          <path class="fillc" d="M-10 2 C -13 -4, -8 -10, -3 -8 C -2 -14, 6 -14, 7 -8 C 12 -9, 14 -2, 10 2 Z" />
+        {:else if dc.kind === 'lagos' && dc.variant === 0}
+          <ellipse class="water" cx="0" cy="0" rx="13" ry="5" /><path class="shine" d="M-7 -0.5 h7 M3 1 h3" />
+        {:else if dc.kind === 'lagos'}
+          <path class="reed" d="M-4 2 Q -6 -6 -9 -12 M0 2 V-15 M4 2 Q 6 -5 10 -10" /><ellipse class="cattail" cx="0" cy="-13" rx="1.8" ry="3.6" />
+        {:else if dc.kind === 'cristales' && dc.variant === 0}
+          <path class="fillc" d="M-7 2 L-9 -7 L-5 -14 L-2 -5 Z" /><path class="fillc" d="M-2 2 L0 -19 L6 -8 L4 2 Z" /><path class="fillc" d="M4 2 L8 -6 L10 2 Z" />
+        {:else if dc.kind === 'cristales'}
+          <path class="rock" d="M-10 2 L-8 -6 L-2 -9 L6 -7 L10 2 Z" /><path class="crack" d="M-2 -9 L0 -3 L4 -2" />
+        {:else if dc.kind === 'senales' && dc.variant === 0}
+          <path class="pole" d="M0 5 V-17" /><path class="fillc" d="M-1 -16 H8 L11 -13 L8 -10 H-1 Z" /><path class="fillc" d="M1 -8 H-8 L-11 -5 L-8 -2 H1 Z" />
+        {:else if dc.kind === 'senales'}
+          <ellipse class="rock" cx="0" cy="0" rx="9" ry="3.5" /><ellipse class="rock" cx="0.5" cy="-6" rx="6.5" ry="3" /><ellipse class="rock" cx="0" cy="-11" rx="4" ry="2.5" />
+        {:else if dc.variant === 0}
+          <path class="stem" d="M0 4 V-7 M0 -1 q-5 -1 -6 -5" />
+          {#each [0, 1, 2, 3, 4] as k}
+            <circle class="fillc" cx={Math.cos((k * 2 * Math.PI) / 5) * 3.4} cy={-10 + Math.sin((k * 2 * Math.PI) / 5) * 3.4} r="2.6" />
+          {/each}
+          <circle class="pistil" cx="0" cy="-10" r="1.8" />
+        {:else}
+          <path class="reed" d="M-6 2 Q -5 -4 -9 -8 M-1 2 Q 0 -6 -2 -11 M4 2 Q 4 -4 8 -7" />
+        {/if}
+      </g>
+    {/each}
+  </g>
 
   <!-- Caminos del mapa: destino -> regiones -> ramas -> nodos -->
   <g filter="url(#ink)">
@@ -150,6 +202,21 @@
 
 <style>
   .tree { width: 100%; height: auto; display: block; max-width: 560px; margin: 0 auto; overflow: visible; }
+  /* Paisaje: apagado para que caminos y nodos manden. */
+  .range { fill: #221a2e; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+  .snow { fill: #cfc3d6; }
+  .land { fill: color-mix(in srgb, var(--c) 9%, transparent); stroke: color-mix(in srgb, var(--c) 38%, transparent); stroke-width: 2.5; }
+  .deco { pointer-events: none; }
+  .deco .fillc { fill: color-mix(in srgb, var(--c) 42%, var(--niebla)); stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; }
+  .deco .stem, .deco .pole { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
+  .deco .water { fill: color-mix(in srgb, var(--c) 30%, var(--tinta)); stroke: var(--tinta); stroke-width: 2; }
+  .deco .shine { stroke: rgba(239, 230, 216, 0.5); stroke-width: 1.6; stroke-linecap: round; }
+  .deco .pistil { fill: var(--ambar); }
+  .deco .reed { fill: none; stroke: color-mix(in srgb, var(--c) 55%, var(--niebla)); stroke-width: 2.4; stroke-linecap: round; }
+  .deco .cattail { fill: #6b4a3a; stroke: var(--tinta); stroke-width: 1.5; }
+  .deco .rock { fill: #3a2e48; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; }
+  .deco .crack { fill: none; stroke: var(--tinta); stroke-width: 1.4; stroke-linecap: round; }
+  .flores .stem { stroke: color-mix(in srgb, var(--c) 50%, var(--tinta)); }
   /* Caminos: discontinuos mientras están por recorrer; del color de la región cuando se encienden. */
   .trail { fill: none; stroke: rgba(239, 230, 216, 0.35); stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; }
   .trail.lit { stroke: var(--c); stroke-dasharray: none; stroke-width: 3.5; }

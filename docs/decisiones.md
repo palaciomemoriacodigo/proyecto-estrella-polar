@@ -349,3 +349,15 @@ El nombre del juego no cambia; la estrella deja de ser el emblema y su lugar lo 
 
 **Calidad.** Sin imágenes nuevas (todo CSS y SVG propios) y una sola fuente nueva con licencia OFL, copiada al sitio; reducir movimiento sigue respetado; axe en verde en las 35 pantallas, corrigiendo dos contrastes (textos secundarios sobre fichas turquesa y logros sin conseguir).
 
+## D36 · Un guía, paisajes por región y respuesta al tocar
+
+**Decisión.** Sobre la piel indie (D35) se añaden tres cosas que dan vida de juego sin cambiar el motor:
+
+- **Un guía:** un búho de tinta con bufanda carmín (dibujo propio, `ui/Guide.svelte`). Formula las preguntas en un bocadillo de pergamino, como la caja de diálogo de un juego (`ui/Say.svelte`); saluda en la portada, plantea el rumbo, celebra la recompensa y acompaña los estados vacíos. Es decoración: no lleva texto propio salvo el saludo (`guide.hello`) y los lectores de pantalla no lo anuncian.
+- **Paisajes por región:** cada constelación declara su `biome` en `groups.yaml` (bosque, lagos, cristales, señales o flores; solo interfaz). El mapa pinta el suelo de la región abierta y siembra su decoración entre los caminos con un hash determinista (`decorations` en `ui/treeLayout.ts`), siempre a distancia de los nodos. Tras la cumbre aparece una sierra nevada.
+- **Respuesta al tocar:** la ficha elegida da un saltito, la experiencia ganada sube como un contador y la barra de cada rama crece desde donde estaba. Cada rama abre con una banda de paisaje del color de su región.
+
+**Por qué.** Lo que más distingue un juego de una web con estilo es que algo responde y acompaña: un personaje que habla, un mapa con lugares distintos, acciones con consecuencia visible. La audacia se concentra en el guía y el mapa; el resto sigue sobrio.
+
+**Calidad.** Todo SVG y CSS propios, sin imágenes ni fuentes nuevas. «Reducir movimiento» apaga parpadeo, saltos, contador y barras. El paisaje es el mismo en cada visita, está probado en Vitest (determinista, nunca sobre un camino) y axe sigue en verde en las 35 pantallas.
+

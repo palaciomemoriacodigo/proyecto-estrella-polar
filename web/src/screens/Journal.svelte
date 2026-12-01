@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Say from '../ui/Say.svelte';
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { indexOf } from '../engine/engine';
@@ -75,7 +76,7 @@
       </article>
     {/each}
   {:else}
-    <p class="muted">{t('journal.empty')}</p>
+    <Say mood="think" size={52}><p>{t('journal.empty')}</p></Say>
   {/if}
 </section>
 

@@ -462,6 +462,8 @@ Un mapa de aventura dibujado con tinta: fondo oscuro, trazo grueso de hueso, un 
 
 Cada constelación tiene su color de región (`color` en `groups.yaml`): La Brújula turquesa, El Espejo violeta, El Crisol naranja, La Encrucijada magenta y El Santuario verde.
 
+Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, cristales; La Encrucijada, señales y mojones; El Santuario, flores (D36).
+
 **Tipografía** (OFL, servida localmente): Grenze para títulos, preguntas y lore; Inter para la interfaz, las opciones y los números.
 
 **Piezas.**
@@ -472,7 +474,10 @@ Cada constelación tiene su color de región (`color` en `groups.yaml`): La Brú
 - **Fichas** (`.chip`): la elegida se vuelve turquesa.
 - **HUD**: insignia circular con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios.
 - **Mapa** (`ui/StarTree.svelte`): arriba, la cumbre (montaña con bandera) con el progreso total en su anillo; regiones de color; cada rama, un círculo con su icono; cada nodo, un círculo que se llena del color de su región y se marca al completarse; caminos discontinuos que se colorean al recorrerse, con trazo a mano (filtro de desplazamiento) y el siguiente nodo dando saltitos.
-- **Recompensa**: estallido de tinta del color de la región, el icono de la rama y el rótulo «Nodo encendido» que entra de golpe.
+- **Guía** (`ui/Guide.svelte`, `ui/Say.svelte`): un búho de tinta con bufanda carmín que formula las preguntas en un bocadillo de pergamino, saluda en la portada, celebra la recompensa y acompaña los estados vacíos.
+- **Paisaje del mapa**: sierra nevada tras la cumbre; la región abierta tiene suelo de su color y decoración de su bioma sembrada entre los caminos, siempre igual.
+- **Portada de rama**: banda con el emblema y una silueta de montañas sobre el color de su región.
+- **Recompensa**: estallido de tinta del color de la región, el icono de la rama, el rótulo «Nodo encendido» que entra de golpe, el búho celebrando, la experiencia que sube como contador y las barras que crecen desde donde estaban.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €

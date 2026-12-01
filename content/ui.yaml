@@ -43,6 +43,7 @@ strings:
   tree.aria: { es: Árbol de habilidades con la estrella polar en lo alto, en: Skill tree with the pole star at the top }
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
+  guide.hello: { es: "¿Subimos juntos?", en: "Shall we climb together?" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

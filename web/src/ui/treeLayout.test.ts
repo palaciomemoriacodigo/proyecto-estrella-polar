@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutTree, MAX_OPEN, W } from './treeLayout';
+import { decorations, grounds, layoutTree, MAX_OPEN, W } from './treeLayout';
 import type { Content, Lens } from '../engine/types';
 
 const t = (s: string) => ({ es: s, en: s });
@@ -71,5 +71,37 @@ describe('layoutTree', () => {
     expect(groupGlyph('La Encrucijada')).toBe('E');
     expect(groupGlyph('El Crisol')).toBe('C');
     expect(groupGlyph('Compass')).toBe('C');
+  });
+});
+
+describe('paisaje del mapa', () => {
+  it('siembra siempre la misma decoración y nunca encima de un camino', () => {
+    const lay = layoutTree(fakeContent(5, 3), 'es', 'g2');
+    const a = decorations(lay, () => 'bosque');
+    const b = decorations(lay, () => 'bosque');
+    expect(a).toEqual(b);
+    expect(a.length).toBeGreaterThan(0);
+    const xs = lay.groups.flatMap((g) => g.lenses.map((l) => l.x));
+    for (const d of a) {
+      expect(d.x).toBeGreaterThanOrEqual(0);
+      expect(d.x).toBeLessThanOrEqual(W);
+      expect(Math.min(...xs.map((x) => Math.abs(x - d.x)))).toBeGreaterThanOrEqual(24);
+    }
+  });
+
+  it('sin bioma no hay decoración, y el suelo solo cubre regiones abiertas', () => {
+    const lay = layoutTree(fakeContent(5, 3), 'es', 'g1');
+    expect(decorations(lay, () => undefined)).toEqual([]);
+    expect(grounds(lay).map((g) => g.id)).toEqual(['g1']);
+  });
+
+  it('con todo desplegado cada región tiene su suelo dentro del lienzo', () => {
+    const lay = layoutTree(fakeContent(2, 3), 'es');
+    const gs = grounds(lay);
+    expect(gs).toHaveLength(2);
+    for (const g of gs) {
+      expect(g.x).toBeGreaterThanOrEqual(0);
+      expect(g.x + g.w).toBeLessThanOrEqual(W);
+    }
   });
 });

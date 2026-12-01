@@ -3,6 +3,8 @@
   import { router } from '../lib/router.svelte';
   import { t, tx } from '../i18n/i18n';
   import type { Lang, Style } from '../engine/types';
+  import Guide from '../ui/Guide.svelte';
+  import Say from '../ui/Say.svelte';
 
   let step = $state<'intro' | 'setup'>('intro');
   let lang = $state<Lang>('es');
@@ -29,6 +31,7 @@
 
 {#if step === 'intro'}
   <section class="intro rise">
+    <div class="hero-wrap">
     <svg viewBox="0 0 320 190" class="hero" aria-hidden="true">
       <!-- Un camino que sube entre montañas hasta una bandera: el viaje del juego. -->
       <path class="m far" d="M0 150 L60 92 L104 128 L160 50 L214 120 L256 86 L320 140 V190 H0Z" />
@@ -39,6 +42,9 @@
       <path class="flag-pole" d="M160 52 V18" />
       <path class="flag" d="M160 19 L186 27 L160 35 Z" />
     </svg>
+      <div class="perch"><Guide size={66} /></div>
+      <p class="hello" aria-hidden="true">{t('guide.hello')}</p>
+    </div>
     <h1>{t('app.title')}</h1>
     <p class="lore">{t('intro.premise')}</p>
     <ul class="promises muted small">
@@ -57,8 +63,10 @@
   </section>
 {:else}
   <section class="stack rise">
-    <h1 class="setup-title">{t('setup.focus')}</h1>
-    <p class="muted small">{t('setup.focus.help')}</p>
+    <Say>
+      <h1 class="setup-title">{t('setup.focus')}</h1>
+      <p class="muted small">{t('setup.focus.help')}</p>
+    </Say>
     <div class="styles" role="radiogroup" aria-label={t('setup.focus')}>
       {#each rumbos as g (g.id)}
         <button class="panel card" role="radio" aria-checked={focus === g.id} onclick={() => (focus = g.id)}>
@@ -90,8 +98,29 @@
 
 <style>
   .intro { text-align: center; padding-top: 6vh; }
-  .setup-title { font-size: 1.5rem; margin-bottom: 0; }
-  .hero { width: min(320px, 90%); height: auto; margin: 0 auto 4px; display: block; overflow: visible; }
+  .setup-title { font-size: 1.6rem; }
+  .hero-wrap { position: relative; width: min(320px, 90%); margin: 0 auto 4px; }
+  .hero { width: 100%; height: auto; display: block; overflow: visible; }
+  /* El búho espera al pie del sendero, con su saludo en un bocadillo pequeño. */
+  .perch { position: absolute; left: 2%; bottom: 0; }
+  .hello {
+    position: absolute;
+    left: 0;
+    bottom: 80px;
+    white-space: nowrap;
+    margin: 0;
+    padding: 6px 10px;
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
+    color: var(--tinta);
+    background: var(--pergamino);
+    border: 2.5px solid var(--tinta);
+    border-radius: 12px 12px 12px 3px;
+    box-shadow: 0 4px 0 var(--tinta);
+    animation: rise 420ms ease 600ms both;
+  }
   .m.far { fill: #241a30; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
   .m.near { fill: #150f1e; }
   .trail { fill: none; stroke: var(--pergamino); stroke-width: 3; stroke-dasharray: 7 8; stroke-linecap: round; animation: march 1.2s linear infinite; }

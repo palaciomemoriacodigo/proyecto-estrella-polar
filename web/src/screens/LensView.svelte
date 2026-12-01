@@ -16,6 +16,7 @@
   const p = $derived(lens ? d.progress[lens.id] : null);
   const reading = $derived(lens ? d.readings[lens.id] : null);
   const shown = $derived(p?.status === 'provisional' || p?.status === 'complete');
+  const region = $derived(lens ? content.groups.find((g) => g.id === lens.group)?.color : undefined);
   const canClimb = $derived(lens ? game.nextFor(lens.id) !== null : false);
 
   function summary(q: Question): string {
@@ -31,10 +32,13 @@
 {:else}
   <section class="stack rise">
     <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
-    <header class="lens-head">
-      <Emblem icon={lens.icon} color={content.groups.find((g) => g.id === lens.group)?.color} glyph={tx(lens.name).charAt(0)} state={lens.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={64} />
-      <h1>{tx(lens.name)}</h1>
-      <p class="muted">{tx(lens.byline)} · <a href={href({ name: 'grimoire', id: lens.id })}>{t('lens.grimoire')}</a></p>
+    <header class="lens-head" style:--c={region ?? 'var(--estrella)'}>
+      <!-- Banda de paisaje del color de la región, como la portada de un nivel. -->
+      <div class="banner">
+        <Emblem icon={lens.icon} color={region} glyph={tx(lens.name).charAt(0)} state={lens.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={64} />
+        <h1>{tx(lens.name)}</h1>
+        <p class="byline">{tx(lens.byline)} · <a href={href({ name: 'grimoire', id: lens.id })}>{t('lens.grimoire')}</a></p>
+      </div>
       <p class="lore">{tx(lens.tagline)}</p>
     </header>
 
@@ -95,10 +99,25 @@
 {/if}
 
 <style>
-  .lens-head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
-  .lens-head > :global(svg) { grid-row: span 2; }
+  .banner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 16px 16px 40px;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1.5px rgba(239, 230, 216, 0.1), 0 6px 0 var(--tinta);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24l30-14 26 12 34-18 40 20 30-10 36 16 44-22 38 18 30-8 40 14 30-12 22 8v20z' fill='%230a070d'/%3E%3C/svg%3E") bottom / 100% 34px no-repeat,
+      radial-gradient(90% 140% at 10% 0%, color-mix(in srgb, var(--c) 36%, transparent), transparent 75%),
+      var(--niebla);
+  }
+  .banner > :global(svg) { grid-row: span 2; }
+  .banner h1 { text-shadow: 3px 3px 0 var(--tinta); }
   .lens-head h1, .lens-head p { margin: 0; }
-  .lens-head .lore { grid-column: 1 / -1; margin-top: 10px; }
+  .byline, .byline a { color: var(--pergamino); }
+  .lens-head .lore { margin-top: 14px; }
   .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .qs li { display: grid; gap: 2px; border-top: 1px solid var(--grieta); padding-top: 8px; }
   h3 { margin: 0; }

@@ -8,6 +8,10 @@
   import { indexOf } from '../engine/engine';
   import { t, tx, pct } from '../i18n/i18n';
   import QuestionInput from '../ui/QuestionInput.svelte';
+  import Say from '../ui/Say.svelte';
+  import Guide from '../ui/Guide.svelte';
+  import { Tween } from 'svelte/motion';
+  import { cubicOut } from 'svelte/easing';
   import type { Derived, Draft, Node, Question } from '../engine/types';
 
   type Mode = { kind: 'travel' } | { kind: 'lens'; id: string } | { kind: 'single'; qid: string };
@@ -132,6 +136,16 @@
     if (finished && unlocked.length) game.markSeen(unlocked);
   });
 
+  // La experiencia ganada sube como un contador de juego (sin animar si se pide menos movimiento).
+  const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const xpShown = new Tween(0, { duration: calm ? 0 : 900, easing: cubicOut });
+  $effect(() => {
+    if (finished) {
+      xpShown.set(0, { duration: 0 });
+      xpShown.set(gained, { delay: calm ? 0 : 250 });
+    }
+  });
+
   const achievement = (id: string) => content.progression.achievements.find((a) => a.id === id)!;
   const levelName = (id: string) => tx(content.progression.levels.find((l) => l.id === id)!.name);
 </script>
@@ -159,7 +173,9 @@
       {/if}
 
       {#key question.id}
-        <h1 class="q rise">{tx(question.text)}</h1>
+        <div class="rise">
+          <Say><h1 class="q">{tx(question.text)}</h1></Say>
+        </div>
         <QuestionInput {question} {style} bind:draft />
       {/key}
 
@@ -181,13 +197,14 @@
     </section>
   {:else}
     <section class="stack rise center">
-      <p class="lore">{t('tree.all-lit')}</p>
+      <Say mood="think"><p class="lore">{t('tree.all-lit')}</p></Say>
       <a class="btn" href={href({ name: 'tree' })}>{t('nav.tree')}</a>
     </section>
   {/if}
 {:else}
   <section class="stack reward center">
     <div class="burst" aria-hidden="true">
+      <div class="cheer"><Guide mood={nodeLit ? 'happy' : 'idle'} size={58} /></div>
       <svg viewBox="0 0 160 160">
         <!-- Estallido de tinta del color de la región, detrás del emblema. -->
         <polygon
@@ -227,14 +244,14 @@
       <h1>{t('reward.progress')}</h1>
     {/if}
     {#if node?.lore}<p class="lore">{tx(node.lore)}</p>{/if}
-    <p class="xp">+{gained} XP</p>
+    <p class="xp">+{Math.round(xpShown.current)} XP</p>
     {#if levelUp && after}
       <p class="badge lit">{t('reward.level', { level: levelName(after.progression.level) })}</p>
     {/if}
     {#each advanced as a}
       <div class="panel adv">
         <div class="spread"><strong>{tx(a.lens.name)}</strong><span>{pct(a.from)} → {pct(a.to)}</span></div>
-        <div class="bar"><span style="width: {a.to * 100}%"></span></div>
+        <div class="bar"><span class="fill" style="--from: {a.from * 100}%; --to: {a.to * 100}%"></span></div>
         {#if a.status === 'complete'}<span class="small ok">{t('reward.branch-complete')}</span>{/if}
       </div>
     {/each}
@@ -261,12 +278,11 @@
   .q {
     font-family: var(--f-titulo);
     font-weight: 700;
-    font-size: 1.75rem;
+    font-size: 1.6rem;
     line-height: 1.15;
     letter-spacing: 0;
-    color: var(--pergamino);
-    text-shadow: 3px 3px 0 var(--tinta);
   }
+  @media (max-width: 420px) { .q { font-size: 1.4rem; } }
   /* Progreso del nodo: pasos del camino. */
   .dots { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 4px 0; }
   .dots span { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--pergamino); background: var(--tinta); }
@@ -275,7 +291,12 @@
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .center { text-align: center; justify-items: center; }
   .reward .actions { justify-content: center; }
-  .burst svg { width: 160px; height: 160px; overflow: visible; }
+  .burst { position: relative; }
+  .burst > svg { width: 160px; height: 160px; overflow: visible; }
+  .cheer { position: absolute; right: -58px; bottom: -4px; }
+  /* Barra de progreso de la rama: crece desde donde estaba hasta donde llega. */
+  .fill { width: var(--to); animation: fill 1100ms cubic-bezier(0.3, 1.2, 0.5, 1) 450ms both; }
+  @keyframes fill { from { width: var(--from); } to { width: var(--to); } }
   .spark { fill: var(--pergamino); opacity: 0; animation: spark 1100ms ease-out var(--d) both; }
   @keyframes spark {
     0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
