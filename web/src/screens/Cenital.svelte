@@ -7,7 +7,7 @@
   import { t, tx, pct } from '../i18n/i18n';
   import { dimName, itemName } from '../ui/names';
   import { hasSubstance, promptText, ruleText, summarize } from '../ui/summary';
-  import Star from '../ui/Star.svelte';
+  import Summit from '../ui/Summit.svelte';
   import { renderCard, shareOrDownload } from '../ui/card';
 
   const CARD_ORDER = ['circulo', 'erizo', 'ikigai', 'genio', 'rueda', 'perma', 'sdt', 'flow'];
@@ -97,15 +97,7 @@
 <section class="stack rise cenital">
   <a class="small no-print" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
   <header class="head">
-    <svg viewBox="0 0 120 110" class="star" aria-hidden="true">
-      <defs>
-        <radialGradient id="halo">
-          <stop offset="0%" stop-color="#f2c46d" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="#f2c46d" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <Star x={60} y={55} level={overall} />
-    </svg>
+    <Summit level={overall} size={88} />
     <div>
       <h1>{t('nav.cenital')}</h1>
       <p class="lore">{t('cenital.intro')}</p>
@@ -128,7 +120,7 @@
   <h2>{t('cenital.coincidences')}</h2>
   {#if d.rules.coincidences.length}
     <ul class="rules">
-      {#each d.rules.coincidences as r}<li class="panel coincidence">✦ {ruleText(r)}</li>{/each}
+      {#each d.rules.coincidences as r}<li class="panel coincidence"><span class="mark" aria-hidden="true">+</span> {ruleText(r)}</li>{/each}
     </ul>
   {:else}
     <p class="muted small">{t('cenital.no-coincidences')}</p>
@@ -137,7 +129,7 @@
   <h2>{t('cenital.tensions')}</h2>
   {#if d.rules.tensions.length}
     <ul class="rules">
-      {#each d.rules.tensions as r}<li class="panel tension">◆ {ruleText(r)}</li>{/each}
+      {#each d.rules.tensions as r}<li class="panel tension"><span class="mark" aria-hidden="true">≠</span> {ruleText(r)}</li>{/each}
     </ul>
     <p class="muted small">{t('cenital.tensions.help')}</p>
   {:else}
@@ -269,8 +261,12 @@
 </section>
 
 <style>
+  .badge.lit .muted { color: #0b3a34; }
+  .mark { font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; margin-right: 4px; }
+  .coincidence .mark { color: var(--estrella); }
+  .tension .mark { color: var(--brasa); }
   .head { display: flex; gap: 12px; align-items: center; }
-  .star { width: 96px; height: 88px; flex: none; }
+
   .head h1 { margin: 0; }
   .head .lore { margin: 0.2em 0 0; }
   .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

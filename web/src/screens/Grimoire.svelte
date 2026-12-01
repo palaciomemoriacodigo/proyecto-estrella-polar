@@ -53,7 +53,7 @@
       {#each content.lenses as l}
         <li>
           <a class="panel entry with-emblem" href={href({ name: 'grimoire', id: l.id })}>
-            <Emblem icon={l.icon} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : 'active'} size={38} />
+            <Emblem icon={l.icon} color={content.groups.find((g) => g.id === l.group)?.color} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : 'active'} size={38} />
             <span class="entry-text"><strong>{tx(l.name)}</strong><span class="muted small">{tx(l.byline)}</span></span>
           </a>
         </li>

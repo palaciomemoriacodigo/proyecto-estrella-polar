@@ -45,7 +45,7 @@
     {#each content.progression.achievements as a}
       {@const got = prog.achievements.includes(a.id)}
       <li class="panel" class:got>
-        <span aria-hidden="true">{got ? '✦' : '·'}</span>
+        <span aria-hidden="true">{got ? '●' : '·'}</span>
         <div>
           <strong>{tx(a.name)}</strong>
           <span class="sr-only">{got ? t('journal.unlocked') : t('journal.locked')}</span>
@@ -82,8 +82,10 @@
 <style>
   .lvl { font-family: var(--f-titulo); color: var(--estrella); font-size: 1.2rem; }
   .ach { list-style: none; padding: 0; display: grid; gap: 8px; }
-  .ach li { display: flex; gap: 12px; align-items: center; opacity: 0.6; }
-  .ach li.got { opacity: 1; border-color: var(--estrella); }
+  .ach li { display: flex; gap: 12px; align-items: center; }
+  .ach li:not(.got) { border-style: dashed; box-shadow: none; background: transparent; }
+  .ach li:not(.got) strong { color: var(--ceniza); }
+  .ach li.got { box-shadow: inset 0 0 0 2px var(--estrella), 0 6px 0 var(--tinta); }
   .ach li.got > span { color: var(--estrella); }
   .lore { white-space: pre-wrap; margin: 0.3em 0; }
 </style>

@@ -32,7 +32,7 @@
   <section class="stack rise">
     <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
     <header class="lens-head">
-      <Emblem icon={lens.icon} glyph={tx(lens.name).charAt(0)} state={lens.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={64} />
+      <Emblem icon={lens.icon} color={content.groups.find((g) => g.id === lens.group)?.color} glyph={tx(lens.name).charAt(0)} state={lens.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={64} />
       <h1>{tx(lens.name)}</h1>
       <p class="muted">{tx(lens.byline)} · <a href={href({ name: 'grimoire', id: lens.id })}>{t('lens.grimoire')}</a></p>
       <p class="lore">{tx(lens.tagline)}</p>

@@ -185,7 +185,7 @@ strings:
   scoreboard.total: { es: Media, en: Average }
   scoreboard.best: { es: La opción con mejor marcador, en: The option with the best score }
   scoreboard.leads: { es: lidera este indicador, en: leads this indicator }
-  scoreboard.scale: { es: "Puntuaciones de 0 a 10. ✦ marca quién lidera cada indicador.", en: "Scores from 0 to 10. ✦ marks who leads each indicator." }
+  scoreboard.scale: { es: "Puntuaciones de 0 a 10. ▲ marca quién lidera cada indicador.", en: "Scores from 0 to 10. ▲ marks who leads each indicator." }
   scoreboard.tie: { es: "Empate en la media: el marcador no decide por ti, y eso también dice algo.", en: "A tie on average: the score won't decide for you, and that says something too." }
   scoreboard.hidden: { es: "{option} lidera en {criteria} aunque no en la media. ¿Qué le falta para el resto?", en: "{option} leads in {criteria} though not on average. What is it missing for the rest?" }
   scoreboard.none: { es: "Aún no has puntuado ninguna opción.", en: "You haven't scored any option yet." }
@@ -215,3 +215,4 @@ strings:
   steps.tree: { es: "Pequeños pasos ({n})", en: "Small steps ({n})" }
   evolution.steps: { es: Pasos cumplidos desde entonces, en: Steps completed since then }
   evolution.steps.none: { es: "Ningún pequeño paso cumplido desde esa instantánea.", en: "No small step completed since that snapshot." }
+  hud.level: { es: "Nivel {n}", en: "Level {n}" }

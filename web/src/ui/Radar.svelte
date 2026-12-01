@@ -114,20 +114,13 @@
   .radar { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
   .radar.editable { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
   .radar.editable .dot { r: 6; }
-  .ring { fill: rgba(10, 12, 24, 0.35); stroke: rgba(240, 192, 104, 0.18); stroke-width: 1; }
-  .axis { stroke: rgba(240, 192, 104, 0.18); stroke-width: 1; stroke-dasharray: 2 3; }
-  .shape {
-    fill: rgba(240, 192, 104, 0.2);
-    stroke: var(--estrella);
-    stroke-width: 2;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 0 8px rgba(255, 190, 100, 0.55));
-    transition: all 500ms ease;
-  }
-  .dot { fill: var(--estrella); stroke: #fff0c8; stroke-width: 1; }
+  .ring { fill: none; stroke: rgba(239, 230, 216, 0.14); stroke-width: 1.5; }
+  .axis { stroke: rgba(239, 230, 216, 0.14); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .shape { fill: rgba(62, 230, 207, 0.28); stroke: var(--estrella); stroke-width: 3; stroke-linejoin: round; transition: all 500ms ease; }
+  .dot { fill: var(--estrella); stroke: var(--tinta); stroke-width: 2; }
   .dot.low { fill: var(--brasa); }
   .dot.high { fill: var(--estrella-viva); }
-  .name { font-size: 11.5px; fill: var(--pergamino); paint-order: stroke; stroke: var(--abismo); stroke-width: 3px; }
+  .name { font-size: 12px; font-weight: 600; fill: var(--pergamino); paint-order: stroke; stroke: var(--abismo); stroke-width: 4px; }
   .name.low { fill: #f0b3a6; }
   .name.high { fill: var(--estrella-viva); font-weight: 600; }
   .score { fill: var(--ceniza); font-variant-numeric: tabular-nums; }

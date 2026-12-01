@@ -339,7 +339,7 @@ Dar crédito no da permiso para copiar: Estrella Polar se inspira en los marcos,
 | PERMA-Profiler | Instrumento con ítems propios | No reutilizar sus ítems; solo enlazarlo |
 | Diagrama de Zuzunaga | Obra de Andrés Zuzunaga | Dibujo propio y crédito explícito |
 | Portadas, fotos y citas | Material con derechos | Sin portadas ni fotos; citas muy breves o paráfrasis; solo enlaces |
-| Fuentes | Cinzel, EB Garamond, Inter (OFL 1.1) | Servidas desde el propio sitio, con su licencia en `/licenses/` |
+| Fuentes | Grenze, Inter (OFL 1.1) | Servidas desde el propio sitio, con su licencia en `/licenses/` |
 
 **Licencias (D8):** el código va bajo MIT y el contenido propio bajo CC BY 4.0; los terceros se listan en `NOTICE.md`. Son licencias permisivas e irrevocables, así que nadie tendrá que retirar nada en el futuro. Las contribuciones entran bajo las mismas licencias. Esto no es asesoramiento legal; si el proyecto se monetiza, conviene revisarlo con un profesional.
 
@@ -442,42 +442,38 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 
 La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados.
 
-## Diseño visual de fantasía oscura
+## Diseño visual: indie ilustrado
 
-Un santuario bajo el cielo nocturno: piedra tallada, oro antiguo, ascuas y escarcha. Oscuridad por defecto y luz como recompensa (D34).
+Un mapa de aventura dibujado con tinta: fondo oscuro, trazo grueso de hueso, un color vivo por región y sombras duras de cómic, en la línea de juegos indie como Hades, Hollow Knight o Slay the Spire. Sin dorados, sin estrellas y sin adornos de tarot (D35).
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--abismo` | #05070F | Cielo de fondo |
-| `--niebla` | #11141F | Base de las losas |
-| `--piedra` | #1A1E2D | Botones y tablillas |
-| `--grieta` | #2D3249 | Bordes apagados |
-| `--pergamino` | #ECE5D2 | Texto principal |
-| `--ceniza` | #AAA6BB | Texto secundario |
-| `--estrella` | #F0C068 | Oro: nodos encendidos, XP, filos y esquinas |
-| `--estrella-viva` | #FFE2A0 | Brillo y títulos |
-| `--oro-viejo` | #A8782E | Sombra del oro en títulos y sellos |
-| `--ascua` | #FF8A4C | Gemas a medio llenar y destellos |
-| `--brasa` | #C8553D | Tensiones y zonas en sombra |
-| `--escarcha` | #8FC7D8 | Coincidencias, enlaces, nodos puente y constelaciones plegadas |
+| `--abismo` | #120D18 | Fondo |
+| `--niebla` | #1C1524 | Cartas y paneles |
+| `--piedra` | #271D32 | Botones y fichas |
+| `--tinta` | #0A070D | Contornos y sombras duras |
+| `--pergamino` | #EFE6D8 | Trazo de hueso y texto |
+| `--ceniza` | #B9ADC2 | Texto secundario |
+| `--estrella` | #3EE6CF | Luz: encendido, progreso, opción elegida |
+| `--carmin` | #FF4D6D | Acción principal y nivel |
+| `--ambar` | #FFB23F | Experiencia y recompensa |
+| `--brasa` | #FF6B57 | Tensiones y lo más bajo |
+| `--escarcha` | #8FB8FF | Enlaces y nodos puente |
 
-**Materiales y piezas (D34).**
+Cada constelación tiene su color de región (`color` en `groups.yaml`): La Brújula turquesa, El Espejo violeta, El Crisol naranja, La Encrucijada magenta y El Santuario verde.
 
-- **Cielo** (`ui/Sky.svelte`): estrellas generadas con semilla (siempre el mismo cielo), unas pocas que titilan, nebulosa violeta y turquesa que deriva muy despacio y viñeta.
-- **Losas** (`.panel`): piedra con biselado interior y esquinas engastadas en oro.
-- **Sellos** (`.primary`): botones de oro batido con texto en Cinzel; los secundarios, piedra con filo de oro.
-- **Tablillas** (`.chip`): opciones que se encienden al elegirlas.
-- **Barras de esencia**: oro líquido con marcas cada 10 %.
-- **HUD**: emblema de la estrella, nivel en Cinzel, barra de XP del nivel y navegación con iconos propios.
-- **Árbol**: cada rama es un engaste octogonal con su icono y un anillo de progreso; cada nodo, una gema que se llena de luz pregunta a pregunta y se enciende al completarse; el camino al siguiente nodo fluye.
-- **Recompensa**: estandarte «Nodo encendido» que cruza la pantalla, el emblema de la rama en oro y rayos que giran.
-- **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML) y por sección. Si una rama no tiene icono, se dibuja su inicial.
+**Tipografía** (OFL, servida localmente): Grenze para títulos, preguntas y lore; Inter para la interfaz, las opciones y los números.
 
-**Tipografía** (OFL, servida localmente): Cinzel para títulos y ramas, EB Garamond para el lore y el Grimorio, e Inter para preguntas, opciones y números.
+**Piezas.**
 
-**Animación:** solo `transform` y `opacity`, de 200 a 600 ms, y todo se desactiva con `prefers-reduced-motion`.
-
-**Accesibilidad:** contraste AA, foco visible, el estado nunca depende solo del color y botones de al menos 44 px.
+- **Fondo** (`ui/Backdrop.svelte`): manchas de color y siluetas de montañas y pinos al pie, con grano.
+- **Cartas** (`.panel`): tinta con contorno grueso y sombra dura.
+- **Botones**: gordos, con sombra dura que se hunde al pulsar; el principal, carmín.
+- **Fichas** (`.chip`): la elegida se vuelve turquesa.
+- **HUD**: insignia circular con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios.
+- **Mapa** (`ui/StarTree.svelte`): arriba, la cumbre (montaña con bandera) con el progreso total en su anillo; regiones de color; cada rama, un círculo con su icono; cada nodo, un círculo que se llena del color de su región y se marca al completarse; caminos discontinuos que se colorean al recorrerse, con trazo a mano (filtro de desplazamiento) y el siguiente nodo dando saltitos.
+- **Recompensa**: estallido de tinta del color de la región, el icono de la rama y el rótulo «Nodo encendido» que entra de golpe.
+- **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €
 

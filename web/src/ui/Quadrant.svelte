@@ -65,7 +65,7 @@
 <style>
   .quad { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
   .zone { fill: var(--niebla); stroke: var(--grieta); stroke-width: 1; }
-  .zone.best { fill: rgba(242, 196, 109, 0.12); stroke: var(--estrella); }
+  .zone.best { fill: rgba(62, 230, 207, 0.14); stroke: var(--estrella); stroke-width: 2.5; }
   .zname { font-family: var(--f-titulo); font-size: 10px; fill: var(--ceniza); letter-spacing: 0.03em; }
   .zname.best { fill: var(--estrella-viva); }
   .alabel { font-size: 11px; fill: var(--ceniza); }

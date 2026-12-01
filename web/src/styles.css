@@ -1,27 +1,27 @@
-/* Fantasía oscura: un santuario bajo el cielo nocturno.
-   Materiales: piedra tallada, oro antiguo, ascuas y escarcha. La luz es la recompensa. */
+/* Indie ilustrado: tinta oscura, trazo grueso de hueso, colores vivos por región
+   y sombras duras de cómic. Nada de oro ni de estrellas: la luz es color. */
 :root {
-  --abismo: #05070f;
-  --niebla: #11141f;
-  --piedra: #1a1e2d;
-  --grieta: #2d3249;
-  --pergamino: #ece5d2;
-  --ceniza: #aaa6bb;
-  --estrella: #f0c068;
-  --estrella-viva: #ffe2a0;
-  --oro-viejo: #a8782e;
-  --ascua: #ff8a4c;
-  --brasa: #c8553d;
-  --escarcha: #8fc7d8;
+  --abismo: #120d18;
+  --niebla: #1c1524;
+  --piedra: #271d32;
+  --grieta: #3f3150;
+  --tinta: #0a070d;
+  --pergamino: #efe6d8;
+  --ceniza: #b9adc2;
+  --estrella: #3ee6cf;      /* luz: encendido, progreso */
+  --estrella-viva: #b8fff4;
+  --carmin: #ff4d6d;        /* acción principal */
+  --ambar: #ffb23f;         /* experiencia y recompensa */
+  --brasa: #ff6b57;         /* tensiones, lo más bajo */
+  --escarcha: #8fb8ff;      /* enlaces, puentes */
 
-  --f-titulo: 'Cinzel', 'Times New Roman', serif;
-  --f-lore: 'EB Garamond', Georgia, serif;
+  --f-titulo: 'Grenze', 'Georgia', serif;
+  --f-lore: 'Grenze', 'Georgia', serif;
   --f-ui: 'Inter Variable', system-ui, sans-serif;
 
-  --radio: 4px;
-  --sombra-luz: 0 0 18px rgba(240, 192, 104, 0.4);
-  --tallado: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
-  --filo-oro: rgba(240, 192, 104, 0.28);
+  --radio: 10px;
+  --sombra-dura: 0 5px 0 var(--tinta);
+  --sombra-luz: 0 0 0 3px rgba(62, 230, 207, 0.25);
   color-scheme: dark;
 }
 
@@ -42,48 +42,45 @@ body { min-height: 100vh; background: transparent; }
 
 #app { max-width: 640px; margin: 0 auto; padding: 12px 16px 48px; }
 
-/* Tipografía: los títulos están grabados en oro; el lore, en tinta. */
-h1, h2, h3 { font-family: var(--f-titulo); font-weight: 600; letter-spacing: 0.05em; line-height: 1.2; }
+/* Títulos con carácter: trazo de hueso y sombra dura de color, como un cartel de juego. */
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }
 h1 {
-  font-size: 2rem;
-  margin: 0.2em 0;
-  background: linear-gradient(180deg, #fff3d4 0%, var(--estrella) 55%, var(--oro-viejo) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.8)) drop-shadow(0 0 14px rgba(240, 192, 104, 0.25));
+  font-size: 2.3rem;
+  margin: 0.15em 0;
+  color: var(--pergamino);
+  text-shadow: 3px 3px 0 var(--carmin), 5px 5px 0 var(--tinta);
 }
-h2 { font-size: 1.3rem; margin: 1.4em 0 0.5em; color: var(--estrella-viva); }
+h2 { font-size: 1.55rem; font-weight: 700; margin: 1.3em 0 0.5em; color: var(--pergamino); }
 h2::after {
   content: '';
   display: block;
-  height: 1px;
-  width: 88px;
-  margin-top: 8px;
-  background: linear-gradient(90deg, var(--estrella), transparent);
+  width: 96px;
+  height: 8px;
+  margin-top: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 8'%3E%3Cpath d='M2 5c8-4 14 3 22 0s14-3 22 0 14 3 22 0 14-3 26 0' fill='none' stroke='%233ee6cf' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
 }
-h3 { font-size: 1.02rem; margin: 1em 0 0.3em; color: var(--pergamino); }
+h3 { font-size: 1.2rem; font-weight: 700; margin: 1em 0 0.3em; color: var(--pergamino); }
 
-.lore { font-family: var(--f-lore); font-size: 1.18rem; line-height: 1.55; color: #c9c2d6; font-style: italic; }
+.lore { font-family: var(--f-lore); font-weight: 400; font-size: 1.22rem; line-height: 1.4; color: var(--ceniza); }
 .muted { color: var(--ceniza); }
 .small { font-size: 0.85rem; }
 
 a { color: var(--escarcha); }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--estrella-viva);
+  outline: 3px solid var(--estrella);
   outline-offset: 3px;
 }
 
-/* Botones: piedra con filo de oro; el principal es un sello de oro batido. */
+/* Botones gordos que se hunden al pulsarlos. */
 button, .btn {
   font: inherit;
-  font-weight: 600;
-  min-height: 44px;
-  padding: 0.6em 1.15em;
+  font-weight: 650;
+  min-height: 46px;
+  padding: 0.55em 1.15em;
   border-radius: var(--radio);
-  border: 1px solid var(--filo-oro);
-  background: linear-gradient(180deg, #22273a, #151927);
-  box-shadow: var(--tallado), 0 2px 6px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--tinta);
+  background: var(--piedra);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.12), var(--sombra-dura);
   color: var(--pergamino);
   cursor: pointer;
   text-decoration: none;
@@ -91,40 +88,34 @@ button, .btn {
   align-items: center;
   justify-content: center;
   gap: 0.5em;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  transition: transform 90ms ease, box-shadow 90ms ease, background 160ms ease;
 }
-button:hover:not(:disabled), .btn:hover { transform: translateY(-1px); border-color: rgba(240, 192, 104, 0.6); }
+button:hover:not(:disabled), .btn:hover { background: #322540; }
+button:active:not(:disabled), .btn:active { transform: translateY(4px); box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.12), 0 1px 0 var(--tinta); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .primary {
   font-family: var(--f-titulo);
-  letter-spacing: 0.06em;
-  background: linear-gradient(180deg, #fff0c8 0%, #f2c46d 38%, #c48a35 100%);
-  color: #1e1305;
-  border-color: #ffe9b8;
-  text-shadow: 0 1px 0 rgba(255, 245, 220, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(90, 55, 10, 0.45), 0 0 0 1px #5b3b10, 0 0 22px rgba(240, 192, 104, 0.45);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+  background: var(--carmin);
+  color: #1a060c;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.18), var(--sombra-dura);
 }
-.primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(90, 55, 10, 0.45), 0 0 0 1px #5b3b10, 0 0 32px rgba(255, 196, 110, 0.7); }
-.ghost { background: rgba(10, 12, 22, 0.55); box-shadow: none; }
-.danger { border-color: var(--brasa); color: #f0b3a6; }
+.primary:hover:not(:disabled) { background: #ff6a83; }
+.primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--tinta); }
+.ghost { background: transparent; box-shadow: inset 0 0 0 2px rgba(239, 230, 216, 0.25); border-color: transparent; }
+.ghost:active:not(:disabled) { box-shadow: inset 0 0 0 2px rgba(239, 230, 216, 0.25); }
+.danger { background: transparent; color: #ffb3bf; box-shadow: inset 0 0 0 2px var(--carmin); border-color: transparent; }
 
-/* Paneles: losas de piedra con esquinas engastadas en oro. */
+/* Paneles: cartas de tinta con trazo grueso y sombra dura. */
 .panel {
   position: relative;
-  background:
-    linear-gradient(var(--estrella), var(--estrella)) top left / 10px 1px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) top left / 1px 10px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) top right / 10px 1px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) top right / 1px 10px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) bottom left / 10px 1px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) bottom left / 1px 10px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) bottom right / 10px 1px no-repeat,
-    linear-gradient(var(--estrella), var(--estrella)) bottom right / 1px 10px no-repeat,
-    linear-gradient(180deg, rgba(30, 34, 52, 0.92), rgba(13, 15, 26, 0.94));
-  border: 1px solid rgba(240, 192, 104, 0.16);
-  border-radius: 3px;
+  background: var(--niebla);
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
   padding: 16px;
-  box-shadow: var(--tallado), 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 0 1.5px rgba(239, 230, 216, 0.1), 0 6px 0 var(--tinta);
 }
 
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -134,39 +125,38 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .topbar a { text-decoration: none; }
 
-/* Barras de esencia: oro líquido con marcas de medida. */
+/* Barras: gruesas, con contorno de tinta. */
 .bar {
-  height: 10px;
-  border-radius: 2px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(0, 0, 0, 0.55) calc(10% - 1px) 10%),
-    #0b0d17;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--tinta);
   overflow: hidden;
-  border: 1px solid rgba(240, 192, 104, 0.25);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--tinta);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.12);
 }
 .bar > span {
   display: block;
   height: 100%;
-  background: linear-gradient(180deg, #ffe7ad, #e9a84c 55%, #b06e22);
-  box-shadow: 0 0 10px rgba(255, 180, 90, 0.7);
+  border-radius: 99px;
+  background: var(--estrella);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
   transition: width 500ms ease;
 }
 
-/* Opciones: tablillas rúnicas; la elegida se enciende. */
+/* Opciones: fichas que se iluminan al elegirlas. */
 .chip {
-  min-height: 44px;
+  min-height: 46px;
   border-radius: var(--radio);
   padding: 0.45em 1em;
-  font-weight: 500;
-  background: linear-gradient(180deg, rgba(34, 39, 58, 0.92), rgba(18, 21, 33, 0.94));
+  font-weight: 550;
+  background: var(--piedra);
 }
 .chip[aria-pressed='true'],
 .chip[aria-checked='true'] {
-  background: linear-gradient(180deg, rgba(240, 192, 104, 0.26), rgba(150, 90, 30, 0.22));
-  border-color: var(--estrella);
-  color: #fff1cf;
-  box-shadow: inset 0 0 14px rgba(255, 190, 100, 0.25), 0 0 14px rgba(240, 192, 104, 0.35);
+  background: var(--estrella);
+  color: #06201c;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 3px 0 var(--tinta);
+  transform: translateY(2px);
 }
 
 .badge {
@@ -174,22 +164,22 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   justify-self: start;
   width: fit-content;
   font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.15em 0.6em;
-  border-radius: 2px;
-  border: 1px solid var(--grieta);
+  font-weight: 700;
+  padding: 0.15em 0.65em;
+  border-radius: 99px;
+  border: 2px solid var(--tinta);
   color: var(--ceniza);
-  background: rgba(5, 7, 15, 0.6);
+  background: var(--piedra);
 }
-.badge.lit { border-color: var(--estrella); color: var(--estrella); box-shadow: 0 0 8px rgba(240, 192, 104, 0.3); }
-.badge.frost { border-color: var(--escarcha); color: var(--escarcha); }
+.badge.lit { background: var(--estrella); color: #06201c; }
+.badge.frost { background: var(--escarcha); color: #0a1430; }
 
 input[type='text'] {
   font: inherit;
   color: var(--pergamino);
-  background: #0b0d17;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--grieta);
+  background: var(--tinta);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.12);
+  border: 2px solid var(--tinta);
   border-radius: var(--radio);
   padding: 6px 10px;
 }
@@ -200,9 +190,9 @@ textarea {
   min-height: 90px;
   font: inherit;
   color: var(--pergamino);
-  background: #0b0d17;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--grieta);
+  background: var(--tinta);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.12);
+  border: 2px solid var(--tinta);
   border-radius: var(--radio);
   padding: 10px;
 }
@@ -222,9 +212,9 @@ textarea {
 
 /* Impresión: la vista cenital en papel claro y sin navegación. */
 @media print {
-  :root { --pergamino: #1a1a1a; --ceniza: #555; --niebla: #fff; --piedra: #eee; --grieta: #bbb; --estrella: #9a6b12; --estrella-viva: #7a520a; }
+  :root { --pergamino: #1a1a1a; --ceniza: #555; --niebla: #fff; --piedra: #eee; --grieta: #bbb; --estrella: #0f7d6f; --estrella-viva: #0a5a50; --tinta: #999; }
   html, body { background: #fff !important; color: #1a1a1a; }
-  h1 { background: none; color: #1a1a1a; filter: none; }
+  h1 { text-shadow: none; color: #1a1a1a; }
   h2::after { background: #999; }
   .no-print { display: none !important; }
   .panel { break-inside: avoid; box-shadow: none !important; }

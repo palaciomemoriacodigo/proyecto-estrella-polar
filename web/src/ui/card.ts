@@ -1,3 +1,4 @@
+import { ICONS } from './icons';
 // Tarjeta resumen descargable: se dibuja con Canvas en el navegador.
 // Nada sale del dispositivo salvo que el jugador decida compartir el PNG.
 
@@ -15,17 +16,19 @@ export interface CardData {
 const W = 1080;
 const H = 1350;
 const C = {
-  abismo: '#0b0d14',
-  niebla: '#141826',
-  grieta: '#2e3550',
-  pergamino: '#e8e4d8',
-  ceniza: '#a7a3b8',
-  estrella: '#f2c46d',
-  viva: '#ffe3a3',
-  escarcha: '#7fb3c8',
+  abismo: '#120d18',
+  niebla: '#1c1524',
+  grieta: '#3f3150',
+  tinta: '#0a070d',
+  pergamino: '#efe6d8',
+  ceniza: '#b9adc2',
+  estrella: '#3ee6cf',
+  viva: '#b8fff4',
+  carmin: '#ff4d6d',
+  escarcha: '#8fb8ff',
 };
-const TITLE = '"Cinzel", "Times New Roman", serif';
-const LORE = '"EB Garamond", Georgia, serif';
+const TITLE = '"Grenze", Georgia, serif';
+const LORE = '"Grenze", Georgia, serif';
 const UI = '"Inter Variable", system-ui, sans-serif';
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
@@ -43,63 +46,61 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   return lines;
 }
 
-function star(ctx: CanvasRenderingContext2D, x: number, y: number, level: number) {
-  const r = 56 + 44 * level;
-  const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
-  halo.addColorStop(0, 'rgba(242,196,109,0.45)');
-  halo.addColorStop(1, 'rgba(242,196,109,0)');
-  ctx.fillStyle = halo;
-  ctx.beginPath();
-  ctx.arc(x, y, r * 2.4, 0, Math.PI * 2);
-  ctx.fill();
-  const rays = 4 + Math.round(level * 8);
-  ctx.strokeStyle = 'rgba(242,196,109,0.6)';
-  ctx.lineWidth = 3;
+// La cumbre: círculo de tinta con el progreso total en su anillo y una montaña con bandera.
+function summit(ctx: CanvasRenderingContext2D, x: number, y: number, level: number) {
+  const r = 92;
   ctx.lineCap = 'round';
-  for (let i = 0; i < rays; i++) {
-    const a = ((Math.PI * 2) / rays) * i;
-    const k = i % 2 ? 1.5 : 2;
+  ctx.lineJoin = 'round';
+  ctx.fillStyle = C.tinta;
+  ctx.strokeStyle = C.pergamino;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  if (level > 0) {
+    ctx.strokeStyle = C.estrella;
+    ctx.lineWidth = 18;
     ctx.beginPath();
-    ctx.moveTo(x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9);
-    ctx.lineTo(x + Math.cos(a) * r * k, y + Math.sin(a) * r * k);
+    ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(level, 0.9999));
     ctx.stroke();
   }
-  ctx.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const a = (Math.PI / 4) * i - Math.PI / 2;
-    const rr = i % 2 === 0 ? r : r * 0.32;
-    ctx[i ? 'lineTo' : 'moveTo'](x + rr * Math.cos(a), y + rr * Math.sin(a));
-  }
-  ctx.closePath();
-  ctx.fillStyle = C.viva;
-  ctx.fill();
-  ctx.strokeStyle = C.estrella;
-  ctx.lineWidth = 3;
-  ctx.stroke();
+  ctx.save();
+  ctx.translate(x - 54, y - 56);
+  ctx.scale(4.5, 4.5);
+  ctx.strokeStyle = C.pergamino;
+  ctx.lineWidth = 2 / 1.1;
+  ctx.stroke(new Path2D(ICONS.cumbre));
+  ctx.restore();
 }
 
 export async function renderCard(d: CardData): Promise<HTMLCanvasElement> {
   // Asegura que las fuentes están cargadas antes de dibujar.
-  await Promise.all([`700 64px ${TITLE}`, `italic 38px ${LORE}`, `400 30px ${UI}`].map((f) => document.fonts.load(f)));
+  await Promise.all([`800 64px ${TITLE}`, `400 38px ${LORE}`, `400 30px ${UI}`].map((f) => document.fonts.load(f)));
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
 
-  const bg = ctx.createRadialGradient(W / 2, -100, 0, W / 2, -100, H);
-  bg.addColorStop(0, '#1d1a14');
-  bg.addColorStop(0.5, C.abismo);
-  ctx.fillStyle = bg;
+  ctx.fillStyle = C.abismo;
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = C.grieta;
-  ctx.lineWidth = 2;
+  const glow = ctx.createRadialGradient(W * 0.2, 240, 0, W * 0.2, 240, 520);
+  glow.addColorStop(0, 'rgba(169,139,255,0.22)');
+  glow.addColorStop(1, 'rgba(169,139,255,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = C.tinta;
+  ctx.lineWidth = 10;
   ctx.strokeRect(36, 36, W - 72, H - 72);
+  ctx.strokeStyle = C.grieta;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(46, 46, W - 92, H - 92);
 
-  star(ctx, W / 2, 210, d.overall);
+  summit(ctx, W / 2, 210, d.overall);
 
   ctx.textAlign = 'center';
   ctx.fillStyle = C.pergamino;
-  ctx.font = `700 64px ${TITLE}`;
+  ctx.font = `800 70px ${TITLE}`;
   ctx.fillText(d.title.toUpperCase(), W / 2, 420);
   ctx.fillStyle = C.ceniza;
   ctx.font = `400 30px ${UI}`;
@@ -118,7 +119,7 @@ export async function renderCard(d: CardData): Promise<HTMLCanvasElement> {
     ctx.font = `400 32px ${UI}`;
     for (const c of d.coincidences.slice(0, 3)) {
       ctx.fillStyle = C.estrella;
-      ctx.fillText('✦', left, y);
+      ctx.fillText('+', left, y);
       ctx.fillStyle = C.pergamino;
       for (const line of wrap(ctx, c, width - 50)) {
         ctx.fillText(line, left + 50, y);
@@ -136,7 +137,7 @@ export async function renderCard(d: CardData): Promise<HTMLCanvasElement> {
     ctx.fillText(l.label.toUpperCase(), left, y);
     y += 46;
     ctx.fillStyle = C.pergamino;
-    ctx.font = `italic 38px ${LORE}`;
+    ctx.font = `400 40px ${LORE}`;
     for (const line of wrap(ctx, l.text, width).slice(0, 3)) {
       ctx.fillText(line, left, y);
       y += 46;

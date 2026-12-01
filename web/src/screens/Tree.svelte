@@ -50,7 +50,7 @@
         {@const p = d.progress[l.id]}
         <li>
           <a class="panel lens" class:sealed={l.status === 'sealed'} href={href(l.status === 'sealed' ? { name: 'grimoire', id: l.id } : { name: 'lens', id: l.id })}>
-            <Emblem icon={l.icon} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={46} />
+            <Emblem icon={l.icon} color={content.groups.find((g) => g.id === l.group)?.color} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={46} />
             <div class="lens-body">
               <div class="spread">
                 <strong>{tx(l.name)}</strong>
@@ -74,7 +74,7 @@
   .lenses { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .lens { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
   .lens-body { display: grid; gap: 6px; min-width: 0; }
-  .lens:hover { border-color: rgba(240, 192, 104, 0.45); }
+  .lens:hover { background: #241b2e; }
   .lens strong { font-family: var(--f-titulo); }
   .lens.sealed { opacity: 0.7; border-style: dashed; }
   h2 .small { font-family: var(--f-ui); letter-spacing: 0; font-weight: 400; }

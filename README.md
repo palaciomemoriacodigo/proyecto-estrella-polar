@@ -73,6 +73,6 @@ Estrella Polar no está afiliado a ninguno de ellos (ver [NOTICE.md](NOTICE.md))
 
 - Código: [MIT](LICENSE)
 - Contenido propio (preguntas, textos, reglas, documentación): [CC BY 4.0](LICENSE-CONTENT.md)
-- Fuentes Cinzel, EB Garamond e Inter: SIL Open Font License 1.1
+- Fuentes Grenze e Inter: SIL Open Font License 1.1
 
 Documentación: [definición del proyecto](docs/definicion.md) · [decisiones](docs/decisiones.md) · [contribuir](CONTRIBUTING.md)

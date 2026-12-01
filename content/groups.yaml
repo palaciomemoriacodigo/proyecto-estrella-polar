@@ -2,27 +2,32 @@
 # se dibuja por constelaciones (plegables), no como 28 ramas sueltas.
 groups:
   - id: brujula
+    color: "#3ee6cf"
     invite: { es: "Quiero saber hacia dónde ir", en: "I want to know where to go" }
     order: 1
     name: { es: La Brújula, en: The Compass }
     description: { es: Qué hacer y por qué, en: What to do and why }
   - id: crisol
+    color: "#ff8a3d"
     invite: { es: "Quiero saber en qué brillo", en: "I want to know where I shine" }
     order: 3
     name: { es: El Crisol, en: The Crucible }
     description: { es: Dónde fluyes y dónde brillas de verdad, en: Where you truly flow and shine }
   - id: encrucijada
+    color: "#ff4d8d"
     invite: { es: "Tengo que decidir algo", en: "I have something to decide" }
     order: 4
     glyph: X
     name: { es: La Encrucijada, en: The Crossroads }
     description: { es: "Cerrar el bucle: de lo que ves a lo que decides", en: "Closing the loop: from what you see to what you decide" }
   - id: santuario
+    color: "#8ee05a"
     invite: { es: "Busco sentido", en: "I am looking for meaning" }
     order: 5
     name: { es: El Santuario, en: The Sanctuary }
     description: { es: Lo que da sentido a tu vida, en: What gives your life meaning }
   - id: espejo
+    color: "#a98bff"
     invite: { es: "Quiero ver cómo estoy", en: "I want to see how I am doing" }
     order: 2
     name: { es: El Espejo, en: The Mirror }

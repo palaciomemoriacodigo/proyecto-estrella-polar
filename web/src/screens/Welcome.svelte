@@ -2,7 +2,6 @@
   import { game } from '../state/game.svelte';
   import { router } from '../lib/router.svelte';
   import { t, tx } from '../i18n/i18n';
-  import Star from '../ui/Star.svelte';
   import type { Lang, Style } from '../engine/types';
 
   let step = $state<'intro' | 'setup'>('intro');
@@ -30,14 +29,15 @@
 
 {#if step === 'intro'}
   <section class="intro rise">
-    <svg viewBox="0 0 200 160" class="hero" aria-hidden="true">
-      <defs>
-        <radialGradient id="halo">
-          <stop offset="0%" stop-color="#f2c46d" stop-opacity="0.5" />
-          <stop offset="100%" stop-color="#f2c46d" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <Star x={100} y={80} level={0.35} />
+    <svg viewBox="0 0 320 190" class="hero" aria-hidden="true">
+      <!-- Un camino que sube entre montañas hasta una bandera: el viaje del juego. -->
+      <path class="m far" d="M0 150 L60 92 L104 128 L160 50 L214 120 L256 86 L320 140 V190 H0Z" />
+      <path class="m near" d="M0 190 V164 Q60 132 120 158 T240 150 Q290 136 320 152 V190Z" />
+      <path class="trail" d="M70 188 C 90 170, 150 176, 140 150 S 170 120, 160 96 S 158 66, 160 52" />
+      <circle class="stop" cx="140" cy="150" r="7" />
+      <circle class="stop lit" cx="160" cy="96" r="7" />
+      <path class="flag-pole" d="M160 52 V18" />
+      <path class="flag" d="M160 19 L186 27 L160 35 Z" />
     </svg>
     <h1>{t('app.title')}</h1>
     <p class="lore">{t('intro.premise')}</p>
@@ -91,7 +91,16 @@
 <style>
   .intro { text-align: center; padding-top: 6vh; }
   .setup-title { font-size: 1.5rem; margin-bottom: 0; }
-  .hero { width: 200px; height: 160px; margin: 0 auto; display: block; }
+  .hero { width: min(320px, 90%); height: auto; margin: 0 auto 4px; display: block; overflow: visible; }
+  .m.far { fill: #241a30; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+  .m.near { fill: #150f1e; }
+  .trail { fill: none; stroke: var(--pergamino); stroke-width: 3; stroke-dasharray: 7 8; stroke-linecap: round; animation: march 1.2s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -30; } }
+  .stop { fill: var(--tinta); stroke: var(--pergamino); stroke-width: 3; }
+  .stop.lit { fill: var(--estrella); stroke: var(--tinta); }
+  .flag-pole { stroke: var(--pergamino); stroke-width: 3; stroke-linecap: round; }
+  .flag { fill: var(--carmin); stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
+  .intro h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
   .promises { list-style: none; padding: 0; margin: 1.2em 0 1.6em; display: grid; gap: 4px; }
   .big { min-width: 200px; font-size: 1.05rem; }
   .langswitch { margin-top: 2.5em; }

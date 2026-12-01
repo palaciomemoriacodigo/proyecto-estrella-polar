@@ -11,7 +11,7 @@ export interface Catalog { id: string; name: Text; items: CatalogItem[] }
 export type DimKind = 'scale' | 'affinity' | 'selection';
 export interface Dimension { id: string; kind: DimKind; name: Text; description?: Text; catalog?: string }
 
-export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text }
+export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text; color?: string }
 
 export interface ScaleEffect { dim: string; weight: number; value?: number }
 export interface CatalogEffect { dim: string; item: string; weight: number }

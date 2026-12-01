@@ -83,6 +83,8 @@ class Group(Strict):
     glyph: Annotated[str, Field(min_length=1, max_length=2)] | None = None
     # Cómo se ofrece como rumbo al empezar («Tengo que decidir algo»…).
     invite: Text | None = None
+    # Color de la región en el mapa (solo interfaz).
+    color: Annotated[str, Field(pattern=r"^#[0-9a-fA-F]{6}$")] | None = None
 
 
 class GroupsFile(Strict):

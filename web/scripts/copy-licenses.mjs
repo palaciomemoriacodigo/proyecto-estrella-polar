@@ -3,8 +3,7 @@
 import { copyFileSync, mkdirSync } from 'node:fs';
 
 const fonts = {
-  'cinzel': '@fontsource/cinzel',
-  'eb-garamond': '@fontsource/eb-garamond',
+  'grenze': '@fontsource/grenze',
   'inter': '@fontsource-variable/inter',
 };
 mkdirSync('public/licenses', { recursive: true });

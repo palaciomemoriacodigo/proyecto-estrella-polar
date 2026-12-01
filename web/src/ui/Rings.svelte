@@ -16,7 +16,7 @@
 <style>
   .rings { width: 100%; max-width: 300px; display: block; margin: 0 auto; }
   .ring { fill: var(--niebla); stroke: var(--grieta); stroke-width: 1.5; transition: all 500ms ease; }
-  .ring.lit { fill: rgba(242, 196, 109, calc(0.28 - var(--k) * 0.08)); stroke: var(--estrella); }
+  .ring.lit { fill: rgba(62, 230, 207, calc(0.3 - var(--k) * 0.08)); stroke: var(--estrella); stroke-width: 2.5; }
   .name { font-family: var(--f-titulo); font-size: 13px; fill: var(--ceniza); letter-spacing: 0.06em; }
   .name.lit { fill: var(--estrella-viva); }
 </style>

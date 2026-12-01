@@ -26,7 +26,7 @@ export interface TreeGroup {
   labelX: number;
 }
 
-/** Ancho aproximado de un nombre de constelación (Cinzel, 10–11 px, con espaciado). */
+/** Ancho aproximado de un nombre de constelación (Grenze, 12–13 px). */
 const labelWidth = (name: string) => name.length * 7;
 const clampLabel = (x: number, name: string) => {
   const half = labelWidth(name) / 2 + 2;

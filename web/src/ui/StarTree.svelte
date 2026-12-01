@@ -3,7 +3,6 @@
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
   import { layoutTree } from './treeLayout';
-  import Star from './Star.svelte';
   import { ICONS, hasIcon } from './icons';
 
   let { openGroup = $bindable<string | undefined>(undefined) }: { openGroup?: string } = $props();
@@ -15,6 +14,8 @@
   const nodeById = $derived(new Map(content.lenses.flatMap((l) => l.nodes.map((n) => [n.id, n] as const))));
   const active = $derived(content.lenses.filter((l) => l.status === 'active'));
   const overall = $derived(active.length ? active.reduce((s, l) => s + d.progress[l.id].progress, 0) / active.length : 0);
+  const groupColor = (gid: string) => content.groups.find((g) => g.id === gid)?.color ?? 'var(--estrella)';
+  const lensColor = (lid: string) => groupColor(lensById.get(lid)?.group ?? '');
   const groupLit = (gid: string) =>
     content.lenses.some((l) => l.group === gid && l.status === 'active' && d.progress[l.id].progress > 0);
 
@@ -26,94 +27,68 @@
     const y = cy + r * Math.sin(a);
     return `M ${cx} ${cy - r} A ${r} ${r} 0 ${fraction > 0.5 ? 1 : 0} 1 ${x} ${y}`;
   }
-  // Engaste octogonal de cada rama.
-  function octagon(cx: number, cy: number, r: number): string {
-    return Array.from({ length: 8 }, (_, i) => {
-      const a = (Math.PI / 4) * i + Math.PI / 8;
-      return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
-    }).join(' ');
-  }
-  const G = 11; // medio lado de la gema de cada nodo
-  const gem = (x: number, y: number) => `${x},${y - G} ${x + G},${y} ${x},${y + G} ${x - G},${y}`;
+  const R = 11; // radio de cada nodo del mapa
 </script>
 
 <svg viewBox="0 0 {lay.width} {lay.height}" class="tree" role="group" aria-label={t('tree.aria')}>
   <defs>
-    <radialGradient id="halo">
-      <stop offset="0%" stop-color="#f2c46d" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#f2c46d" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="socket" cx="50%" cy="35%" r="70%">
-      <stop offset="0%" stop-color="#2a3150" />
-      <stop offset="100%" stop-color="#090b15" />
-    </radialGradient>
-    <radialGradient id="socket-done" cx="50%" cy="35%" r="70%">
-      <stop offset="0%" stop-color="#ffeab8" />
-      <stop offset="55%" stop-color="#e3a54c" />
-      <stop offset="100%" stop-color="#7a4612" />
-    </radialGradient>
-    <linearGradient id="gem-lit" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff2cc" />
-      <stop offset="50%" stop-color="#f6b75a" />
-      <stop offset="100%" stop-color="#c4561f" />
-    </linearGradient>
-    <linearGradient id="gem-fill" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#ff8a4c" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#f0c068" stop-opacity="0.85" />
-    </linearGradient>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="3" result="b" />
-      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.6" result="b" />
-      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    <!-- Trazo a mano: desplaza un poco cada línea para que parezca dibujada con tinta. -->
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
     </filter>
     {#each lay.groups as g}
       {#each g.lenses as l}
         {#each l.nodes as n}
-          <clipPath id="clip-{n.id.replace(/\./g, '-')}"><polygon points={gem(n.x, n.y)} /></clipPath>
+          <clipPath id="clip-{n.id.replace(/\./g, '-')}"><circle cx={n.x} cy={n.y} r={R - 1.5} /></clipPath>
         {/each}
       {/each}
     {/each}
   </defs>
 
-  <!-- Hilos de luz: estrella -> constelaciones -> ramas -> nodos -->
-  {#each lay.groups as g}
-    <path
-      d="M {lay.star.x} {lay.star.y + 20} C {lay.star.x} {(lay.star.y + g.y) / 2 + 20}, {g.x} {(lay.star.y + g.y) / 2}, {g.x} {g.y - 14}"
-      class="crack"
-      class:lit={groupLit(g.id)}
-      filter={groupLit(g.id) ? 'url(#soft)' : undefined}
-    />
-    {#each g.lenses as l}
-      {@const lp = d.progress[l.id]}
-      <path d="M {g.x} {g.y + (lay.folded ? 15 : 14)} L {l.x} {l.y - 24}" class="crack" class:lit={lp.progress > 0} filter={lp.progress > 0 ? 'url(#soft)' : undefined} />
-      {#each l.nodes as n, j}
-        {@const prevY = j === 0 ? l.y + 42 : l.nodes[j - 1].y + G + 2}
-        <line
-          x1={n.x}
-          y1={prevY}
-          x2={n.x}
-          y2={n.y - G - 2}
-          class="crack"
-          class:lit={d.nodes[n.id]?.lit}
-          class:path-next={d.next === n.id}
-          filter={d.nodes[n.id]?.lit ? 'url(#soft)' : undefined}
-        />
+  <!-- Caminos del mapa: destino -> regiones -> ramas -> nodos -->
+  <g filter="url(#ink)">
+    {#each lay.groups as g}
+      <path
+        d="M {lay.star.x} {lay.star.y + 26} C {lay.star.x} {(lay.star.y + g.y) / 2 + 20}, {g.x} {(lay.star.y + g.y) / 2}, {g.x} {g.y - 16}"
+        class="trail"
+        class:lit={groupLit(g.id)}
+        style:--c={groupColor(g.id)}
+      />
+      {#each g.lenses as l}
+        {@const lp = d.progress[l.id]}
+        <path d="M {g.x} {g.y + 16} L {l.x} {l.y - 26}" class="trail" class:lit={lp.progress > 0} style:--c={lensColor(l.id)} />
+        {#each l.nodes as n, j}
+          {@const prevY = j === 0 ? l.y + 44 : l.nodes[j - 1].y + R + 3}
+          <line
+            x1={n.x}
+            y1={prevY}
+            x2={n.x}
+            y2={n.y - R - 3}
+            class="trail"
+            class:lit={d.nodes[n.id]?.lit}
+            class:path-next={d.next === n.id}
+            style:--c={lensColor(l.id)}
+          />
+        {/each}
       {/each}
     {/each}
-  {/each}
+  </g>
 
-  <Star x={lay.star.x} y={lay.star.y} level={overall} />
+  <!-- Destino: la cumbre, que se va coloreando con el progreso total. -->
+  <g class="summit" aria-hidden="true">
+    <circle cx={lay.star.x} cy={lay.star.y} r="27" class="summit-body" filter="url(#ink)" />
+    {#if overall > 0}<path d={arc(overall, lay.star.x, lay.star.y, 27)} class="summit-arc" />{/if}
+    <g transform="translate({lay.star.x - 14} {lay.star.y - 15}) scale(1.17)"><path d={ICONS.cumbre} class="summit-icon" /></g>
+  </g>
 
   {#each lay.groups as g}
     {@const group = content.groups.find((x) => x.id === g.id)!}
-    {@const ly = g.y - 18 - g.labelRow * 14}
-    <g class="hub" class:folded={lay.folded}>
+    {@const ly = g.y - 22 - g.labelRow * 15}
+    <g class="hub" class:folded={lay.folded} style:--c={groupColor(g.id)}>
       {#if !lay.folded}
-        <circle cx={g.x} cy={g.y} r="7" class="hub-dot" class:lit={groupLit(g.id)} />
-        <text x={g.labelX} y={g.y - 16} text-anchor="middle" class="group-name">{tx(group.name)}</text>
+        <circle cx={g.x} cy={g.y} r="9" class="hub-dot" class:lit={groupLit(g.id)} />
+        <text x={g.labelX} y={g.y - 18} text-anchor="middle" class="group-name">{tx(group.name)}</text>
       {:else}
         <a
           href="#/"
@@ -121,11 +96,11 @@
           aria-label={tx(group.name)}
           aria-current={g.open ? 'true' : undefined}
         >
-          <circle cx={g.x} cy={g.y} r="13" class="hub-dot" class:closed={!g.open} class:lit={g.open && groupLit(g.id)} class:open={g.open} />
+          <circle cx={g.x} cy={g.y} r="15" class="hub-dot" class:closed={!g.open} class:open={g.open} />
           <text x={g.labelX} y={ly} text-anchor="middle" class="group-name" class:current={g.open} aria-hidden="true">{tx(group.name)}</text>
         </a>
         <!-- La inicial va fuera del enlace: su nombre accesible es el de la constelación. -->
-        <text x={g.x} y={g.y + 4.5} text-anchor="middle" class="hub-glyph" class:open={g.open} class:dim={g.open && !groupLit(g.id)} aria-hidden="true">{g.glyph}</text>
+        <text x={g.x} y={g.y + 6} text-anchor="middle" class="hub-glyph" class:open={g.open} aria-hidden="true">{g.glyph}</text>
       {/if}
     </g>
 
@@ -137,36 +112,34 @@
         href={href(l.sealed ? { name: 'grimoire', id: l.id } : { name: 'lens', id: l.id })}
         aria-label="{tx(lens.name)} · {l.sealed ? t('lens.sealed') : pct(lp.progress)}"
       >
-        <g class="lens" class:sealed={l.sealed} class:done>
-          <circle cx={l.x} cy={l.y} r="23" class="ring-track" />
-          {#if !l.sealed && lp.progress > 0}
-            <path d={arc(lp.progress, l.x, l.y, 23)} class="ring-fill" filter="url(#soft)" />
+        <g class="lens" class:sealed={l.sealed} class:done style:--c={lensColor(l.id)}>
+          <circle cx={l.x} cy={l.y} r="24" class="lens-body" />
+          {#if !l.sealed && lp.progress > 0 && !done}
+            <path d={arc(lp.progress, l.x, l.y, 24)} class="lens-arc" />
           {/if}
-          <polygon points={octagon(l.x, l.y, 18)} class="socket" />
         </g>
       </a>
       <g class="lens-label" class:sealed={l.sealed} class:done aria-hidden="true">
         {#if hasIcon(l.icon)}
-          <path d={ICONS[l.icon]} class="lens-icon" transform="translate({l.x - 10.5} {l.y - 10.5}) scale(0.875)" />
+          <g transform="translate({l.x - 12} {l.y - 12})"><path d={ICONS[l.icon]} class="lens-icon" /></g>
         {:else}
-          <text x={l.x} y={l.y + 5} text-anchor="middle" class="glyph">{l.glyph}</text>
+          <text x={l.x} y={l.y + 6} text-anchor="middle" class="glyph">{l.glyph}</text>
         {/if}
-        <text x={l.x} y={l.y + 38} text-anchor="middle" class="pct">{l.sealed ? '✦' : pct(lp.progress)}</text>
+        <text x={l.x} y={l.y + 41} text-anchor="middle" class="pct">{l.sealed ? '·' : pct(lp.progress)}</text>
       </g>
       {#each l.nodes as n}
         {@const ns = d.nodes[n.id]}
         {@const node = nodeById.get(n.id)!}
         {@const frac = ns.lit ? 1 : ns.answered / ns.total}
         <a href={href({ name: 'lens', id: l.id })} aria-label="{tx(node.name)} · {ns.lit ? t('node.lit') : `${ns.answered}/${ns.total}`}">
-          <g class="node" class:lit={ns.lit} class:next={d.next === n.id}>
-            {#if n.bridge}<polygon points={gem(n.x, n.y).split(' ').map((p) => { const [px, py] = p.split(',').map(Number); return `${n.x + (px - n.x) * 1.45},${n.y + (py - n.y) * 1.45}`; }).join(' ')} class="bridge-ring" />{/if}
-            <polygon points={gem(n.x, n.y)} class="gem-body" />
+          <g class="node" class:lit={ns.lit} class:next={d.next === n.id} style:--c={lensColor(l.id)}>
+            {#if n.bridge}<circle cx={n.x} cy={n.y} r={R + 5} class="bridge-ring" />{/if}
+            <circle cx={n.x} cy={n.y} r={R} class="node-body" />
             {#if !ns.lit && frac > 0}
-              <rect x={n.x - G} y={n.y + G - 2 * G * frac} width={2 * G} height={2 * G * frac} class="gem-level" clip-path="url(#clip-{n.id.replace(/\./g, '-')})" />
+              <rect x={n.x - R} y={n.y + R - 2 * R * frac} width={2 * R} height={2 * R * frac} class="node-level" clip-path="url(#clip-{n.id.replace(/\./g, '-')})" />
             {/if}
             {#if ns.lit}
-              <polygon points={gem(n.x, n.y)} class="gem-lit" filter="url(#glow)" />
-              <path d="M {n.x - 4.5} {n.y} l 3 3 l 6 -6.5" class="tick" />
+              <path d="M {n.x - 5} {n.y + 0.5} l 3.4 3.4 l 6.6 -7" class="tick" />
             {/if}
           </g>
         </a>
@@ -176,43 +149,43 @@
 </svg>
 
 <style>
-  .tree { width: 100%; height: auto; display: block; max-width: 560px; margin: 0 auto; }
-  .crack { fill: none; stroke: #3a4060; stroke-width: 1.3; stroke-dasharray: 2 4; transition: stroke 600ms ease; }
-  .crack.lit { stroke: var(--estrella); stroke-opacity: 0.9; stroke-dasharray: none; stroke-width: 1.6; }
-  .crack.path-next { stroke: var(--estrella-viva); stroke-dasharray: 3 5; animation: flow 1.2s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -16; } }
-  .hub-dot { fill: #0d1020; stroke: #3a4060; stroke-width: 1.5; }
-  .hub-dot.lit { fill: var(--estrella); stroke: var(--estrella-viva); filter: drop-shadow(0 0 6px rgba(240, 192, 104, 0.8)); }
-  .hub-dot.closed { fill: #0d1020; stroke: var(--escarcha); stroke-dasharray: 3 3; }
-  .hub-dot.open { stroke: var(--estrella-viva); stroke-width: 2; }
-  .hub-dot.open:not(.lit) { fill: #1a1f33; }
-  .hub-glyph { font-family: var(--f-titulo); font-size: 13px; font-weight: 700; fill: var(--escarcha); pointer-events: none; }
-  .hub-glyph.open { fill: #1e1305; }
-  .hub-glyph.open.dim { fill: var(--estrella-viva); }
-  .folded .group-name { font-size: 10px; }
-  .group-name.current { fill: var(--estrella-viva); }
-  .group-name { font-family: var(--f-titulo); font-size: 11px; fill: var(--ceniza); letter-spacing: 0.08em; paint-order: stroke; stroke: var(--abismo); stroke-width: 5px; stroke-linejoin: round; }
-  .ring-track { fill: none; stroke: rgba(240, 192, 104, 0.14); stroke-width: 3; }
-  .ring-fill { fill: none; stroke: var(--estrella); stroke-width: 3; stroke-linecap: round; }
-  .socket { fill: url(#socket); stroke: var(--estrella); stroke-width: 1.3; stroke-opacity: 0.85; }
-  .lens.done .socket { fill: url(#socket-done); stroke: #fff0c8; filter: drop-shadow(0 0 10px rgba(255, 190, 100, 0.7)); }
-  .lens.sealed .socket { stroke: #3a4060; stroke-dasharray: 3 3; fill: #0a0c16; }
-  .lens.sealed .ring-track { stroke-dasharray: 2 4; }
+  .tree { width: 100%; height: auto; display: block; max-width: 560px; margin: 0 auto; overflow: visible; }
+  /* Caminos: discontinuos mientras están por recorrer; del color de la región cuando se encienden. */
+  .trail { fill: none; stroke: rgba(239, 230, 216, 0.35); stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; }
+  .trail.lit { stroke: var(--c); stroke-dasharray: none; stroke-width: 3.5; }
+  .trail.path-next { stroke: var(--pergamino); stroke-dasharray: 6 7; animation: march 0.9s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -26; } }
+  .summit-body { fill: var(--tinta); stroke: var(--pergamino); stroke-width: 3; }
+  .summit-arc { fill: none; stroke: var(--estrella); stroke-width: 5; stroke-linecap: round; }
+  .summit-icon { fill: none; stroke: var(--pergamino); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hub-dot { fill: var(--tinta); stroke: var(--c); stroke-width: 3; }
+  .hub-dot.lit, .hub-dot.open { fill: var(--c); stroke: var(--tinta); }
+  .hub-dot.closed { stroke-dasharray: 4 3; }
+  .hub-glyph { font-family: var(--f-titulo); font-size: 16px; font-weight: 800; fill: var(--c); pointer-events: none; }
+  .hub-glyph.open { fill: var(--tinta); }
+  .group-name { font-family: var(--f-titulo); font-weight: 700; font-size: 13px; fill: var(--ceniza); paint-order: stroke; stroke: var(--abismo); stroke-width: 5px; stroke-linejoin: round; }
+  .folded .group-name { font-size: 12px; }
+  .group-name.current { fill: var(--c); }
+  .lens-body { fill: var(--tinta); stroke: var(--c); stroke-width: 3.5; }
+  .lens-arc { fill: none; stroke: var(--c); stroke-width: 7; stroke-linecap: round; opacity: 0.55; }
+  .lens.done .lens-body { fill: var(--c); stroke: var(--tinta); }
+  .lens.sealed .lens-body { stroke: var(--grieta); stroke-dasharray: 4 4; }
   .lens-label { pointer-events: none; }
-  .lens-icon { fill: none; stroke: var(--estrella-viva); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .lens-label.done .lens-icon { stroke: #2a1806; }
-  .lens-label.sealed .lens-icon { stroke: var(--ceniza); }
-  .lens-label .glyph { font-family: var(--f-titulo); font-size: 15px; font-weight: 700; fill: var(--estrella-viva); }
-  .lens-label.done .glyph { fill: #2a1806; }
-  .lens-label.sealed .glyph { fill: var(--ceniza); }
-  .lens-label .pct { font-size: 10px; fill: var(--ceniza); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--abismo); stroke-width: 4px; }
-  .gem-body { fill: #0b0e1b; stroke: #4a5070; stroke-width: 1.3; transition: fill 500ms ease; }
-  .gem-level { fill: url(#gem-fill); }
-  .gem-lit { fill: url(#gem-lit); stroke: #fff0c8; stroke-width: 1.2; }
-  .bridge-ring { fill: none; stroke: var(--escarcha); stroke-width: 1.1; stroke-dasharray: 2 3; }
-  .tick { fill: none; stroke: #2a1406; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .node.next .gem-body { stroke: var(--estrella-viva); stroke-width: 2; animation: pulse 1.8s ease-in-out infinite; }
+  .lens-icon { fill: none; stroke: var(--pergamino); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lens-label.done .lens-icon { stroke: var(--tinta); stroke-width: 2.3; }
+  .lens-label.sealed .lens-icon { stroke: var(--grieta); }
+  .lens-label .glyph { font-family: var(--f-titulo); font-size: 18px; font-weight: 800; fill: var(--pergamino); }
+  .lens-label.done .glyph { fill: var(--tinta); }
+  .lens-label .pct { font-size: 11px; font-weight: 700; fill: var(--pergamino); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--abismo); stroke-width: 4px; }
+  .node-body { fill: var(--tinta); stroke: var(--pergamino); stroke-width: 2.5; }
+  .node-level { fill: var(--c); opacity: 0.65; }
+  .node.lit .node-body { fill: var(--c); stroke: var(--tinta); }
+  .bridge-ring { fill: none; stroke: var(--escarcha); stroke-width: 2; stroke-dasharray: 3 3; }
+  .tick { fill: none; stroke: var(--tinta); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .node.next { animation: bob 1.1s ease-in-out infinite; }
+  .node.next .node-body { stroke: var(--pergamino); stroke-width: 3.5; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
   a { cursor: pointer; }
   a:focus-visible { outline: none; }
-  a:focus-visible .gem-body, a:focus-visible .socket, a:focus-visible .hub-dot { stroke: #fff; stroke-width: 3; }
+  a:focus-visible .node-body, a:focus-visible .lens-body, a:focus-visible .hub-dot { stroke: #fff; stroke-width: 4; }
 </style>

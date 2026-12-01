@@ -69,9 +69,9 @@
           {#each cfg.options as o}
             {@const v = reading.table[o.id][c.id]}
             <td class:lead={shown && isLeader(o.id, c.id)}>
-              <span class="bar" aria-hidden="true"><span style:width="{v ?? 0}%"></span></span>
+              <span class="cellbar" aria-hidden="true"><span style:width="{v ?? 0}%"></span></span>
               <span class="num">{ten(v)}</span>
-              {#if shown && isLeader(o.id, c.id)}<span class="star" aria-label={t('scoreboard.leads')}>✦</span>{/if}
+              {#if shown && isLeader(o.id, c.id)}<span class="star" aria-label={t('scoreboard.leads')}>▲</span>{/if}
             </td>
           {/each}
         </tr>
@@ -127,9 +127,9 @@
     text-align: center;
     position: relative;
   }
-  td.lead { border-color: var(--estrella); box-shadow: var(--sombra-luz); }
-  .bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); margin-bottom: 4px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--estrella); }
+  td.lead { border-color: var(--estrella); box-shadow: inset 0 0 0 2px var(--estrella); }
+  .cellbar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); margin-bottom: 4px; overflow: hidden; }
+  .cellbar span { display: block; height: 100%; background: var(--estrella); }
   .num { font-variant-numeric: tabular-nums; }
   .star { color: var(--estrella-viva); margin-left: 4px; }
   tfoot th, tfoot td { font-weight: 700; }

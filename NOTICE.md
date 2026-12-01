@@ -8,8 +8,7 @@ y redistribuirlas, también con fines comerciales.
 
 | Fuente | Autoría | Licencia |
 | --- | --- | --- |
-| Cinzel | Natanael Gama | OFL 1.1 |
-| EB Garamond | Georg Duffner y Octavio Pardo | OFL 1.1 |
+| Grenze | Omnibus-Type (The Grenze Project Authors) | OFL 1.1 |
 | Inter | Rasmus Andersson | OFL 1.1 |
 
 Texto de la licencia: <https://openfontlicense.org/open-font-license-official-text/>

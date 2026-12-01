@@ -332,3 +332,20 @@ Los iconos son trazos propios (`ui/icons.ts`); cada rama elige el suyo con `icon
 
 **Calidad.** Las animaciones se desactivan con «reducir movimiento»; el cielo no recibe eventos ni lo leen los lectores de pantalla; la auditoría axe pasa en las 35 pantallas (los textos de la navegación quedan para lectores de pantalla en móviles estrechos) y la impresión sigue en papel claro.
 
+## D35 · Estilo indie ilustrado (sustituye la piel de D34)
+
+**Decisión.** La primera piel de videojuego (cielo estrellado, oro, Cinzel y la estrella como emblema) recordaba a una web de tarot. El dueño del proyecto eligió un estilo indie ilustrado, tipo Hades, Hollow Knight o Slay the Spire, y pidió quitar el cielo de estrellas, el dorado, Cinzel y la estrella como emblema. La nueva piel:
+
+- fondo de tinta con manchas de color y siluetas de montañas y pinos;
+- trazo grueso de hueso, contornos de tinta y sombras duras de cómic; botones gordos que se hunden;
+- un color vivo por región (`color` en `groups.yaml`, solo interfaz);
+- el árbol como mapa de aventura: la cumbre con bandera arriba, regiones, ramas con icono, nodos que se llenan de color, caminos discontinuos con trazo a mano y el siguiente nodo dando saltitos;
+- recompensa con estallido de tinta y rótulo grande;
+- tipografía Grenze (OFL) para títulos y lore, e Inter para la interfaz. Se quitan Cinzel y EB Garamond.
+
+El nombre del juego no cambia; la estrella deja de ser el emblema y su lugar lo ocupa la cumbre. La tarjeta resumen y la impresión siguen la misma línea.
+
+**Por qué.** Un juego se reconoce por su lenguaje visual: contornos, color por zonas, mapas con caminos, botones que responden. El oro sobre azul nocturno con letra romana remite a lo esotérico, no a lo lúdico.
+
+**Calidad.** Sin imágenes nuevas (todo CSS y SVG propios) y una sola fuente nueva con licencia OFL, copiada al sitio; reducir movimiento sigue respetado; axe en verde en las 35 pantallas, corrigiendo dos contrastes (textos secundarios sobre fichas turquesa y logros sin conseguir).
+
