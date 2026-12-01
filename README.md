@@ -17,8 +17,8 @@ decidir, **Las tres vías del sentido** de Viktor Frankl y **La dicotomía del c
 Epicteto. Son 93 preguntas en 26 nodos, con
 puentes entre ramas y una lectura propia en cada una. La vista cenital junta
 todas las ramas, con coincidencias y tensiones detectadas por 16 reglas fijas,
-y se puede mirar desde tres **miradas del mundo** (Lagom, Oubaitori y
-Wabi-sabi). Con **Crear mi tarjeta** obtienes una imagen resumen para guardar o compartir. La frase del Círculo Dorado se puede hacer tuya y la Rueda se edita
+y se puede mirar desde cuatro **miradas del mundo** (Lagom, Oubaitori,
+Wabi-sabi y Ubuntu). Con **Crear mi tarjeta** obtienes una imagen resumen para guardar o compartir. La frase del Círculo Dorado se puede hacer tuya y la Rueda se edita
 arrastrando sobre el radar. Está pensada en español; el inglés es secundario.
 Funciona sin conexión y se puede instalar en el móvil como una app (en el
 navegador, «Añadir a la pantalla de inicio»). Con **Tu evolución** guardas
@@ -26,7 +26,8 @@ instantáneas y comparas cómo cambia tu perfil con el tiempo. Y con los
 **pequeños pasos** (kaizen) conviertes lo que ves en acciones diminutas que tú
 mismo escribes, con su bitácora.
 Al empezar eliges un rumbo («Tengo que decidir algo», «Busco sentido»…) y el
-viaje recorre primero esa constelación. El contenido es un borrador en revisión. El objetivo final son 28 marcos.
+viaje recorre primero esa constelación. El contenido es un borrador en revisión; la guía para probarlo con personas está
+en [`docs/pruebas.md`](docs/pruebas.md). El objetivo final son 28 marcos.
 
 ## Cómo funciona
 

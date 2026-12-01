@@ -353,6 +353,7 @@ Las tradiciones culturales del plan de 28 marcos no son ramas con preguntas: son
 | Lagom | Palabra sueca, «la cantidad justa»; refrán «lagom är bäst» | El desequilibrio entre áreas de la Rueda y entre pilares de PERMA (condición `spread`), o lo cerca de lo justo que está la Rueda |
 | Oubaitori | 桜梅桃李; aparece en el Ongi Kuden, atribuido a Nichiren (s. XIII); la lectura «no compararse» es moderna | Que nada te compara con nadie y que las ramas sin encender van a su tiempo |
 | Wabi-sabi | Estética japonesa; Sen no Rikyū (s. XVI); Leonard Koren (1994) | Las zonas en sombra y el pilar más bajo como parte de la historia, no como defecto (condición `has`) |
+| Ubuntu | Filosofía de los pueblos bantúes del sur de África («umuntu ngumuntu ngabantu»); difundida por Desmond Tutu y Nelson Mandela | Mira la vista cenital desde los vínculos: red fuerte (vínculo y relaciones altos), red floja (ambos bajos) y a quién sostienes y quién te sostiene (D31) |
 
 Pendientes del plan: Sisu, Ubuntu, Hygge, Sumak kawsay y Pura vida, cada una con su crédito verificado antes de añadirla.
 
@@ -605,8 +606,8 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Zona de Genio con la lectura `quadrant` (D21); los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28), la dicotomía del control de Epicteto, con un catálogo nuevo de asuntos (D29), y tensiones del Ikigai menos ruidosas con pasos en «Tu evolución» (D30).
-   - Falta: pruebas con personas reales y revisión de textos y créditos en español.
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Zona de Genio con la lectura `quadrant` (D21); los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28), la dicotomía del control de Epicteto, con un catálogo nuevo de asuntos (D29), tensiones del Ikigai menos ruidosas con pasos en «Tu evolución» (D30), y la mirada Ubuntu y la guía de pruebas con personas, `docs/pruebas.md` (D31).
+   - Falta: pruebas con personas reales (guía en `docs/pruebas.md`) y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
 
@@ -615,7 +616,7 @@ proyecto-estrella-polar/
 | Medir de verdad (El Crisol) | ~~Flow~~ y ~~Zona de Genio~~: hechas | Mihaly Csikszentmihalyi (1990); Gay Hendricks (2009), verificados |
 | Cerrar el bucle (La Encrucijada) | ~~Odyssey Plans~~ y ~~Kaizen~~ (como pequeños pasos, no como rama): hechos; Plan de vida | Bill Burnett y Dave Evans (2016) y Robert Maurer (2004), verificados |
 | Propósito y valores (El Santuario) | Misión personal, ~~Logoterapia~~ (hecha como «Las tres vías del sentido»), ~~Estoicismo~~ (hecho como «La dicotomía del control»), Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
-| Modificadores culturales | Lagom, Oubaitori, Wabi-sabi, Sisu, Ubuntu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
+| Modificadores culturales | ~~Lagom~~, ~~Oubaitori~~, ~~Wabi-sabi~~, ~~Ubuntu~~ (hechas), Sisu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
 
 Los modificadores culturales no son ramas con preguntas: actúan sobre la vista cenital. Por ejemplo, Oubaitori prohíbe comparar al jugador con otros y Lagom penaliza las lecturas desequilibradas.
 
@@ -635,6 +636,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Rumbo al empezar («¿Qué te trae aquí?») y ramas secuenciales (D28)
 - [x] La dicotomía del control (Epicteto) con catálogo propio de asuntos (D29)
 - [x] Tensiones menos ruidosas (`also_in`) y pasos cumplidos en «Tu evolución» (D30)
+- [x] Guía de pruebas con personas (`docs/pruebas.md`) y mirada Ubuntu (D31)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

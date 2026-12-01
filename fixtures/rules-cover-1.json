@@ -77,6 +77,16 @@
           "vars": {}
         }
       ],
+      "ubuntu": [
+        {
+          "id": "ubuntu.red-fuerte",
+          "vars": {}
+        },
+        {
+          "id": "ubuntu.sostener",
+          "vars": {}
+        }
+      ],
       "wabisabi": [
         {
           "id": "wabisabi.sombra",

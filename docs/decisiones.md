@@ -278,3 +278,13 @@ Además, «Tu evolución» muestra los pequeños pasos cumplidos desde la instan
 
 **Por qué.** Quedaron varias rondas pendientes de decidir con el dueño del proyecto; como el cambio es pequeño y reversible, se tomó la lectura más razonable de la guía de calibración (más del ~20 % suele ser ruido). La tensión que queda es más concreta y más útil para decidir: no basta con que algo te guste, también se te da bien. La primera sigue algo por encima del 20 %, pero con personas reales las respuestas no son al azar; conviene volver a mirarla tras las pruebas. Las frases van con el dominio entre comillas para que se lean bien cuando el nombre lleva «y» («organizar y gestionar»).
 
+## D31 · Mirada Ubuntu y guía de pruebas con personas
+
+**Decisión.** Cuarta mirada del mundo: **Ubuntu**, la filosofía de los pueblos bantúes del sur de África que se resume en «umuntu ngumuntu ngabantu» (una persona es persona a través de las demás). Mira la vista cenital desde los vínculos con tres reflexiones: red fuerte (vínculo de la SDT y relaciones de PERMA a 70 o más), red floja (ambos a 40 o menos) y una pregunta general sobre a quién sostienes y quién te sostiene.
+
+Además, `docs/pruebas.md` recoge cómo probar el juego con 5–10 personas: a quién invitar, un guion de 30–40 minutos con tareas y qué observar, preguntas finales, una plantilla para apuntar hallazgos y cómo convertirlos en cambios de YAML.
+
+**Por qué.** Las relaciones aparecen en varias ramas (SDT, PERMA, Rueda) pero ninguna mirada las ponía en el centro. El crédito aclara que Ubuntu no es una doctrina única y que aquí solo se toma su idea central. La guía existe porque las pruebas con personas son lo que falta para cerrar la v1.0 y, sin analítica, solo se aprende mirando y preguntando.
+
+**Calibración.** Con «cualquiera de los dos bajo» la red floja saltaba en el 30 % de jugadores al azar; con «los dos a 40 o menos», en el 13 %. La red fuerte salta en el 5 %.
+

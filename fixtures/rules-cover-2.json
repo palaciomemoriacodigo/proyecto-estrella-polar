@@ -66,6 +66,12 @@
           "vars": {}
         }
       ],
+      "ubuntu": [
+        {
+          "id": "ubuntu.sostener",
+          "vars": {}
+        }
+      ],
       "wabisabi": [
         {
           "id": "wabisabi.sombra",

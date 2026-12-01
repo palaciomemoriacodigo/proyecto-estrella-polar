@@ -1,0 +1,51 @@
+# Mirada del mundo (BORRADOR, pendiente de revisión).
+id: ubuntu
+order: 4
+name: { es: Ubuntu, en: Ubuntu }
+byline: { es: Filosofía del sur de África, en: Southern African philosophy }
+tagline:
+  es: Una persona es persona a través de las demás.
+  en: A person is a person through other people.
+
+credits:
+  authors: [Tradición de los pueblos bantúes del sur de África]
+  origin:
+    es: "Ubuntu (en zulú; Botho en sesotho, Hunhu en shona) nombra un conjunto de valores emparentados que ponen en el centro la relación con los demás. Suele resumirse con el dicho nguni «umuntu ngumuntu ngabantu»: una persona es persona a través de las demás. Desmond Tutu y Nelson Mandela lo difundieron fuera de África."
+    en: "Ubuntu (in Zulu; Botho in Sesotho, Hunhu in Shona) names a family of related values that put relationships with others at the centre. It is often summed up by the Nguni saying “umuntu ngumuntu ngabantu”: a person is a person through other people. Desmond Tutu and Nelson Mandela made it known beyond Africa."
+  work: { es: "Umuntu ngumuntu ngabantu (dicho nguni)", en: "Umuntu ngumuntu ngabantu (Nguni saying)" }
+  summary:
+    es: "Frente a mirar a cada persona por separado, Ubuntu mira la red: el cuidado, la comunidad y la hospitalidad son parte de quién eres, no un añadido."
+    en: "Rather than looking at each person on their own, Ubuntu looks at the web: care, community and hospitality are part of who you are, not an extra."
+  notice:
+    es: "No es una doctrina única ni cerrada, y se ha usado de muchas formas. Aquí solo tomamos su idea central para mirar tu vista cenital desde los vínculos."
+  links:
+    - { label: "Hunhu/Ubuntu in the Traditional Thought of Southern Africa (IEP)", url: "https://iep.utm.edu/hunhu/" }
+    - { label: "Ubuntu philosophy (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ubuntu_philosophy" }
+
+reflections:
+  - id: ubuntu.red-fuerte
+    priority: 80
+    requires_lenses: [sdt, perma]
+    when:
+      all:
+        - { score: sdt.vinculo, gte: 70 }
+        - { score: perma.r, gte: 70 }
+    text:
+      es: "Desde Ubuntu, buena parte de lo que eres se apoya en tu gente, y ese tejido ya lo cuidas."
+      en: "Through Ubuntu, much of who you are rests on your people, and you already look after that web."
+  - id: ubuntu.red-floja
+    priority: 75
+    requires_lenses: [sdt, perma]
+    when:
+      all:
+        - { score: sdt.vinculo, lte: 40 }
+        - { score: perma.r, lte: 40 }
+    text:
+      es: "Desde Ubuntu, nadie se hace solo: quizá tu siguiente paso pase por alguien."
+      en: "Through Ubuntu, no one is made alone: perhaps your next step runs through someone."
+  - id: ubuntu.sostener
+    priority: 50
+    requires_lenses: [sdt]
+    text:
+      es: "Desde Ubuntu, la pregunta no es solo qué quieres tú, sino a quién sostienes y quién te sostiene."
+      en: "Through Ubuntu, the question is not only what you want, but whom you hold up and who holds you up."

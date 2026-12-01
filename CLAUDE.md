@@ -30,7 +30,7 @@ y su porqué: `docs/decisiones.md`.
 - Con `npx vite preview` en marcha: `cd tools && uv run --with playwright python ../web/e2e/a11y.py` y `../web/e2e/offline.py` (los ejecuta el CI).
 
 ## Forma de trabajar
-- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la v1.0 va por la mitad: hechas la accesibilidad en el CI, el modo sin conexión, «Tu evolución», las ramas Flow, Zona de Genio, Planes Odisea, Tres vías del sentido y Dicotomía del control, el rumbo al empezar y los pequeños pasos (Kaizen, `content/steps.yaml`); faltan pruebas con personas y la revisión de textos.
+- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la v1.0 va por la mitad: hechas la accesibilidad en el CI, el modo sin conexión, «Tu evolución», las ramas Flow, Zona de Genio, Planes Odisea, Tres vías del sentido y Dicotomía del control, el rumbo al empezar y los pequeños pasos (Kaizen, `content/steps.yaml`); faltan pruebas con personas (guía en `docs/pruebas.md`) y la revisión de textos.
 - Tras tocar preguntas, pesos o reglas, ejecuta `estrella simulate` y revisa `docs/calibracion.md`. Una regla que salta en más del ~20 % de jugadores al azar probablemente es ruido; una que nunca salta, demasiado estricta.
 - Los «top» de afinidades usan `top_with_ties` (empates incluidos, perfiles planos descartados): no cortes empates por orden alfabético.
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.

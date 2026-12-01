@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.11 · 300 jugadores al azar en modo Viaje · 93 preguntas · 26 nodos.
+Contenido v2026.12.12 · 300 jugadores al azar en modo Viaje · 93 preguntas · 26 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 
@@ -93,4 +93,7 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 | `wabisabi.sombra` | 100 % |
 | `wabisabi.pilar` | 100 % |
 | `wabisabi.incompleto` | 0 % |
+| `ubuntu.red-fuerte` | 5 % |
+| `ubuntu.red-floja` | 13 % |
+| `ubuntu.sostener` | 100 % |
 
