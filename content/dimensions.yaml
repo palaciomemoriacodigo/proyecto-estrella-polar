@@ -56,6 +56,18 @@ dimensions:
   - { id: flow.foco, kind: scale, name: { es: Concentración, en: Focus } }
   - { id: flow.control, kind: scale, name: { es: Control, en: Control }, description: { es: Sensación de control sobre la tarea, en: Sense of control over the task } }
 
+  # --- Afinidades: dicotomía del control (Epicteto) ---
+  - id: estoico.pesa
+    kind: affinity
+    catalog: inquietudes
+    name: { es: Lo que te pesa, en: What weighs on you }
+    description: { es: Los asuntos que más te ocupan la cabeza, en: The matters that occupy your mind most }
+  - id: estoico.mano
+    kind: affinity
+    catalog: inquietudes
+    name: { es: Lo que está en tu mano, en: What is in your hands }
+    description: { es: "Asuntos en los que algo depende de ti: lo que haces o cómo lo miras", en: "Matters where something depends on you: what you do or how you see it" }
+
   # --- Escalas: las tres vías del sentido (Frankl) ---
   - { id: sentido.crear, kind: scale, name: { es: Crear y dar, en: Creating and giving }, description: { es: Hacer una obra o un acto que deja algo en el mundo, en: Making a work or a deed that leaves something in the world } }
   - { id: sentido.vivir, kind: scale, name: { es: Vivir y encontrarse, en: Experiencing and meeting }, description: { es: "Lo que recibes al vivir algo o encontrarte con alguien", en: "What you receive by experiencing something or meeting someone" } }

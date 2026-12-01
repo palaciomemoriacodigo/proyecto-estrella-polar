@@ -16,6 +16,11 @@ prompts:
     text:
       es: "Para {x}: ¿cuál es la prueba más pequeña que podrías hacer este mes? Por ejemplo, una charla con alguien que ya viva algo parecido."
       en: "For {x}: what's the smallest test you could run this month? For example, a chat with someone already living something similar."
+  - id: p.estoico
+    source: estoico.quadrant.accion
+    text:
+      es: "Te pesa «{x}» y algo depende de ti: ¿cuál es el paso más pequeño que sí está en tu mano?"
+      en: "«{x}» weighs on you and something depends on you: what's the smallest step that is in your hands?"
   - id: p.rueda
     source: rueda.lowest
     text:

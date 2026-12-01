@@ -257,3 +257,13 @@ Además, una rama puede declararse `sequential: true` y entonces el viaje solo o
 
 **Por qué.** Con 10 ramas y 87 preguntas, quien llega con una necesidad concreta («tengo que decidir algo») no debería esperar a la pregunta 60 para verla. El rumbo no cambia ningún cálculo de lecturas ni reglas, solo el orden del viaje, y lo cubren dos fixtures (`with-focus`, `with-unknown-focus`) y un test en Python.
 
+## D29 · La dicotomía del control (Epicteto) y un catálogo nuevo
+
+**Decisión.** Segunda rama de El Santuario: la dicotomía del control del *Enquiridión*. Reutiliza la lectura `quadrant`, pero sobre un catálogo nuevo, `inquietudes` (12 asuntos: tu salud, el dinero, el trabajo, la familia, la pareja, las amistades, lo que piensan los demás, el futuro, los errores del pasado, la falta de tiempo, las noticias y el mundo, estar a la altura). Dos nodos de tres preguntas de chips: lo que te pesa y lo que está en tu mano. El campo de acción (te pesa y algo depende de ti) alimenta una pregunta pequeña nueva.
+
+**Por qué.** Es la herramienta práctica más directa para decidir dónde poner el esfuerzo, y demuestra que un tipo de lectura sirve a catálogos distintos sin tocar el motor. Para Epicteto solo dependen de nosotros nuestros juicios, impulsos, deseos y rechazos; nuestra pregunta («¿qué parte de este asunto está en tu mano: lo que haces o cómo lo miras?») es una lectura moderna y más amplia, y el crédito lo aclara. Los asuntos no incluyen diagnósticos ni cifras.
+
+**Calibración.** Con un solo nodo de cuatro preguntas, la rama se completaba de golpe y el viaje la proponía la primera para todo el mundo (mediana: nodo 1). Con dos nodos de tres preguntas llega hacia el nodo 13, como el resto. Las reglas no cambian de forma notable.
+
+**Detalle de interfaz.** En las tarjetas de las zonas del cuadrante, los elementos después del primero van en minúscula («La pareja y tu salud»).
+

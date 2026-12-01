@@ -1,0 +1,70 @@
+id: estoico
+status: active
+group: santuario
+order: 2
+name: { es: La dicotomía del control, en: The dichotomy of control }
+byline: { es: Epicteto, en: Epictetus }
+tagline:
+  es: Separa lo que depende de ti de lo que no.
+  en: Tell apart what depends on you from what doesn't.
+
+dimensions:
+  estoico.pesa: { need: 3 }
+  estoico.mano: { need: 3 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: estoico.peso
+    name: { es: Lo que pesa, en: What weighs }
+    lore: { es: Lo que te ronda la cabeza estos días., en: What has been on your mind lately. }
+  - id: estoico.mano
+    name: { es: Lo que está en tu mano, en: What is in your hands }
+    lore: { es: Dónde tu respuesta sí cuenta., en: Where your response does count. }
+
+# Plano propio: lo que está en tu mano (x) × lo que te pesa (y).
+reading:
+  kind: quadrant
+  scope: lens
+  x: estoico.mano
+  y: estoico.pesa
+  threshold: 0.5
+  axis_labels:
+    x: { es: En tu mano, en: In your hands }
+    y: { es: Te pesa, en: Weighs on you }
+  quadrants:
+    - id: accion
+      x: high
+      y: high
+      name: { es: Tu campo de acción, en: Your field of action }
+      description: { es: "Te importa y algo depende de ti: aquí tu esfuerzo cuenta.", en: "It matters to you and something depends on you: here your effort counts." }
+    - id: soltar
+      x: low
+      y: high
+      name: { es: Lo que puedes soltar, en: What you can let go }
+      description: { es: "Te pesa, pero apenas depende de ti: aquí cuenta sobre todo cómo lo miras.", en: "It weighs on you but barely depends on you: here what counts most is how you see it." }
+    - id: calma
+      x: high
+      y: low
+      name: { es: En tu mano y en calma, en: In your hands and calm }
+      description: { es: "Depende de ti y no te quita la paz.", en: "It depends on you and doesn't take away your peace." }
+    - id: fuera
+      x: low
+      y: low
+      name: { es: Fuera de foco, en: Out of focus }
+      description: { es: Ni te pesa ni lo sientes en tu mano., en: It neither weighs on you nor feels in your hands. }
+
+credits:
+  authors: [Epicteto]
+  origin:
+    es: "Epicteto no escribió: sus enseñanzas las recogió su discípulo Arriano en las Disertaciones y en el Enquiridión."
+    en: "Epictetus wrote nothing: his teachings were recorded by his pupil Arrian in the Discourses and the Enchiridion."
+  work: { es: "Enquiridión (Manual)", en: "Enchiridion (Handbook)" }
+  summary:
+    es: "El Enquiridión empieza separando lo que depende de nosotros de lo que no. Para Epicteto, confundir una cosa con la otra solo trae frustración, y propone preguntarse ante cada inquietud de qué lado está."
+    en: "The Enchiridion opens by separating what depends on us from what does not. For Epictetus, mistaking one for the other only brings frustration, and he suggests asking of every worry which side it is on."
+  notice:
+    es: "Para Epicteto solo dependen de nosotros nuestros juicios, impulsos, deseos y rechazos; el cuerpo, los bienes o la reputación no. Aquí preguntamos en qué asuntos hay algo en tu mano —lo que haces o cómo lo miras—, una lectura moderna y más amplia. El plano y sus cuatro zonas son nuestros."
+  links:
+    - { label: "What Is and Is Not in Our Control (Dickinson College Commentaries)", url: "https://dcc.dickinson.edu/node/27113" }
+    - { label: "The Handbook (Encheiridion) of Epictetus (Pepperdine, PDF)", url: "https://seaver.pepperdine.edu/academics/ge/seaver-core/foundations-of-reasoning/content/the-handbook-encheiridion-of-epictetus.pdf" }

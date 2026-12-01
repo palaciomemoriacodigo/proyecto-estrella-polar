@@ -1,0 +1,16 @@
+# Asuntos que pueden ocupar la cabeza (dicotomía del control). BORRADOR pendiente de revisión.
+id: inquietudes
+name: { es: Asuntos que te ocupan, en: Matters on your mind }
+items:
+  - { id: salud, name: { es: Tu salud, en: Your health } }
+  - { id: dinero, name: { es: El dinero, en: Money } }
+  - { id: trabajo, name: { es: El trabajo o los estudios, en: Work or studies } }
+  - { id: familia, name: { es: La familia, en: Family } }
+  - { id: pareja, name: { es: La pareja, en: Your partner } }
+  - { id: amistades, name: { es: Las amistades, en: Friendships } }
+  - { id: opinion, name: { es: Lo que piensan los demás, en: What others think } }
+  - { id: futuro, name: { es: El futuro, en: The future } }
+  - { id: pasado, name: { es: Errores del pasado, en: Past mistakes } }
+  - { id: tiempo, name: { es: La falta de tiempo, en: Lack of time } }
+  - { id: mundo, name: { es: Las noticias y el mundo, en: The news and the world } }
+  - { id: altura, name: { es: Estar a la altura, en: Measuring up } }

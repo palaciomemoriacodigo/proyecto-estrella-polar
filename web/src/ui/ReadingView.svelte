@@ -173,7 +173,7 @@
         <div class="panel small" class:hero={q.x === 'high' && q.y === 'high'}>
           <strong>{tx(q.name)}</strong>
           {#if q.description}<div class="muted">{tx(q.description)}</div>{/if}
-          <div>{items.length ? joinList(items.map((k) => itemName(reading.catalog, k))) : '—'}</div>
+          <div>{items.length ? joinList(items.map((k, i) => (i ? itemName(reading.catalog, k).toLowerCase() : itemName(reading.catalog, k)))) : '—'}</div>
         </div>
       {/each}
     </div>

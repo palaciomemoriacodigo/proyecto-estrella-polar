@@ -29,6 +29,7 @@
     "next_by_lens": {
       "circulo": "circulo.porque",
       "erizo": "erizo.filo",
+      "estoico": "estoico.peso",
       "flow": "flow.cauce",
       "genio": "genio.zonas",
       "ikigai": "ikigai.llama",
@@ -61,6 +62,20 @@
         "total": 4
       },
       "erizo.motor": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "estoico.mano": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "estoico.peso": {
         "answered": 0,
         "lit": false,
         "lit_at": "",
@@ -238,6 +253,14 @@
         "progress": 0.0,
         "status": "open"
       },
+      "estoico": {
+        "dims": {
+          "estoico.mano": 0.0,
+          "estoico.pesa": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
+      },
       "flow": {
         "dims": {
           "flow.control": 0.0,
@@ -335,7 +358,7 @@
       ],
       "level": "errante",
       "metrics": {
-        "active_lenses_remaining": 10,
+        "active_lenses_remaining": 11,
         "bridge_nodes_lit": 0,
         "coincidences": 0,
         "lenses_complete": 0,
@@ -394,6 +417,18 @@
         "kind": "venn",
         "near": [],
         "status": "open"
+      },
+      "estoico": {
+        "catalog": "inquietudes",
+        "kind": "quadrant",
+        "points": [],
+        "status": "open",
+        "zones": {
+          "accion": [],
+          "calma": [],
+          "fuera": [],
+          "soltar": []
+        }
       },
       "flow": {
         "balance": null,

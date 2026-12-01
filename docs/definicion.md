@@ -30,7 +30,7 @@ La premisa: existe una estrella que nos guía a todos, pero cada persona la ve d
 De arriba abajo: **estrella → constelaciones → ramas → nodos**.
 
 - **Estrella:** crece y gana rayos con el progreso medio de las ramas abiertas.
-- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio) *La Encrucijada* (cerrar el bucle, de lo que ves a lo que decides: Planes Odisea) y *El Santuario* (lo que da sentido: las tres vías de Frankl). Los 28 marcos se repartirán en 4 o 5 constelaciones.
+- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio) *La Encrucijada* (cerrar el bucle, de lo que ves a lo que decides: Planes Odisea) y *El Santuario* (lo que da sentido: las tres vías de Frankl y la dicotomía del control de Epicteto). Los 28 marcos se repartirán en 4 o 5 constelaciones.
 - **Ramas:** un rombo con la inicial de la rama y su porcentaje. Las ramas **selladas** (aún sin preguntas) se dibujan con borde discontinuo y llevan a su página del Grimorio.
 - **Nodos:** círculos bajo cada rama. Están apagados, a medias (con un arco que muestra cuánto falta) o encendidos (ámbar, con brillo y un ✓). Los **nodos puente** llevan un segundo anillo discontinuo y el nodo que el juego propone a continuación late.
 - **Escala:** la disposición se calcula con un algoritmo, nada se coloca a mano. Con 8 ramas o menos se despliega todo. Con más, las constelaciones forman su propia fila a todo lo ancho, cada una con su inicial (o un signo propio, `glyph`, como la X de La Encrucijada) y el nombre alternando de altura para no pisarse; solo la elegida despliega sus ramas debajo, y al entrar se abre la que contiene el siguiente nodo (D25).
@@ -212,8 +212,9 @@ Ejemplo en YAML:
 | Zona de Genio | Las cuatro zonas | 3 | Chips de dominios que suman en talento, pasión o ambos |
 | Planes Odisea | La senda conocida, La senda cerrada, La senda libre | 12 | Sliders: cada vida con recursos, agrado, confianza y coherencia |
 | Tres vías del sentido | La obra, El encuentro, La postura | 9 | Sliders y dilemas; dos puentes ligeros con PERMA (sentido y relaciones) |
+| Dicotomía del control | Lo que pesa, Lo que está en tu mano | 6 | Chips sobre un catálogo propio de 12 asuntos (salud, dinero, el futuro, lo que piensan los demás…) |
 
-Total: **87 preguntas en 24 nodos**, dentro del objetivo de 60–80.
+Total: **93 preguntas en 26 nodos**, dentro del objetivo de 60–80.
 
 Preguntas puente explícitas: `q.vinculo.importante` (SDT, PERMA, Rueda), `q.competencia.bien` (SDT, PERMA), `q.sdt.aut.coherencia` (SDT, PERMA), `q.sdt.comp.mejora` (SDT, Rueda), `q.sdt.vinc.grupo` (SDT, PERMA), `q.porque.cambio` (Círculo, Ikigai) y `q.sustento.repetir` (Erizo, pasión). Además, todo lo que alimenta pasión, talento y sustento suma a la vez en Ikigai y Erizo.
 
@@ -247,7 +248,7 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 | `pillars` | Escalas como columnas, la más fuerte y la más débil | PERMA, Tres vías del sentido (Frankl) | Eudaimonía |
 | `venn` | Afinidades que se cruzan entre N círculos e intersecciones con nombre | Ikigai (4), Erizo (3) | Zona de Genio, Raison d'être, Vocación |
 | `sentence` | Frase plantilla con el top de selecciones y afinidades | Círculo Dorado | Misión personal, Dharma |
-| `quadrant` | Cada elemento en un plano de dos afinidades, repartido en cuatro zonas | Zona de Genio (talento × pasión) | Cualquier matriz 2×2 sobre dominios o valores |
+| `quadrant` | Cada elemento en un plano de dos afinidades, repartido en cuatro zonas | Zona de Genio (talento × pasión), Dicotomía del control (en tu mano × te pesa) | Cualquier matriz 2×2 sobre un catálogo |
 | `scoreboard` | Tabla opciones × criterios: cada celda es una escala; media por opción, orden y quién lidera cada criterio | Planes Odisea (3 vidas × 4 indicadores) | Plan de vida, comparar ofertas o cualquier decisión entre opciones |
 
 ### Flow · `radar` de 5 condiciones (constelación El Crisol)
@@ -268,6 +269,13 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 - **Dimensiones:** `sentido.crear`, `sentido.vivir` y `sentido.actitud` (`need` 3), tres preguntas por nodo. Ayudar con lo que sabes suma también en `perma.m` y estar presente con los tuyos, en `perma.r`.
 - **Lectura:** el templo de tres pilares (tipo existente, sin código nuevo), la vía más abierta, la menos transitada y una pregunta de reflexión para esta última.
 - **Cuidado:** Frankl fundó la logoterapia, que es una psicoterapia; esta rama no lo es y así lo dice el Grimorio. Las preguntas no hablan de sufrimiento: la tercera vía se lee como la actitud ante lo que no depende de ti.
+
+### La dicotomía del control · `quadrant` (constelación El Santuario)
+
+- **Marco** (Epicteto, *Enquiridión*, recogido por Arriano): separar lo que depende de nosotros de lo que no, y preguntarse ante cada inquietud de qué lado está.
+- **Catálogo propio** `inquietudes` (12 asuntos) y dos afinidades: `estoico.pesa` (lo que te ronda la cabeza, de qué hablas, qué querrías distinto) y `estoico.mano` (dónde algo depende de ti, dónde podrías mover algo esta semana, dónde ya hiciste algo), `need` 3 cada una.
+- **Lectura:** el plano en tu mano × te pesa con cuatro zonas: *Tu campo de acción*, *Lo que puedes soltar*, *En tu mano y en calma* y *Fuera de foco*. El campo de acción alimenta una pregunta pequeña en los pasos.
+- **Crédito honesto:** para Epicteto solo dependen de nosotros juicios, impulsos, deseos y rechazos; preguntar «qué parte de este asunto está en tu mano» es una lectura moderna y más amplia, y el Grimorio lo dice.
 
 ### Planes Odisea · `scoreboard` (constelación La Encrucijada)
 
@@ -597,7 +605,7 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21), los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25) los pequeños pasos de Kaizen (D26) las tres vías del sentido de Frankl, solo con YAML (D27), y el rumbo al empezar con ramas secuenciales (D28).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Zona de Genio con la lectura `quadrant` (D21); los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28), y la dicotomía del control de Epicteto, con un catálogo nuevo de asuntos (D29).
    - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -606,7 +614,7 @@ proyecto-estrella-polar/
 | --- | --- | --- |
 | Medir de verdad (El Crisol) | ~~Flow~~ y ~~Zona de Genio~~: hechas | Mihaly Csikszentmihalyi (1990); Gay Hendricks (2009), verificados |
 | Cerrar el bucle (La Encrucijada) | ~~Odyssey Plans~~ y ~~Kaizen~~ (como pequeños pasos, no como rama): hechos; Plan de vida | Bill Burnett y Dave Evans (2016) y Robert Maurer (2004), verificados |
-| Propósito y valores (El Santuario) | Misión personal, ~~Logoterapia~~ (hecha como «Las tres vías del sentido»), Estoicismo, Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
+| Propósito y valores (El Santuario) | Misión personal, ~~Logoterapia~~ (hecha como «Las tres vías del sentido»), ~~Estoicismo~~ (hecho como «La dicotomía del control»), Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
 | Modificadores culturales | Lagom, Oubaitori, Wabi-sabi, Sisu, Ubuntu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
 
 Los modificadores culturales no son ramas con preguntas: actúan sobre la vista cenital. Por ejemplo, Oubaitori prohíbe comparar al jugador con otros y Lagom penaliza las lecturas desequilibradas.
@@ -625,6 +633,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Pequeños pasos (Kaizen) y estado en formato 3 (D26)
 - [x] Las tres vías del sentido (Frankl), primera rama de El Santuario (D27)
 - [x] Rumbo al empezar («¿Qué te trae aquí?») y ramas secuenciales (D28)
+- [x] La dicotomía del control (Epicteto) con catálogo propio de asuntos (D29)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

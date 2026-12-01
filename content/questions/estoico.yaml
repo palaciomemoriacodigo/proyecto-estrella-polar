@@ -1,0 +1,531 @@
+# Dicotomía del control (BORRADOR, pendiente de revisión). Preguntas propias inspiradas en el Enquiridión.
+questions:
+- id: q.estoico.ronda
+  node: estoico.peso
+  format: chips
+  pick: 3
+  text:
+    es: Estos días, ¿qué te ronda más la cabeza?
+    en: These days, what is most on your mind?
+  options:
+  - id: salud
+    text: &id001
+      es: Tu salud
+      en: Your health
+    effects:
+    - dim: estoico.pesa
+      item: salud
+      weight: 1
+  - id: dinero
+    text: &id002
+      es: El dinero
+      en: Money
+    effects:
+    - dim: estoico.pesa
+      item: dinero
+      weight: 1
+  - id: trabajo
+    text: &id003
+      es: El trabajo o los estudios
+      en: Work or studies
+    effects:
+    - dim: estoico.pesa
+      item: trabajo
+      weight: 1
+  - id: familia
+    text: &id004
+      es: La familia
+      en: Family
+    effects:
+    - dim: estoico.pesa
+      item: familia
+      weight: 1
+  - id: pareja
+    text: &id005
+      es: La pareja
+      en: Your partner
+    effects:
+    - dim: estoico.pesa
+      item: pareja
+      weight: 1
+  - id: amistades
+    text: &id006
+      es: Las amistades
+      en: Friendships
+    effects:
+    - dim: estoico.pesa
+      item: amistades
+      weight: 1
+  - id: opinion
+    text: &id007
+      es: Lo que piensan los demás
+      en: What others think
+    effects:
+    - dim: estoico.pesa
+      item: opinion
+      weight: 1
+  - id: futuro
+    text: &id008
+      es: El futuro
+      en: The future
+    effects:
+    - dim: estoico.pesa
+      item: futuro
+      weight: 1
+  - id: pasado
+    text: &id009
+      es: Errores del pasado
+      en: Past mistakes
+    effects:
+    - dim: estoico.pesa
+      item: pasado
+      weight: 1
+  - id: tiempo
+    text: &id010
+      es: La falta de tiempo
+      en: Lack of time
+    effects:
+    - dim: estoico.pesa
+      item: tiempo
+      weight: 1
+  - id: mundo
+    text: &id011
+      es: Las noticias y el mundo
+      en: The news and the world
+    effects:
+    - dim: estoico.pesa
+      item: mundo
+      weight: 1
+  - id: altura
+    text: &id012
+      es: Estar a la altura
+      en: Measuring up
+    effects:
+    - dim: estoico.pesa
+      item: altura
+      weight: 1
+- id: q.estoico.distinto
+  node: estoico.peso
+  format: chips
+  pick: 3
+  text:
+    es: ¿Qué te gustaría que fuera distinto dentro de un año?
+    en: What would you like to be different a year from now?
+  options:
+  - id: salud
+    text: *id001
+    effects:
+    - dim: estoico.pesa
+      item: salud
+      weight: 1
+  - id: dinero
+    text: *id002
+    effects:
+    - dim: estoico.pesa
+      item: dinero
+      weight: 1
+  - id: trabajo
+    text: *id003
+    effects:
+    - dim: estoico.pesa
+      item: trabajo
+      weight: 1
+  - id: familia
+    text: *id004
+    effects:
+    - dim: estoico.pesa
+      item: familia
+      weight: 1
+  - id: pareja
+    text: *id005
+    effects:
+    - dim: estoico.pesa
+      item: pareja
+      weight: 1
+  - id: amistades
+    text: *id006
+    effects:
+    - dim: estoico.pesa
+      item: amistades
+      weight: 1
+  - id: opinion
+    text: *id007
+    effects:
+    - dim: estoico.pesa
+      item: opinion
+      weight: 1
+  - id: futuro
+    text: *id008
+    effects:
+    - dim: estoico.pesa
+      item: futuro
+      weight: 1
+  - id: pasado
+    text: *id009
+    effects:
+    - dim: estoico.pesa
+      item: pasado
+      weight: 1
+  - id: tiempo
+    text: *id010
+    effects:
+    - dim: estoico.pesa
+      item: tiempo
+      weight: 1
+  - id: mundo
+    text: *id011
+    effects:
+    - dim: estoico.pesa
+      item: mundo
+      weight: 1
+  - id: altura
+    text: *id012
+    effects:
+    - dim: estoico.pesa
+      item: altura
+      weight: 1
+- id: q.estoico.hablas
+  node: estoico.peso
+  format: chips
+  pick: 3
+  text:
+    es: ¿De qué asuntos hablas más con la gente de tu alrededor?
+    en: Which matters do you talk about most with the people around you?
+  options:
+  - id: salud
+    text: &id013
+      es: Tu salud
+      en: Your health
+    effects:
+    - dim: estoico.pesa
+      item: salud
+      weight: 1
+  - id: dinero
+    text: &id014
+      es: El dinero
+      en: Money
+    effects:
+    - dim: estoico.pesa
+      item: dinero
+      weight: 1
+  - id: trabajo
+    text: &id015
+      es: El trabajo o los estudios
+      en: Work or studies
+    effects:
+    - dim: estoico.pesa
+      item: trabajo
+      weight: 1
+  - id: familia
+    text: &id016
+      es: La familia
+      en: Family
+    effects:
+    - dim: estoico.pesa
+      item: familia
+      weight: 1
+  - id: pareja
+    text: &id017
+      es: La pareja
+      en: Your partner
+    effects:
+    - dim: estoico.pesa
+      item: pareja
+      weight: 1
+  - id: amistades
+    text: &id018
+      es: Las amistades
+      en: Friendships
+    effects:
+    - dim: estoico.pesa
+      item: amistades
+      weight: 1
+  - id: opinion
+    text: &id019
+      es: Lo que piensan los demás
+      en: What others think
+    effects:
+    - dim: estoico.pesa
+      item: opinion
+      weight: 1
+  - id: futuro
+    text: &id020
+      es: El futuro
+      en: The future
+    effects:
+    - dim: estoico.pesa
+      item: futuro
+      weight: 1
+  - id: pasado
+    text: &id021
+      es: Errores del pasado
+      en: Past mistakes
+    effects:
+    - dim: estoico.pesa
+      item: pasado
+      weight: 1
+  - id: tiempo
+    text: &id022
+      es: La falta de tiempo
+      en: Lack of time
+    effects:
+    - dim: estoico.pesa
+      item: tiempo
+      weight: 1
+  - id: mundo
+    text: &id023
+      es: Las noticias y el mundo
+      en: The news and the world
+    effects:
+    - dim: estoico.pesa
+      item: mundo
+      weight: 1
+  - id: altura
+    text: &id024
+      es: Estar a la altura
+      en: Measuring up
+    effects:
+    - dim: estoico.pesa
+      item: altura
+      weight: 1
+- id: q.estoico.mano
+  node: estoico.mano
+  format: chips
+  pick: 5
+  text:
+    es: '¿En cuáles de estos asuntos hay algo que sí depende de ti, aunque sea poco: lo que haces o cómo lo miras?'
+    en: 'In which of these matters is there something that does depend on you, even a little: what you do or how
+      you see it?'
+  options:
+  - id: salud
+    text: *id001
+    effects:
+    - dim: estoico.mano
+      item: salud
+      weight: 1
+  - id: dinero
+    text: *id002
+    effects:
+    - dim: estoico.mano
+      item: dinero
+      weight: 1
+  - id: trabajo
+    text: *id003
+    effects:
+    - dim: estoico.mano
+      item: trabajo
+      weight: 1
+  - id: familia
+    text: *id004
+    effects:
+    - dim: estoico.mano
+      item: familia
+      weight: 1
+  - id: pareja
+    text: *id005
+    effects:
+    - dim: estoico.mano
+      item: pareja
+      weight: 1
+  - id: amistades
+    text: *id006
+    effects:
+    - dim: estoico.mano
+      item: amistades
+      weight: 1
+  - id: opinion
+    text: *id007
+    effects:
+    - dim: estoico.mano
+      item: opinion
+      weight: 1
+  - id: futuro
+    text: *id008
+    effects:
+    - dim: estoico.mano
+      item: futuro
+      weight: 1
+  - id: pasado
+    text: *id009
+    effects:
+    - dim: estoico.mano
+      item: pasado
+      weight: 1
+  - id: tiempo
+    text: *id010
+    effects:
+    - dim: estoico.mano
+      item: tiempo
+      weight: 1
+  - id: mundo
+    text: *id011
+    effects:
+    - dim: estoico.mano
+      item: mundo
+      weight: 1
+  - id: altura
+    text: *id012
+    effects:
+    - dim: estoico.mano
+      item: altura
+      weight: 1
+- id: q.estoico.semana
+  node: estoico.mano
+  format: chips
+  pick: 3
+  text:
+    es: Si quisieras, ¿en cuáles podrías empezar a mover algo esta misma semana?
+    en: If you wanted to, in which of them could you start moving something this very week?
+  options:
+  - id: salud
+    text: *id001
+    effects:
+    - dim: estoico.mano
+      item: salud
+      weight: 1
+  - id: dinero
+    text: *id002
+    effects:
+    - dim: estoico.mano
+      item: dinero
+      weight: 1
+  - id: trabajo
+    text: *id003
+    effects:
+    - dim: estoico.mano
+      item: trabajo
+      weight: 1
+  - id: familia
+    text: *id004
+    effects:
+    - dim: estoico.mano
+      item: familia
+      weight: 1
+  - id: pareja
+    text: *id005
+    effects:
+    - dim: estoico.mano
+      item: pareja
+      weight: 1
+  - id: amistades
+    text: *id006
+    effects:
+    - dim: estoico.mano
+      item: amistades
+      weight: 1
+  - id: opinion
+    text: *id007
+    effects:
+    - dim: estoico.mano
+      item: opinion
+      weight: 1
+  - id: futuro
+    text: *id008
+    effects:
+    - dim: estoico.mano
+      item: futuro
+      weight: 1
+  - id: pasado
+    text: *id009
+    effects:
+    - dim: estoico.mano
+      item: pasado
+      weight: 1
+  - id: tiempo
+    text: *id010
+    effects:
+    - dim: estoico.mano
+      item: tiempo
+      weight: 1
+  - id: mundo
+    text: *id011
+    effects:
+    - dim: estoico.mano
+      item: mundo
+      weight: 1
+  - id: altura
+    text: *id012
+    effects:
+    - dim: estoico.mano
+      item: altura
+      weight: 1
+- id: q.estoico.hecho
+  node: estoico.mano
+  format: chips
+  pick: 3
+  text:
+    es: ¿En cuáles ya has hecho algo este mes, aunque fuera pequeño?
+    en: In which have you already done something this month, however small?
+  options:
+  - id: salud
+    text: *id013
+    effects:
+    - dim: estoico.mano
+      item: salud
+      weight: 1
+  - id: dinero
+    text: *id014
+    effects:
+    - dim: estoico.mano
+      item: dinero
+      weight: 1
+  - id: trabajo
+    text: *id015
+    effects:
+    - dim: estoico.mano
+      item: trabajo
+      weight: 1
+  - id: familia
+    text: *id016
+    effects:
+    - dim: estoico.mano
+      item: familia
+      weight: 1
+  - id: pareja
+    text: *id017
+    effects:
+    - dim: estoico.mano
+      item: pareja
+      weight: 1
+  - id: amistades
+    text: *id018
+    effects:
+    - dim: estoico.mano
+      item: amistades
+      weight: 1
+  - id: opinion
+    text: *id019
+    effects:
+    - dim: estoico.mano
+      item: opinion
+      weight: 1
+  - id: futuro
+    text: *id020
+    effects:
+    - dim: estoico.mano
+      item: futuro
+      weight: 1
+  - id: pasado
+    text: *id021
+    effects:
+    - dim: estoico.mano
+      item: pasado
+      weight: 1
+  - id: tiempo
+    text: *id022
+    effects:
+    - dim: estoico.mano
+      item: tiempo
+      weight: 1
+  - id: mundo
+    text: *id023
+    effects:
+    - dim: estoico.mano
+      item: mundo
+      weight: 1
+  - id: altura
+    text: *id024
+    effects:
+    - dim: estoico.mano
+      item: altura
+      weight: 1
