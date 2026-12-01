@@ -14,6 +14,10 @@ groups:
     glyph: X
     name: { es: La Encrucijada, en: The Crossroads }
     description: { es: "Cerrar el bucle: de lo que ves a lo que decides", en: "Closing the loop: from what you see to what you decide" }
+  - id: santuario
+    order: 5
+    name: { es: El Santuario, en: The Sanctuary }
+    description: { es: Lo que da sentido a tu vida, en: What gives your life meaning }
   - id: espejo
     order: 2
     name: { es: El Espejo, en: The Mirror }

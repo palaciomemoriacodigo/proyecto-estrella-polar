@@ -64,7 +64,7 @@
     <g class="hub" class:folded={lay.folded}>
       {#if !lay.folded}
         <circle cx={g.x} cy={g.y} r="7" class="hub-dot" class:lit={groupLit(g.id)} />
-        <text x={g.x} y={g.y - 16} text-anchor="middle" class="group-name">{tx(group.name)}</text>
+        <text x={g.labelX} y={g.y - 16} text-anchor="middle" class="group-name">{tx(group.name)}</text>
       {:else}
         <a
           href="#/"
@@ -73,7 +73,7 @@
           aria-current={g.open ? 'true' : undefined}
         >
           <circle cx={g.x} cy={g.y} r="13" class="hub-dot" class:closed={!g.open} class:lit={g.open && groupLit(g.id)} class:open={g.open} />
-          <text x={g.x} y={ly} text-anchor="middle" class="group-name" class:current={g.open} aria-hidden="true">{tx(group.name)}</text>
+          <text x={g.labelX} y={ly} text-anchor="middle" class="group-name" class:current={g.open} aria-hidden="true">{tx(group.name)}</text>
         </a>
         <!-- La inicial va fuera del enlace: su nombre accesible es el de la constelación. -->
         <text x={g.x} y={g.y + 4.5} text-anchor="middle" class="hub-glyph" class:open={g.open} class:dim={g.open && !groupLit(g.id)} aria-hidden="true">{g.glyph}</text>

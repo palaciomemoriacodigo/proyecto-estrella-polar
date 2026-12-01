@@ -38,7 +38,8 @@
       "odisea": "odisea.a",
       "perma": "perma.chispa",
       "rueda": "rueda.lazos",
-      "sdt": "sdt.timon"
+      "sdt": "sdt.timon",
+      "sentido": "sentido.obra"
     },
     "nodes": {
       "circulo.como": {
@@ -187,6 +188,27 @@
         "lit_at": "",
         "skipped": 0,
         "total": 3
+      },
+      "sentido.encuentro": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "sentido.obra": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "sentido.postura": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
       }
     },
     "profile": {
@@ -302,6 +324,15 @@
         },
         "progress": 0.0,
         "status": "open"
+      },
+      "sentido": {
+        "dims": {
+          "sentido.actitud": 0.0,
+          "sentido.crear": 0.0,
+          "sentido.vivir": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
       }
     },
     "progression": {
@@ -310,7 +341,7 @@
       ],
       "level": "errante",
       "metrics": {
-        "active_lenses_remaining": 9,
+        "active_lenses_remaining": 10,
         "bridge_nodes_lit": 0,
         "coincidences": 0,
         "lenses_complete": 0,
@@ -594,6 +625,26 @@
             "score": null
           }
         ]
+      },
+      "sentido": {
+        "kind": "pillars",
+        "status": "open",
+        "strongest": null,
+        "values": [
+          {
+            "dim": "sentido.crear",
+            "score": null
+          },
+          {
+            "dim": "sentido.vivir",
+            "score": null
+          },
+          {
+            "dim": "sentido.actitud",
+            "score": null
+          }
+        ],
+        "weakest": null
       }
     },
     "rules": {

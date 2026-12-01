@@ -56,6 +56,11 @@ dimensions:
   - { id: flow.foco, kind: scale, name: { es: Concentración, en: Focus } }
   - { id: flow.control, kind: scale, name: { es: Control, en: Control }, description: { es: Sensación de control sobre la tarea, en: Sense of control over the task } }
 
+  # --- Escalas: las tres vías del sentido (Frankl) ---
+  - { id: sentido.crear, kind: scale, name: { es: Crear y dar, en: Creating and giving }, description: { es: Hacer una obra o un acto que deja algo en el mundo, en: Making a work or a deed that leaves something in the world } }
+  - { id: sentido.vivir, kind: scale, name: { es: Vivir y encontrarse, en: Experiencing and meeting }, description: { es: "Lo que recibes al vivir algo o encontrarte con alguien", en: "What you receive by experiencing something or meeting someone" } }
+  - { id: sentido.actitud, kind: scale, name: { es: Actitud, en: Attitude }, description: { es: Cómo eliges responder ante lo que no depende de ti, en: How you choose to respond to what isn't up to you } }
+
   # --- Escalas: Planes Odisea (vida × indicador) ---
   - { id: odisea.a.recursos, kind: scale, name: { es: Vida A · Recursos, en: Life A · Resources } }
   - { id: odisea.a.agrado, kind: scale, name: { es: Vida A · Agrado, en: Life A · Liking } }

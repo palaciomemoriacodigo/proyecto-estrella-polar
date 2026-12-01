@@ -49,6 +49,17 @@ describe('layoutTree', () => {
     expect(lay.groups.map((g) => g.labelRow)).toEqual([0, 1, 0, 1]);
   });
 
+  it('los nombres de constelación no se salen del lienzo', () => {
+    const c = fakeContent(5, 2);
+    c.groups[4].name = { es: 'La Constelación Muy Larga', en: 'x' };
+    const lay = layoutTree(c, 'es');
+    for (const g of lay.groups) {
+      const half = (c.groups.find((x) => x.id === g.id)!.name.es.length * 7) / 2;
+      expect(g.labelX - half).toBeGreaterThanOrEqual(0);
+      expect(g.labelX + half).toBeLessThanOrEqual(W);
+    }
+  });
+
   it('nueve ramas ya pliegan y una constelación desconocida abre la primera', () => {
     const lay = layoutTree(fakeContent(3, 3), 'es', 'nope');
     expect(lay.folded).toBe(true);

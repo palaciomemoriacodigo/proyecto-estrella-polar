@@ -237,3 +237,13 @@ En el plano, los dominios que caen en el mismo punto se agrupan en una marca con
 
 **Por qué.** El objetivo práctico del juego es ayudar a decidir y a cambiar algo, y hasta ahora terminaba en la reflexión. Un paso diminuto, escrito por la persona, es la forma menos intrusiva de dar ese salto: no prescribe nada (lenguaje de espejo) y no necesita backend. Las preguntas son propias; la idea de preguntas pequeñas y pasos diminutos es de Maurer.
 
+## D27 · Las tres vías del sentido (Frankl) y nombres que no se salen del árbol
+
+**Decisión.** Abrimos El Santuario con las tres vías del sentido de Viktor E. Frankl (*El hombre en busca de sentido*, 1946): crear o hacer, vivir o encontrarse, y la actitud ante lo que no se puede cambiar. Reutiliza la lectura `pillars`, así que es solo YAML: 9 preguntas propias en tres nodos, dos puentes ligeros con PERMA y una pregunta pequeña nueva para los pasos (`sentido.weakest`).
+
+Al haber cinco constelaciones, el nombre de la última se salía del lienzo en el móvil. Ahora cada nombre se centra sobre su astro, pero se desplaza lo justo para quedar dentro (`labelX`, con test).
+
+**Por qué.** Es el marco de «propósito y valores» con la atribución más clara y encaja en un tipo existente, lo que confirma D1: la décima rama no ha necesitado tocar el motor. Frankl fundó la logoterapia, una psicoterapia; para respetar la regla de no tocar salud mental, el Grimorio lo aclara y las preguntas no hablan de sufrimiento, sino de la actitud ante lo que no depende de ti. Frankl también aclaró que la tercera vía cuenta cuando las otras no están a mano, y el crédito lo recoge.
+
+**Calibración.** La rama llega hacia la mitad-final del viaje (mediana en el nodo 20–23). Las reglas no cambian de forma notable; siguen pendientes de revisión `t.pasion-sin-sustento` (35 %) y `t.talento-oculto` (32 %), que ya estaban por encima del 20 % con jugadores al azar.
+

@@ -1,0 +1,231 @@
+# Las tres vías del sentido (BORRADOR, pendiente de revisión). Preguntas propias; no reproducen escalas publicadas.
+# Dos puentes ligeros: ayudar con lo que sabes también habla de sentido (PERMA) y estar presente, de relaciones (PERMA).
+questions:
+- id: q.sentido.hecho
+  node: sentido.obra
+  format: slider
+  text:
+    es: 'En una semana normal, ¿cuánto de lo que haces deja algo hecho que antes no existía: una tarea terminada,
+      algo arreglado, algo creado?'
+    en: 'In a normal week, how much of what you do leaves something done that didn''t exist before: a finished task,
+      something fixed, something created?'
+  labels:
+    min:
+      es: Casi nada
+      en: Almost nothing
+    max:
+      es: Mucho
+      en: A lot
+  effects:
+  - dim: sentido.crear
+- id: q.sentido.ayudar
+  node: sentido.obra
+  format: dilemma
+  text:
+    es: Cuando ayudas a alguien con lo que sabes hacer, ¿qué te queda después?
+    en: When you help someone with what you know how to do, what stays with you afterwards?
+  options:
+  - id: n0
+    text:
+      es: Me da igual
+      en: I don't care
+    effects:
+    - dim: sentido.crear
+      value: 0.0
+    - dim: perma.m
+      value: 0.0
+  - id: n1
+    text:
+      es: El alivio de haber cumplido
+      en: The relief of having done it
+    effects:
+    - dim: sentido.crear
+      value: 0.33
+    - dim: perma.m
+      value: 0.33
+  - id: n2
+    text:
+      es: Me gusta
+      en: I like it
+    effects:
+    - dim: sentido.crear
+      value: 0.67
+    - dim: perma.m
+      value: 0.67
+  - id: n3
+    text:
+      es: La sensación de que tiene sentido
+      en: The feeling that it makes sense
+    effects:
+    - dim: sentido.crear
+      value: 1.0
+    - dim: perma.m
+      value: 1.0
+- id: q.sentido.construir
+  node: sentido.obra
+  format: slider
+  text:
+    es: '¿Estás construyendo algo a largo plazo que te importe de verdad: un proyecto, un oficio, una familia, una
+      obra?'
+    en: 'Are you building something long-term that truly matters to you: a project, a craft, a family, a work?'
+  labels:
+    min:
+      es: Ahora mismo no
+      en: Not right now
+    max:
+      es: Sí, claramente
+      en: Yes, clearly
+  effects:
+  - dim: sentido.crear
+- id: q.sentido.silencio
+  node: sentido.encuentro
+  format: dilemma
+  text:
+    es: ¿Cuándo fue la última vez que algo —un paisaje, una canción, una comida, un libro— te dejó un momento en
+      silencio?
+    en: When did something —a landscape, a song, a meal, a book— last leave you silent for a moment?
+  options:
+  - id: n0
+    text:
+      es: No lo recuerdo
+      en: I can't remember
+    effects:
+    - dim: sentido.vivir
+      value: 0.0
+  - id: n1
+    text:
+      es: Este año
+      en: This year
+    effects:
+    - dim: sentido.vivir
+      value: 0.33
+  - id: n2
+    text:
+      es: Este mes
+      en: This month
+    effects:
+    - dim: sentido.vivir
+      value: 0.67
+  - id: n3
+    text:
+      es: Esta semana
+      en: This week
+    effects:
+    - dim: sentido.vivir
+      value: 1.0
+- id: q.sentido.presente
+  node: sentido.encuentro
+  format: slider
+  text:
+    es: Cuando estás con las personas que te importan, ¿cuánto estás de verdad con ellas?
+    en: When you're with the people who matter to you, how much are you truly with them?
+  labels:
+    min:
+      es: Casi nunca del todo
+      en: Hardly ever fully
+    max:
+      es: Casi siempre
+      en: Almost always
+  effects:
+  - dim: sentido.vivir
+  - dim: perma.r
+- id: q.sentido.alguien
+  node: sentido.encuentro
+  format: dilemma
+  text:
+    es: Si piensas en alguien a quien quieres, ¿cuánto pesa en el porqué de lo que haces?
+    en: If you think of someone you love, how much do they weigh in why you do what you do?
+  options:
+  - id: n0
+    text:
+      es: Nada
+      en: Not at all
+    effects:
+    - dim: sentido.vivir
+      value: 0.0
+  - id: n1
+    text:
+      es: Un poco
+      en: A little
+    effects:
+    - dim: sentido.vivir
+      value: 0.33
+  - id: n2
+    text:
+      es: Bastante
+      en: Quite a lot
+    effects:
+    - dim: sentido.vivir
+      value: 0.67
+  - id: n3
+    text:
+      es: Muchísimo
+      en: A great deal
+    effects:
+    - dim: sentido.vivir
+      value: 1.0
+- id: q.sentido.depende
+  node: sentido.postura
+  format: dilemma
+  text:
+    es: Cuando algo importante no depende de ti, ¿qué sueles hacer?
+    en: When something important isn't up to you, what do you usually do?
+  options:
+  - id: n0
+    text:
+      es: Le doy vueltas sin parar
+      en: I keep turning it over
+    effects:
+    - dim: sentido.actitud
+      value: 0.0
+  - id: n1
+    text:
+      es: Lo aguanto como puedo
+      en: I put up with it as best I can
+    effects:
+    - dim: sentido.actitud
+      value: 0.33
+  - id: n2
+    text:
+      es: Busco qué parte sí depende de mí
+      en: I look for the part that is up to me
+    effects:
+    - dim: sentido.actitud
+      value: 0.67
+  - id: n3
+    text:
+      es: Decido con qué actitud lo afronto
+      en: I decide what attitude to face it with
+    effects:
+    - dim: sentido.actitud
+      value: 1.0
+- id: q.sentido.aprendiste
+  node: sentido.postura
+  format: slider
+  text:
+    es: Piensa en una dificultad que ya quedó atrás. ¿Cuánto sientes que te enseñó algo o te hizo como eres?
+    en: Think of a difficulty now behind you. How much do you feel it taught you something or made you who you are?
+  labels:
+    min:
+      es: Nada
+      en: Nothing
+    max:
+      es: Mucho
+      en: A lot
+  effects:
+  - dim: sentido.actitud
+- id: q.sentido.responder
+  node: sentido.postura
+  format: slider
+  text:
+    es: Aunque no elijas lo que te pasa, ¿cuánto sientes que eliges cómo respondes?
+    en: Even if you don't choose what happens to you, how much do you feel you choose how you respond?
+  labels:
+    min:
+      es: Casi nada
+      en: Almost nothing
+    max:
+      es: Mucho
+      en: A lot
+  effects:
+  - dim: sentido.actitud

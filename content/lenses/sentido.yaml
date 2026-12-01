@@ -1,0 +1,52 @@
+id: sentido
+status: active
+group: santuario
+order: 1
+name: { es: Las tres vías del sentido, en: The three paths to meaning }
+byline: { es: Viktor E. Frankl, en: Viktor E. Frankl }
+tagline:
+  es: Lo que creas, lo que vives y cómo respondes.
+  en: What you create, what you experience and how you respond.
+
+dimensions:
+  sentido.crear: { need: 3 }
+  sentido.vivir: { need: 3 }
+  sentido.actitud: { need: 3 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: sentido.obra
+    name: { es: La obra, en: The work }
+    lore: { es: Lo que dejas hecho en el mundo., en: What you leave done in the world. }
+  - id: sentido.encuentro
+    name: { es: El encuentro, en: The encounter }
+    lore: { es: Lo que el mundo y los demás te dan., en: What the world and others give you. }
+  - id: sentido.postura
+    name: { es: La postura, en: The stance }
+    lore: { es: Lo que eliges cuando no eliges lo que pasa., en: What you choose when you can't choose what happens. }
+
+reading:
+  kind: pillars
+  scope: global
+  pillars: [sentido.crear, sentido.vivir, sentido.actitud]
+  labels:
+    strongest: { es: Tu vía más abierta, en: Your most open path }
+    weakest: { es: La vía menos transitada, en: The least travelled path }
+  reflections:
+    sentido.crear: { es: "¿Qué obra pequeña podrías terminar o regalar este mes?", en: "What small work could you finish or give away this month?" }
+    sentido.vivir: { es: "¿Qué encuentro, con alguien o con algo que te conmueva, podrías buscar esta semana?", en: "What encounter, with someone or with something that moves you, could you seek out this week?" }
+    sentido.actitud: { es: "Ante lo que no depende de ti, ¿qué parte de tu respuesta sí eliges?", en: "Facing what isn't up to you, which part of your response do you choose?" }
+
+credits:
+  authors: [Viktor E. Frankl]
+  work: { es: El hombre en busca de sentido, en: "Man's Search for Meaning" }
+  year: 1946
+  summary:
+    es: "Para Frankl, lo que más nos mueve es encontrar sentido, y describe tres vías para hallarlo: crear una obra o hacer algo; vivir algo o encontrarse con alguien; y la actitud que tomamos ante lo que no podemos cambiar."
+    en: "For Frankl, what moves us most is finding meaning, and he describes three paths to it: creating a work or doing a deed; experiencing something or meeting someone; and the attitude we take towards what we cannot change."
+  notice:
+    es: "Frankl fundó la logoterapia, una forma de psicoterapia; esta rama no lo es. Solo tomamos sus tres vías como espejo, con preguntas propias. Frankl aclaró que la tercera vía cuenta cuando las otras no están a mano; aquí la leemos como la actitud ante lo que no depende de ti."
+  links:
+    - { label: "Viktor Frankl Institut, Viena (vida y obra)", url: "https://viktorfrankl.org/lifeandwork.html" }
+    - { label: "Las tres vías del sentido (Sloww)", url: "https://www.sloww.co/three-ways-meaning-viktor-frankl/" }

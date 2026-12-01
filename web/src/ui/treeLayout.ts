@@ -22,7 +22,16 @@ export interface TreeGroup {
   glyph: string;
   /** Fila de su nombre (0 o 1): al plegar, los nombres se alternan en altura para no pisarse. */
   labelRow: 0 | 1;
+  /** X del nombre: centrado sobre el astro, pero sin salirse del lienzo. */
+  labelX: number;
 }
+
+/** Ancho aproximado de un nombre de constelación (Cinzel, 10–11 px, con espaciado). */
+const labelWidth = (name: string) => name.length * 7;
+const clampLabel = (x: number, name: string) => {
+  const half = labelWidth(name) / 2 + 2;
+  return Math.min(W - half, Math.max(half, x));
+};
 export interface TreeLayout { width: number; height: number; star: { x: number; y: number }; folded: boolean; groups: TreeGroup[] }
 
 export function glyphOf(name: string): string {
@@ -58,8 +67,9 @@ export function layoutTree(content: Content, lang: 'es' | 'en', openGroup?: stri
       const ls = lensesOf(g.id);
       const left = cursor;
       cursor += ls.length * slot;
+      const gx = left + (ls.length * slot) / 2;
       return {
-        id: g.id, x: left + (ls.length * slot) / 2, y: HUB_Y, open: true, labelRow: 0,
+        id: g.id, x: gx, y: HUB_Y, open: true, labelRow: 0, labelX: clampLabel(gx, g.name[lang] ?? g.name.es),
         glyph: g.glyph ?? groupGlyph(g.name[lang] ?? g.name.es),
         lenses: ls.map((l, i) => place(l, left + slot * (i + 0.5))),
       };
@@ -71,8 +81,10 @@ export function layoutTree(content: Content, lang: 'es' | 'en', openGroup?: stri
     out = groups.map((g, i) => {
       const ls = isOpen(g.id) ? lensesOf(g.id) : [];
       const slot = W / Math.max(1, ls.length);
+      const gx = gslot * (i + 0.5);
       return {
-        id: g.id, x: gslot * (i + 0.5), y: HUB_Y, open: isOpen(g.id), labelRow: (groups.length > 3 ? i % 2 : 0) as 0 | 1,
+        id: g.id, x: gx, y: HUB_Y, open: isOpen(g.id), labelRow: (groups.length > 3 ? i % 2 : 0) as 0 | 1,
+        labelX: clampLabel(gx, g.name[lang] ?? g.name.es),
         glyph: g.glyph ?? groupGlyph(g.name[lang] ?? g.name.es),
         lenses: ls.map((l, j) => place(l, slot * (j + 0.5))),
       };

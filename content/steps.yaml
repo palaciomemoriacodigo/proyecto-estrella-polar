@@ -26,6 +26,11 @@ prompts:
     text:
       es: "¿Qué gesto diminuto alimentaría mañana el pilar de {x}?"
       en: "What tiny gesture would feed the pillar of {x} tomorrow?"
+  - id: p.sentido
+    source: sentido.weakest
+    text:
+      es: "¿Qué gesto pequeño abriría esta semana la vía de «{x}»?"
+      en: "What small gesture would open the path of «{x}» this week?"
   - id: p.sdt
     source: sdt.lowest
     text:
