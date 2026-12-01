@@ -10,12 +10,13 @@ una vista cenital: qué dice cada enfoque, dónde coinciden y dónde chocan.
 
 ## Estado
 
-**v1.0 en curso.** Se juegan las seis ramas del MVP (Rueda de la vida, Ikigai, Erizo,
-Círculo Dorado, PERMA y Autodeterminación): 54 preguntas en 15 nodos, con
+**v1.0 en curso.** Se juegan ocho ramas: las seis del MVP (Rueda de la vida, Ikigai,
+Erizo, Círculo Dorado, PERMA y Autodeterminación) más Flow y Zona de Genio. Son
+66 preguntas en 18 nodos, con
 puentes entre ramas y una lectura propia en cada una. La vista cenital junta
-todas las ramas, con coincidencias y tensiones detectadas por 14 reglas fijas,
+todas las ramas, con coincidencias y tensiones detectadas por 16 reglas fijas,
 y se puede mirar desde tres **miradas del mundo** (Lagom, Oubaitori y
-Wabi-sabi). La frase del Círculo Dorado se puede hacer tuya y la Rueda se edita
+Wabi-sabi). Con **Crear mi tarjeta** obtienes una imagen resumen para guardar o compartir. La frase del Círculo Dorado se puede hacer tuya y la Rueda se edita
 arrastrando sobre el radar. Está pensada en español; el inglés es secundario.
 Funciona sin conexión y se puede instalar en el móvil como una app (en el
 navegador, «Añadir a la pantalla de inicio»). Con **Tu evolución** guardas

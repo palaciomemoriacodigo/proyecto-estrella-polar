@@ -139,3 +139,23 @@ def test_spread_and_has_bind_dimensions():
     ok, b = e._cond({"has": {"field": "pil.weakest", "bind": "p"}}, *ctx)
     assert ok and b == {"p": {"dim": "x.1"}}
     assert e._cond({"has": {"field": "venn.best", "bind": "x"}}, *ctx) == (False, {})
+
+
+def test_quadrant_places_items_by_two_affinities():
+    c = {
+        **CONTENT,
+        "lenses": CONTENT["lenses"] + [{
+            "id": "cuad", "status": "active", "group": "g", "order": 9, "thresholds": TH,
+            "dimensions": {"p": {"need": 1}, "t": {"need": 1}},
+            "reading": {"kind": "quadrant", "scope": "global", "x": "t", "y": "p", "threshold": 0.5, "quadrants": [
+                {"id": "genio", "x": "high", "y": "high"}, {"id": "exc", "x": "high", "y": "low"},
+                {"id": "cult", "x": "low", "y": "high"}, {"id": "resto", "x": "low", "y": "low"}]},
+            "nodes": [{"id": "cuad.n", "lens": "cuad", "questions": [], "evidence": {}, "lenses": [], "bridge": False}],
+        }],
+    }
+    # t: a=1, b=1 (dos respuestas a a), c=0.5 ; p: a=1, d=1
+    answers = {"qt": {"options": ["a", "b"], "at": "1"}, "qp": {"options": ["a", "d"], "at": "2"}}
+    r = e.derive(c, {"seed": 1, "answers": answers})["readings"]["cuad"]
+    assert r["zones"] == {"genio": ["a"], "exc": ["b"], "cult": ["d"], "resto": []}
+    assert r["catalog"] == "domains"
+    assert [p["item"] for p in r["points"]] == ["a", "b", "d"]

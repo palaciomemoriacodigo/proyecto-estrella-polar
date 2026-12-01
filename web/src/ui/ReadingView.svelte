@@ -6,6 +6,7 @@
   import Pillars from './Pillars.svelte';
   import Venn from './Venn.svelte';
   import Rings from './Rings.svelte';
+  import Quadrant from './Quadrant.svelte';
   import type { Lens, Reading, Text } from '../engine/types';
   import { sentenceText } from './summary';
   import { game } from '../state/game.svelte';
@@ -160,6 +161,21 @@
     {#if reading.emptiest && (cfg.labels.best ? !reading.best : !reading.center.length)}
       <p class="muted small">{tx(cfg.labels.emptiest)}: <strong>{dimName(reading.emptiest)}</strong></p>
     {/if}
+  {/if}
+
+{:else if reading.kind === 'quadrant' && cfg.kind === 'quadrant'}
+  <Quadrant {reading} {cfg} label={t('lens.reading')} />
+  {#if shown}
+    <div class="grid2">
+      {#each cfg.quadrants as q}
+        {@const items = reading.zones[q.id] ?? []}
+        <div class="panel small" class:hero={q.x === 'high' && q.y === 'high'}>
+          <strong>{tx(q.name)}</strong>
+          {#if q.description}<div class="muted">{tx(q.description)}</div>{/if}
+          <div>{items.length ? joinList(items.map((k) => itemName(reading.catalog, k))) : '—'}</div>
+        </div>
+      {/each}
+    </div>
   {/if}
 
 {:else if reading.kind === 'sentence' && cfg.kind === 'sentence'}

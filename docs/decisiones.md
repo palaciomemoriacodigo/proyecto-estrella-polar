@@ -180,3 +180,30 @@ Para guardarlas, el estado pasa al formato 2 (`snapshots`), con migración autom
 - un ARIA inválido en el progreso de las preguntas.
 
 **Por qué.** La accesibilidad AA es un requisito de la v1.0, y solo se mantiene si se comprueba en cada cambio.
+
+---
+
+## D21 · Flow, Zona de Genio y la lectura `quadrant`
+
+**Decisión.** Abrimos las dos primeras ramas posteriores al MVP en una constelación nueva, El Crisol:
+
+- **Flow** (Csikszentmihalyi, 1990): reutiliza el tipo `radar` con cinco condiciones del flujo y tiene puentes con PERMA y la SDT.
+- **Zona de Genio** (Hendricks, 2009): necesita un tipo nuevo, `quadrant`, que coloca cada elemento de un catálogo en un plano de dos afinidades y lo reparte en cuatro zonas configurables. Comparte `talento` y `pasion` con Ikigai y Erizo y añade tres preguntas propias.
+
+En el plano, los dominios que caen en el mismo punto se agrupan en una marca con su número, y los nombres se leen en las tarjetas de cada zona. Así se evita que las etiquetas se pisen, porque las afinidades toman pocos valores distintos.
+
+**Por qué.** Demuestra la promesa de escalado (D1): un marco que encaja en un tipo existente (Flow) solo es YAML, y un tipo nuevo (`quadrant`) se escribe una vez y sirve para cualquier matriz 2×2 futura. Las atribuciones se verificaron antes de escribir los créditos, y el de la Zona de Genio aclara que el plano talento × pasión es nuestra forma de dibujar las zonas.
+
+**Calibración.** Se descartaron dos reglas candidatas por ruido o redundancia. «Tres caminos apuntan a…» pasa a exigir el top 1, porque con más preguntas de pasión y talento había subido al 23 % con jugadores al azar.
+
+## D22 · Tarjeta resumen descargable
+
+**Decisión.** «Crear mi tarjeta» dibuja en Canvas una imagen de 1080×1350 con la estrella, el nivel, hasta tres coincidencias y hasta cuatro lecturas con contenido (la frase propia del Círculo, si existe). Se comparte con el menú del sistema cuando el navegador lo permite y, si no, se descarga.
+
+**Por qué.** Compartir es la forma natural de que el juego llegue a más gente sin publicidad ni backend. Se genera en el navegador, así que no hay coste ni datos que salgan sin que el jugador lo decida, y así se dice junto al botón.
+
+## D23 · Fixtures de reglas que se eligen solos
+
+**Decisión.** Además de los escenarios fijos, `estrella fixtures` busca entre 300 partidas aleatorias y elige, de forma voraz, hasta cuatro que cubran el máximo de reglas y reflexiones distintas (`rules-cover-1…4`).
+
+**Por qué.** Las semillas elegidas a mano dejaban de cubrir condiciones en cuanto cambiaba el contenido. Ahora la paridad Python/TS cubre todos los tipos de condición (21 de las 24 reglas y reflexiones; las tres restantes solo usan puntuaciones) sin mantenimiento manual.

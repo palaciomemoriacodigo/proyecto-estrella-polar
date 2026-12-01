@@ -29,6 +29,8 @@
     "next_by_lens": {
       "circulo": "circulo.porque",
       "erizo": "erizo.filo",
+      "flow": "flow.cauce",
+      "genio": "genio.zonas",
       "ikigai": "ikigai.llama",
       "perma": "perma.chispa",
       "rueda": "rueda.lazos",
@@ -57,6 +59,27 @@
         "total": 4
       },
       "erizo.motor": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 3
+      },
+      "flow.cauce": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 5
+      },
+      "flow.corriente": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "genio.zonas": {
         "answered": 0,
         "lit": false,
         "lit_at": "",
@@ -171,6 +194,25 @@
         "progress": 0.0,
         "status": "open"
       },
+      "flow": {
+        "dims": {
+          "flow.control": 0.0,
+          "flow.feedback": 0.0,
+          "flow.foco": 0.0,
+          "flow.metas": 0.0,
+          "flow.reto": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
+      },
+      "genio": {
+        "dims": {
+          "pasion": 0.0,
+          "talento": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
+      },
       "ikigai": {
         "dims": {
           "necesidad": 0.0,
@@ -222,7 +264,7 @@
       ],
       "level": "errante",
       "metrics": {
-        "active_lenses_remaining": 6,
+        "active_lenses_remaining": 8,
         "bridge_nodes_lit": 0,
         "coincidences": 0,
         "lenses_complete": 0,
@@ -279,6 +321,47 @@
         "kind": "venn",
         "near": [],
         "status": "open"
+      },
+      "flow": {
+        "balance": null,
+        "highest": [],
+        "kind": "radar",
+        "lowest": [],
+        "status": "open",
+        "values": [
+          {
+            "dim": "flow.reto",
+            "score": null
+          },
+          {
+            "dim": "flow.metas",
+            "score": null
+          },
+          {
+            "dim": "flow.feedback",
+            "score": null
+          },
+          {
+            "dim": "flow.foco",
+            "score": null
+          },
+          {
+            "dim": "flow.control",
+            "score": null
+          }
+        ]
+      },
+      "genio": {
+        "catalog": "domains",
+        "kind": "quadrant",
+        "points": [],
+        "status": "open",
+        "zones": {
+          "competencia": [],
+          "cultivar": [],
+          "excelencia": [],
+          "genio": []
+        }
       },
       "ikigai": {
         "best": null,

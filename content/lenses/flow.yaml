@@ -1,0 +1,61 @@
+id: flow
+status: active
+group: crisol
+order: 1
+name: { es: Flow, en: Flow }
+byline: { es: Mihaly Csikszentmihalyi, en: Mihaly Csikszentmihalyi }
+tagline:
+  es: Cuando el reto y tu capacidad se encuentran, el tiempo desaparece.
+  en: When challenge and skill meet, time disappears.
+
+dimensions:
+  flow.reto: { need: 2 }
+  flow.metas: { need: 2 }
+  flow.feedback: { need: 2 }
+  flow.foco: { need: 2 }
+  flow.control: { need: 2 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: flow.cauce
+    name: { es: El cauce, en: The channel }
+    lore: { es: Lo que tu día pone a favor del flujo., en: What your day sets up for flow. }
+  - id: flow.corriente
+    name: { es: La corriente, en: The current }
+    lore: { es: Lo que pasa dentro cuando te dejas llevar., en: What happens inside when you let go. }
+
+reading:
+  kind: radar
+  scope: global
+  axes: [flow.reto, flow.metas, flow.feedback, flow.foco, flow.control]
+  highlights: { lowest: 1, highest: 1 }
+  labels:
+    lowest: { es: La condición que más falta, en: The missing condition }
+    highest: { es: Tu mejor condición, en: Your strongest condition }
+  explanations:
+    flow.reto:
+      es: "El flujo aparece cuando lo que haces te exige un poco más de lo que ya sabes. Si sobra capacidad, llega el aburrimiento; si falta, la ansiedad."
+    flow.metas:
+      es: "Sin una meta clara para el siguiente paso, la atención se dispersa buscando qué hacer."
+    flow.feedback:
+      es: "Saber al momento si vas bien permite ajustar sin salir de la tarea. Cuando la respuesta tarda semanas, cuesta entrar en flujo."
+    flow.foco:
+      es: "El flujo pide atención continua. Las interrupciones frecuentes lo cortan antes de que empiece."
+    flow.control:
+      es: "Sentir que llevas tú la tarea, aunque sea difícil, es parte del flujo. Cuando todo depende de otros, es difícil soltarse."
+
+credits:
+  authors: [Mihaly Csikszentmihalyi]
+  origin:
+    es: "Csikszentmihalyi presentó el concepto en Beyond Boredom and Anxiety (1975) y lo popularizó en Flow (1990). Describe el flujo con varias características; aquí usamos cinco condiciones que suelen favorecerlo: equilibrio entre reto y habilidad, metas claras, retroalimentación inmediata, concentración y sensación de control."
+  work: { es: "Flow: The Psychology of Optimal Experience", en: "Flow: The Psychology of Optimal Experience" }
+  year: 1990
+  summary:
+    es: El flujo es la experiencia de estar tan absorto en algo que merece la pena por sí mismo que el tiempo y la autoconciencia se diluyen.
+    en: Flow is the experience of being so absorbed in something worthwhile in itself that time and self-consciousness fade.
+  notice:
+    es: Nuestras preguntas son propias; no usamos escalas publicadas de medición del flujo.
+  links:
+    - { label: "Flow (psychology) — Wikipedia", url: "https://en.wikipedia.org/wiki/Flow_(psychology)" }
+    - { label: "Investigating the “Flow” Experience (Abuhamdeh, 2020, Frontiers in Psychology)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7033418/" }

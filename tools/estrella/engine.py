@@ -350,7 +350,37 @@ def reading_sentence(ix: Index, lens: Json, answers: dict[str, Json], status: st
     return {"kind": "sentence", "status": status, "parts": parts}
 
 
-READINGS = {"radar": reading_radar, "pillars": reading_pillars, "venn": reading_venn, "sentence": reading_sentence}
+def reading_quadrant(ix: Index, lens: Json, answers: dict[str, Json], status: str) -> Json:
+    cfg = lens["reading"]
+    aff = _scoped(ix, lens, answers, cfg["scope"])["affinities"]
+    ax, ay = aff.get(cfg["x"], {}), aff.get(cfg["y"], {})
+    t = cfg["threshold"]
+    zone = {(q["x"], q["y"]): q["id"] for q in cfg["quadrants"]}
+    points = []
+    for k in sorted(set(ax) | set(ay)):
+        x, y = ax.get(k, 0.0), ay.get(k, 0.0)
+        if x <= EPS and y <= EPS:
+            continue
+        q = zone[("high" if x >= t - EPS else "low", "high" if y >= t - EPS else "low")]
+        points.append({"item": k, "x": x, "y": y, "quadrant": q})
+    points.sort(key=lambda p: (-(p["x"] + p["y"]), p["item"]))
+    zones = {q["id"]: [p["item"] for p in points if p["quadrant"] == q["id"]] for q in cfg["quadrants"]}
+    return {
+        "kind": "quadrant",
+        "status": status,
+        "catalog": ix.dims[cfg["x"]]["catalog"],
+        "points": points,
+        "zones": zones,
+    }
+
+
+READINGS = {
+    "radar": reading_radar,
+    "pillars": reading_pillars,
+    "venn": reading_venn,
+    "sentence": reading_sentence,
+    "quadrant": reading_quadrant,
+}
 
 
 def compute_readings(ix: Index, answers: dict[str, Json], progress: Json) -> Json:
@@ -407,6 +437,8 @@ def _reading_field(ix: Index, readings: Json, ref: str) -> tuple[list[str], Json
         return list(r[field]), {"dim": True}
     if kind == "pillars" and field in ("strongest", "weakest"):
         return ([r[field]] if r[field] else []), {"dim": True}
+    if kind == "quadrant" and field.startswith("quadrant."):
+        return list(r["zones"].get(field.split(".", 1)[1], [])), {"catalog": r["catalog"]}
     if kind == "sentence" and field.startswith("parts."):
         part = r["parts"].get(field.split(".", 1)[1])
         if part:

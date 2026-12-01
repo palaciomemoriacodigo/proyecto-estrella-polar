@@ -89,6 +89,12 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
             for d in inter.dims:
                 if d not in r.circles:
                     errors.append(f"{where}: la intersección {inter.id} usa {d}, que no es un círculo")
+    elif isinstance(r, m.QuadrantReading):
+        need(r.x, {"affinity"}, "el eje x")
+        need(r.y, {"affinity"}, "el eje y")
+        if r.x in dims and r.y in dims and dims[r.x].catalog != dims[r.y].catalog:
+            errors.append(f"{where}: los ejes del cuadrante deben compartir catálogo")
+        errors += _dupes(f"zona de {lens.id}", [q.id for q in r.quadrants])
     elif isinstance(r, m.SentenceReading):
         for part in r.parts:
             for d in part.dims:
@@ -123,7 +129,11 @@ def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[
             errors.append(f"{where}: {ref} apunta a una rama sin lectura")
             return
         kind = lens.reading.kind
-        if kind == "sentence":
+        if kind == "quadrant":
+            ids = {q.id for q in lens.reading.quadrants}
+            if not (field.startswith("quadrant.") and field.split(".", 1)[1] in ids):
+                errors.append(f"{where}: {ref} no es una zona del cuadrante de {lid}")
+        elif kind == "sentence":
             ids = {p.id for p in lens.reading.parts}
             if not (field.startswith("parts.") and field.split(".", 1)[1] in ids):
                 errors.append(f"{where}: {ref} no es una parte de la frase de {lid}")

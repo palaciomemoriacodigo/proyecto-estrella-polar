@@ -29,14 +29,14 @@ def fixture_state(name: str) -> dict:
     return state
 
 
-FULL = fixture_state("rules-status-coincidence")
+FULL = fixture_state("rules-cover-1")
 HALF = fixture_state("all-lenses-half")
 ROUTES = [
     ("portada", None, ""),
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
     ("viaje", HALF, "#/viaje"),
-    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt"]],
+    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio"]],
     ("cenital", FULL, "#/cenital"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
     ("evolución vacía", FULL, "#/evolucion"),

@@ -87,8 +87,8 @@ class GroupsFile(Strict):
 
 # ------------------------------------------------------------------------- ramas
 
-ReadingKind = Literal["radar", "pillars", "venn", "sentence"]
-IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar", "pillars", "venn", "sentence"})
+ReadingKind = Literal["radar", "pillars", "venn", "sentence", "quadrant"]
+IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar", "pillars", "venn", "sentence", "quadrant"})
 Scope = Literal["global", "lens"]
 
 
@@ -213,8 +213,37 @@ class SentenceReading(Strict):
     template: Text  # usa {<id de parte>}
 
 
+class Quadrant(Strict):
+    id: Id
+    x: Literal["high", "low"]
+    y: Literal["high", "low"]
+    name: Text
+    description: Text | None = None
+
+
+class QuadrantReading(Strict):
+    """Cada elemento de un catálogo se coloca en un plano según dos afinidades
+    (x, y) y cae en una de cuatro zonas (Zona de Genio, matrices 2×2…)."""
+
+    kind: Literal["quadrant"]
+    scope: Scope = "global"
+    x: Id
+    y: Id
+    threshold: Annotated[float, Field(gt=0, lt=1)] = 0.5
+    quadrants: Annotated[list[Quadrant], Field(min_length=4, max_length=4)]
+    axis_labels: dict[Literal["x", "y"], Text] = {}
+
+    @model_validator(mode="after")
+    def _four_corners(self) -> "QuadrantReading":
+        corners = {(q.x, q.y) for q in self.quadrants}
+        if len(corners) != 4:
+            raise ValueError("quadrant: las cuatro zonas deben cubrir las cuatro esquinas")
+        return self
+
+
 Reading = Annotated[
-    Union[RadarReading, PillarsReading, VennReading, SentenceReading], Field(discriminator="kind")
+    Union[RadarReading, PillarsReading, VennReading, SentenceReading, QuadrantReading],
+    Field(discriminator="kind"),
 ]
 
 
@@ -435,6 +464,7 @@ READING_FIELDS: dict[str, frozenset[str]] = {
     "pillars": frozenset({"strongest", "weakest"}),
     "venn": frozenset({"best", "center", "near"}),
     "sentence": frozenset(),  # parts.<id>
+    "quadrant": frozenset(),  # quadrant.<id>
 }
 All.model_rebuild()
 Any_.model_rebuild()

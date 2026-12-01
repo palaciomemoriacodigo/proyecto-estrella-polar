@@ -1,0 +1,178 @@
+# Zona de Genio (BORRADOR, pendiente de revisión). Preguntas propias; no reproducen escalas publicadas.
+questions:
+- id: q.genio.horas
+  node: genio.zonas
+  format: chips
+  pick: 2
+  text: {es: '¿Qué harías durante horas sin cansarte y además te sale mejor que a casi nadie?', en: 'What could
+      you do for hours without tiring, and do better than almost anyone?'}
+  options:
+  - id: ensenar
+    text: {es: Enseñar, en: Teaching}
+    effects:
+    - {dim: talento, item: ensenar, weight: 1}
+    - {dim: pasion, item: ensenar, weight: 1}
+  - id: crear
+    text: {es: Crear y diseñar, en: Creating and designing}
+    effects:
+    - {dim: talento, item: crear, weight: 1}
+    - {dim: pasion, item: crear, weight: 1}
+  - id: comunicar
+    text: {es: Escribir y comunicar, en: Writing and communicating}
+    effects:
+    - {dim: talento, item: comunicar, weight: 1}
+    - {dim: pasion, item: comunicar, weight: 1}
+  - id: analizar
+    text: {es: Analizar e investigar, en: Analysing and researching}
+    effects:
+    - {dim: talento, item: analizar, weight: 1}
+    - {dim: pasion, item: analizar, weight: 1}
+  - id: ciencia
+    text: {es: Ciencia, en: Science}
+    effects:
+    - {dim: talento, item: ciencia, weight: 1}
+    - {dim: pasion, item: ciencia, weight: 1}
+  - id: tecnologia
+    text: {es: Tecnología y programación, en: Technology and programming}
+    effects:
+    - {dim: talento, item: tecnologia, weight: 1}
+    - {dim: pasion, item: tecnologia, weight: 1}
+  - id: construir
+    text: {es: Construir y reparar, en: Building and repairing}
+    effects:
+    - {dim: talento, item: construir, weight: 1}
+    - {dim: pasion, item: construir, weight: 1}
+  - id: cuidar
+    text: {es: Cuidar y sanar, en: Caring and healing}
+    effects:
+    - {dim: talento, item: cuidar, weight: 1}
+    - {dim: pasion, item: cuidar, weight: 1}
+  - id: organizar
+    text: {es: Organizar y gestionar, en: Organising and managing}
+    effects:
+    - {dim: talento, item: organizar, weight: 1}
+    - {dim: pasion, item: organizar, weight: 1}
+  - id: liderar
+    text: {es: Liderar, en: Leading}
+    effects:
+    - {dim: talento, item: liderar, weight: 1}
+    - {dim: pasion, item: liderar, weight: 1}
+  - id: emprender
+    text: {es: Emprender y vender, en: Starting ventures and selling}
+    effects:
+    - {dim: talento, item: emprender, weight: 1}
+    - {dim: pasion, item: emprender, weight: 1}
+  - id: cuerpo
+    text: {es: Cuerpo y deporte, en: Body and sport}
+    effects:
+    - {dim: talento, item: cuerpo, weight: 1}
+    - {dim: pasion, item: cuerpo, weight: 1}
+- id: q.genio.vacio
+  node: genio.zonas
+  format: chips
+  pick: 2
+  text: {es: '¿Qué te sale muy bien pero te deja vacío?', en: 'What are you very good at but leaves you empty?'}
+  options:
+  - id: ensenar
+    text: {es: Enseñar, en: Teaching}
+    effects:
+    - {dim: talento, item: ensenar, weight: 1}
+  - id: crear
+    text: {es: Crear y diseñar, en: Creating and designing}
+    effects:
+    - {dim: talento, item: crear, weight: 1}
+  - id: comunicar
+    text: {es: Escribir y comunicar, en: Writing and communicating}
+    effects:
+    - {dim: talento, item: comunicar, weight: 1}
+  - id: analizar
+    text: {es: Analizar e investigar, en: Analysing and researching}
+    effects:
+    - {dim: talento, item: analizar, weight: 1}
+  - id: ciencia
+    text: {es: Ciencia, en: Science}
+    effects:
+    - {dim: talento, item: ciencia, weight: 1}
+  - id: tecnologia
+    text: {es: Tecnología y programación, en: Technology and programming}
+    effects:
+    - {dim: talento, item: tecnologia, weight: 1}
+  - id: construir
+    text: {es: Construir y reparar, en: Building and repairing}
+    effects:
+    - {dim: talento, item: construir, weight: 1}
+  - id: cuidar
+    text: {es: Cuidar y sanar, en: Caring and healing}
+    effects:
+    - {dim: talento, item: cuidar, weight: 1}
+  - id: organizar
+    text: {es: Organizar y gestionar, en: Organising and managing}
+    effects:
+    - {dim: talento, item: organizar, weight: 1}
+  - id: liderar
+    text: {es: Liderar, en: Leading}
+    effects:
+    - {dim: talento, item: liderar, weight: 1}
+  - id: emprender
+    text: {es: Emprender y vender, en: Starting ventures and selling}
+    effects:
+    - {dim: talento, item: emprender, weight: 1}
+  - id: cuerpo
+    text: {es: Cuerpo y deporte, en: Body and sport}
+    effects:
+    - {dim: talento, item: cuerpo, weight: 1}
+- id: q.genio.torpe
+  node: genio.zonas
+  format: chips
+  pick: 2
+  text: {es: '¿Qué te encanta aunque aún lo hagas con torpeza?', en: 'What do you love even though you''re still
+      clumsy at it?'}
+  options:
+  - id: ensenar
+    text: {es: Enseñar, en: Teaching}
+    effects:
+    - {dim: pasion, item: ensenar, weight: 1}
+  - id: crear
+    text: {es: Crear y diseñar, en: Creating and designing}
+    effects:
+    - {dim: pasion, item: crear, weight: 1}
+  - id: comunicar
+    text: {es: Escribir y comunicar, en: Writing and communicating}
+    effects:
+    - {dim: pasion, item: comunicar, weight: 1}
+  - id: analizar
+    text: {es: Analizar e investigar, en: Analysing and researching}
+    effects:
+    - {dim: pasion, item: analizar, weight: 1}
+  - id: ciencia
+    text: {es: Ciencia, en: Science}
+    effects:
+    - {dim: pasion, item: ciencia, weight: 1}
+  - id: tecnologia
+    text: {es: Tecnología y programación, en: Technology and programming}
+    effects:
+    - {dim: pasion, item: tecnologia, weight: 1}
+  - id: construir
+    text: {es: Construir y reparar, en: Building and repairing}
+    effects:
+    - {dim: pasion, item: construir, weight: 1}
+  - id: cuidar
+    text: {es: Cuidar y sanar, en: Caring and healing}
+    effects:
+    - {dim: pasion, item: cuidar, weight: 1}
+  - id: naturaleza
+    text: {es: Naturaleza y medio ambiente, en: Nature and environment}
+    effects:
+    - {dim: pasion, item: naturaleza, weight: 1}
+  - id: explorar
+    text: {es: Explorar y viajar, en: Exploring and travelling}
+    effects:
+    - {dim: pasion, item: explorar, weight: 1}
+  - id: cuerpo
+    text: {es: Cuerpo y deporte, en: Body and sport}
+    effects:
+    - {dim: pasion, item: cuerpo, weight: 1}
+  - id: filosofia
+    text: {es: Filosofía y espiritualidad, en: Philosophy and spirituality}
+    effects:
+    - {dim: pasion, item: filosofia, weight: 1}

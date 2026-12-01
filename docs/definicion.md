@@ -30,7 +30,7 @@ La premisa: existe una estrella que nos guía a todos, pero cada persona la ve d
 De arriba abajo: **estrella → constelaciones → ramas → nodos**.
 
 - **Estrella:** crece y gana rayos con el progreso medio de las ramas abiertas.
-- **Constelaciones** (`content/groups.yaml`): en el MVP hay dos. *La Brújula* (qué hacer y por qué) agrupa Ikigai, Erizo y Círculo Dorado; *El Espejo* (cómo estás hoy) agrupa Rueda, PERMA y SDT. Los 28 marcos se repartirán en 4 o 5 constelaciones.
+- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) y *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio). Los 28 marcos se repartirán en 4 o 5 constelaciones.
 - **Ramas:** un rombo con la inicial de la rama y su porcentaje. Las ramas **selladas** (aún sin preguntas) se dibujan con borde discontinuo y llevan a su página del Grimorio.
 - **Nodos:** círculos bajo cada rama. Están apagados, a medias (con un arco que muestra cuánto falta) o encendidos (ámbar, con brillo y un ✓). Los **nodos puente** llevan un segundo anillo discontinuo y el nodo que el juego propone a continuación late.
 - **Escala:** la disposición se calcula con un algoritmo, nada se coloca a mano. Con 8 ramas o menos se despliega todo; con más, solo la constelación elegida, y el resto queda plegado como un astro que se despliega al tocarlo.
@@ -193,7 +193,7 @@ Ejemplo en YAML:
         - { dim: talento, item: analizar, weight: 1 }
 ```
 
-**Banco actual (v0.2, borrador):** 54 preguntas en 15 nodos.
+**Banco actual (borrador):**
 
 | Rama | Nodos | Preguntas | Formato principal |
 | --- | --- | --- | --- |
@@ -203,6 +203,10 @@ Ejemplo en YAML:
 | Círculo Dorado | El porqué, El cómo | 6 | Ordenar valores (pesa el doble), chips de valores y estilos |
 | PERMA | La chispa, Las raíces, La cima | 14 | Dilemas de 4 niveles y sliders |
 | SDT | El timón, La forja, El lazo | 9 | Sliders y dilemas |
+| Flow | El cauce, La corriente | 9 | Dilemas (uno no monótono: aburrimiento y agobio puntúan igual de bajo) y sliders |
+| Zona de Genio | Las cuatro zonas | 3 | Chips de dominios que suman en talento, pasión o ambos |
+
+Total: **66 preguntas en 18 nodos**, dentro del objetivo de 60–80.
 
 Preguntas puente explícitas: `q.vinculo.importante` (SDT, PERMA, Rueda), `q.competencia.bien` (SDT, PERMA), `q.sdt.aut.coherencia` (SDT, PERMA), `q.sdt.comp.mejora` (SDT, Rueda), `q.sdt.vinc.grupo` (SDT, PERMA), `q.porque.cambio` (Círculo, Ikigai) y `q.sustento.repetir` (Erizo, pasión). Además, todo lo que alimenta pasión, talento y sustento suma a la vez en Ikigai y Erizo.
 
@@ -236,6 +240,19 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 | `pillars` | Escalas como columnas, la más fuerte y la más débil | PERMA | Logoterapia (3 vías), Flow |
 | `venn` | Afinidades que se cruzan entre N círculos e intersecciones con nombre | Ikigai (4), Erizo (3) | Zona de Genio, Raison d'être, Vocación |
 | `sentence` | Frase plantilla con el top de selecciones y afinidades | Círculo Dorado | Misión personal, Dharma |
+| `quadrant` | Cada elemento en un plano de dos afinidades, repartido en cuatro zonas | Zona de Genio (talento × pasión) | Cualquier matriz 2×2 sobre dominios o valores |
+
+### Flow · `radar` de 5 condiciones (constelación El Crisol)
+
+- **Dimensiones:** `flow.reto`, `flow.metas`, `flow.feedback`, `flow.foco` y `flow.control`, con `need` = 2. Son cinco condiciones que favorecen el flujo según Csikszentmihalyi (1990).
+- **Puentes:** el reloj de PERMA suma en `flow.foco`, estirar las tareas suma en `perma.e` y reconducir una tarea suma en `sdt.competencia`.
+- **Lectura:** las cinco condiciones, la mejor y la que más falta, con una explicación llana de la que más falta.
+
+### Zona de Genio · `quadrant` (constelación El Crisol)
+
+- **Dimensiones:** `talento` y `pasion` (`need` 4), compartidas con Ikigai y Erizo, más tres preguntas propias: lo que harías horas y te sale como a nadie, lo que te sale bien pero te deja vacío y lo que te encanta aunque aún lo hagas con torpeza.
+- **Lectura:** cada dominio en un plano talento × pasión. Las cuatro zonas son genio, excelencia, «por cultivar» (nuestra) y competencia. Las marcas agrupan los dominios que coinciden y los nombres se leen en las tarjetas de cada zona.
+- **Crédito honesto:** Hendricks describe las zonas por destreza y disfrute; el plano y la zona «por cultivar» son nuestra forma de dibujarlas, y así lo dice el Grimorio.
 
 ### Rueda de la vida · `radar` (v0.1, jugable)
 
@@ -331,7 +348,7 @@ Las variables ligadas se usan en el texto («Tres caminos apuntan a {dominio}»)
 | Id | Tipo | Condición | Texto (es) | Al azar |
 | --- | --- | --- | --- | --- |
 | c.erizo-ikigai | Coincidencia | `erizo.best` en `ikigai.center` | «El Erizo y el Ikigai señalan el mismo lugar: {dominio}.» | 5 % |
-| c.dominio-triple | Coincidencia | Un dominio en el top 2 de 3 de las 4 afinidades | «Tres caminos apuntan a {dominio}.» | 14 % |
+| c.dominio-triple | Coincidencia | Un dominio en el top 1 de 3 de las 4 afinidades | «Tres caminos apuntan a {dominio}.» | 2 % |
 | c.sentido-proposito | Coincidencia | `perma.m` ≥ 70 y Círculo Dorado completo | «Tu porqué no es solo una frase: lo vives.» | 14 % |
 | c.porque-mundo | Coincidencia | El «qué» del Círculo está en el centro del Ikigai | «Lo que quieres aportar ({dominio}) está también en el centro de tu Ikigai.» | 2 % |
 | c.talento-valorado | Coincidencia | El top 1 de `talento` y de `sustento` coinciden | «Lo que se te da bien ({dominio}) ya tiene quien lo valore.» | 12 % |
@@ -343,7 +360,11 @@ Las variables ligadas se usan en el texto («Tres caminos apuntan a {dominio}»)
 | t.talento-oculto | Tensión | El top de `talento` sin afinidad en `pasion` | «Se te da bien {dominio}, pero no te enciende.» | 49 % |
 | t.vinculo-aislado | Tensión | `sdt.vinculo` ≤ 30 y `perma.r` ≤ 30 | «Tu camino parece solitario ahora mismo.» | 6 % |
 | t.sentido-sin-rumbo | Tensión | `perma.m` ≤ 35 y Círculo Dorado completo | «Sabes por qué te mueves, pero lo que haces hoy aún no lo refleja.» | 18 % |
-| t.crecer-sin-tiempo | Tensión | `sdt.competencia` ≥ 65 y `area.ocio` ≤ 25 | «Te sientes capaz, pero apenas te queda tiempo para ti.» | 8 % |
+| t.crecer-sin-tiempo | Tensión | `sdt.competencia` ≥ 65 y `area.ocio` ≤ 25 | «Te sientes capaz, pero apenas te queda tiempo para ti.» | 3 % |
+| c.flujo-vivo | Coincidencia | `flow.foco` ≥ 70 y `perma.e` ≥ 70 | «Entras en flujo y se nota en tu día a día.» | 6 % |
+| t.reto-desajustado | Tensión | `flow.reto` ≤ 25 | «Tu reto diario no encaja con tu capacidad: o te sobra o te desborda.» | 16 % |
+
+Las frecuencias actualizadas de todas las reglas están en `docs/calibracion.md`. Se descartaron dos candidatas por ruido o redundancia: «tu concepto erizo cae en tu zona de genio» (69 % al azar, casi tautológica) y «brillas en X, pero no te enciende» (76 %, repetía `t.talento-oculto`).
 
 ## Progresión: XP, niveles y logros
 
@@ -374,7 +395,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
 | Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
 | Ajustes | `#/ajustes` | Idioma, estilo, exportar, importar y borrar todo (con confirmación) |
-| Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, una línea por rama, perfil común (dominios que se repiten, valores, estilo, escalas) y últimos matices; imprimir o guardar en PDF |
+| Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
 
 La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados.
 
@@ -549,14 +570,14 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19) y «Tu evolución» con instantáneas (D18).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) y las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21).
    - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
 
 | Constelación (provisional) | Marcos | Origen habitual (por verificar) |
 | --- | --- | --- |
-| Medir de verdad | Flow, Zona de Genio | Mihaly Csikszentmihalyi; Gay Hendricks |
+| Medir de verdad (El Crisol) | ~~Flow~~ y ~~Zona de Genio~~: hechas | Mihaly Csikszentmihalyi (1990); Gay Hendricks (2009), verificados |
 | Cerrar el bucle | Odyssey Plans, Kaizen, Plan de vida | Bill Burnett y Dave Evans; tradición japonesa |
 | Propósito y valores | Misión personal, Logoterapia, Estoicismo, Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
 | Modificadores culturales | Lagom, Oubaitori, Wabi-sabi, Sisu, Ubuntu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
@@ -572,6 +593,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Vista cenital y reglas v0.3 (D14–D15)
 - [x] Miradas del mundo, frase editable, Rueda arrastrable y español primero (D16–D17)
 - [x] Accesibilidad AA en el CI, modo sin conexión e instalable, «Tu evolución» (D18–D20)
+- [x] Flow, Zona de Genio y lectura `quadrant`; tarjeta resumen; fixtures de reglas automáticos (D21–D23)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

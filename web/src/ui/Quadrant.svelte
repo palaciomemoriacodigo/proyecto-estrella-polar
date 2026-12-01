@@ -1,0 +1,75 @@
+<script lang="ts">
+  // Plano de dos afinidades dividido en cuatro zonas (Zona de Genio y futuras matrices 2×2).
+  // Los elementos que caen en el mismo punto se agrupan en una marca con su número;
+  // los nombres se leen en las tarjetas de cada zona (ReadingView), no en el plano.
+  import { tx } from '../i18n/i18n';
+  import { itemName } from './names';
+  import type { QuadrantReading, QuadrantReadingCfg } from '../engine/types';
+
+  let { reading, cfg, label }: { reading: QuadrantReading; cfg: QuadrantReadingCfg; label: string } = $props();
+
+  const L = 40, T = 30, S = 250, PAD = 0.07;
+  const pos = (v: number) => PAD + (1 - 2 * PAD) * v;
+  const px = (x: number) => L + pos(x) * S;
+  const py = (y: number) => T + (1 - pos(y)) * S;
+  // La frontera se dibuja un poco por debajo del umbral: quien está justo en él cae dentro de la zona alta.
+  const cutX = $derived(px(cfg.threshold - 0.04));
+  const cutY = $derived(py(cfg.threshold - 0.04));
+  const zone = (x: 'high' | 'low', y: 'high' | 'low') => cfg.quadrants.find((q) => q.x === x && q.y === y)!;
+  const bestId = $derived(zone('high', 'high').id);
+
+  const groups = $derived.by(() => {
+    const m = new Map<string, { x: number; y: number; items: string[]; quadrant: string }>();
+    for (const p of reading.points) {
+      const key = `${p.x.toFixed(3)}|${p.y.toFixed(3)}`;
+      const g = m.get(key) ?? { x: p.x, y: p.y, items: [], quadrant: p.quadrant };
+      g.items.push(p.item);
+      m.set(key, g);
+    }
+    return [...m.values()];
+  });
+  const name = (k: string) => itemName(reading.catalog, k);
+</script>
+
+<svg viewBox="0 0 310 330" class="quad" role="img" aria-label={label}>
+  <!-- zonas -->
+  <rect x={px(0) - S * PAD} y={T} width={cutX - (px(0) - S * PAD)} height={cutY - T} class="zone" />
+  <rect x={cutX} y={T} width={L + S - cutX} height={cutY - T} class="zone best" />
+  <rect x={px(0) - S * PAD} y={cutY} width={cutX - (px(0) - S * PAD)} height={T + S - cutY} class="zone" />
+  <rect x={cutX} y={cutY} width={L + S - cutX} height={T + S - cutY} class="zone" />
+
+  <!-- nombres de zona, fuera del plano -->
+  <text x={(L + cutX) / 2} y={T - 8} text-anchor="middle" class="zname">{tx(zone('low', 'high').name)}</text>
+  <text x={(cutX + L + S) / 2} y={T - 8} text-anchor="middle" class="zname best">{tx(zone('high', 'high').name)}</text>
+  <text x={(L + cutX) / 2} y={T + S + 16} text-anchor="middle" class="zname">{tx(zone('low', 'low').name)}</text>
+  <text x={(cutX + L + S) / 2} y={T + S + 16} text-anchor="middle" class="zname">{tx(zone('high', 'low').name)}</text>
+
+  {#if cfg.axis_labels.x}<text x={L + S / 2} y={T + S + 36} text-anchor="middle" class="alabel">{tx(cfg.axis_labels.x)} →</text>{/if}
+  {#if cfg.axis_labels.y}
+    <text x={L - 16} y={T + S / 2} text-anchor="middle" class="alabel" transform="rotate(-90 {L - 16} {T + S / 2})">{tx(cfg.axis_labels.y)} →</text>
+  {/if}
+
+  <!-- puntos -->
+  {#each groups as g}
+    <circle cx={px(g.x)} cy={py(g.y)} r={g.items.length > 1 ? 9 : 5.5} class="pt" class:best={g.quadrant === bestId}>
+      <title>{g.items.map(name).join(', ')}</title>
+    </circle>
+  {/each}
+  {#each groups as g}
+    {#if g.items.length > 1}
+      <text x={px(g.x)} y={py(g.y) + 3.5} text-anchor="middle" class="count" aria-hidden="true">{g.items.length}</text>
+    {/if}
+  {/each}
+</svg>
+
+<style>
+  .quad { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
+  .zone { fill: var(--niebla); stroke: var(--grieta); stroke-width: 1; }
+  .zone.best { fill: rgba(242, 196, 109, 0.12); stroke: var(--estrella); }
+  .zname { font-family: var(--f-titulo); font-size: 10px; fill: var(--ceniza); letter-spacing: 0.03em; }
+  .zname.best { fill: var(--estrella-viva); }
+  .alabel { font-size: 11px; fill: var(--ceniza); }
+  .pt { fill: var(--ceniza); stroke: var(--abismo); stroke-width: 1.2; }
+  .pt.best { fill: var(--estrella); }
+  .count { font-size: 10px; font-weight: 700; fill: #23180a; pointer-events: none; }
+</style>

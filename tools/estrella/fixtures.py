@@ -90,19 +90,36 @@ def scenarios(content: dict) -> dict[str, dict]:
         ),
         "all-lenses-full-a": _state(seed=11, answers=random_answers(content, 1, 1.0)),
         "all-lenses-full-b": _state(seed=12, answers=random_answers(content, 2, 1.0)),
-        # Semillas elegidas para que salten top_shared, status y sus variables (paridad de reglas).
-        "rules-top-shared": _state(seed=5, answers=random_answers(content, 5, 1.0)),
-        "rules-status-coincidence": _state(seed=6, answers=random_answers(content, 6, 1.0)),
-        "rules-status-tension": _state(seed=12, answers=random_answers(content, 12, 1.0)),
         "all-lenses-half": _state(seed=13, answers=random_answers(content, 3, 0.5)),
         "all-lenses-sparse": _state(seed=14, answers=random_answers(content, 4, 0.2)),
     }
 
 
+def rule_cover(content: dict, extra: int = 4, seeds: range = range(1, 300)) -> dict[str, dict]:
+    """Partidas completas elegidas para que salte el máximo de reglas y reflexiones
+    distintas, y así la paridad Python/TS cubra todas sus condiciones. Se eligen
+    solas en cada generación, de modo que siguen sirviendo cuando cambia el contenido."""
+    fired: dict[int, set[str]] = {}
+    for seed in seeds:
+        d = derive(content, _state(seed=seed, answers=random_answers(content, seed, 1.0)))
+        ids = {x["id"] for x in d["rules"]["coincidences"] + d["rules"]["tensions"]}
+        ids |= {x["id"] for refl in d["modifiers"].values() for x in refl}
+        fired[seed] = ids
+    covered: set[str] = set()
+    out: dict[str, dict] = {}
+    for i in range(extra):
+        seed = max(fired, key=lambda s: (len(fired[s] - covered), -s))
+        if not fired[seed] - covered:
+            break
+        covered |= fired.pop(seed)
+        out[f"rules-cover-{i + 1}"] = _state(seed=seed, answers=random_answers(content, seed, 1.0))
+    return out
+
+
 def build(content: dict) -> dict[str, dict]:
     ix = Index(content)
     out = {}
-    for name, state in scenarios(content).items():
+    for name, state in {**scenarios(content), **rule_cover(content)}.items():
         expected = derive(content, state)
         expected["next_by_lens"] = {lens["id"]: next_node(ix, state, lens["id"]) for lens in ix.active}
         out[name] = {"state": state, "expected": expected}

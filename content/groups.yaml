@@ -5,6 +5,10 @@ groups:
     order: 1
     name: { es: La Brújula, en: The Compass }
     description: { es: Qué hacer y por qué, en: What to do and why }
+  - id: crisol
+    order: 3
+    name: { es: El Crisol, en: The Crucible }
+    description: { es: Dónde fluyes y dónde brillas de verdad, en: Where you truly flow and shine }
   - id: espejo
     order: 2
     name: { es: El Espejo, en: The Mirror }

@@ -84,7 +84,17 @@ export interface SentenceReadingCfg {
   template: Text;
 }
 
-export type ReadingCfg = RadarReadingCfg | PillarsReadingCfg | VennReadingCfg | SentenceReadingCfg;
+export interface QuadrantReadingCfg {
+  kind: 'quadrant';
+  scope: Scope;
+  x: string;
+  y: string;
+  threshold: number;
+  quadrants: { id: string; x: 'high' | 'low'; y: 'high' | 'low'; name: Text; description?: Text }[];
+  axis_labels: { x?: Text; y?: Text };
+}
+
+export type ReadingCfg = RadarReadingCfg | PillarsReadingCfg | VennReadingCfg | SentenceReadingCfg | QuadrantReadingCfg;
 
 export interface Credits {
   authors: string[];
@@ -242,7 +252,15 @@ export interface SentenceReading {
   parts: Record<string, { catalog: string; items: string[] }>;
 }
 
-export type Reading = RadarReading | PillarsReading | VennReading | SentenceReading;
+export interface QuadrantReading {
+  kind: 'quadrant';
+  status: LensStatus;
+  catalog: string;
+  points: { item: string; x: number; y: number; quadrant: string }[];
+  zones: Record<string, string[]>;
+}
+
+export type Reading = RadarReading | PillarsReading | VennReading | SentenceReading | QuadrantReading;
 
 export interface ProgressionResult {
   xp: number;

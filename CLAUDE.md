@@ -1,9 +1,9 @@
 # Estrella Polar
 
 Web gamificada y estática (GitHub Pages) que convierte marcos de propósito en un
-árbol de habilidades de fantasía oscura, con la estrella polar en lo alto. El MVP
-tiene 6 ramas (Rueda de la vida, Ikigai, Erizo, PERMA, SDT y Círculo Dorado) y
-el objetivo es llegar a 28. Definición completa: `docs/definicion.md`. Decisiones
+árbol de habilidades de fantasía oscura, con la estrella polar en lo alto. Hay 8 ramas
+jugables (las 6 del MVP: Rueda de la vida, Ikigai, Erizo, PERMA, SDT y Círculo
+Dorado, más Flow y Zona de Genio) y el objetivo es llegar a 28. Definición completa: `docs/definicion.md`. Decisiones
 y su porqué: `docs/decisiones.md`.
 
 ## Restricciones que no se negocian
@@ -34,7 +34,7 @@ y su porqué: `docs/decisiones.md`.
 - Tras tocar preguntas, pesos o reglas, ejecuta `estrella simulate` y revisa `docs/calibracion.md`. Una regla que salta en más del ~20 % de jugadores al azar probablemente es ruido; una que nunca salta, demasiado estricta.
 - Los «top» de afinidades usan `top_with_ties` (empates incluidos, perfiles planos descartados): no cortes empates por orden alfabético.
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.
-- Si cambias el motor, cámbialo en Python **y** en TS, regenera los fixtures con `uv run estrella fixtures` y revisa el diff.
+- Si cambias el motor, cámbialo en Python **y** en TS, regenera los fixtures con `uv run estrella fixtures` y revisa el diff. Los fixtures `rules-cover-*` se eligen solos para cubrir el máximo de reglas y reflexiones (D23).
 - Cambios pequeños y con tests; el CI tiene que quedar en verde.
 - Una mirada del mundo nueva es un YAML en `content/modifiers/` con crédito verificado y `reflections` (mismo lenguaje que las reglas, `when` opcional).
 - Un tipo de lectura nuevo se añade al modelo `Reading` (models.py), a `READINGS` (engine.py y engine.ts), a `IMPLEMENTED_READINGS` y como componente en `web/src/ui/`.

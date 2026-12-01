@@ -4,7 +4,7 @@
 
 import type {
   Answer, Condition, Content, Derived, FiredRule, Lens, LensProgress, LensStatus, Node, NodeState,
-  PillarsReading, PillarsReadingCfg, PlayerState, Profile, ProgressionResult, Question,
+  PillarsReading, PillarsReadingCfg, PlayerState, QuadrantReading, QuadrantReadingCfg, Profile, ProgressionResult, Question,
   RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, SentenceReading, SentenceReadingCfg,
   VennReading, VennReadingCfg,
 } from './types';
@@ -383,11 +383,33 @@ function readingSentence(ix: Index, lens: Lens, answers: Answers, status: LensSt
   return { kind: 'sentence', status, parts };
 }
 
+function readingQuadrant(ix: Index, lens: Lens, answers: Answers, status: LensStatus): QuadrantReading {
+  const cfg = lens.reading as QuadrantReadingCfg;
+  const aff = scoped(ix, lens, answers, cfg.scope).affinities;
+  const ax = aff[cfg.x] ?? {};
+  const ay = aff[cfg.y] ?? {};
+  const t = cfg.threshold;
+  const zone = new Map(cfg.quadrants.map((q) => [`${q.x}|${q.y}`, q.id]));
+  const points: QuadrantReading['points'] = [];
+  for (const k of [...new Set([...Object.keys(ax), ...Object.keys(ay)])].sort()) {
+    const x = ax[k] ?? 0;
+    const y = ay[k] ?? 0;
+    if (x <= EPS && y <= EPS) continue;
+    const q = zone.get(`${x >= t - EPS ? 'high' : 'low'}|${y >= t - EPS ? 'high' : 'low'}`)!;
+    points.push({ item: k, x, y, quadrant: q });
+  }
+  points.sort((a, b) => b.x + b.y - (a.x + a.y) || cmpStr(a.item, b.item));
+  const zones: Record<string, string[]> = {};
+  for (const q of cfg.quadrants) zones[q.id] = points.filter((p) => p.quadrant === q.id).map((p) => p.item);
+  return { kind: 'quadrant', status, catalog: ix.dims.get(cfg.x)!.catalog!, points, zones };
+}
+
 const READINGS: Record<string, (ix: Index, lens: Lens, a: Answers, s: LensStatus) => Reading> = {
   radar: readingRadar,
   pillars: readingPillars,
   venn: readingVenn,
   sentence: readingSentence,
+  quadrant: readingQuadrant,
 };
 
 export function computeReadings(ix: Index, answers: Answers, progress: Record<string, LensProgress>) {
@@ -416,6 +438,9 @@ function readingField(ix: Index, readings: Record<string, Reading>, ref: string)
   if (r.kind === 'pillars' && (field === 'strongest' || field === 'weakest')) {
     const v = r[field];
     return [v ? [v] : [], { dim: true }];
+  }
+  if (r.kind === 'quadrant' && field.startsWith('quadrant.')) {
+    return [[...(r.zones[field.slice('quadrant.'.length)] ?? [])], { catalog: r.catalog }];
   }
   if (r.kind === 'sentence' && field.startsWith('parts.')) {
     const part = r.parts[field.slice('parts.'.length)];

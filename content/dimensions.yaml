@@ -49,6 +49,13 @@ dimensions:
   - { id: sdt.competencia, kind: scale, name: { es: Competencia, en: Competence } }
   - { id: sdt.vinculo, kind: scale, name: { es: Vínculo, en: Relatedness } }
 
+  # --- Escalas: Flow (condiciones del flujo) ---
+  - { id: flow.reto, kind: scale, name: { es: Reto a medida, en: Fitting challenge } }
+  - { id: flow.metas, kind: scale, name: { es: Metas claras, en: Clear goals } }
+  - { id: flow.feedback, kind: scale, name: { es: Señales, en: Feedback }, description: { es: Saber al momento si vas bien, en: Knowing right away if you're on track } }
+  - { id: flow.foco, kind: scale, name: { es: Concentración, en: Focus } }
+  - { id: flow.control, kind: scale, name: { es: Control, en: Control }, description: { es: Sensación de control sobre la tarea, en: Sense of control over the task } }
+
   # --- Selecciones ---
   - id: valores
     kind: selection

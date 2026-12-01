@@ -25,6 +25,20 @@ export function ruleText(fired: FiredRule): string {
   return tx(rule.text).replace(/\{([a-z0-9_]+)\}/g, (_, k: string) => (fired.vars[k] ? varName(fired.vars[k]) : '…'));
 }
 
+/** ¿La lectura tiene algo concreto que contar (no solo «aún no hay…»)? */
+export function hasSubstance(lens: Lens, reading: Reading): boolean {
+  const cfg = lens.reading!;
+  if (reading.kind === 'venn' && cfg.kind === 'venn') {
+    return cfg.labels.best ? reading.best !== null : reading.center.length > 0 || reading.near.length > 0;
+  }
+  if (reading.kind === 'quadrant' && cfg.kind === 'quadrant') {
+    const best = cfg.quadrants.find((q) => q.x === 'high' && q.y === 'high')!;
+    return (reading.zones[best.id] ?? []).length > 0;
+  }
+  if (reading.kind === 'sentence') return Object.values(reading.parts).every((p) => p.items.length > 0);
+  return true;
+}
+
 /** Una línea que resume la lectura de una rama. */
 export function summarize(lens: Lens, reading: Reading): string {
   const cfg = lens.reading!;
@@ -49,5 +63,10 @@ export function summarize(lens: Lens, reading: Reading): string {
     return t('venn.no-center');
   }
   if (reading.kind === 'sentence' && cfg.kind === 'sentence') return sentenceText(reading, cfg);
+  if (reading.kind === 'quadrant' && cfg.kind === 'quadrant') {
+    const best = cfg.quadrants.find((q) => q.x === 'high' && q.y === 'high')!;
+    const items = reading.zones[best.id] ?? [];
+    return `${tx(best.name)}: ${items.length ? joinList(items.slice(0, 3).map((k) => itemName(reading.catalog, k))) : '—'}`;
+  }
   return '';
 }

@@ -30,7 +30,7 @@ rules:
     priority: 90
     requires_lenses: [ikigai]
     when:
-      top_shared: { dims: [pasion, talento, necesidad, sustento], min: 3, top: 2, bind: dominio }
+      top_shared: { dims: [pasion, talento, necesidad, sustento], min: 3, top: 1, bind: dominio }
     text:
       es: "Tres caminos apuntan a {dominio}."
       en: "Three paths point to {dominio}."
@@ -78,6 +78,17 @@ rules:
     text:
       es: "Eliges tu rumbo y te entregas a él."
       en: "You choose your course and give yourself to it."
+
+  - id: c.flujo-vivo
+    kind: coincidence
+    priority: 58
+    requires_lenses: [flow, perma]
+    when:
+      all:
+        - { score: flow.foco, gte: 70 }
+        - { score: perma.e, gte: 70 }
+    text:
+      es: "Entras en flujo y se nota en tu día a día."
 
   - id: c.lazos-fuertes
     kind: coincidence
@@ -159,6 +170,15 @@ rules:
     text:
       es: "Sabes por qué te mueves, pero lo que haces hoy aún no lo refleja."
       en: "You know what drives you, but what you do today doesn't reflect it yet."
+
+  - id: t.reto-desajustado
+    kind: tension
+    priority: 62
+    requires_lenses: [flow]
+    when:
+      { score: flow.reto, lte: 25 }
+    text:
+      es: "Tu reto diario no encaja con tu capacidad: o te sobra o te desborda."
 
   - id: t.crecer-sin-tiempo
     kind: tension

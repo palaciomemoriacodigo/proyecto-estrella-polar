@@ -1,0 +1,161 @@
+# Flow (BORRADOR, pendiente de revisión). Preguntas propias; no reproducen escalas publicadas.
+questions:
+- id: q.flow.encaje
+  node: flow.cauce
+  format: dilemma
+  text: {es: 'En lo que haces a diario, ¿cómo encajan el reto y tu capacidad?', en: 'In what you do each day, how
+      do challenge and skill fit together?'}
+  options:
+  - id: aburro
+    text: {es: 'Me aburro: me sobra capacidad', en: 'I''m bored: I have skill to spare'}
+    effects:
+    - {dim: flow.reto, value: 0.2}
+  - id: agobio
+    text: {es: 'Me agobio: el reto me supera', en: 'I''m overwhelmed: the challenge is too much'}
+    effects:
+    - {dim: flow.reto, value: 0.2}
+  - id: vaiven
+    text: {es: Unas veces encaja y otras no, en: 'Sometimes it fits, sometimes not'}
+    effects:
+    - {dim: flow.reto, value: 0.6}
+  - id: parejos
+    text: {es: Casi siempre van parejos, en: They're almost always matched}
+    effects:
+    - {dim: flow.reto, value: 1.0}
+- id: q.flow.estirar
+  node: flow.cauce
+  format: slider
+  text: {es: '¿Cuánto te estiran tus tareas sin llegar a romperte?', en: 'How much do your tasks stretch you without
+      breaking you?'}
+  labels:
+    min: {es: Nada, en: Not at all}
+    max: {es: Justo lo necesario, en: Just enough}
+  effects:
+  - {dim: flow.reto}
+  - {dim: perma.e}
+- id: q.flow.meta
+  node: flow.cauce
+  format: slider
+  text: {es: 'Cuando empiezas algo, ¿cuánto sabes qué quieres conseguir?', en: 'When you start something, how clearly
+      do you know what you want to achieve?'}
+  labels:
+    min: {es: Nada claro, en: Not clear}
+    max: {es: Clarísimo, en: Crystal clear}
+  effects:
+  - {dim: flow.metas}
+- id: q.flow.pasos
+  node: flow.cauce
+  format: dilemma
+  text: {es: '¿Divides lo grande en pasos que sabes cuándo has terminado?', en: 'Do you break big things into steps
+      you know when you''ve finished?'}
+  options:
+  - id: n0
+    text: {es: Nunca, en: Never}
+    effects:
+    - {dim: flow.metas, value: 0.0}
+  - id: n1
+    text: {es: A veces, en: Sometimes}
+    effects:
+    - {dim: flow.metas, value: 0.33}
+  - id: n2
+    text: {es: A menudo, en: Often}
+    effects:
+    - {dim: flow.metas, value: 0.67}
+  - id: n3
+    text: {es: Siempre, en: Always}
+    effects:
+    - {dim: flow.metas, value: 1.0}
+- id: q.flow.respuesta
+  node: flow.cauce
+  format: dilemma
+  text: {es: 'Cuando haces algo, ¿cuánto tardas en saber si salió bien?', en: 'When you do something, how long until
+      you know if it went well?'}
+  options:
+  - id: n0
+    text: {es: 'Semanas, o nunca', en: 'Weeks, or never'}
+    effects:
+    - {dim: flow.feedback, value: 0.0}
+  - id: n1
+    text: {es: Días, en: Days}
+    effects:
+    - {dim: flow.feedback, value: 0.33}
+  - id: n2
+    text: {es: Horas, en: Hours}
+    effects:
+    - {dim: flow.feedback, value: 0.67}
+  - id: n3
+    text: {es: Al momento, en: Right away}
+    effects:
+    - {dim: flow.feedback, value: 1.0}
+- id: q.flow.senales
+  node: flow.corriente
+  format: slider
+  text: {es: 'Mientras trabajas en algo, ¿cuánto notas si lo estás haciendo bien o mal?', en: 'While working on
+      something, how much can you tell whether it''s going well?'}
+  labels:
+    min: {es: Nada, en: Not at all}
+    max: {es: Lo noto todo, en: Completely}
+  effects:
+  - {dim: flow.feedback}
+- id: q.flow.atencion
+  node: flow.corriente
+  format: dilemma
+  text: {es: '¿Cuánto tiempo seguido puedes concentrarte sin mirar el móvil?', en: 'How long can you focus without
+      checking your phone?'}
+  options:
+  - id: n0
+    text: {es: Menos de 10 minutos, en: Under 10 minutes}
+    effects:
+    - {dim: flow.foco, value: 0.0}
+    - {dim: perma.e, value: 0.0}
+  - id: n1
+    text: {es: De 10 a 30 minutos, en: 10 to 30 minutes}
+    effects:
+    - {dim: flow.foco, value: 0.33}
+    - {dim: perma.e, value: 0.33}
+  - id: n2
+    text: {es: De 30 a 60 minutos, en: 30 to 60 minutes}
+    effects:
+    - {dim: flow.foco, value: 0.67}
+    - {dim: perma.e, value: 0.67}
+  - id: n3
+    text: {es: Más de una hora, en: Over an hour}
+    effects:
+    - {dim: flow.foco, value: 1.0}
+    - {dim: perma.e, value: 1.0}
+- id: q.flow.timon
+  node: flow.corriente
+  format: slider
+  text: {es: 'Cuando estás metido en una tarea, ¿cuánto sientes que la llevas tú y no ella a ti?', en: 'When you''re
+      into a task, how much do you feel you lead it rather than it leading you?'}
+  labels:
+    min: {es: Me arrastra, en: It drags me}
+    max: {es: La llevo yo, en: I lead it}
+  effects:
+  - {dim: flow.control}
+- id: q.flow.reconducir
+  node: flow.corriente
+  format: dilemma
+  text: {es: 'Si algo se tuerce a mitad de tarea, ¿cuánto sientes que puedes reconducirlo?', en: 'If something goes
+      wrong mid-task, how much do you feel you can steer it back?'}
+  options:
+  - id: n0
+    text: {es: Nada, en: Not at all}
+    effects:
+    - {dim: flow.control, value: 0.0}
+    - {dim: sdt.competencia, value: 0.0}
+  - id: n1
+    text: {es: Poco, en: A little}
+    effects:
+    - {dim: flow.control, value: 0.33}
+    - {dim: sdt.competencia, value: 0.33}
+  - id: n2
+    text: {es: Bastante, en: Quite a lot}
+    effects:
+    - {dim: flow.control, value: 0.67}
+    - {dim: sdt.competencia, value: 0.67}
+  - id: n3
+    text: {es: Mucho, en: A lot}
+    effects:
+    - {dim: flow.control, value: 1.0}
+    - {dim: sdt.competencia, value: 1.0}

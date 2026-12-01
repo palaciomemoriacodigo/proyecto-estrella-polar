@@ -10,18 +10,23 @@
       "area.pareja": 1.0,
       "area.salud": 1.0,
       "estilo": 3.0,
+      "flow.control": 2.0,
+      "flow.feedback": 2.0,
+      "flow.foco": 2.0,
+      "flow.metas": 2.0,
+      "flow.reto": 2.0,
       "necesidad": 4.0,
-      "pasion": 5.0,
+      "pasion": 7.0,
       "perma.a": 3.0,
-      "perma.e": 3.0,
+      "perma.e": 5.0,
       "perma.m": 4.0,
       "perma.p": 3.0,
       "perma.r": 4.0,
       "sdt.autonomia": 3.0,
-      "sdt.competencia": 3.0,
+      "sdt.competencia": 4.0,
       "sdt.vinculo": 4.0,
       "sustento": 6.0,
-      "talento": 4.0,
+      "talento": 6.0,
       "valores": 3.0
     },
     "modifiers": {
@@ -30,7 +35,7 @@
           "id": "lagom.rueda-desigual",
           "vars": {
             "alto": {
-              "dim": "area.carrera"
+              "dim": "area.familia"
             },
             "bajo": {
               "dim": "area.ocio"
@@ -41,10 +46,10 @@
           "id": "lagom.pilares",
           "vars": {
             "alto": {
-              "dim": "perma.r"
+              "dim": "perma.m"
             },
             "bajo": {
-              "dim": "perma.a"
+              "dim": "perma.r"
             }
           }
         }
@@ -68,7 +73,7 @@
           "id": "wabisabi.pilar",
           "vars": {
             "pilar": {
-              "dim": "perma.a"
+              "dim": "perma.r"
             }
           }
         }
@@ -78,6 +83,8 @@
     "next_by_lens": {
       "circulo": null,
       "erizo": null,
+      "flow": null,
+      "genio": null,
       "ikigai": null,
       "perma": null,
       "rueda": null,
@@ -112,80 +119,101 @@
         "skipped": 0,
         "total": 3
       },
+      "flow.cauce": {
+        "answered": 5,
+        "lit": true,
+        "lit_at": "2026-12-01T11:00:17Z",
+        "skipped": 0,
+        "total": 5
+      },
+      "flow.corriente": {
+        "answered": 4,
+        "lit": true,
+        "lit_at": "2026-12-01T11:00:21Z",
+        "skipped": 0,
+        "total": 4
+      },
+      "genio.zonas": {
+        "answered": 3,
+        "lit": true,
+        "lit_at": "2026-12-01T11:00:24Z",
+        "skipped": 0,
+        "total": 3
+      },
       "ikigai.llama": {
         "answered": 4,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:16Z",
+        "lit_at": "2026-12-01T11:00:28Z",
         "skipped": 0,
         "total": 4
       },
       "ikigai.mundo": {
         "answered": 3,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:19Z",
+        "lit_at": "2026-12-01T11:00:31Z",
         "skipped": 0,
         "total": 3
       },
       "ikigai.oficio": {
         "answered": 3,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:22Z",
+        "lit_at": "2026-12-01T11:00:34Z",
         "skipped": 0,
         "total": 3
       },
       "perma.chispa": {
         "answered": 5,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:27Z",
+        "lit_at": "2026-12-01T11:00:39Z",
         "skipped": 0,
         "total": 5
       },
       "perma.cima": {
         "answered": 5,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:36Z",
+        "lit_at": "2026-12-01T11:00:48Z",
         "skipped": 0,
         "total": 5
       },
       "perma.raices": {
         "answered": 4,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:31Z",
+        "lit_at": "2026-12-01T11:00:43Z",
         "skipped": 0,
         "total": 4
       },
       "rueda.cimientos": {
         "answered": 4,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:40Z",
+        "lit_at": "2026-12-01T11:00:52Z",
         "skipped": 0,
         "total": 4
       },
       "rueda.lazos": {
         "answered": 4,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:44Z",
+        "lit_at": "2026-12-01T11:00:56Z",
         "skipped": 0,
         "total": 4
       },
       "sdt.forja": {
         "answered": 3,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:50Z",
+        "lit_at": "2026-12-01T11:01:02Z",
         "skipped": 0,
         "total": 3
       },
       "sdt.lazo": {
         "answered": 3,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:53Z",
+        "lit_at": "2026-12-01T11:01:05Z",
         "skipped": 0,
         "total": 3
       },
       "sdt.timon": {
         "answered": 3,
         "lit": true,
-        "lit_at": "2026-12-01T11:00:47Z",
+        "lit_at": "2026-12-01T11:00:59Z",
         "skipped": 0,
         "total": 3
       }
@@ -193,73 +221,81 @@
     "profile": {
       "affinities": {
         "necesidad": {
+          "comunidad": 1.0,
           "construir": 1.0,
           "crear": 1.0,
-          "cuidar": 1.0,
           "ensenar": 1.0,
-          "explorar": 1.0,
-          "tecnologia": 1.0
+          "filosofia": 1.0,
+          "naturaleza": 1.0
         },
         "pasion": {
-          "ciencia": 0.5,
+          "analizar": 0.5,
+          "comunicar": 0.5,
           "comunidad": 0.5,
-          "construir": 0.75,
-          "cuerpo": 0.5,
-          "cuidar": 1.0,
+          "crear": 0.5,
+          "ensenar": 1.0,
           "explorar": 0.5,
-          "liderar": 0.25,
+          "filosofia": 0.5,
           "naturaleza": 0.5,
-          "organizar": 0.5
+          "organizar": 0.25,
+          "tecnologia": 0.5
         },
         "sustento": {
-          "analizar": 0.3333333333333333,
-          "ciencia": 0.3333333333333333,
-          "construir": 1.0,
-          "crear": 0.3333333333333333,
-          "cuidar": 0.3333333333333333,
-          "liderar": 0.6666666666666666,
-          "tecnologia": 0.3333333333333333
+          "analizar": 0.5,
+          "ciencia": 0.5,
+          "cuidar": 0.5,
+          "emprender": 0.5,
+          "ensenar": 0.5,
+          "organizar": 1.0,
+          "tecnologia": 1.0
         },
         "talento": {
+          "analizar": 0.3333333333333333,
           "ciencia": 0.3333333333333333,
-          "comunicar": 0.6666666666666666,
-          "comunidad": 0.3333333333333333,
-          "construir": 1.0,
+          "crear": 0.6666666666666666,
           "cuerpo": 0.3333333333333333,
-          "emprender": 0.3333333333333333,
-          "ensenar": 0.3333333333333333,
-          "tecnologia": 0.6666666666666666
+          "ensenar": 1.0,
+          "liderar": 1.0
         }
       },
       "scales": {
-        "area.amistad": 95.0,
-        "area.carrera": 100.0,
-        "area.crecimiento": 50.0,
+        "area.amistad": 83.5,
+        "area.carrera": 40.0,
+        "area.crecimiento": 20.0,
         "area.dinero": 50.0,
         "area.familia": 90.0,
-        "area.ocio": 40.0,
+        "area.ocio": 0.0,
         "area.pareja": 60.0,
-        "area.salud": 50.0,
-        "perma.a": 53.333333333333336,
-        "perma.e": 70.0,
-        "perma.m": 72.50000000000001,
-        "perma.p": 75.66666666666667,
-        "perma.r": 100.0,
-        "sdt.autonomia": 73.33333333333334,
-        "sdt.competencia": 55.66666666666668,
-        "sdt.vinculo": 50.0
+        "area.salud": 20.0,
+        "flow.control": 15.0,
+        "flow.feedback": 58.5,
+        "flow.foco": 33.0,
+        "flow.metas": 0.0,
+        "flow.reto": 40.0,
+        "perma.a": 49.00000000000001,
+        "perma.e": 41.2,
+        "perma.m": 80.0,
+        "perma.p": 67.66666666666666,
+        "perma.r": 27.500000000000004,
+        "sdt.autonomia": 71.0,
+        "sdt.competencia": 16.75,
+        "sdt.vinculo": 38.25000000000001
       },
       "selections": {
         "estilo": {
-          "calma": 1.0,
+          "autonomia": 1.0,
+          "equipo": 1.0,
           "humor": 1.0,
-          "imaginacion": 1.0
+          "metodo": 1.0
         },
         "valores": {
-          "belleza": 1.0,
-          "comunidad": 2.0,
-          "honestidad": 2.0,
-          "servicio": 1.0
+          "alegria": 1.0,
+          "aprendizaje": 1.0,
+          "excelencia": 1.0,
+          "honestidad": 1.0,
+          "reconocimiento": 2.0,
+          "salud": 1.3333333333333333,
+          "servicio": 0.6666666666666666
         }
       }
     },
@@ -278,6 +314,25 @@
         "dims": {
           "pasion": 1.0,
           "sustento": 1.0,
+          "talento": 1.0
+        },
+        "progress": 1.0,
+        "status": "complete"
+      },
+      "flow": {
+        "dims": {
+          "flow.control": 1.0,
+          "flow.feedback": 1.0,
+          "flow.foco": 1.0,
+          "flow.metas": 1.0,
+          "flow.reto": 1.0
+        },
+        "progress": 1.0,
+        "status": "complete"
+      },
+      "genio": {
+        "dims": {
+          "pasion": 1.0,
           "talento": 1.0
         },
         "progress": 1.0,
@@ -336,20 +391,20 @@
         "cartografo",
         "constelacion"
       ],
-      "level": "navegante",
+      "level": "guardian",
       "metrics": {
         "active_lenses_remaining": 0,
-        "bridge_nodes_lit": 10,
-        "coincidences": 3,
-        "lenses_complete": 6,
-        "nodes_lit": 15,
+        "bridge_nodes_lit": 14,
+        "coincidences": 2,
+        "lenses_complete": 8,
+        "nodes_lit": 18,
         "notes": 0,
         "snapshots": 0,
         "sources_opened": 0
       },
-      "next_level": "guardian",
-      "next_level_xp": 2000,
-      "xp": 1890
+      "next_level": null,
+      "next_level_xp": null,
+      "xp": 2400
     },
     "readings": {
       "circulo": {
@@ -358,21 +413,21 @@
           "como": {
             "catalog": "styles",
             "items": [
-              "calma",
-              "humor"
+              "autonomia",
+              "equipo"
             ]
           },
           "porque": {
             "catalog": "values",
             "items": [
-              "comunidad",
-              "honestidad"
+              "reconocimiento",
+              "salud"
             ]
           },
           "que": {
             "catalog": "domains",
             "items": [
-              "cuidar"
+              "ensenar"
             ]
           }
         },
@@ -380,110 +435,248 @@
       },
       "erizo": {
         "best": {
-          "item": "construir",
-          "score": 0.75
+          "item": "ensenar",
+          "score": 0.5
         },
-        "center": [
-          "construir"
-        ],
+        "center": [],
         "circles": [
           {
             "dim": "pasion",
             "top": [
               {
                 "affinity": 1.0,
-                "item": "cuidar"
-              },
-              {
-                "affinity": 0.75,
-                "item": "construir"
+                "item": "ensenar"
               }
             ],
-            "total": 5.0
+            "total": 5.25
           },
           {
             "dim": "talento",
             "top": [
               {
                 "affinity": 1.0,
-                "item": "construir"
+                "item": "ensenar"
+              },
+              {
+                "affinity": 1.0,
+                "item": "liderar"
               },
               {
                 "affinity": 0.6666666666666666,
-                "item": "comunicar"
-              },
-              {
-                "affinity": 0.6666666666666666,
-                "item": "tecnologia"
+                "item": "crear"
               }
             ],
-            "total": 4.0
+            "total": 3.6666666666666665
           },
           {
             "dim": "sustento",
             "top": [
               {
                 "affinity": 1.0,
-                "item": "construir"
+                "item": "organizar"
               },
               {
-                "affinity": 0.6666666666666666,
-                "item": "liderar"
+                "affinity": 1.0,
+                "item": "tecnologia"
               }
             ],
-            "total": 3.333333333333333
+            "total": 4.5
           }
         ],
-        "emptiest": "sustento",
+        "emptiest": "talento",
         "intersections": [],
         "kind": "venn",
-        "near": [],
+        "near": [
+          {
+            "item": "ensenar",
+            "missing": "sustento"
+          }
+        ],
         "status": "complete"
+      },
+      "flow": {
+        "balance": null,
+        "highest": [
+          "flow.feedback"
+        ],
+        "kind": "radar",
+        "lowest": [
+          "flow.metas"
+        ],
+        "status": "complete",
+        "values": [
+          {
+            "dim": "flow.reto",
+            "score": 40.0
+          },
+          {
+            "dim": "flow.metas",
+            "score": 0.0
+          },
+          {
+            "dim": "flow.feedback",
+            "score": 58.5
+          },
+          {
+            "dim": "flow.foco",
+            "score": 33.0
+          },
+          {
+            "dim": "flow.control",
+            "score": 15.0
+          }
+        ]
+      },
+      "genio": {
+        "catalog": "domains",
+        "kind": "quadrant",
+        "points": [
+          {
+            "item": "ensenar",
+            "quadrant": "genio",
+            "x": 1.0,
+            "y": 1.0
+          },
+          {
+            "item": "crear",
+            "quadrant": "genio",
+            "x": 0.6666666666666666,
+            "y": 0.5
+          },
+          {
+            "item": "liderar",
+            "quadrant": "excelencia",
+            "x": 1.0,
+            "y": 0.0
+          },
+          {
+            "item": "analizar",
+            "quadrant": "cultivar",
+            "x": 0.3333333333333333,
+            "y": 0.5
+          },
+          {
+            "item": "comunicar",
+            "quadrant": "cultivar",
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "item": "comunidad",
+            "quadrant": "cultivar",
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "item": "explorar",
+            "quadrant": "cultivar",
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "item": "filosofia",
+            "quadrant": "cultivar",
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "item": "naturaleza",
+            "quadrant": "cultivar",
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "item": "tecnologia",
+            "quadrant": "cultivar",
+            "x": 0.0,
+            "y": 0.5
+          },
+          {
+            "item": "ciencia",
+            "quadrant": "competencia",
+            "x": 0.3333333333333333,
+            "y": 0.0
+          },
+          {
+            "item": "cuerpo",
+            "quadrant": "competencia",
+            "x": 0.3333333333333333,
+            "y": 0.0
+          },
+          {
+            "item": "organizar",
+            "quadrant": "competencia",
+            "x": 0.0,
+            "y": 0.25
+          }
+        ],
+        "status": "complete",
+        "zones": {
+          "competencia": [
+            "ciencia",
+            "cuerpo",
+            "organizar"
+          ],
+          "cultivar": [
+            "analizar",
+            "comunicar",
+            "comunidad",
+            "explorar",
+            "filosofia",
+            "naturaleza",
+            "tecnologia"
+          ],
+          "excelencia": [
+            "liderar"
+          ],
+          "genio": [
+            "ensenar",
+            "crear"
+          ]
+        }
       },
       "ikigai": {
         "best": {
-          "item": "construir",
-          "score": 0.75
+          "item": "ensenar",
+          "score": 0.5
         },
-        "center": [
-          "construir"
-        ],
+        "center": [],
         "circles": [
           {
             "dim": "pasion",
             "top": [
               {
                 "affinity": 1.0,
-                "item": "cuidar"
-              },
-              {
-                "affinity": 0.75,
-                "item": "construir"
+                "item": "ensenar"
               }
             ],
-            "total": 5.0
+            "total": 5.25
           },
           {
             "dim": "talento",
             "top": [
               {
                 "affinity": 1.0,
-                "item": "construir"
+                "item": "ensenar"
+              },
+              {
+                "affinity": 1.0,
+                "item": "liderar"
               },
               {
                 "affinity": 0.6666666666666666,
-                "item": "comunicar"
-              },
-              {
-                "affinity": 0.6666666666666666,
-                "item": "tecnologia"
+                "item": "crear"
               }
             ],
-            "total": 4.0
+            "total": 3.6666666666666665
           },
           {
             "dim": "necesidad",
             "top": [
+              {
+                "affinity": 1.0,
+                "item": "comunidad"
+              },
               {
                 "affinity": 1.0,
                 "item": "construir"
@@ -494,19 +687,15 @@
               },
               {
                 "affinity": 1.0,
-                "item": "cuidar"
-              },
-              {
-                "affinity": 1.0,
                 "item": "ensenar"
               },
               {
                 "affinity": 1.0,
-                "item": "explorar"
+                "item": "filosofia"
               },
               {
                 "affinity": 1.0,
-                "item": "tecnologia"
+                "item": "naturaleza"
               }
             ],
             "total": 6.0
@@ -516,83 +705,83 @@
             "top": [
               {
                 "affinity": 1.0,
-                "item": "construir"
+                "item": "organizar"
               },
               {
-                "affinity": 0.6666666666666666,
-                "item": "liderar"
+                "affinity": 1.0,
+                "item": "tecnologia"
               }
             ],
-            "total": 3.333333333333333
+            "total": 4.5
           }
         ],
-        "emptiest": "sustento",
+        "emptiest": "talento",
         "intersections": [
           {
             "id": "pasion-zona",
             "items": [
-              "construir"
+              "ensenar"
             ]
           },
           {
             "id": "mision",
             "items": [
-              "cuidar",
-              "construir"
+              "ensenar"
             ]
           },
           {
             "id": "vocacion",
-            "items": [
-              "construir"
-            ]
+            "items": []
           },
           {
             "id": "profesion",
-            "items": [
-              "construir"
-            ]
+            "items": []
           }
         ],
         "kind": "venn",
-        "near": [],
+        "near": [
+          {
+            "item": "ensenar",
+            "missing": "sustento"
+          }
+        ],
         "status": "complete"
       },
       "perma": {
         "kind": "pillars",
         "status": "complete",
-        "strongest": "perma.r",
+        "strongest": "perma.m",
         "values": [
           {
             "dim": "perma.p",
-            "score": 75.66666666666667
+            "score": 67.66666666666666
           },
           {
             "dim": "perma.e",
-            "score": 70.0
+            "score": 41.2
           },
           {
             "dim": "perma.r",
-            "score": 100.0
+            "score": 27.500000000000004
           },
           {
             "dim": "perma.m",
-            "score": 72.50000000000001
+            "score": 80.0
           },
           {
             "dim": "perma.a",
-            "score": 53.333333333333336
+            "score": 49.00000000000001
           }
         ],
-        "weakest": "perma.a"
+        "weakest": "perma.r"
       },
       "rueda": {
         "balance": {
           "band": 2,
-          "sd": 22.49131776930823
+          "sd": 29.697892917680203
         },
         "highest": [
-          "area.carrera",
+          "area.familia",
           "area.amistad"
         ],
         "kind": "radar",
@@ -604,7 +793,7 @@
         "values": [
           {
             "dim": "area.salud",
-            "score": 50.0
+            "score": 20.0
           },
           {
             "dim": "area.dinero",
@@ -612,11 +801,11 @@
           },
           {
             "dim": "area.carrera",
-            "score": 100.0
+            "score": 40.0
           },
           {
             "dim": "area.crecimiento",
-            "score": 50.0
+            "score": 20.0
           },
           {
             "dim": "area.familia",
@@ -628,11 +817,11 @@
           },
           {
             "dim": "area.amistad",
-            "score": 95.0
+            "score": 83.5
           },
           {
             "dim": "area.ocio",
-            "score": 40.0
+            "score": 0.0
           }
         ]
       },
@@ -643,21 +832,21 @@
         ],
         "kind": "radar",
         "lowest": [
-          "sdt.vinculo"
+          "sdt.competencia"
         ],
         "status": "complete",
         "values": [
           {
             "dim": "sdt.autonomia",
-            "score": 73.33333333333334
+            "score": 71.0
           },
           {
             "dim": "sdt.competencia",
-            "score": 55.66666666666668
+            "score": 16.75
           },
           {
             "dim": "sdt.vinculo",
-            "score": 50.0
+            "score": 38.25000000000001
           }
         ]
       }
@@ -665,41 +854,38 @@
     "rules": {
       "coincidences": [
         {
-          "id": "c.erizo-ikigai",
-          "vars": {
-            "dominio": {
-              "catalog": "domains",
-              "item": "construir"
-            }
-          }
-        },
-        {
-          "id": "c.dominio-triple",
-          "vars": {
-            "dominio": {
-              "catalog": "domains",
-              "item": "construir"
-            }
-          }
-        },
-        {
           "id": "c.sentido-proposito",
+          "vars": {}
+        },
+        {
+          "id": "c.lazos-fuertes",
           "vars": {}
         }
       ],
-      "tensions": []
+      "tensions": [
+        {
+          "id": "t.talento-oculto",
+          "vars": {
+            "dominio": {
+              "catalog": "domains",
+              "item": "liderar"
+            }
+          }
+        }
+      ]
     }
   },
   "state": {
     "answers": {
       "q.competencia.bien": {
-        "at": "2026-12-01T11:00:48Z",
-        "value": 2
+        "at": "2026-12-01T11:01:00Z",
+        "value": 0
       },
       "q.estilo.bien": {
         "at": "2026-12-01T11:00:03Z",
         "options": [
-          "calma"
+          "metodo",
+          "autonomia"
         ]
       },
       "q.estilo.dificil": {
@@ -711,289 +897,351 @@
       "q.estilo.grupo": {
         "at": "2026-12-01T11:00:04Z",
         "options": [
-          "ideas"
+          "puente"
+        ]
+      },
+      "q.flow.atencion": {
+        "at": "2026-12-01T11:00:19Z",
+        "options": [
+          "n1"
+        ]
+      },
+      "q.flow.encaje": {
+        "at": "2026-12-01T11:00:13Z",
+        "options": [
+          "aburro"
+        ]
+      },
+      "q.flow.estirar": {
+        "at": "2026-12-01T11:00:14Z",
+        "value": 6
+      },
+      "q.flow.meta": {
+        "at": "2026-12-01T11:00:15Z",
+        "value": 0
+      },
+      "q.flow.pasos": {
+        "at": "2026-12-01T11:00:16Z",
+        "options": [
+          "n0"
+        ]
+      },
+      "q.flow.reconducir": {
+        "at": "2026-12-01T11:00:21Z",
+        "options": [
+          "n0"
+        ]
+      },
+      "q.flow.respuesta": {
+        "at": "2026-12-01T11:00:17Z",
+        "options": [
+          "n2"
+        ]
+      },
+      "q.flow.senales": {
+        "at": "2026-12-01T11:00:18Z",
+        "value": 5
+      },
+      "q.flow.timon": {
+        "at": "2026-12-01T11:00:20Z",
+        "value": 3
+      },
+      "q.genio.horas": {
+        "at": "2026-12-01T11:00:22Z",
+        "options": [
+          "crear"
+        ]
+      },
+      "q.genio.torpe": {
+        "at": "2026-12-01T11:00:24Z",
+        "options": [
+          "filosofia"
+        ]
+      },
+      "q.genio.vacio": {
+        "at": "2026-12-01T11:00:23Z",
+        "options": [
+          "ensenar"
         ]
       },
       "q.mundo.ayudar": {
-        "at": "2026-12-01T11:00:18Z",
+        "at": "2026-12-01T11:00:30Z",
         "options": [
           "estudiantes"
         ]
       },
       "q.mundo.legado": {
-        "at": "2026-12-01T11:00:19Z",
+        "at": "2026-12-01T11:00:31Z",
         "options": [
-          "casa"
+          "ideas",
+          "obra"
         ]
       },
       "q.mundo.problema": {
-        "at": "2026-12-01T11:00:17Z",
+        "at": "2026-12-01T11:00:29Z",
         "options": [
-          "tecnologia",
-          "culturas"
+          "clima"
         ]
       },
       "q.pasion.charla": {
-        "at": "2026-12-01T11:00:15Z",
+        "at": "2026-12-01T11:00:27Z",
         "options": [
-          "cuerpo",
-          "universo"
+          "historias",
+          "ciudad",
+          "aprender"
         ]
       },
       "q.pasion.flow": {
-        "at": "2026-12-01T11:00:13Z",
+        "at": "2026-12-01T11:00:25Z",
         "options": [
-          "monte",
-          "cuidar",
-          "descubrir"
+          "programar"
         ]
       },
       "q.pasion.infancia": {
-        "at": "2026-12-01T11:00:16Z",
+        "at": "2026-12-01T11:00:28Z",
         "options": [
-          "bloques",
-          "colecciones"
+          "porques",
+          "profe"
         ]
       },
       "q.pasion.sabado": {
-        "at": "2026-12-01T11:00:14Z",
+        "at": "2026-12-01T11:00:26Z",
         "options": [
-          "voluntariado",
-          "cocinar"
+          "ruta",
+          "escapada"
         ]
       },
       "q.perma.a.metas": {
-        "at": "2026-12-01T11:00:35Z",
-        "value": 4
+        "at": "2026-12-01T11:00:47Z",
+        "value": 8
       },
       "q.perma.a.orgullo": {
-        "at": "2026-12-01T11:00:36Z",
+        "at": "2026-12-01T11:00:48Z",
         "options": [
-          "n3"
+          "n2"
         ]
       },
       "q.perma.e.implicacion": {
-        "at": "2026-12-01T11:00:31Z",
+        "at": "2026-12-01T11:00:43Z",
         "value": 7
       },
       "q.perma.e.reloj": {
-        "at": "2026-12-01T11:00:26Z",
+        "at": "2026-12-01T11:00:38Z",
         "options": [
-          "n3"
+          "n1"
         ]
       },
       "q.perma.e.reto": {
-        "at": "2026-12-01T11:00:27Z",
-        "value": 4
+        "at": "2026-12-01T11:00:39Z",
+        "value": 1
       },
       "q.perma.m.mayor": {
-        "at": "2026-12-01T11:00:33Z",
+        "at": "2026-12-01T11:00:45Z",
         "options": [
           "n3"
         ]
       },
       "q.perma.m.rumbo": {
-        "at": "2026-12-01T11:00:34Z",
-        "options": [
-          "n3"
-        ]
-      },
-      "q.perma.m.sentido": {
-        "at": "2026-12-01T11:00:32Z",
-        "value": 2
-      },
-      "q.perma.p.ganas": {
-        "at": "2026-12-01T11:00:25Z",
-        "value": 6
-      },
-      "q.perma.p.momentos": {
-        "at": "2026-12-01T11:00:23Z",
-        "options": [
-          "n2"
-        ]
-      },
-      "q.perma.p.risa": {
-        "at": "2026-12-01T11:00:24Z",
-        "options": [
-          "n3"
-        ]
-      },
-      "q.perma.r.apoyo": {
-        "at": "2026-12-01T11:00:29Z",
-        "value": 10
-      },
-      "q.perma.r.tal-cual": {
-        "at": "2026-12-01T11:00:30Z",
-        "options": [
-          "n3"
-        ]
-      },
-      "q.porque.cambio": {
-        "at": "2026-12-01T11:00:01Z",
-        "options": [
-          "belleza",
-          "cuidado"
-        ]
-      },
-      "q.rueda.amistad": {
-        "at": "2026-12-01T11:00:43Z",
-        "value": 9
-      },
-      "q.rueda.carrera": {
-        "at": "2026-12-01T11:00:39Z",
-        "value": 10
-      },
-      "q.rueda.crecimiento": {
-        "at": "2026-12-01T11:00:40Z",
-        "value": 2
-      },
-      "q.rueda.dinero": {
-        "at": "2026-12-01T11:00:38Z",
-        "value": 5
-      },
-      "q.rueda.familia": {
-        "at": "2026-12-01T11:00:41Z",
-        "value": 9
-      },
-      "q.rueda.ocio": {
-        "at": "2026-12-01T11:00:44Z",
-        "value": 4
-      },
-      "q.rueda.pareja": {
-        "at": "2026-12-01T11:00:42Z",
-        "value": 6
-      },
-      "q.rueda.salud": {
-        "at": "2026-12-01T11:00:37Z",
-        "value": 5
-      },
-      "q.sdt.aut.coherencia": {
-        "at": "2026-12-01T11:00:47Z",
-        "value": 7
-      },
-      "q.sdt.aut.dias": {
-        "at": "2026-12-01T11:00:45Z",
-        "value": 5
-      },
-      "q.sdt.aut.voz": {
         "at": "2026-12-01T11:00:46Z",
         "options": [
           "n3"
         ]
       },
-      "q.sdt.comp.dificil": {
+      "q.perma.m.sentido": {
+        "at": "2026-12-01T11:00:44Z",
+        "value": 2
+      },
+      "q.perma.p.ganas": {
+        "at": "2026-12-01T11:00:37Z",
+        "value": 7
+      },
+      "q.perma.p.momentos": {
+        "at": "2026-12-01T11:00:35Z",
+        "options": [
+          "n3"
+        ]
+      },
+      "q.perma.p.risa": {
+        "at": "2026-12-01T11:00:36Z",
+        "options": [
+          "n1"
+        ]
+      },
+      "q.perma.r.apoyo": {
+        "at": "2026-12-01T11:00:41Z",
+        "value": 1
+      },
+      "q.perma.r.tal-cual": {
+        "at": "2026-12-01T11:00:42Z",
+        "options": [
+          "n0"
+        ]
+      },
+      "q.porque.cambio": {
+        "at": "2026-12-01T11:00:01Z",
+        "options": [
+          "risa",
+          "bien"
+        ]
+      },
+      "q.rueda.amistad": {
+        "at": "2026-12-01T11:00:55Z",
+        "value": 10
+      },
+      "q.rueda.carrera": {
+        "at": "2026-12-01T11:00:51Z",
+        "value": 4
+      },
+      "q.rueda.crecimiento": {
+        "at": "2026-12-01T11:00:52Z",
+        "value": 4
+      },
+      "q.rueda.dinero": {
+        "at": "2026-12-01T11:00:50Z",
+        "value": 5
+      },
+      "q.rueda.familia": {
+        "at": "2026-12-01T11:00:53Z",
+        "value": 9
+      },
+      "q.rueda.ocio": {
+        "at": "2026-12-01T11:00:56Z",
+        "value": 0
+      },
+      "q.rueda.pareja": {
+        "at": "2026-12-01T11:00:54Z",
+        "value": 6
+      },
+      "q.rueda.salud": {
         "at": "2026-12-01T11:00:49Z",
+        "value": 2
+      },
+      "q.sdt.aut.coherencia": {
+        "at": "2026-12-01T11:00:59Z",
+        "value": 10
+      },
+      "q.sdt.aut.dias": {
+        "at": "2026-12-01T11:00:57Z",
+        "value": 8
+      },
+      "q.sdt.aut.voz": {
+        "at": "2026-12-01T11:00:58Z",
+        "options": [
+          "n1"
+        ]
+      },
+      "q.sdt.comp.dificil": {
+        "at": "2026-12-01T11:01:01Z",
         "options": [
           "n2"
         ]
       },
       "q.sdt.comp.mejora": {
-        "at": "2026-12-01T11:00:50Z",
-        "value": 8
+        "at": "2026-12-01T11:01:02Z",
+        "value": 0
       },
       "q.sdt.vinc.cuidar": {
-        "at": "2026-12-01T11:00:53Z",
+        "at": "2026-12-01T11:01:05Z",
         "options": [
-          "n0"
+          "n1"
         ]
       },
       "q.sdt.vinc.entienden": {
-        "at": "2026-12-01T11:00:51Z",
-        "value": 0
+        "at": "2026-12-01T11:01:03Z",
+        "value": 2
       },
       "q.sdt.vinc.grupo": {
-        "at": "2026-12-01T11:00:52Z",
+        "at": "2026-12-01T11:01:04Z",
         "options": [
-          "n3"
+          "n1"
         ]
       },
       "q.sustento.cuenta": {
-        "at": "2026-12-01T11:00:21Z",
+        "at": "2026-12-01T11:00:33Z",
         "options": [
-          "manos",
-          "consultoria",
-          "digital"
+          "eventos",
+          "producto"
         ]
       },
       "q.sustento.demanda": {
         "at": "2026-12-01T11:00:12Z",
         "options": [
-          "disenos"
+          "informes"
         ]
       },
       "q.sustento.hora": {
-        "at": "2026-12-01T11:00:22Z",
+        "at": "2026-12-01T11:00:34Z",
         "options": [
-          "reparar",
-          "estrategia"
+          "tecnico"
         ]
       },
       "q.sustento.pagado": {
-        "at": "2026-12-01T11:00:20Z",
+        "at": "2026-12-01T11:00:32Z",
         "options": [
-          "laboratorio"
+          "software",
+          "atencion",
+          "clases"
         ]
       },
       "q.sustento.repetir": {
         "at": "2026-12-01T11:00:10Z",
         "options": [
-          "liderar",
-          "construir"
+          "organizar"
         ]
       },
       "q.sustento.sector": {
         "at": "2026-12-01T11:00:11Z",
         "options": [
-          "cuidar"
+          "ciencia"
         ]
       },
       "q.talento.ayuda": {
         "at": "2026-12-01T11:00:06Z",
         "options": [
-          "forma",
-          "convencer",
-          "mediar"
+          "explicar",
+          "datos",
+          "bonito"
         ]
       },
       "q.talento.elogio": {
         "at": "2026-12-01T11:00:09Z",
         "options": [
-          "claridad",
-          "palabras"
+          "marca"
         ]
       },
       "q.talento.facil": {
         "at": "2026-12-01T11:00:08Z",
         "options": [
-          "manos",
+          "didactica",
           "observar",
-          "publico"
+          "animar"
         ]
       },
       "q.talento.mejores": {
         "at": "2026-12-01T11:00:07Z",
         "options": [
-          "tecnologia",
-          "construir"
+          "liderar"
         ]
       },
       "q.valores.renuncia": {
         "at": "2026-12-01T11:00:02Z",
         "options": [
-          "comunidad"
+          "aprender",
+          "principios"
         ]
       },
       "q.valores.top": {
         "at": "2026-12-01T11:00:00Z",
         "options": [
-          "honestidad",
-          "comunidad"
+          "reconocimiento",
+          "salud",
+          "servicio"
         ]
       },
       "q.vinculo.importante": {
-        "at": "2026-12-01T11:00:28Z",
+        "at": "2026-12-01T11:00:40Z",
         "options": [
-          "n3"
+          "n2"
         ]
       }
     },
@@ -1001,7 +1249,7 @@
     "createdAt": "2026-12-01T10:00:00Z",
     "notes": {},
     "schemaVersion": 2,
-    "seed": 6,
+    "seed": 2,
     "seenAchievements": [],
     "settings": {
       "lang": "es",

@@ -6,8 +6,43 @@
   import { indexOf } from '../engine/engine';
   import { t, tx, pct } from '../i18n/i18n';
   import { dimName, itemName } from '../ui/names';
-  import { ruleText, summarize } from '../ui/summary';
+  import { hasSubstance, ruleText, summarize } from '../ui/summary';
   import Star from '../ui/Star.svelte';
+  import { renderCard, shareOrDownload } from '../ui/card';
+
+  const CARD_ORDER = ['circulo', 'erizo', 'ikigai', 'genio', 'rueda', 'perma', 'sdt', 'flow'];
+  let cardBusy = $state(false);
+  let cardDone = $state('');
+
+  async function makeCard() {
+    cardBusy = true;
+    cardDone = '';
+    try {
+      const lensesLit = CARD_ORDER.map((id) => active.find((l) => l.id === id))
+        .filter((l): l is NonNullable<typeof l> => !!l && lit(d.progress[l.id].status))
+        .filter((l) => (l.id === 'circulo' && game.state!.notes['frase:circulo']) || hasSubstance(l, d.readings[l.id]));
+      const lines = lensesLit.slice(0, 4).map((l) => ({
+        label: tx(l.name),
+        text: (l.id === 'circulo' && game.state!.notes['frase:circulo']) || summarize(l, d.readings[l.id]),
+      }));
+      const level = content.progression.levels.find((x) => x.id === d.progression.level);
+      const date = new Intl.DateTimeFormat(game.lang === 'en' ? 'en-GB' : 'es-ES', { dateStyle: 'long' }).format(new Date());
+      const canvas = await renderCard({
+        title: t('app.title'),
+        subtitle: `${tx(level?.name)} · ${date}`,
+        overall,
+        heading: t('cenital.coincidences'),
+        coincidences: d.rules.coincidences.map(ruleText),
+        lines,
+        footer: t('intro.mirror'),
+        url: 'palaciomemoriacodigo.github.io/proyecto-estrella-polar',
+      });
+      const how = await shareOrDownload(canvas, 'estrella-polar.png', t('app.title'));
+      cardDone = how === 'shared' ? t('card.shared') : t('card.downloaded');
+    } finally {
+      cardBusy = false;
+    }
+  }
 
   const content = $derived(game.content!);
   const ix = $derived(indexOf(content));
@@ -211,9 +246,12 @@
 
   <div class="row no-print">
     <a class="btn" href={href({ name: 'evolution' })}>{t('evolution.title')}</a>
+    <button class="primary" onclick={makeCard} disabled={cardBusy || withReading.length === 0}>{t('card.make')}</button>
     <button onclick={() => print()}>{t('cenital.print')}</button>
     <a class="btn ghost" href={href({ name: 'settings' })}>{t('settings.export')}</a>
   </div>
+  {#if cardDone}<p class="small" role="status">{cardDone}</p>{/if}
+  <p class="muted small no-print">{t('card.private')}</p>
   <p class="muted small">{t('lens.mirror')}</p>
 </section>
 

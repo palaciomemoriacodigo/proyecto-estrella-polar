@@ -63,18 +63,22 @@ questions:
     text: {es: Nunca, en: Never}
     effects:
     - {dim: perma.e, value: 0.0}
+    - {dim: flow.foco, value: 0.0}
   - id: n1
     text: {es: Una vez, en: Once}
     effects:
     - {dim: perma.e, value: 0.33}
+    - {dim: flow.foco, value: 0.33}
   - id: n2
     text: {es: Varias veces, en: Several times}
     effects:
     - {dim: perma.e, value: 0.67}
+    - {dim: flow.foco, value: 0.67}
   - id: n3
     text: {es: Casi cada día, en: Almost every day}
     effects:
     - {dim: perma.e, value: 1.0}
+    - {dim: flow.foco, value: 1.0}
 - id: q.perma.e.reto
   node: perma.chispa
   format: slider
