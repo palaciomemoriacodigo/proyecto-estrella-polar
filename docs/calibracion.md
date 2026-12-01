@@ -65,3 +65,16 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 | `t.sentido-sin-rumbo` | 18 % |
 | `t.crecer-sin-tiempo` | 8 % |
 
+## 5. Miradas del mundo
+
+| Reflexión | Aparece en |
+| --- | --- |
+| `lagom.rueda-desigual` | 98 % |
+| `lagom.rueda-justa` | 0 % |
+| `lagom.pilares` | 62 % |
+| `oubaitori.sin-comparar` | 100 % |
+| `oubaitori.a-su-tiempo` | 0 % |
+| `wabisabi.sombra` | 100 % |
+| `wabisabi.pilar` | 100 % |
+| `wabisabi.incompleto` | 0 % |
+

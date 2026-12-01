@@ -152,4 +152,15 @@ def run(content: dict, players: int = 300) -> str:
     if never:
         w(f"\n⚠ Nunca saltan con jugadores al azar: {', '.join(never)}. Puede ser correcto (piden perfiles extremos) o un umbral demasiado estricto.")
     w("")
+
+    # 5. Miradas del mundo
+    if content.get("modifiers"):
+        w("## 5. Miradas del mundo\n")
+        w("| Reflexión | Aparece en |")
+        w("| --- | --- |")
+        shown = Counter(x["id"] for f in finals for refl in f["modifiers"].values() for x in refl)
+        for mod in content["modifiers"]:
+            for r in mod["reflections"]:
+                w(f"| `{r['id']}` | {shown[r['id']] * 100 / players:.0f} % |")
+        w("")
     return "\n".join(lines)

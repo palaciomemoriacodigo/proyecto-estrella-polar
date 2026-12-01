@@ -1,0 +1,44 @@
+# Mirada del mundo (BORRADOR v0.4, pendiente de revisión).
+id: oubaitori
+order: 2
+name: { es: Oubaitori, en: Oubaitori }
+byline: { es: "Expresión japonesa · 桜梅桃李", en: "Japanese expression · 桜梅桃李" }
+tagline:
+  es: Cada árbol florece a su tiempo.
+  en: Every tree blooms in its own time.
+
+credits:
+  authors: [Nichiren (atribuido)]
+  origin:
+    es: "Los cuatro caracteres son el cerezo, el ciruelo, el melocotonero y el albaricoquero. La expresión aparece en el Ongi Kuden, enseñanzas orales atribuidas al monje budista Nichiren (siglo XIII), donde cada árbol vale tal como es, sin tener que cambiar. Su uso actual como «no te compares con nadie» es una lectura moderna de esa idea."
+    en: "The four characters are the cherry, plum, peach and apricot (or damson). The phrase appears in the Ongi Kuden, oral teachings attributed to the Buddhist monk Nichiren (13th century), where each tree is valuable as it is, without needing to change. Its current use as “don't compare yourself with anyone” is a modern reading of that idea."
+  work: { es: Ongi Kuden (Registro de las enseñanzas transmitidas oralmente), en: Ongi Kuden (The Record of the Orally Transmitted Teachings) }
+  summary:
+    es: Cada persona tiene su ritmo y su forma de florecer; compararse con otros no tiene sentido.
+    en: Each person has their own pace and way of blooming; comparing yourself with others makes no sense.
+  notice:
+    es: La autoría del Ongi Kuden es discutida; lo citamos como atribuido a Nichiren.
+    en: The authorship of the Ongi Kuden is disputed; we cite it as attributed to Nichiren.
+  links:
+    - { label: "The Principle of Cherry, Plum, Peach, and Damson (Soka Gakkai)", url: "https://www.sokaglobal.org/resources/study-materials/buddhist-study/the-wisdom-for-creating-happiness-and-peace/chapter-6-1.html" }
+    - { label: "Ongi kuden (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ongi_kuden" }
+
+reflections:
+  - id: oubaitori.sin-comparar
+    priority: 90
+    text:
+      es: "Desde Oubaitori, nada de lo que ves aquí te mide frente a nadie: es tu árbol, no una carrera."
+      en: "Through Oubaitori, nothing you see here measures you against anyone: it is your tree, not a race."
+  - id: oubaitori.a-su-tiempo
+    priority: 70
+    when:
+      any:
+        - status: { lens: rueda, any_of: [open] }
+        - status: { lens: ikigai, any_of: [open] }
+        - status: { lens: erizo, any_of: [open] }
+        - status: { lens: circulo, any_of: [open] }
+        - status: { lens: perma, any_of: [open] }
+        - status: { lens: sdt, any_of: [open] }
+    text:
+      es: "Algunas ramas aún no han florecido. No van tarde: van a su tiempo."
+      en: "Some branches have not bloomed yet. They are not late: they are on their own time."

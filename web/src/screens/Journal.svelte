@@ -10,6 +10,11 @@
   const prog = $derived(d.progression);
   const level = $derived(content.progression.levels.find((l) => l.id === prog.level)!);
   const next = $derived(content.progression.levels.find((l) => l.id === prog.next_level));
+  const phrases = $derived(
+    Object.entries(game.state!.notes)
+      .filter(([k, text]) => k.startsWith('frase:') && text.trim())
+      .map(([k, text]) => ({ lens: content.lenses.find((l) => l.id === k.slice(6)), text })),
+  );
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, text]) => ix.questions.has(q) && text.trim()),
   );
@@ -44,6 +49,16 @@
       </li>
     {/each}
   </ul>
+
+  {#if phrases.length}
+    <h2>{t('journal.phrases')}</h2>
+    {#each phrases as ph}
+      <blockquote class="panel">
+        <span class="muted small">{tx(ph.lens?.name)}</span>
+        <p class="lore">{ph.text}</p>
+      </blockquote>
+    {/each}
+  {/if}
 
   <h2>{t('journal.notes')}</h2>
   {#if notes.length}

@@ -67,6 +67,7 @@ def compile_content(c: Content) -> dict:
         "lenses": lenses,
         "questions": questions,
         "rules": [_dump(r) for r in c.rules],
+        "modifiers": [_dump(x) for x in sorted(c.modifiers, key=lambda x: (x.order, x.id))],
         "progression": _dump(c.progression),
         "ui": {k: _dump(v) for k, v in sorted(c.ui.strings.items())},
     }

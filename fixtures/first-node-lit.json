@@ -6,6 +6,25 @@
       "area.dinero": 1.0,
       "area.salud": 1.0
     },
+    "modifiers": {
+      "lagom": [],
+      "oubaitori": [
+        {
+          "id": "oubaitori.sin-comparar",
+          "vars": {}
+        },
+        {
+          "id": "oubaitori.a-su-tiempo",
+          "vars": {}
+        }
+      ],
+      "wabisabi": [
+        {
+          "id": "wabisabi.incompleto",
+          "vars": {}
+        }
+      ]
+    },
     "next": "rueda.lazos",
     "next_by_lens": {
       "circulo": "circulo.porque",

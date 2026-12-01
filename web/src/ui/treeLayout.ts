@@ -54,7 +54,7 @@ export function layoutTree(content: Content, lang: 'es' | 'en', openGroup?: stri
             x: lx,
             y: LENS_Y,
             sealed: l.status === 'sealed',
-            glyph: glyphOf(l.name[lang]),
+            glyph: glyphOf(l.name[lang] ?? l.name.es),
             nodes: l.nodes.map((n, j) => ({ id: n.id, x: lx, y: NODE_Y0 + j * NODE_GAP, bridge: n.bridge })),
           };
         })

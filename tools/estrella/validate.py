@@ -21,6 +21,23 @@ def question_dims(q: m.Question) -> list[str]:
     return list(seen)
 
 
+def _count_missing_en(c: Content) -> int:
+    """Cuenta los textos sin versión inglesa en todo el contenido."""
+    n = 0
+    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.progression, c.ui]
+    while stack:
+        x = stack.pop()
+        if isinstance(x, m.Text):
+            n += x.en is None
+        elif isinstance(x, m.BaseModel):
+            stack.extend(getattr(x, f) for f in type(x).model_fields)
+        elif isinstance(x, (list, tuple)):
+            stack.extend(x)
+        elif isinstance(x, dict):
+            stack.extend(x.values())
+    return n
+
+
 def _dupes(kind: str, ids: list[str]) -> list[str]:
     return [f"{kind} duplicado: {i}" for i, n in Counter(ids).items() if n > 1]
 
@@ -79,7 +96,8 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
             if len({dims[d].catalog for d in part.dims if d in dims}) > 1:
                 errors.append(f"{where}: la parte {part.id} mezcla catálogos")
             for lang in ("es", "en"):
-                if "{" + part.id + "}" not in getattr(r.template, lang):
+                tpl = getattr(r.template, lang)
+                if tpl is not None and "{" + part.id + "}" not in tpl:
                     errors.append(f"{where}: la plantilla ({lang}) no usa {{{part.id}}}")
     return errors
 
@@ -87,7 +105,7 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
 VAR = re.compile(r"\{([a-z0-9_]+)\}")
 
 
-def _check_rule(r: m.Rule, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
+def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
     where = f"regla {r.id}"
     errors: list[str] = []
     for lid in r.requires_lenses:
@@ -115,7 +133,7 @@ def _check_rule(r: m.Rule, lenses: dict[str, m.Lens], dims: dict[str, m.Dimensio
             errors.append(f"{where}: usa la lectura de {lid} pero no la incluye en requires_lenses")
 
     bound: set[str] = set()
-    stack: list[m.Condition] = [r.when]
+    stack: list[m.Condition] = [r.when] if r.when is not None else []
     while stack:
         cond = stack.pop()
         if isinstance(cond, m.All):
@@ -139,13 +157,21 @@ def _check_rule(r: m.Rule, lenses: dict[str, m.Lens], dims: dict[str, m.Dimensio
         elif isinstance(cond, m.StatusCond):
             if cond.status.lens not in lenses:
                 errors.append(f"{where}: rama inexistente {cond.status.lens}")
+        elif isinstance(cond, m.SpreadCond):
+            for d in cond.spread.dims:
+                if d not in dims or dims[d].kind != "scale":
+                    errors.append(f"{where}: {d} no es una escala existente")
+            bound.update(b for b in (cond.spread.bind_high, cond.spread.bind_low) if b)
+        elif isinstance(cond, m.HasCond):
+            reading_ref(cond.has.field)
+            bound.add(cond.has.bind)
         elif isinstance(cond, m.AgreeCond):
             reading_ref(cond.agree.a)
             reading_ref(cond.agree.b)
             if cond.agree.bind:
                 bound.add(cond.agree.bind)
     for lang in ("es", "en"):
-        for var in VAR.findall(getattr(r.text, lang)):
+        for var in VAR.findall(getattr(r.text, lang) or ""):
             if var not in bound:
                 errors.append(f"{where}: el texto ({lang}) usa {{{var}}}, que ninguna condición liga")
     return errors
@@ -257,10 +283,22 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
     for r in c.rules:
         errors += _check_rule(r, lenses, dims)
 
+    # Miradas del mundo
+    errors += _dupes("mirada", [x.id for x in c.modifiers])
+    errors += _dupes("reflexión", [r.id for x in c.modifiers for r in x.reflections] + [r.id for r in c.rules])
+    for mod in c.modifiers:
+        for r in mod.reflections:
+            errors += _check_rule(r, lenses, dims)
+
     # Progresión
     xs = [lv.xp for lv in c.progression.levels]
     if xs[0] != 0 or xs != sorted(xs):
         errors.append("progresión: los niveles deben empezar en 0 XP y ir en orden creciente")
+
+    # Inglés opcional (D16): solo un aviso agregado.
+    missing_en = _count_missing_en(c)
+    if missing_en:
+        warnings.append(f"{missing_en} textos sin inglés (la web mostrará el español)")
 
     # Textos de interfaz usados en el frontend
     missing = sorted(ui_keys_used() - set(c.ui.strings))

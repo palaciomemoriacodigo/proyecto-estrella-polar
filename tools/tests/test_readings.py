@@ -127,3 +127,15 @@ def test_top_with_ties_drops_a_flat_tie():
     flat = {k: 1.0 for k in "abcdefg"}
     assert e.top_with_ties(flat, 3) == []
     assert e.top_with_ties({**flat, "z": 2.0}, 3) == [("z", 2.0)]
+
+
+def test_spread_and_has_bind_dimensions():
+    ix = e.Index(CONTENT)
+    d = derive({"q1": {"value": 1}, "q2": {"value": 9}, "q3": {"value": 5}})
+    ctx = (ix, d["profile"], d["progress"], d["readings"])
+    ok, b = e._cond({"spread": {"dims": ["x.1", "x.2", "x.3"], "gte": 70, "bind_high": "hi", "bind_low": "lo"}}, *ctx)
+    assert ok and b == {"hi": {"dim": "x.2"}, "lo": {"dim": "x.1"}}
+    assert e._cond({"spread": {"dims": ["x.1", "x.2"], "lte": 50}}, *ctx) == (False, {})
+    ok, b = e._cond({"has": {"field": "pil.weakest", "bind": "p"}}, *ctx)
+    assert ok and b == {"p": {"dim": "x.1"}}
+    assert e._cond({"has": {"field": "venn.best", "bind": "x"}}, *ctx) == (False, {})

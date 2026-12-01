@@ -8,33 +8,38 @@
 
   const content = $derived(game.content!);
   const lens = $derived(id ? content.lenses.find((l) => l.id === id) : undefined);
+  const mod = $derived(id && !lens ? content.modifiers.find((m) => m.id === id) : undefined);
+  const page = $derived(lens ?? mod);
 </script>
 
 <section class="stack rise">
   <a class="small" href={href(id ? { name: 'grimoire' } : { name: 'tree' })}>← {id ? t('nav.grimoire') : t('nav.tree')}</a>
 
-  {#if lens}
+  {#if page}
     <article class="page panel stack">
-      <h1>{tx(lens.name)}</h1>
-      <p class="byline">{tx(lens.byline)}</p>
-      {#if lens.status === 'sealed'}<p class="badge">{t('lens.sealed')}</p>{/if}
-      <p class="lore">{tx(lens.credits.summary)}</p>
-      {#if lens.credits.origin}<p>{tx(lens.credits.origin)}</p>{/if}
+      <h1>{tx(page.name)}</h1>
+      <p class="byline">{tx(page.byline)}</p>
+      {#if lens?.status === 'sealed'}<p class="badge">{t('lens.sealed')}</p>{/if}
+      {#if mod}<p class="badge frost">{t('cenital.modifiers')}</p>{/if}
+      <p class="lore">{tx(page.credits.summary)}</p>
+      {#if page.credits.origin}<p>{tx(page.credits.origin)}</p>{/if}
       <dl>
-        <dt>{t('grimoire.authors')}</dt><dd>{lens.credits.authors.join(', ')}</dd>
-        <dt>{t('grimoire.work')}</dt><dd><em>{tx(lens.credits.work)}</em> ({lens.credits.year})</dd>
+        <dt>{t('grimoire.authors')}</dt><dd>{page.credits.authors.join(', ')}</dd>
+        <dt>{t('grimoire.work')}</dt><dd><em>{tx(page.credits.work)}</em>{page.credits.year ? ` (${page.credits.year})` : ''}</dd>
       </dl>
-      {#if lens.credits.notice}<p class="muted small">{tx(lens.credits.notice)}</p>{/if}
+      {#if page.credits.notice}<p class="muted small">{tx(page.credits.notice)}</p>{/if}
       <h2>{t('grimoire.deeper')}</h2>
       <ul>
-        {#each lens.credits.links as link, i}
+        {#each page.credits.links as link, i}
           <li>
-            <a href={link.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${lens.id}:${i}`)}>{link.label}</a>
+            <a href={link.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${page.id}:${i}`)}>{link.label}</a>
           </li>
         {/each}
       </ul>
-      {#if lens.status === 'active'}
+      {#if lens?.status === 'active'}
         <a class="btn" href={href({ name: 'lens', id: lens.id })}>{t('grimoire.to-branch')}</a>
+      {:else if mod}
+        <a class="btn" href={href({ name: 'cenital' })}>{t('grimoire.to-cenital')}</a>
       {/if}
     </article>
   {:else}
@@ -46,6 +51,18 @@
           <a class="panel entry" href={href({ name: 'grimoire', id: l.id })}>
             <strong>{tx(l.name)}</strong>
             <span class="muted small">{tx(l.byline)}</span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2>{t('cenital.modifiers')}</h2>
+    <p class="muted small">{t('cenital.modifiers.help')}</p>
+    <ul class="list">
+      {#each content.modifiers as m}
+        <li>
+          <a class="panel entry" href={href({ name: 'grimoire', id: m.id })}>
+            <strong>{tx(m.name)}</strong>
+            <span class="muted small">{tx(m.byline)} · {tx(m.tagline)}</span>
           </a>
         </li>
       {/each}

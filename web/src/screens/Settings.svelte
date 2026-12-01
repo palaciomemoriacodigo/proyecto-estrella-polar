@@ -40,12 +40,6 @@
   <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
   <h1>{t('nav.settings')}</h1>
 
-  <h2>{t('setup.lang')}</h2>
-  <div class="row">
-    <button class="chip" aria-pressed={s.settings.lang === 'es'} onclick={() => (s.settings.lang = 'es')}>Español</button>
-    <button class="chip" aria-pressed={s.settings.lang === 'en'} onclick={() => (s.settings.lang = 'en')}>English</button>
-  </div>
-
   <h2>{t('setup.style')}</h2>
   <div class="row">
     {#each styles as st}
@@ -72,6 +66,13 @@
       </div>
     </div>
   {/if}
+
+  <h2>{t('setup.lang')}</h2>
+  <div class="row">
+    <button class="chip" aria-pressed={s.settings.lang === 'es'} onclick={() => (s.settings.lang = 'es')}>Español</button>
+    <button class="chip" aria-pressed={s.settings.lang === 'en'} lang="en" onclick={() => (s.settings.lang = 'en')}>English</button>
+  </div>
+  <p class="muted small">{t('settings.lang.note')}</p>
 
   <h2>{t('settings.danger')}</h2>
   {#if !confirmDelete}

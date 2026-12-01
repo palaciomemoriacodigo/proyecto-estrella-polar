@@ -1,0 +1,53 @@
+# Mirada del mundo (BORRADOR v0.4, pendiente de revisión).
+id: wabisabi
+order: 3
+name: { es: Wabi-sabi, en: Wabi-sabi }
+byline: { es: "Estética japonesa · 侘寂", en: "Japanese aesthetic · 侘寂" }
+tagline:
+  es: La belleza de lo imperfecto, lo pasajero y lo incompleto.
+  en: The beauty of the imperfect, the impermanent and the incomplete.
+
+credits:
+  authors: [Tradición japonesa]
+  origin:
+    es: "Une dos ideas: wabi, la belleza sencilla y sin adornos, y sabi, la pátina de lo que envejece. El maestro del té Sen no Rikyū las asentó en el siglo XVI como valores de la ceremonia del té. Leonard Koren la acercó a Occidente con su libro de 1994."
+    en: "It joins two ideas: wabi, simple unadorned beauty, and sabi, the patina of what ages. Tea master Sen no Rikyū established them in the 16th century as values of the tea ceremony. Leonard Koren brought it to Western readers with his 1994 book."
+  work: { es: "Wabi-Sabi for Artists, Designers, Poets & Philosophers (Leonard Koren)", en: "Wabi-Sabi for Artists, Designers, Poets & Philosophers (Leonard Koren)" }
+  year: 1994
+  summary:
+    es: Acepta lo transitorio y lo imperfecto, y encuentra belleza en lo sencillo y en lo que lleva las huellas del tiempo.
+    en: It accepts the transient and the imperfect, and finds beauty in simplicity and in what bears the marks of time.
+  links:
+    - { label: "Wabi-sabi (Merriam-Webster)", url: "https://www.merriam-webster.com/dictionary/wabisabi" }
+    - { label: "Wabi-sabi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wabi-sabi" }
+
+reflections:
+  - id: wabisabi.sombra
+    priority: 80
+    requires_lenses: [rueda]
+    when:
+      has: { field: rueda.lowest, bind: area }
+    text:
+      es: "Desde Wabi-sabi, una zona en sombra como {area} no es un defecto que esconder: es parte de la pieza."
+      en: "Through Wabi-sabi, an area in shadow like {area} is not a flaw to hide: it is part of the piece."
+  - id: wabisabi.pilar
+    priority: 70
+    requires_lenses: [perma]
+    when:
+      has: { field: perma.weakest, bind: pilar }
+    text:
+      es: "Desde Wabi-sabi, que {pilar} no esté en su mejor momento también forma parte de tu historia."
+      en: "Through Wabi-sabi, {pilar} not being at its best is also part of your story."
+  - id: wabisabi.incompleto
+    priority: 50
+    when:
+      any:
+        - status: { lens: rueda, any_of: [open, provisional] }
+        - status: { lens: ikigai, any_of: [open, provisional] }
+        - status: { lens: erizo, any_of: [open, provisional] }
+        - status: { lens: circulo, any_of: [open, provisional] }
+        - status: { lens: perma, any_of: [open, provisional] }
+        - status: { lens: sdt, any_of: [open, provisional] }
+    text:
+      es: "Desde Wabi-sabi, un árbol a medio encender también es un árbol completo."
+      en: "Through Wabi-sabi, a half-lit tree is a whole tree too."

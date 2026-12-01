@@ -296,6 +296,18 @@ Se calcula solo con reglas fijas, sin LLM: es gratis, reproducible y funciona si
 - **Diario:** los últimos matices, junto a la pregunta que los originó.
 - **Imprimir o guardar en PDF**, con una hoja de estilo clara para papel.
 
+## Miradas del mundo (modificadores culturales)
+
+Las tradiciones culturales del plan de 28 marcos no son ramas con preguntas: son **miradas** que el jugador activa en la vista cenital y que comentan su perfil desde otra cultura (D17). Cada una es un YAML en `content/modifiers/` con crédito verificado (página en el Grimorio) y unas **reflexiones** escritas con el mismo lenguaje que las reglas (`when` opcional), de las que se muestran como mucho dos.
+
+| Mirada | Origen (verificado) | Qué comenta |
+| --- | --- | --- |
+| Lagom | Palabra sueca, «la cantidad justa»; refrán «lagom är bäst» | El desequilibrio entre áreas de la Rueda y entre pilares de PERMA (condición `spread`), o lo cerca de lo justo que está la Rueda |
+| Oubaitori | 桜梅桃李; aparece en el Ongi Kuden, atribuido a Nichiren (s. XIII); la lectura «no compararse» es moderna | Que nada te compara con nadie y que las ramas sin encender van a su tiempo |
+| Wabi-sabi | Estética japonesa; Sen no Rikyū (s. XVI); Leonard Koren (1994) | Las zonas en sombra y el pilar más bajo como parte de la historia, no como defecto (condición `has`) |
+
+Pendientes del plan: Sisu, Ubuntu, Hygge, Sumak kawsay y Pura vida, cada una con su crédito verificado antes de añadirla.
+
 ## Catálogo de reglas
 
 Cada regla es una condición declarativa sobre el perfil y las lecturas, más un texto con huecos. Solo se evalúa si todas sus ramas tienen al menos resultado provisional, y se muestran como mucho 3 coincidencias y 3 tensiones, por prioridad. Los textos describen, nunca prescriben.
@@ -309,6 +321,8 @@ Cada regla es una condición declarativa sobre el perfil y las lecturas, más un
 | `top_missing` | El top de una afinidad no aparece en otra; liga una variable | lo que amas no está en lo que te pagarían |
 | `status` | Estado de una rama | Círculo Dorado completo |
 | `agree` | Dos lecturas comparten elemento («rama.campo»); puede ligar una variable | `erizo.best` está en `ikigai.center` |
+| `spread` | Distancia entre la escala más alta y la más baja de una lista; puede ligar ambas | áreas de la Rueda separadas 50 puntos o más |
+| `has` | Una lectura tiene algún elemento; liga el primero | `perma.weakest` |
 
 Las variables ligadas se usan en el texto («Tres caminos apuntan a {dominio}»). El build comprueba que cada variable del texto la liga alguna condición, que las afinidades existen y que cada «rama.campo» existe para ese tipo de lectura.
 
@@ -346,7 +360,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 **Primera visita**
 
 1. Portada: la estrella, la premisa, «esto es un espejo, no un test», «tus respuestas no salen de tu navegador». Un solo botón.
-2. Idioma (detectado del navegador) y estilo de juego, en una sola pantalla.
+2. Estilo de juego (Explorador, Equilibrado, Cronista). El idioma es siempre español; debajo del botón de la portada hay un enlace discreto «Read in English».
 3. Primera pregunta directamente en modo Viaje. Al encender el primer nodo aparecen la recompensa y el logro «Primera luz».
 
 | Pantalla | Ruta | Qué muestra |
@@ -395,6 +409,8 @@ Oscuridad por defecto y luz como recompensa.
 5. **GitHub Actions:** CI en cada push y PR; despliegue a Pages en cada push a `main`. Si algo falla, no se publica.
 
 **Datos del jugador:** solo `localStorage`, con exportar e importar en JSON. Ningún dato sale del dispositivo.
+
+**Idioma (D16):** la web se escribe en español y casi todos los jugadores la usarán en español. Siempre arranca en español, sin detectar el idioma del navegador. El inglés es una opción secundaria: un enlace discreto en la portada y un selector al final de Ajustes. En el contenido, `es` es obligatorio y `en` opcional; un texto sin traducir se muestra en español.
 
 ## Modelo de datos
 
@@ -525,8 +541,8 @@ proyecto-estrella-polar/
 1. **v0.1 — Esqueleto (hecha):** repo, CI, pipeline YAML → JSON, motores Python y TS con fixtures, la Rueda jugable de punta a punta, las 5 ramas restantes selladas con su Grimorio, XP, niveles, logros, diario, ajustes y despliegue en Pages.
 2. **v0.2 — Las 6 ramas (hecha, contenido en revisión):** banco de 54 preguntas en 15 nodos con puentes, lecturas `pillars`, `venn` y `sentence` en ambos motores, visuales propios (templo, círculos, anillos, triángulo) y `estrella simulate` con su informe en `docs/calibracion.md`. Pendiente para llegar a 60–80 preguntas: más variedad en PERMA y SDT y equilibrar la exposición de dominios.
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
-4. **v0.4 — Juego y estética:** modificadores culturales (Oubaitori, Lagom…) sobre la vista cenital, pulido de animaciones, sonido opcional, revisión del inglés, radios arrastrables en la Rueda y frase del Círculo editable en el diario.
-5. **v1.0 — Lanzamiento:** accesibilidad AA verificada, pruebas con personas reales, revisión de textos y créditos.
+4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
+5. **v1.0 — Lanzamiento:** accesibilidad AA verificada, pruebas con personas reales, revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
 
@@ -546,6 +562,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [ ] Activar GitHub Pages con «GitHub Actions» como fuente (lo hace el dueño del repo)
 - [x] Banco v0.2 de las 6 ramas, lecturas y simulación (D11–D13)
 - [x] Vista cenital y reglas v0.3 (D14–D15)
+- [x] Miradas del mundo, frase editable, Rueda arrastrable y español primero (D16–D17)
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`
 - [ ] Cerrar los catálogos: 16 dominios, 20 valores y 12 estilos

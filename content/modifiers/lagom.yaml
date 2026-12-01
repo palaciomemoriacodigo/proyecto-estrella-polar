@@ -1,0 +1,57 @@
+# Mirada del mundo (BORRADOR v0.4, pendiente de revisión).
+id: lagom
+order: 1
+name: { es: Lagom, en: Lagom }
+byline: { es: Tradición sueca, en: Swedish tradition }
+tagline:
+  es: "Ni mucho ni poco: lo justo."
+  en: "Not too much, not too little: just right."
+
+credits:
+  authors: [Tradición sueca]
+  origin:
+    es: "Palabra sueca que significa «la cantidad justa», «ni demasiado ni demasiado poco». El refrán «lagom är bäst» se traduce como «lo justo es lo mejor». Suele explicarse como una forma antigua de «lag» (ley, en el sentido de sentido común); la historia de los vikingos pasándose el cuerno de hidromiel es una etimología popular discutida."
+    en: "Swedish word meaning “just the right amount”, “not too much, not too little”. The saying “lagom är bäst” translates as “the right amount is best”. It is usually traced to an old form of “lag” (law, in the sense of common sense); the story of Vikings passing a mead horn is a disputed folk etymology."
+  work: { es: Lagom är bäst (refrán sueco), en: Lagom är bäst (Swedish saying) }
+  summary:
+    es: Busca el equilibrio y la moderación en la vida diaria, en lugar de querer siempre más.
+    en: It seeks balance and moderation in daily life rather than always wanting more.
+  links:
+    - { label: "Lagom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lagom" }
+    - { label: "Swedish lagom lifestyle (Visit Sweden)", url: "https://visitsweden.com/about-sweden/swedish-lagom-lifestyle/" }
+
+reflections:
+  - id: lagom.rueda-desigual
+    priority: 80
+    requires_lenses: [rueda]
+    when:
+      spread:
+        dims: [area.salud, area.dinero, area.carrera, area.crecimiento, area.familia, area.pareja, area.amistad, area.ocio]
+        gte: 50
+        bind_high: alto
+        bind_low: bajo
+    text:
+      es: "Desde Lagom, tu rueda está lejos de lo justo: hay mucho de {alto} y poco de {bajo}."
+      en: "Through Lagom, your wheel is far from just right: there is a lot of {alto} and little of {bajo}."
+  - id: lagom.rueda-justa
+    priority: 70
+    requires_lenses: [rueda]
+    when:
+      spread:
+        dims: [area.salud, area.dinero, area.carrera, area.crecimiento, area.familia, area.pareja, area.amistad, area.ocio]
+        lte: 25
+    text:
+      es: "Desde Lagom, tu rueda ya gira cerca de lo justo: ninguna área se lleva todo."
+      en: "Through Lagom, your wheel already turns close to just right: no area takes everything."
+  - id: lagom.pilares
+    priority: 60
+    requires_lenses: [perma]
+    when:
+      spread:
+        dims: [perma.p, perma.e, perma.r, perma.m, perma.a]
+        gte: 40
+        bind_high: alto
+        bind_low: bajo
+    text:
+      es: "Desde Lagom, tus pilares no están a la misma altura: {alto} sostiene mucho más que {bajo}."
+      en: "Through Lagom, your pillars are not the same height: {alto} carries much more than {bajo}."

@@ -53,6 +53,7 @@
       .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
       .slice(0, n)
       .map(([k]) => k);
+  const activeMods = $derived(game.state!.settings.modifiers ?? []);
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, x]) => ix.questions.has(q) && x.trim()).slice(-3),
   );
@@ -107,6 +108,31 @@
   {:else}
     <p class="muted small">{t('cenital.no-tensions')}</p>
   {/if}
+
+  <!-- Miradas del mundo -->
+  <h2>{t('cenital.modifiers')}</h2>
+  <p class="muted small">{t('cenital.modifiers.help')}</p>
+  <div class="row no-print" role="group" aria-label={t('cenital.modifiers')}>
+    {#each content.modifiers as mod}
+      <button class="chip" aria-pressed={activeMods.includes(mod.id)} onclick={() => game.toggleModifier(mod.id)}>
+        {tx(mod.name)}
+      </button>
+    {/each}
+  </div>
+  {#each content.modifiers.filter((m) => activeMods.includes(m.id)) as mod}
+    <div class="panel mirada">
+      <div class="spread">
+        <strong>{tx(mod.name)}</strong>
+        <a class="small no-print" href={href({ name: 'grimoire', id: mod.id })}>{tx(mod.byline)}</a>
+      </div>
+      <p class="lore">{tx(mod.tagline)}</p>
+      {#each d.modifiers[mod.id] ?? [] as r}
+        <p>{ruleText(r)}</p>
+      {:else}
+        <p class="muted small">{t('cenital.modifiers.quiet')}</p>
+      {/each}
+    </div>
+  {/each}
 
   <!-- Cada rama -->
   <h2>{t('cenital.lenses')}</h2>
@@ -198,6 +224,9 @@
   .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .coincidence { border-color: var(--escarcha); color: var(--pergamino); }
   .tension { border-color: var(--brasa); }
+  .mirada { display: grid; gap: 4px; border-color: var(--grieta); border-left: 3px solid var(--escarcha); }
+  .mirada strong { font-family: var(--f-titulo); }
+  .mirada p { margin: 0.2em 0; }
   .cards { display: grid; gap: 10px; }
   .card { display: grid; gap: 6px; color: inherit; text-decoration: none; }
   .card strong { font-family: var(--f-titulo); }

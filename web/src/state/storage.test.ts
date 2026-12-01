@@ -25,7 +25,7 @@ describe('estado', () => {
       notes: { a: 'ok', b: 5 },
       seed: 'no',
     });
-    expect(s.settings).toEqual({ lang: 'es', style: 'equilibrado' });
+    expect(s.settings).toEqual({ lang: 'es', style: 'equilibrado', modifiers: [] });
     expect(Object.keys(s.answers)).toEqual(['a']);
     expect(s.skipped).toEqual(['x']);
     expect(s.notes).toEqual({ a: 'ok' });

@@ -1,6 +1,25 @@
 {
   "expected": {
     "evidence": {},
+    "modifiers": {
+      "lagom": [],
+      "oubaitori": [
+        {
+          "id": "oubaitori.sin-comparar",
+          "vars": {}
+        },
+        {
+          "id": "oubaitori.a-su-tiempo",
+          "vars": {}
+        }
+      ],
+      "wabisabi": [
+        {
+          "id": "wabisabi.incompleto",
+          "vars": {}
+        }
+      ]
+    },
     "next": "ikigai.llama",
     "next_by_lens": {
       "circulo": "circulo.porque",

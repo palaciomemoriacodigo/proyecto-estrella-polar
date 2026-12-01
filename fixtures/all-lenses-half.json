@@ -16,6 +16,25 @@
       "talento": 3.0,
       "valores": 2.0
     },
+    "modifiers": {
+      "lagom": [],
+      "oubaitori": [
+        {
+          "id": "oubaitori.sin-comparar",
+          "vars": {}
+        },
+        {
+          "id": "oubaitori.a-su-tiempo",
+          "vars": {}
+        }
+      ],
+      "wabisabi": [
+        {
+          "id": "wabisabi.incompleto",
+          "vars": {}
+        }
+      ]
+    },
     "next": "ikigai.mundo",
     "next_by_lens": {
       "circulo": "circulo.porque",

@@ -9,13 +9,49 @@
     lowest = [],
     highest = [],
     label,
+    onset,
   }: {
     values: { dim: string; score: number | null }[];
     names: Record<string, Text>;
     lowest?: string[];
     highest?: string[];
     label: string;
+    /** Si se pasa, los radios se pueden arrastrar: devuelve (dimensión, valor 0–10). */
+    onset?: (dim: string, value: number) => void;
   } = $props();
+
+  let svg: SVGSVGElement | undefined = $state();
+  let dragging: number | null = null;
+
+  function pick(e: PointerEvent, axis?: number) {
+    if (!svg || !onset) return null;
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const dx = p.x - CX, dy = p.y - CY;
+    let i = axis;
+    if (i === undefined) {
+      const a = Math.atan2(dy, dx) + Math.PI / 2;
+      i = Math.round(((a < 0 ? a + 2 * Math.PI : a) / (2 * Math.PI)) * n) % n;
+    }
+    const ang = angle(i);
+    const along = dx * Math.cos(ang) + dy * Math.sin(ang);
+    const v = Math.max(0, Math.min(10, Math.round((along / R) * 10)));
+    return { i, v };
+  }
+  function down(e: PointerEvent) {
+    const r = pick(e);
+    if (!r) return;
+    dragging = r.i;
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    onset!(values[r.i].dim, r.v);
+  }
+  function move(e: PointerEvent) {
+    if (dragging === null) return;
+    const r = pick(e, dragging);
+    if (r) onset!(values[r.i].dim, r.v);
+  }
+  const up = () => (dragging = null);
 
   const CX = 170, CY = 158, R = 100;
   const n = $derived(values.length);
@@ -28,7 +64,18 @@
   const answered = $derived(values.filter((v) => v.score !== null).length);
 </script>
 
-<svg viewBox="-40 0 420 320" class="radar" role="img" aria-label={label}>
+<svg
+  bind:this={svg}
+  viewBox="-40 0 420 320"
+  class="radar"
+  class:editable={!!onset}
+  role="img"
+  aria-label={label}
+  onpointerdown={onset ? down : undefined}
+  onpointermove={onset ? move : undefined}
+  onpointerup={onset ? up : undefined}
+  onpointercancel={onset ? up : undefined}
+>
   {#each [0.25, 0.5, 0.75, 1] as k}
     <polygon
       points={values.map((_, i) => at(i, R * k).join(',')).join(' ')}
@@ -65,6 +112,8 @@
 
 <style>
   .radar { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
+  .radar.editable { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .radar.editable .dot { r: 6; }
   .ring { fill: none; stroke: var(--grieta); stroke-width: 1; }
   .axis { stroke: var(--grieta); stroke-width: 1; }
   .shape { fill: rgba(242, 196, 109, 0.22); stroke: var(--estrella); stroke-width: 2; stroke-linejoin: round; transition: all 500ms ease; }

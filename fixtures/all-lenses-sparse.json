@@ -15,6 +15,25 @@
       "sustento": 1.0,
       "valores": 1.0
     },
+    "modifiers": {
+      "lagom": [],
+      "oubaitori": [
+        {
+          "id": "oubaitori.sin-comparar",
+          "vars": {}
+        },
+        {
+          "id": "oubaitori.a-su-tiempo",
+          "vars": {}
+        }
+      ],
+      "wabisabi": [
+        {
+          "id": "wabisabi.incompleto",
+          "vars": {}
+        }
+      ]
+    },
     "next": "perma.cima",
     "next_by_lens": {
       "circulo": "circulo.porque",

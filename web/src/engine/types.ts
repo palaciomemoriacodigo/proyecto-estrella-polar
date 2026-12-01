@@ -2,7 +2,8 @@
 // Reflejan tools/estrella/compile.py; si cambias uno, cambia el otro.
 
 export type Lang = 'es' | 'en';
-export type Text = Record<Lang, string>;
+/** El español es obligatorio; el inglés es opcional (D16). */
+export type Text = { es: string; en?: string };
 
 export interface CatalogItem { id: string; name: Text; phrase?: Text }
 export interface Catalog { id: string; name: Text; items: CatalogItem[] }
@@ -89,7 +90,7 @@ export interface Credits {
   authors: string[];
   origin?: Text;
   work: Text;
-  year: number;
+  year?: number;
   summary: Text;
   notice?: Text;
   links: { label: string; url: string }[];
@@ -118,6 +119,8 @@ export type Condition =
   | { top_missing: { source: string; absent_in: string; top: number; bind: string } }
   | { status: { lens: string; any_of: LensStatus[] } }
   | { agree: { a: string; b: string; bind?: string } }
+  | { spread: { dims: string[]; gte?: number; lte?: number; bind_high?: string; bind_low?: string } }
+  | { has: { field: string; bind: string } }
   | { score: string; lte?: number; lt?: number; gte?: number; gt?: number };
 
 /** Variable ligada por una regla: un elemento de catálogo o una dimensión. */
@@ -131,6 +134,17 @@ export interface Rule {
   requires_lenses: string[];
   when: Condition;
   text: Text;
+}
+
+export interface Reflection { id: string; priority: number; requires_lenses: string[]; when?: Condition; text: Text }
+export interface Modifier {
+  id: string;
+  order: number;
+  name: Text;
+  byline: Text;
+  tagline: Text;
+  credits: Credits;
+  reflections: Reflection[];
 }
 
 export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text }
@@ -150,6 +164,7 @@ export interface Content {
   lenses: Lens[];
   questions: Question[];
   rules: Rule[];
+  modifiers: Modifier[];
   progression: Progression;
   ui: Record<string, Text>;
 }
@@ -165,7 +180,8 @@ export interface PlayerState {
   schemaVersion: 1;
   contentVersion: string;
   createdAt: string;
-  settings: { lang: Lang; style: Style };
+  /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
+  settings: { lang: Lang; style: Style; modifiers?: string[] };
   seed: number;
   answers: Record<string, Answer>;
   skipped: string[];
@@ -240,6 +256,7 @@ export interface Derived {
   nodes: Record<string, NodeState>;
   readings: Record<string, Reading>;
   rules: { coincidences: FiredRule[]; tensions: FiredRule[] };
+  modifiers: Record<string, FiredRule[]>;
   progression: ProgressionResult;
   next: string | null;
 }

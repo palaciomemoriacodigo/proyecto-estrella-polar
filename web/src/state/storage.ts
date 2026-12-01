@@ -14,7 +14,7 @@ export function newState(lang: Lang, style: Style, contentVersion: string, seed?
     schemaVersion: 1,
     contentVersion,
     createdAt: new Date().toISOString(),
-    settings: { lang, style },
+    settings: { lang, style, modifiers: [] },
     seed: seed ?? randomSeed(),
     answers: {},
     skipped: [],
@@ -60,6 +60,7 @@ export function parseState(raw: unknown): PlayerState {
     settings: {
       lang: LANGS.includes(settings.lang as Lang) ? (settings.lang as Lang) : 'es',
       style: STYLES.includes(settings.style as Style) ? (settings.style as Style) : 'equilibrado',
+      modifiers: strList(settings.modifiers),
     },
     seed: typeof s.seed === 'number' && Number.isInteger(s.seed) ? s.seed : randomSeed(),
     answers: Object.fromEntries(

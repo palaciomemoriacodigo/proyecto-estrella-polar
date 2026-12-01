@@ -457,6 +457,30 @@ def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) 
     if "status" in cond:
         cfg = cond["status"]
         return progress[cfg["lens"]]["status"] in cfg["any_of"], {}
+    if "spread" in cond:
+        cfg = cond["spread"]
+        scales = profile["scales"]
+        vals = [(i, d, scales[d]) for i, d in enumerate(cfg["dims"]) if d in scales]
+        if len(vals) < 2:
+            return False, {}
+        hi = min(vals, key=lambda x: (-x[2], x[0]))
+        lo = min(vals, key=lambda x: (x[2], x[0]))
+        gap = hi[2] - lo[2]
+        ok = gap >= cfg["gte"] - EPS if "gte" in cfg else gap <= cfg["lte"] + EPS
+        if not ok:
+            return False, {}
+        binds: Json = {}
+        if cfg.get("bind_high"):
+            binds[cfg["bind_high"]] = {"dim": hi[1]}
+        if cfg.get("bind_low"):
+            binds[cfg["bind_low"]] = {"dim": lo[1]}
+        return True, binds
+    if "has" in cond:
+        cfg = cond["has"]
+        items, ref = _reading_field(ix, readings, cfg["field"])
+        if not items:
+            return False, {}
+        return True, {cfg["bind"]: _var(ref, items[0])}
     if "agree" in cond:
         cfg = cond["agree"]
         a, ref = _reading_field(ix, readings, cfg["a"])
@@ -491,6 +515,22 @@ def evaluate_rules(ix: Index, profile: Json, progress: Json, readings: Json, lim
         return [{"id": r["id"], "vars": binds} for r, binds in fired if r["kind"] == kind][:limit]
 
     return {"coincidences": pick("coincidence"), "tensions": pick("tension")}
+
+
+def evaluate_modifiers(ix: Index, profile: Json, progress: Json, readings: Json, limit: int = 2) -> Json:
+    """Reflexiones de cada mirada del mundo que se cumplen ahora (la UI decide cuáles mostrar)."""
+    out: Json = {}
+    for mod in ix.content.get("modifiers", []):
+        fired = []
+        for r in mod["reflections"]:
+            if not all(progress[lid]["status"] in LIT_STATUSES for lid in r.get("requires_lenses", [])):
+                continue
+            ok, binds = (True, {}) if r.get("when") is None else _cond(r["when"], ix, profile, progress, readings)
+            if ok:
+                fired.append((r, binds))
+        fired.sort(key=lambda x: (-x[0]["priority"], x[0]["id"]))
+        out[mod["id"]] = [{"id": r["id"], "vars": b} for r, b in fired][:limit]
+    return out
 
 
 # ------------------------------------------------------------------ progresión
@@ -557,6 +597,7 @@ def derive(content: Json, state: Json) -> Json:
         "nodes": nodes,
         "readings": readings,
         "rules": rules,
+        "modifiers": evaluate_modifiers(ix, profile, progress, readings),
         "progression": compute_progression(ix, state, answers, nodes, progress, rules),
         "next": next_node(ix, state),
     }

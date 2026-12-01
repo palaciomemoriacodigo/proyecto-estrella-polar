@@ -179,9 +179,21 @@
 {:else}
   <section class="stack reward center">
     <div class="burst" aria-hidden="true">
-      <svg viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="44" class="halo" />
-        <circle cx="60" cy="60" r="22" class="core" class:dim={!nodeLit} />
+      <svg viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="44" class="halo" />
+        {#if nodeLit}
+          {#each Array(14) as _, i}
+            {@const a = (2 * Math.PI * i) / 14}
+            <circle
+              cx="80"
+              cy="80"
+              r={i % 3 === 0 ? 2.6 : 1.8}
+              class="spark"
+              style="--dx: {Math.cos(a) * (58 + (i % 4) * 8)}px; --dy: {Math.sin(a) * (58 + (i % 4) * 8)}px; --d: {i * 25}ms"
+            />
+          {/each}
+        {/if}
+        <circle cx="80" cy="80" r="22" class="core" class:dim={!nodeLit} />
       </svg>
     </div>
     <h1>{nodeLit && node ? t('reward.lit', { node: tx(node.name) }) : t('reward.progress')}</h1>
@@ -225,7 +237,13 @@
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .center { text-align: center; justify-items: center; }
   .reward .actions { justify-content: center; }
-  .burst svg { width: 120px; height: 120px; }
+  .burst svg { width: 160px; height: 160px; overflow: visible; }
+  .spark { fill: var(--estrella-viva); opacity: 0; animation: spark 1100ms ease-out var(--d) both; }
+  @keyframes spark {
+    0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
+  }
   .halo { fill: rgba(242, 196, 109, 0.12); stroke: var(--estrella); stroke-opacity: 0.4; animation: grow 900ms ease-out both; transform-origin: center; }
   .core { fill: var(--estrella); filter: drop-shadow(0 0 12px var(--estrella)); animation: grow 600ms ease-out both; transform-origin: center; }
   .core.dim { fill: var(--piedra); stroke: var(--estrella); filter: none; }

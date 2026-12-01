@@ -6,7 +6,7 @@
   import type { Lang, Style } from '../engine/types';
 
   let step = $state<'intro' | 'setup'>('intro');
-  let lang = $state<Lang>(game.lang);
+  let lang = $state<Lang>('es');
   let style = $state<Style>('equilibrado');
 
   // Mientras se elige idioma, la portada ya habla en ese idioma.
@@ -40,15 +40,16 @@
       <li>{t('intro.free')}</li>
     </ul>
     <button class="primary big" onclick={() => (step = 'setup')}>{t('intro.start')}</button>
+    <p class="langswitch small">
+      {#if lang === 'es'}
+        <button class="link" lang="en" onclick={() => (lang = 'en')}>Read in English</button>
+      {:else}
+        <button class="link" lang="es" onclick={() => (lang = 'es')}>Leer en español</button>
+      {/if}
+    </p>
   </section>
 {:else}
   <section class="stack rise">
-    <h2>{t('setup.lang')}</h2>
-    <div class="row" role="radiogroup" aria-label={t('setup.lang')}>
-      <button class="chip" role="radio" aria-checked={lang === 'es'} onclick={() => (lang = 'es')}>Español</button>
-      <button class="chip" role="radio" aria-checked={lang === 'en'} onclick={() => (lang = 'en')}>English</button>
-    </div>
-
     <h2>{t('setup.style')}</h2>
     <p class="muted small">{t('setup.style.help')}</p>
     <div class="styles" role="radiogroup" aria-label={t('setup.style')}>
@@ -72,6 +73,8 @@
   .hero { width: 200px; height: 160px; margin: 0 auto; display: block; }
   .promises { list-style: none; padding: 0; margin: 1.2em 0 1.6em; display: grid; gap: 4px; }
   .big { min-width: 200px; font-size: 1.05rem; }
+  .langswitch { margin-top: 2.5em; }
+  .link { background: none; border: none; min-height: 44px; color: var(--ceniza); text-decoration: underline; font-weight: 400; padding: 0 8px; }
   .styles { display: grid; gap: 10px; }
   .card { display: grid; gap: 4px; text-align: left; justify-content: stretch; font-weight: 400; }
   .card[aria-checked='true'] { border-color: var(--estrella); box-shadow: var(--sombra-luz); }

@@ -18,10 +18,11 @@ class Strict(BaseModel):
 
 
 class Text(Strict):
-    """Texto visible: siempre en español e inglés."""
+    """Texto visible. El español es obligatorio; el inglés es opcional (D16) y,
+    si falta, la web muestra el español."""
 
     es: Annotated[str, Field(min_length=1)]
-    en: Annotated[str, Field(min_length=1)]
+    en: Annotated[str, Field(min_length=1)] | None = None
 
 
 # --------------------------------------------------------------------------- meta
@@ -116,7 +117,7 @@ class Credits(Strict):
     authors: Annotated[list[str], Field(min_length=1)]
     origin: Text | None = None
     work: Text
-    year: int
+    year: int | None = None  # las tradiciones no tienen un año de origen
     summary: Text
     notice: Text | None = None
     links: Annotated[list[Link], Field(min_length=1)]
@@ -370,6 +371,38 @@ class Agree(Strict):
     bind: Id | None = None
 
 
+class Spread(Strict):
+    """Distancia entre la escala más alta y la más baja de `dims` (con al menos 2 respondidas).
+    Puede ligar la más alta (`bind_high`) y la más baja (`bind_low`)."""
+
+    dims: Annotated[list[Id], Field(min_length=2)]
+    gte: float | None = None
+    lte: float | None = None
+    bind_high: Id | None = None
+    bind_low: Id | None = None
+
+    @model_validator(mode="after")
+    def _one_op(self) -> "Spread":
+        if (self.gte is None) == (self.lte is None):
+            raise ValueError("spread: usa exactamente uno de gte o lte")
+        return self
+
+
+class Has(Strict):
+    """La lectura «rama.campo» tiene al menos un elemento; liga el primero."""
+
+    field: Annotated[str, Field(pattern=r"^[a-z0-9_-]+\.[a-z0-9_.-]+$")]
+    bind: Id
+
+
+class SpreadCond(Strict):
+    spread: Spread
+
+
+class HasCond(Strict):
+    has: Has
+
+
 class TopSharedCond(Strict):
     top_shared: TopShared
 
@@ -394,7 +427,7 @@ class Any_(Strict):
     any: list["Condition"]
 
 
-Condition = Union[All, Any_, Leaf, TopSharedCond, TopMissingCond, StatusCond, AgreeCond]
+Condition = Union[All, Any_, Leaf, TopSharedCond, TopMissingCond, StatusCond, AgreeCond, SpreadCond, HasCond]
 
 # Campos de lectura que se pueden comparar con `agree`, por tipo.
 READING_FIELDS: dict[str, frozenset[str]] = {
@@ -418,6 +451,32 @@ class Rule(Strict):
 
 class RulesFile(Strict):
     rules: list[Rule]
+
+
+# ---------------------------------------------------------- miradas del mundo
+
+
+class Reflection(Strict):
+    """Una reflexión de una mirada: como una regla, pero puede no tener condición ni ramas."""
+
+    id: Id
+    priority: int
+    requires_lenses: list[Id] = []
+    when: Condition | None = None
+    text: Text
+
+
+class Modifier(Strict):
+    """Mirada del mundo (modificador cultural): no tiene preguntas; añade una forma de
+    mirar la vista cenital, con su crédito en el Grimorio."""
+
+    id: Id
+    order: int
+    name: Text
+    byline: Text
+    tagline: Text
+    credits: Credits
+    reflections: Annotated[list[Reflection], Field(min_length=1)]
 
 
 # ---------------------------------------------------------------------- progresión

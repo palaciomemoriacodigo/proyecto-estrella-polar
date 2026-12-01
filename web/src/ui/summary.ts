@@ -19,7 +19,8 @@ export function varName(v: RuleVar): string {
 }
 
 export function ruleText(fired: FiredRule): string {
-  const rule = game.content!.rules.find((r) => r.id === fired.id);
+  const c = game.content!;
+  const rule = c.rules.find((r) => r.id === fired.id) ?? c.modifiers.flatMap((m) => m.reflections).find((r) => r.id === fired.id);
   if (!rule) return '';
   return tx(rule.text).replace(/\{([a-z0-9_]+)\}/g, (_, k: string) => (fired.vars[k] ? varName(fired.vars[k]) : '…'));
 }

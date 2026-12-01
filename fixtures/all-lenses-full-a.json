@@ -24,6 +24,56 @@
       "talento": 4.0,
       "valores": 3.0
     },
+    "modifiers": {
+      "lagom": [
+        {
+          "id": "lagom.rueda-desigual",
+          "vars": {
+            "alto": {
+              "dim": "area.carrera"
+            },
+            "bajo": {
+              "dim": "area.dinero"
+            }
+          }
+        },
+        {
+          "id": "lagom.pilares",
+          "vars": {
+            "alto": {
+              "dim": "perma.p"
+            },
+            "bajo": {
+              "dim": "perma.e"
+            }
+          }
+        }
+      ],
+      "oubaitori": [
+        {
+          "id": "oubaitori.sin-comparar",
+          "vars": {}
+        }
+      ],
+      "wabisabi": [
+        {
+          "id": "wabisabi.sombra",
+          "vars": {
+            "area": {
+              "dim": "area.dinero"
+            }
+          }
+        },
+        {
+          "id": "wabisabi.pilar",
+          "vars": {
+            "pilar": {
+              "dim": "perma.e"
+            }
+          }
+        }
+      ]
+    },
     "next": null,
     "next_by_lens": {
       "circulo": null,

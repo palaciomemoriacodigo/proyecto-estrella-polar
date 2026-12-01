@@ -127,3 +127,19 @@ Las etiquetas del YAML deciden qué muestra cada rama: el Ikigai, centro e inter
 **Decisión.** Además de `score`, las reglas aceptan `top_shared`, `top_missing`, `status` y `agree` (comparar campos de dos lecturas, por ejemplo `erizo.best` con `ikigai.center`). Las condiciones pueden ligar variables que se usan en el texto. El motor devuelve `{id, vars}` por regla y la interfaz pone los nombres en el idioma del jugador. Las reglas se evalúan después de las lecturas.
 
 **Por qué.** Las coincidencias más valiosas («Tres caminos apuntan a enseñar») hablan de *qué*, no de *cuánto*. El lenguaje sigue siendo declarativo y se valida en el build: afinidades existentes, campos válidos por tipo de lectura y variables ligadas. Así se cumple «sin LLM» y escala a 28 marcos, porque un marco nuevo solo añade reglas en YAML.
+
+---
+
+## D16 · Español primero
+
+**Decisión.** La web siempre arranca en español, sin detectar el idioma del navegador. El inglés es una opción secundaria: un enlace discreto en la portada y un selector al final de Ajustes, con un aviso de que puede tener partes sin traducir. En el contenido, `es` es obligatorio y `en` opcional: si falta, se muestra el español y el build solo da un aviso agregado. Se elimina del roadmap la revisión del inglés.
+
+**Por qué.** Casi el 100 % de quienes la usen lo harán en español. Exigir el inglés en cada texto frenaría el crecimiento hacia 28 marcos sin beneficio real. Se mantiene la posibilidad para quien la quiera.
+
+**Sustituye** a lo dicho en la definición original («cada pregunta existe en `es` y `en` desde el primer commit» y «idioma detectado del navegador»).
+
+## D17 · Miradas del mundo (modificadores culturales)
+
+**Decisión.** Las tradiciones culturales (Lagom, Oubaitori, Wabi-sabi…) se implementan como **miradas**: un YAML en `content/modifiers/` con crédito verificado y **reflexiones** escritas con el lenguaje de reglas. Pueden no tener condición (`when` opcional) ni ramas requeridas. El motor calcula siempre las reflexiones que se cumplen (paridad Python/TS). El jugador activa las miradas que quiera en la vista cenital y se guardan en `settings.modifiers`, sin cambiar ningún cálculo. Se añaden las condiciones `spread` (distancia entre escalas) y `has` (tomar un elemento de una lectura).
+
+**Por qué.** Estas tradiciones no son cuestionarios, sino formas de mirar. Como reflexiones opcionales no imponen una lectura y no fuerzan a nadie a verlas, y añadir una nueva es solo YAML, lo que sirve para el plan de 28. Las atribuciones se verificaron con fuentes (Visit Sweden y Wikipedia para Lagom; Soka Gakkai y Wikipedia para Oubaitori, con aviso de que la autoría del Ongi Kuden es discutida; Merriam-Webster y Wikipedia para Wabi-sabi).

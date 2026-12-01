@@ -16,7 +16,8 @@ class Game {
   );
 
   get lang(): Lang {
-    return this.state?.settings.lang ?? this.uiLang ?? (navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es');
+    // Español siempre por defecto (D16); el inglés solo si alguien lo elige.
+    return this.state?.settings.lang ?? this.uiLang ?? 'es';
   }
 
   async load(url: string) {
@@ -61,6 +62,12 @@ class Game {
   openSource(key: string) {
     const s = this.state!;
     if (!s.sourcesOpened.includes(key)) s.sourcesOpened.push(key);
+  }
+
+  toggleModifier(id: string) {
+    const s = this.state!.settings;
+    const on = s.modifiers ?? [];
+    s.modifiers = on.includes(id) ? on.filter((x) => x !== id) : [...on, id];
   }
 
   markSeen(ids: string[]) {

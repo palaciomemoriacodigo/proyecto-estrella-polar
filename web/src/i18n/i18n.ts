@@ -7,14 +7,14 @@ import type { Text } from '../engine/types';
 
 export function t(key: string, vars: Record<string, string | number> = {}): string {
   const entry = game.content?.ui[key];
-  let s = entry ? entry[game.lang] : key;
+  let s = entry ? (entry[game.lang] ?? entry.es) : key;
   for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }
 
 /** Texto de contenido (pregunta, rama, crédito…) en el idioma actual. */
 export function tx(text: Text | undefined): string {
-  return text ? text[game.lang] : '';
+  return text ? (text[game.lang] ?? text.es) : '';
 }
 
 export function pct(x: number): string {

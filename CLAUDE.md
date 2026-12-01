@@ -9,7 +9,7 @@ y su porqué: `docs/decisiones.md`.
 ## Restricciones que no se negocian
 - Coste 0 €: sin backend, sin APIs de pago, sin analítica. Los datos del jugador solo viven en localStorage.
 - Vista cenital con reglas fijas declaradas en `content/rules.yaml`. Sin LLM.
-- Todo texto visible vive en `content/*.yaml` con `es` y `en`, y el español va por defecto. En el frontend se usa `t('clave')` con la clave literal; el build falla si falta en `content/ui.yaml`.
+- **Español primero (D16):** casi todos los jugadores usarán español. Todo texto visible vive en `content/*.yaml`; `es` es obligatorio y `en` opcional (si falta, se muestra el español; el build solo avisa). No dediques esfuerzo a pulir el inglés salvo que se pida. En el frontend se usa `t('clave')` con la clave literal; el build falla si falta en `content/ui.yaml`.
 - Cada rama tiene `credits` con autor, obra y al menos un enlace. El crédito nunca se bloquea.
 - Preguntas y diagramas propios: no copiar ítems de cuestionarios publicados ni figuras de libros.
 - Lenguaje de espejo, nunca de diagnóstico. Nada de salud mental, diagnósticos ni ingresos exactos.
@@ -27,10 +27,11 @@ y su porqué: `docs/decisiones.md`.
 - `cd web && npm run dev | check | test | build` (ejecuta antes `uv run estrella build` para tener `content.json`)
 
 ## Forma de trabajar
-- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas) y v0.3 (vista cenital) están hechas; la siguiente es la v0.4 (juego, estética y modificadores culturales).
+- Sigue el roadmap de `docs/definicion.md`. v0.1 (Rueda), v0.2 (6 ramas), v0.3 (vista cenital) y v0.4 (miradas del mundo, frase editable, Rueda arrastrable) están hechas; la siguiente es la v1.0 (accesibilidad, pruebas con personas, revisión de textos).
 - Tras tocar preguntas, pesos o reglas, ejecuta `estrella simulate` y revisa `docs/calibracion.md`. Una regla que salta en más del ~20 % de jugadores al azar probablemente es ruido; una que nunca salta, demasiado estricta.
 - Los «top» de afinidades usan `top_with_ties` (empates incluidos, perfiles planos descartados): no cortes empates por orden alfabético.
 - Cualquier contenido nuevo (preguntas, textos, reglas) se propone para revisión antes de darlo por bueno.
 - Si cambias el motor, cámbialo en Python **y** en TS, regenera los fixtures con `uv run estrella fixtures` y revisa el diff.
 - Cambios pequeños y con tests; el CI tiene que quedar en verde.
+- Una mirada del mundo nueva es un YAML en `content/modifiers/` con crédito verificado y `reflections` (mismo lenguaje que las reglas, `when` opcional).
 - Un tipo de lectura nuevo se añade al modelo `Reading` (models.py), a `READINGS` (engine.py y engine.ts), a `IMPLEMENTED_READINGS` y como componente en `web/src/ui/`.

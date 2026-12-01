@@ -465,6 +465,28 @@ function cond(c: Condition, ctx: Ctx): Result {
     return [false, {}];
   }
   if ('status' in c) return [c.status.any_of.includes(ctx.progress[c.status.lens].status), {}];
+  if ('spread' in c) {
+    const cfg = c.spread;
+    const vals = cfg.dims
+      .map((d, i) => [i, d, ctx.profile.scales[d]] as const)
+      .filter((x): x is readonly [number, string, number] => x[2] !== undefined);
+    if (vals.length < 2) return [false, {}];
+    const hi = [...vals].sort((a, b) => b[2] - a[2] || a[0] - b[0])[0];
+    const lo = [...vals].sort((a, b) => a[2] - b[2] || a[0] - b[0])[0];
+    const gap = hi[2] - lo[2];
+    const ok = cfg.gte !== undefined ? gap >= cfg.gte - EPS : gap <= cfg.lte! + EPS;
+    if (!ok) return [false, {}];
+    const binds: Record<string, RuleVar> = {};
+    if (cfg.bind_high) binds[cfg.bind_high] = { dim: hi[1] };
+    if (cfg.bind_low) binds[cfg.bind_low] = { dim: lo[1] };
+    return [true, binds];
+  }
+  if ('has' in c) {
+    const [items, ref] = readingField(ctx.ix, ctx.readings, c.has.field);
+    if (!items.length) return [false, {}];
+    const v: RuleVar = ref.dim ? { dim: items[0] } : { catalog: ref.catalog!, item: items[0] };
+    return [true, { [c.has.bind]: v }];
+  }
   if ('agree' in c) {
     const [a, ref] = readingField(ctx.ix, ctx.readings, c.agree.a);
     const [b] = readingField(ctx.ix, ctx.readings, c.agree.b);
@@ -496,6 +518,25 @@ export function evaluateRules(
   const pick = (kind: string): FiredRule[] =>
     fired.filter(([r]) => r.kind === kind).map(([r, vars]) => ({ id: r.id, vars })).slice(0, limit);
   return { coincidences: pick('coincidence'), tensions: pick('tension') };
+}
+
+/** Reflexiones de cada mirada del mundo que se cumplen ahora (la UI decide cuáles mostrar). */
+export function evaluateModifiers(
+  ix: Index, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>, limit = 2,
+): Record<string, FiredRule[]> {
+  const ctx: Ctx = { ix, profile, progress, readings };
+  const out: Record<string, FiredRule[]> = {};
+  for (const mod of ix.content.modifiers ?? []) {
+    const fired: [Content['modifiers'][number]['reflections'][number], Record<string, RuleVar>][] = [];
+    for (const r of mod.reflections) {
+      if (!(r.requires_lenses ?? []).every((l) => LIT.includes(progress[l].status))) continue;
+      const [ok, binds] = r.when === undefined ? [true, {}] as Result : cond(r.when, ctx);
+      if (ok) fired.push([r, binds]);
+    }
+    fired.sort((a, b) => b[0].priority - a[0].priority || cmpStr(a[0].id, b[0].id));
+    out[mod.id] = fired.map(([r, vars]) => ({ id: r.id, vars })).slice(0, limit);
+  }
+  return out;
 }
 
 // -------------------------------------------------------------- progresión
@@ -560,6 +601,7 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
     nodes,
     readings,
     rules,
+    modifiers: evaluateModifiers(ix, profile, progress, readings),
     progression: computeProgression(ix, state, answers, nodes, progress, rules),
     next: nextNode(ix, state),
   };

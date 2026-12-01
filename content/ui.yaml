@@ -14,7 +14,7 @@ strings:
   setup.lang: { es: Idioma, en: Language }
   setup.style: { es: Tu forma de jugar, en: Your way of playing }
   setup.style.help: { es: "Cambia la interfaz, no tus resultados.", en: "It changes the interface, not your results." }
-  setup.changeable: { es: Puedes cambiar ambas cosas cuando quieras en Ajustes., en: You can change both at any time in Settings. }
+  setup.changeable: { es: Puedes cambiarlo cuando quieras en Ajustes., en: You can change it at any time in Settings. }
   setup.go: { es: Encender la primera luz, en: Light the first light }
   style.explorador: { es: Explorador, en: Explorer }
   style.explorador.help: { es: Solo toques. Rápido y directo., en: Taps only. Quick and direct. }
@@ -83,6 +83,15 @@ strings:
   venn.no-best: { es: Aún no hay un dominio que brille en todos los círculos., en: No domain shines in every circle yet. }
   venn.no-center: { es: Todavía ningún dominio está en todos los círculos. Es normal; mira qué falta., en: No domain is in every circle yet. That's normal; look at what's missing. }
 
+  radar.drag: { es: "Toca o arrastra sobre un radio para cambiar esa área.", en: "Tap or drag along a spoke to change that area." }
+  phrase.make-yours: { es: Hacerla mía, en: Make it mine }
+  phrase.edit: { es: Editar mi frase, en: Edit my sentence }
+  phrase.edit.help: { es: "Cámbiala hasta que suene a ti. Se guarda en tu diario.", en: "Change it until it sounds like you. It is saved in your journal." }
+  phrase.save: { es: Guardar mi frase, en: Save my sentence }
+  phrase.reset: { es: Volver a la original, en: Back to the original }
+  phrase.yours: { es: Tu versión, en: Your version }
+  phrase.original: { es: original, en: original }
+
   # Grimorio
   grimoire.intro: { es: Cada rama nace de la obra de alguien. Aquí está su crédito y por dónde seguir leyendo., en: Every branch comes from someone's work. Here is their credit and where to read further. }
   grimoire.authors: { es: Autoría, en: Authors }
@@ -106,6 +115,10 @@ strings:
   cenital.profile.empty: { es: "Responde algunas preguntas para ver tu perfil.", en: "Answer a few questions to see your profile." }
   cenital.all-notes: { es: Ver todo el diario, en: See the whole journal }
   cenital.print: { es: Imprimir o guardar en PDF, en: Print or save as PDF }
+  cenital.modifiers: { es: Miradas del mundo, en: Ways of seeing }
+  cenital.modifiers.help: { es: "Tradiciones de otras culturas que no hacen preguntas: miran tu vista cenital de otra manera. Actívalas si quieres.", en: "Traditions from other cultures that ask no questions: they look at your overview in another way. Turn them on if you like." }
+  cenital.modifiers.quiet: { es: "Esta mirada aún no tiene nada que decir sobre tus respuestas.", en: "This view has nothing to say about your answers yet." }
+  grimoire.to-cenital: { es: Ir a la vista cenital, en: Go to the overview }
   summary.center: { es: Centro, en: Centre }
   summary.near: { es: Casi en el centro, en: Almost at the centre }
   summary.missing: { es: "falta", en: "missing" }
@@ -115,12 +128,14 @@ strings:
   journal.unlocked: { es: Conseguido, en: Unlocked }
   journal.locked: { es: Por conseguir, en: Locked }
   journal.notes: { es: Tus matices, en: Your nuances }
+  journal.phrases: { es: Tus frases, en: Your sentences }
   journal.empty: { es: Aún no has matizado ninguna respuesta., en: You haven't added nuance to any answer yet. }
   journal.edit: { es: Editar, en: Edit }
   journal.next-level: { es: "Te faltan {xp} XP para {level}", en: "{xp} XP to {level}" }
 
   # Ajustes
   settings.data: { es: Tus datos, en: Your data }
+  settings.lang.note: { es: "Estrella Polar se escribe en español. La versión inglesa es secundaria y puede tener partes sin traducir.", en: "Pole Star is written in Spanish. The English version is secondary and some parts may be untranslated." }
   settings.export: { es: Exportar (JSON), en: Export (JSON) }
   settings.import: { es: Importar, en: Import }
   settings.import.error: { es: Ese fichero no es una partida válida de Estrella Polar., en: That file is not a valid Pole Star save. }

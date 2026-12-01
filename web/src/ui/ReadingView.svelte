@@ -14,6 +14,39 @@
 
   const cfg = $derived(lens.reading!);
   const names = $derived(Object.fromEntries(game.content!.dimensions.map((d) => [d.id, d.name])) as Record<string, Text>);
+  // Radar editable: cada eje con exactamente una pregunta slider de la rama.
+  const sliderFor = $derived.by(() => {
+    const map: Record<string, string> = {};
+    if (cfg.kind !== 'radar') return map;
+    for (const n of lens.nodes) {
+      for (const qid of n.questions) {
+        const q = game.content!.questions.find((x) => x.id === qid);
+        if (q?.format === 'slider' && q.effects.length === 1) map[q.effects[0].dim] = q.id;
+      }
+    }
+    return map;
+  });
+  const editable = $derived(cfg.kind === 'radar' && cfg.axes.every((a) => a in sliderFor));
+  function setAxis(dim: string, value: number) {
+    const qid = sliderFor[dim];
+    const q = game.content!.questions.find((x) => x.id === qid)!;
+    const v = Math.round(q.min + (value / 10) * (q.max - q.min));
+    if (game.state!.answers[qid]?.value !== v) game.answer(qid, { value: v });
+  }
+
+  // Frase del Círculo hecha tuya: se guarda en el diario como «frase:<rama>».
+  const phraseKey = $derived(`frase:${lens.id}`);
+  let editing = $state(false);
+  let draftPhrase = $state('');
+  function startEdit(generated: string) {
+    draftPhrase = game.state!.notes[phraseKey] ?? generated;
+    editing = true;
+  }
+  function savePhrase() {
+    game.note(phraseKey, draftPhrase);
+    editing = false;
+  }
+
   const catalogOf = (dim: string) => game.content!.dimensions.find((d) => d.id === dim)?.catalog ?? 'domains';
 </script>
 
@@ -24,7 +57,9 @@
     lowest={shown ? reading.lowest : []}
     highest={shown ? reading.highest : []}
     label={t('lens.reading')}
+    onset={editable ? setAxis : undefined}
   />
+  {#if editable}<p class="muted small center">{t('radar.drag')}</p>{/if}
   {#if shown}
     <div class="grid2">
       <div class="panel">
@@ -131,7 +166,25 @@
   {@const filled = cfg.parts.map((p) => (reading.parts[p.id]?.items.length ?? 0) > 0)}
   <Rings names={cfg.parts.map((p) => tx(p.name))} {filled} label={t('lens.reading')} />
   {#if shown}
-    <blockquote class="panel sentence">{sentenceText(reading, cfg)}</blockquote>
+    {@const generated = sentenceText(reading, cfg)}
+    {@const own = game.state!.notes[phraseKey]}
+    {#if editing}
+      <label class="stack small">
+        <span class="muted">{t('phrase.edit.help')}</span>
+        <textarea bind:value={draftPhrase} maxlength="400"></textarea>
+      </label>
+      <div class="row">
+        <button class="primary" onclick={savePhrase}>{t('phrase.save')}</button>
+        <button class="ghost" onclick={() => (editing = false)}>{t('play.cancel')}</button>
+      </div>
+    {:else}
+      <blockquote class="panel sentence">{own ?? generated}</blockquote>
+      {#if own}<p class="muted small">{t('phrase.yours')} · {t('phrase.original')}: «{generated}»</p>{/if}
+      <div class="row">
+        <button class="ghost" onclick={() => startEdit(generated)}>{own ? t('phrase.edit') : t('phrase.make-yours')}</button>
+        {#if own}<button class="ghost" onclick={() => game.note(phraseKey, '')}>{t('phrase.reset')}</button>{/if}
+      </div>
+    {/if}
   {/if}
 {/if}
 
@@ -145,4 +198,5 @@
   .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--estrella-viva); margin: 0.2em 0; }
   .sentence { font-family: var(--f-lore); font-size: 1.3rem; line-height: 1.5; color: var(--pergamino); margin: 12px 0; border-color: var(--estrella); }
   p.panel { margin: 10px 0; }
+  .center { text-align: center; }
 </style>
