@@ -1,0 +1,40 @@
+# Progresión: premia explorar y reflexionar, nunca la velocidad.
+xp:
+  answer: 10
+  nuance: 5
+  node_complete: 30
+  branch_complete: 150
+
+levels:
+  - { id: errante, xp: 0, name: { es: Errante, en: Wanderer } }
+  - { id: buscador, xp: 300, name: { es: Buscador, en: Seeker } }
+  - { id: navegante, xp: 900, name: { es: Navegante, en: Navigator } }
+  - { id: guardian, xp: 2000, name: { es: Guardián de la Estrella, en: Keeper of the Star } }
+
+# Métricas disponibles: nodes_lit, bridge_nodes_lit, notes, lenses_complete,
+# active_lenses_remaining, sources_opened. Comparadores: gte, lte.
+achievements:
+  - id: primera-luz
+    when: { nodes_lit: { gte: 1 } }
+    name: { es: Primera luz, en: First light }
+    description: { es: Encendiste tu primer nodo., en: You lit your first node. }
+  - id: puente
+    when: { bridge_nodes_lit: { gte: 1 } }
+    name: { es: Puente entre mundos, en: Bridge between worlds }
+    description: { es: Encendiste un nodo que une dos ramas., en: You lit a node that joins two branches. }
+  - id: erudito
+    when: { sources_opened: { gte: 1 } }
+    name: { es: Erudito, en: Scholar }
+    description: { es: Abriste una fuente del Grimorio., en: You opened a source from the Grimoire. }
+  - id: cronista
+    when: { notes: { gte: 10 } }
+    name: { es: Cronista, en: Chronicler }
+    description: { es: Matizaste 10 respuestas., en: You added nuance to 10 answers. }
+  - id: rama-completa
+    when: { lenses_complete: { gte: 1 } }
+    name: { es: Rama encendida, en: Branch alight }
+    description: { es: Completaste una rama entera., en: You completed a whole branch. }
+  - id: constelacion
+    when: { active_lenses_remaining: { lte: 0 } }
+    name: { es: Constelación, en: Constellation }
+    description: { es: Encendiste todas las ramas abiertas., en: You lit every open branch. }

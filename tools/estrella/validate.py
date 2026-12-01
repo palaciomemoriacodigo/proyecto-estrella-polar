@@ -1,0 +1,175 @@
+"""Validaciones cruzadas del contenido (lo que pydantic no puede ver fichero a fichero)."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from . import models as m
+from .load import ROOT, Content
+
+
+def question_dims(q: m.Question) -> list[str]:
+    """Dimensiones que toca una pregunta, en orden de aparición y sin repetir."""
+    seen: dict[str, None] = {}
+    for e in q.effects:
+        seen[e.dim] = None
+    for o in q.options:
+        for e in o.effects:
+            seen[e.dim] = None
+    return list(seen)
+
+
+def _dupes(kind: str, ids: list[str]) -> list[str]:
+    return [f"{kind} duplicado: {i}" for i, n in Counter(ids).items() if n > 1]
+
+
+UI_KEY = re.compile(r"""\bt\(\s*['"]([a-z0-9_.-]+)['"]""")
+
+
+def ui_keys_used(src: Path = ROOT / "web" / "src") -> set[str]:
+    keys: set[str] = set()
+    if not src.exists():
+        return keys
+    for path in src.rglob("*"):
+        if path.suffix in {".ts", ".svelte"} and not path.name.endswith(".test.ts"):
+            keys.update(UI_KEY.findall(path.read_text(encoding="utf-8")))
+    return keys
+
+
+def validate(c: Content) -> tuple[list[str], list[str]]:
+    """Devuelve (errores, avisos). Con errores, el build no publica."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    catalogs = {cat.id: cat for cat in c.catalogs}
+    dims = {d.id: d for d in c.dimensions}
+    groups = {g.id for g in c.groups}
+    lenses = {lens.id: lens for lens in c.lenses}
+    node_lens = {n.id: lens.id for lens in c.lenses for n in lens.nodes}
+
+    errors += _dupes("catálogo", [cat.id for cat in c.catalogs])
+    for cat in c.catalogs:
+        errors += _dupes(f"elemento de {cat.id}", [i.id for i in cat.items])
+    errors += _dupes("dimensión", list(d.id for d in c.dimensions))
+    errors += _dupes("constelación", [g.id for g in c.groups])
+    errors += _dupes("rama", [lens.id for lens in c.lenses])
+    errors += _dupes("nodo", [n.id for lens in c.lenses for n in lens.nodes])
+    errors += _dupes("pregunta", [q.id for q in c.questions])
+    errors += _dupes("regla", [r.id for r in c.rules])
+    errors += _dupes("logro", [a.id for a in c.progression.achievements])
+    errors += _dupes("nivel", [lv.id for lv in c.progression.levels])
+
+    if c.meta.default_lang not in c.meta.langs:
+        errors.append("meta: default_lang no está en langs")
+
+    # Dimensiones -> catálogos
+    for d in c.dimensions:
+        if d.catalog and d.catalog not in catalogs:
+            errors.append(f"dimensión {d.id}: catálogo inexistente {d.catalog}")
+
+    # Ramas
+    for lens in c.lenses:
+        where = f"rama {lens.id}"
+        if lens.group not in groups:
+            errors.append(f"{where}: constelación inexistente {lens.group}")
+        for d in lens.dimensions:
+            if d not in dims:
+                errors.append(f"{where}: dimensión inexistente {d}")
+        t = lens.thresholds
+        if not t.provisional <= t.complete:
+            errors.append(f"{where}: el umbral provisional supera al completo")
+        if isinstance(lens.reading, m.RadarReading):
+            for axis in lens.reading.axes:
+                if axis not in lens.dimensions:
+                    errors.append(f"{where}: el eje {axis} no es dimensión de la rama")
+                elif dims.get(axis) and dims[axis].kind != "scale":
+                    errors.append(f"{where}: el eje {axis} no es una escala")
+        if lens.reading is not None and lens.reading.kind not in m.IMPLEMENTED_READINGS:
+            errors.append(f"{where}: la lectura {lens.reading.kind} aún no está implementada en el motor")
+        if lens.status == "sealed" and lens.nodes:
+            warnings.append(f"{where}: está sellada pero ya tiene nodos")
+
+    # Preguntas
+    questions_by_node: dict[str, list[m.Question]] = defaultdict(list)
+    for q in c.questions:
+        where = f"pregunta {q.id}"
+        if q.node not in node_lens:
+            errors.append(f"{where}: nodo inexistente {q.node}")
+            continue
+        if lenses[node_lens[q.node]].status != "active":
+            errors.append(f"{where}: su nodo pertenece a una rama sellada")
+        questions_by_node[q.node].append(q)
+        effects = list(q.effects) + [e for o in q.options for e in o.effects]
+        if not effects:
+            errors.append(f"{where}: no toca ninguna dimensión")
+        for e in effects:
+            d = dims.get(e.dim)
+            if d is None:
+                errors.append(f"{where}: dimensión inexistente {e.dim}")
+            elif isinstance(e, m.CatalogEffect):
+                if d.kind == "scale":
+                    errors.append(f"{where}: {e.dim} es una escala, no lleva `item`")
+                elif e.item not in {i.id for i in catalogs[d.catalog].items}:
+                    errors.append(f"{where}: {e.item} no está en el catálogo {d.catalog}")
+            elif d.kind != "scale":
+                errors.append(f"{where}: {e.dim} es {d.kind}, necesita `item`")
+        if q.format in ("chips", "rank") and q.pick and q.pick > len(q.options):
+            errors.append(f"{where}: pick mayor que el número de opciones")
+        if q.format == "chips" and not 6 <= len(q.options) <= 12:
+            warnings.append(f"{where}: las preguntas de chips deberían tener de 6 a 12 opciones")
+        errors += _dupes(f"opción de {q.id}", [o.id for o in q.options])
+
+    # Nodos y cobertura de `need`
+    for lens in c.lenses:
+        if lens.status != "active":
+            continue
+        for n in lens.nodes:
+            count = len(questions_by_node[n.id])
+            if count == 0:
+                errors.append(f"nodo {n.id}: está vacío")
+            elif not 3 <= count <= 5:
+                warnings.append(f"nodo {n.id}: tiene {count} preguntas (lo previsto es de 3 a 5)")
+    playable = [q for q in c.questions if q.node in node_lens and lenses[node_lens[q.node]].status == "active"]
+    evidence: dict[str, float] = defaultdict(float)
+    for q in playable:
+        for d in question_dims(q):
+            evidence[d] += q.evidence
+    for lens in c.lenses:
+        if lens.status != "active":
+            continue
+        for d, need in lens.dimensions.items():
+            if evidence[d] < need.need:
+                errors.append(
+                    f"rama {lens.id}: la dimensión {d} necesita {need.need} de evidencia y el banco solo da {evidence[d]}"
+                )
+
+    # Reglas
+    for r in c.rules:
+        for lid in r.requires_lenses:
+            if lid not in lenses:
+                errors.append(f"regla {r.id}: rama inexistente {lid}")
+        stack: list[m.Condition] = [r.when]
+        while stack:
+            cond = stack.pop()
+            if isinstance(cond, m.All):
+                stack += cond.all
+            elif isinstance(cond, m.Any_):
+                stack += cond.any
+            else:
+                d = dims.get(cond.score)
+                if d is None or d.kind != "scale":
+                    errors.append(f"regla {r.id}: {cond.score} no es una escala existente")
+
+    # Progresión
+    xs = [lv.xp for lv in c.progression.levels]
+    if xs[0] != 0 or xs != sorted(xs):
+        errors.append("progresión: los niveles deben empezar en 0 XP y ir en orden creciente")
+
+    # Textos de interfaz usados en el frontend
+    missing = sorted(ui_keys_used() - set(c.ui.strings))
+    for key in missing:
+        errors.append(f"ui: la clave «{key}» se usa en web/src pero no está en content/ui.yaml")
+
+    return errors, warnings

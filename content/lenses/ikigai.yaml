@@ -1,0 +1,34 @@
+id: ikigai
+status: sealed
+group: brujula
+order: 1
+name: { es: Ikigai, en: Ikigai }
+byline:
+  es: Tradición japonesa · diagrama de Andrés Zuzunaga
+  en: Japanese tradition · diagram by Andrés Zuzunaga
+tagline:
+  es: Donde se cruzan lo que amas, lo que sabes hacer, lo que el mundo necesita y por lo que te pagarían.
+  en: Where what you love, what you are good at, what the world needs and what you can be paid for meet.
+planned_reading: venn
+
+dimensions:
+  pasion: { need: 4 }
+  talento: { need: 4 }
+  necesidad: { need: 4 }
+  sustento: { need: 4 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+credits:
+  authors: [Andrés Zuzunaga, Marc Winn]
+  origin:
+    es: En Japón, ikigai es lo que hace que la vida valga la pena, sin exigir que te paguen por ello. El diagrama de cuatro círculos es el «Propósito» de Andrés Zuzunaga (2011), publicado en ¿Qué harías si no tuvieras miedo? de Borja Vilaseca (2012). Marc Winn (2014) cambió «propósito» por «ikigai».
+    en: In Japan, ikigai is what makes life worth living, with no requirement that it pays. The four-circle diagram is Andrés Zuzunaga's “Purpose” (2011), published in Borja Vilaseca's book (2012). Marc Winn (2014) relabelled “purpose” as “ikigai”.
+  work: { es: Ikigai (Héctor García y Francesc Miralles), en: Ikigai (Héctor García and Francesc Miralles) }
+  year: 2016
+  summary:
+    es: El diagrama busca el centro donde coinciden cuatro círculos. Aquí lo presentamos como el diagrama occidental, no como tu ikigai en sentido japonés.
+    en: The diagram looks for the centre where four circles overlap. We present it as the Western diagram, not as your ikigai in the Japanese sense.
+  links:
+    - { label: "Ikigai Misunderstood (Ikigai Tribe)", url: "https://ikigaitribe.com/ikigai/ikigai-misunderstood/" }
+    - { label: "The Truth about the Ikigai Diagram (Sloww)", url: "https://www.sloww.co/ikigai/" }

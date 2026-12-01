@@ -1,0 +1,546 @@
+# Estrella Polar — Documento de definición
+
+1 de diciembre de 2026 · Alberto Ortiz Becerril
+
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D10) y refleja lo que hay construido en la v0.1.
+
+## Visión
+
+Estrella Polar es una web gratuita en GitHub Pages que convierte los marcos de propósito (Ikigai, Erizo, PERMA…) en un juego de fantasía oscura. Cada respuesta enciende nodos de un árbol de habilidades y, al final, el jugador obtiene una **vista cenital** de su vida: qué dice cada enfoque, dónde coinciden y dónde chocan.
+
+- **Para quién:** cualquier persona que quiera pensar en qué trabajar, cómo es y qué le mueve, sin registrarse ni pagar.
+- **Qué se lleva:** un retrato comparado desde varias herramientas, con el crédito a sus autores y caminos para profundizar (libros, papers, charlas).
+- **Para qué sirve:** es un videojuego, pero su fin es práctico: ayudar a tomar decisiones y a ver aspectos de la propia vida.
+- **Fricción mínima:** sin cuenta, la primera pregunta en segundos y todo guardado en el navegador.
+- **Alcance:** el MVP tiene 6 marcos y el objetivo son **28**. La arquitectura se diseña desde ya para 28 (D1).
+- **Origen:** nace del documento [Telos: proyecto GitHub de marcos de propósito](https://claude.ai/artifact/J3M1J6v7vrK8aKtbE3WPSH). Hereda su idea de un perfil común de dimensiones, pero cambia el motor Python/Django por una web estática.
+- **Repositorio:** `palaciomemoriacodigo/proyecto-estrella-polar` (público).
+
+## Ambientación y estética
+
+La premisa: existe una estrella que nos guía a todos, pero cada persona la ve desde su propio cielo y tiene que descubrir cómo. El jugador es un viajero que enciende las ramas de un árbol de habilidades para que su estrella brille más.
+
+- **Estética:** fantasía oscura. Fondos profundos, luz cálida y escasa sobre lo que el jugador ya ha descubierto, y tipografía con aire de grimorio.
+- **Medios:** solo SVG y CSS, sin ilustraciones de pago. La luz (nodos que se encienden, la estrella que crece) es el principal recurso visual.
+- **Metáfora central:** el árbol de habilidades. La estrella polar está en lo alto, las **constelaciones** agrupan ramas, cada herramienta es una rama y cada nodo es un pequeño bloque de preguntas.
+- **Tono de los textos:** evocador en la ambientación, claro y directo en las preguntas y los resultados.
+
+### El árbol
+
+De arriba abajo: **estrella → constelaciones → ramas → nodos**.
+
+- **Estrella:** crece y gana rayos con el progreso medio de las ramas abiertas.
+- **Constelaciones** (`content/groups.yaml`): en el MVP hay dos. *La Brújula* (qué hacer y por qué) agrupa Ikigai, Erizo y Círculo Dorado; *El Espejo* (cómo estás hoy) agrupa Rueda, PERMA y SDT. Los 28 marcos se repartirán en 4 o 5 constelaciones.
+- **Ramas:** un rombo con la inicial de la rama y su porcentaje. Las ramas **selladas** (aún sin preguntas) se dibujan con borde discontinuo y llevan a su página del Grimorio.
+- **Nodos:** círculos bajo cada rama. Están apagados, a medias (con un arco que muestra cuánto falta) o encendidos (ámbar, con brillo y un ✓). Los **nodos puente** llevan un segundo anillo discontinuo y el nodo que el juego propone a continuación late.
+- **Escala:** la disposición se calcula con un algoritmo, nada se coloca a mano. Con 8 ramas o menos se despliega todo; con más, solo la constelación elegida, y el resto queda plegado como un astro que se despliega al tocarlo.
+- **Alternativa accesible:** bajo el árbol, la misma información en una lista de tarjetas por constelación.
+
+## Modos de juego
+
+Los dos modos recorren el mismo árbol y escriben en el mismo perfil. Se puede saltar de uno a otro en cualquier momento sin perder progreso.
+
+| Modo | Cómo se juega | Qué consigue el jugador |
+| --- | --- | --- |
+| Viaje | El juego elige el siguiente nodo: prioriza el que más progreso reparte entre ramas y el que cruza un umbral. | Avanza en todas las herramientas a la vez y llega antes a la vista cenital. |
+| Especialización | El jugador elige una rama y la sube entera, nodo a nodo, con la interfaz propia de esa herramienta. | El resultado completo de esa herramienta, más el progreso que regala a otras. |
+
+## Mecánica central: un banco de preguntas compartido
+
+Ninguna pregunta pertenece a una sola herramienta: cada una alimenta una o varias **dimensiones**, y cada herramienta declara qué dimensiones necesita y cuánta evidencia (`need`) pide de cada una.
+
+- **Nodos:** cada rama tiene varios nodos de 3 a 5 preguntas. Un nodo se **enciende** cuando todas sus preguntas están respondidas o saltadas y al menos una está respondida.
+- **Nodos puente:** nodos cuyas preguntas tocan dimensiones de dos o más ramas. El compilador los detecta solo; no se marcan a mano.
+- **Evidencia:** cada pregunta tiene un peso `evidence` (1 por defecto) y suma esa cantidad a cada dimensión que toca, se elijan las opciones que se elijan (D6).
+- **Umbrales:** a partir del 60 % la herramienta muestra un resultado provisional y al 100 %, el completo.
+- **Tamaño del MVP:** entre 60 y 80 preguntas para las 6 herramientas.
+
+## Dimensiones canónicas
+
+El perfil combina tres tipos de señal (`content/dimensions.yaml`):
+
+1. **Escalas (0–100):** cuánto de algo hay en tu vida. Las usan la Rueda, PERMA y la SDT.
+2. **Afinidades:** a qué elementos de un catálogo apunta cada respuesta. Las usan el Ikigai, el Erizo y el Círculo Dorado, que necesitan saber *qué* (por ejemplo, «enseñar»), no solo *cuánto*.
+3. **Selecciones:** elementos de un catálogo elegidos, ordenados si la pregunta es de ordenar. Las usa el Círculo Dorado.
+
+| Id | Tipo | Catálogo | Qué mide | Ramas |
+| --- | --- | --- | --- | --- |
+| `pasion` | Afinidad | dominios | Lo que amas hacer | Ikigai, Erizo, Círculo Dorado |
+| `talento` | Afinidad | dominios | Lo que se te da bien, o podrías hacer mejor que casi nadie | Ikigai, Erizo |
+| `necesidad` | Afinidad | dominios | Lo que crees que el mundo necesita | Ikigai, Círculo Dorado |
+| `sustento` | Afinidad | dominios | Por lo que te pagarían | Ikigai, Erizo |
+| `area.salud` … `area.ocio` (8) | Escala | — | Satisfacción en cada área de vida | Rueda |
+| `perma.p`, `.e`, `.r`, `.m`, `.a` | Escala | — | Emoción positiva, compromiso, relaciones, sentido, logro | PERMA |
+| `sdt.autonomia`, `.competencia`, `.vinculo` | Escala | — | Necesidades psicológicas básicas | SDT |
+| `valores` | Selección | valores | Valores elegidos y ordenados | Círculo Dorado |
+| `estilo` | Selección | estilos | Cómo haces las cosas cuando te salen bien | Círculo Dorado (y marcos futuros) |
+
+**Catálogos** (`content/catalogs/`), reutilizables por cualquier marco:
+
+- **Dominios (16):** enseñar · crear y diseñar · escribir y comunicar · analizar e investigar · ciencia · tecnología y programación · construir y reparar · cuidar y sanar · organizar y gestionar · liderar · emprender y vender · servir a la comunidad · naturaleza y medio ambiente · explorar y viajar · cuerpo y deporte · filosofía y espiritualidad.
+- **Valores (20):** libertad · seguridad · familia · aprendizaje · creatividad · justicia · honestidad · aventura · reconocimiento · servicio · belleza · excelencia · comunidad · tradición · independencia · salud · alegría · influencia · paz · curiosidad.
+- **Estilos (12):** rigor · imaginación · cercanía · calma · energía · autonomía · en equipo · curiosidad · método · humor · valentía · sencillez. Cada uno lleva una frase («con rigor») para las plantillas (D3).
+
+**Conexiones entre ramas.** Solo hay dos, y las dos son explícitas (D5): las preguntas puente (por ejemplo, una sobre `sdt.vinculo` que también suma en `perma.r` y `area.amistad`) y las reglas de la vista cenital. No hay conexiones implícitas.
+
+## Algoritmos: puntuación, progreso y siguiente pregunta
+
+Principio rector: **todo lo que ve el jugador es una función pura de sus respuestas y del contenido**. Solo se guardan las respuestas; el perfil, los porcentajes y los resultados se recalculan siempre desde cero. Así, cambiar una respuesta o actualizar el contenido nunca deja estados incoherentes. Hay dos implementaciones idénticas, Python (referencia) y TypeScript (navegador), verificadas con fixtures compartidos.
+
+**Efectos de una opción** (en el YAML):
+
+- en escalas: `{dim: area.salud, value: 0.8, weight: 1}` (en los sliders, el valor lo pone la respuesta);
+- en afinidades y selecciones: `{dim: pasion, item: ensenar, weight: 1}` (D10).
+
+**Puntuación de una escala.** Media ponderada en 0–100:
+
+```latex
+S_d = 100 \cdot \frac{\sum_i w_i v_i}{\sum_i w_i}
+```
+
+Un slider de min a max se traduce a v = (valor − min) / (max − min).
+
+**Afinidad.** Suma de pesos por elemento dentro de una dimensión, normalizada por el máximo de esa dimensión (0–1).
+
+**Ordenar (`rank`).** Para k elementos ordenados, la posición i (desde 0) multiplica su peso por (k − i) / k. El orden cuenta dentro de la rama que lo pregunta; el perfil global suma pesos sin imponer un orden común (D4).
+
+**Alcance de una lectura.** `scope: global` usa todo el perfil, para aprovechar los puentes; `scope: lens` usa solo las respuestas de los nodos de esa rama, para conservar su orden y su coherencia.
+
+**Progreso de una herramienta.**
+
+```latex
+P_L = \frac{1}{|D_L|} \sum_{d \in D_L} \min\left(1, \frac{E_d}{need_{L,d}}\right)
+```
+
+E_d es la suma de la `evidence` de las preguntas respondidas que tocan d. El tope evita que responder mucho sobre una sola dimensión complete la herramienta.
+
+**Estados de una rama:** `sealed` (sin preguntas aún), `open`, `provisional` (P ≥ 0,6 y ninguna dimensión por debajo de 0,3) y `complete` (P = 1). Los umbrales viven en el YAML de cada rama.
+
+**Siguiente nodo en el modo Viaje.** Se puntúa cada nodo con preguntas pendientes y se elige el mejor:
+
+1. Ganancia: suma de lo que subiría el progreso de todas las ramas abiertas si se respondiera.
+2. Bonus de +0,5 por cada rama que pasaría a provisional y de +1 por cada rama que se completaría.
+3. Penalización por variedad: si los dos últimos nodos encendidos son de la misma rama, los candidatos de esa rama puntúan la mitad.
+4. Desempate con mulberry32, con semilla guardada en el estado más el número de respuestas, para que sea reproducible.
+
+Si solo quedan preguntas saltadas, se vuelven a ofrecer. En el modo Especialización se sigue el orden de los nodos de la rama.
+
+**Saltar.** Cada pregunta tiene «Saltar». Una pregunta saltada no puntúa, cuenta para encender su nodo y el juego puede volver a ofrecerla.
+
+## Formatos de respuesta y estilos de juego
+
+La regla es elegir antes que escribir: mucha gente no querrá desarrollar sus respuestas, pero quien quiera debe poder hacerlo.
+
+**Formatos** (todos se responden en menos de 10 segundos): `chips` (elegir hasta `pick`), `dilemma` (una entre varias), `slider` (por ejemplo, de 0 a 10) y `rank` (ordenar un top). Con el teclado se eligen opciones con números, se continúa con Intro y se vuelve con Esc.
+
+Cada opción lleva sus efectos, así que todo se puntúa con reglas fijas. En cada pregunta hay un botón opcional **«Matizar»** que abre un campo de texto. Ese texto no puntúa: se guarda en el diario.
+
+**Estilos de juego.** Cambian la interfaz, no la puntuación. Se eligen al empezar y se pueden cambiar en Ajustes:
+
+| Estilo | Interfaz |
+| --- | --- |
+| Explorador | Solo toques: los sliders se muestran como botones del 0 al 10 |
+| Equilibrado | Toques y deslizadores |
+| Cronista | Todo lo anterior, con «Matizar» siempre abierto |
+
+## Banco de preguntas: reglas y muestra
+
+El banco del MVP tendrá entre 60 y 80 preguntas propias, inspiradas en cada marco pero sin copiar ítems de cuestionarios publicados.
+
+**Reglas de redacción**
+
+- Una idea por pregunta, en segunda persona y en presente: «¿Qué te hace perder la noción del tiempo?».
+- Formas neutras en cuanto a género («¿Qué satisfacción sientes…?» en lugar de «¿Cómo de satisfecho estás…?»).
+- Opciones concretas y reconocibles, de 6 a 12 por pregunta de chips, más «Otra» (que abre «Matizar»).
+- Nunca juicios de valor en las opciones: todas deben poder elegirse sin vergüenza.
+- Ninguna pregunta sobre salud mental, diagnósticos, ingresos exactos u otros datos sensibles. Las áreas como «dinero» o «salud» se preguntan como satisfacción subjetiva.
+- Cada pregunta existe en `es` y `en` desde el primer commit e indica su nodo y sus efectos.
+
+**Muestra** (orientativa para la v0.2; los pesos se calibrarán):
+
+| Id | Pregunta (es) | Formato | Dimensiones | Ramas |
+| --- | --- | --- | --- | --- |
+| q.flow.01 | ¿Qué actividades te hacen perder la noción del tiempo? | Chips, hasta 3 | `pasion` | Ikigai, Erizo, Círculo |
+| q.talento.01 | ¿En qué te suelen pedir ayuda los demás? | Chips, hasta 3 | `talento` | Ikigai, Erizo (puente) |
+| q.talento.02 | ¿En qué podrías llegar a ser de los mejores si le dedicaras 5 años? | Chips, hasta 2 | `talento` (peso alto) | Erizo, Ikigai |
+| q.mundo.01 | Si pudieras arreglar un problema del mundo, ¿cuál sería? | Chips, hasta 2 | `necesidad` | Ikigai, Círculo Dorado |
+| q.sustento.01 | ¿Por cuál de estas cosas ya te han pagado o te pagarían? | Chips, varias | `sustento` | Ikigai, Erizo |
+| q.perma.e.01 | En una semana normal, ¿cuántas veces estás tan absorto que se te olvida el reloj? | Dilema de 4 niveles | `perma.e` | PERMA |
+| q.sdt.aut.01 | ¿Hasta qué punto eliges tú cómo pasas tus días? | Slider 0–10 | `sdt.autonomia` | SDT |
+| q.vinculo.01 | ¿Con cuántas personas podrías hablar de algo importante esta semana? | Dilema de 4 niveles | `sdt.vinculo`, `perma.r`, `area.amistad` | SDT, PERMA, Rueda (puente) |
+| q.valores.01 | Ordena los 3 valores sin los que no serías tú | Rank, 3 | `valores` | Círculo Dorado |
+| q.estilo.01 | Cuando algo te sale bien, ¿cómo lo has hecho? | Chips, hasta 2 | `estilo` | Círculo Dorado |
+| q.porque.01 | ¿Qué te gustaría que la gente dijera que cambiaste en su vida? | Chips, hasta 2 | `necesidad`, `valores` | Círculo Dorado, Ikigai (puente) |
+
+Ejemplo en YAML:
+
+```yaml
+- id: q.talento.01
+  node: ikigai.talento.1
+  format: chips
+  pick: 3
+  text:
+    es: ¿En qué te suelen pedir ayuda los demás?
+    en: What do people usually ask you for help with?
+  options:
+    - id: explicar
+      text: { es: Explicar cosas difíciles, en: Explaining hard things }
+      effects:
+        - { dim: talento, item: ensenar, weight: 1 }
+    - id: datos
+      text: { es: Ordenar datos o números, en: Making sense of data }
+      effects:
+        - { dim: talento, item: analizar, weight: 1 }
+```
+
+**v0.1:** la Rueda tiene 8 sliders (uno por área) en dos nodos, *Los cimientos* (salud, dinero, trabajo, crecimiento) y *Los lazos* (familia, pareja, amistad, ocio). Son un borrador pendiente de revisión.
+
+## Herramientas del MVP y créditos: el Grimorio
+
+El MVP tiene 6 ramas con sus nombres reales, y cada una da crédito a quien la creó. Reconocer a sus autores es un principio del proyecto, no un extra.
+
+- Bajo el nombre de cada rama aparece siempre su autoría (`byline`), por ejemplo «Erizo · Jim Collins».
+- La página del Grimorio muestra autoría, obra y año, la idea central, el origen (si es complejo), los avisos de marca y la sección **«Para profundizar»** con enlaces.
+- El crédito nunca está bloqueado, ni siquiera en las ramas selladas.
+- El build falla si una rama no tiene autoría, obra o al menos un enlace.
+
+| Herramienta | Autor u origen | Obra de referencia | Para profundizar |
+| --- | --- | --- | --- |
+| Ikigai (4 círculos) | Concepto japonés tradicional. El diagrama es el «Propósito» de Andrés Zuzunaga (2011), publicado en *¿Qué harías si no tuvieras miedo?* de Borja Vilaseca (2012). Marc Winn (2014) cambió «propósito» por «ikigai» | *Ikigai*, de Héctor García y Francesc Miralles (2016) | [Ikigai Tribe](https://ikigaitribe.com/ikigai/ikigai-misunderstood/) · [Sloww](https://www.sloww.co/ikigai/) |
+| Erizo | Jim Collins | *Good to Great* (2001), cap. 5 | [jimcollins.com](https://jimcollins.com/concepts/the-hedgehog-concept.html) |
+| Rueda de la vida | Paul J. Meyer, Success Motivation Institute (1960) | Herramienta de coaching sin obra única | [PositivePsychology.com](https://www.positivepsychology.com/es/wheel-of-life-coaching/) · [Mindtools](https://www.mindtools.com/ak6jd6w/thewheeloflife/) |
+| PERMA | Martin Seligman | *Flourish* (2011) | [Penn](https://ppc.sas.upenn.edu/node/708) · [PERMA-Profiler](https://internationaljournalofwellbeing.org/index.php/ijow/article/view/526) |
+| Autodeterminación | Edward L. Deci y Richard M. Ryan | *Intrinsic Motivation and Self-Determination in Human Behavior* (1985) | [PubMed](https://pubmed.ncbi.nlm.nih.gov/11392867/) · [APA](https://apa.org/research-practice/conduct-research/self-determination-theory) |
+| Círculo Dorado | Simon Sinek | TEDxPuget Sound (2009); *Start With Why* | [TED](https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action) |
+
+El Grimorio del Ikigai explica que en Japón *ikigai* es lo que hace que la vida valga la pena, sin exigir que te paguen por ello, y que el diagrama de 4 círculos es de Zuzunaga y no japonés. Su parecido con los tres círculos del Erizo de Collins da lore para un nodo puente entre ambas ramas.
+
+## Especificación por herramienta
+
+Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nuevo reutiliza un tipo; un tipo nuevo sirve después a todos los marcos.
+
+| Tipo | Qué calcula | Ramas del MVP | Marcos posteriores que podrían usarlo |
+| --- | --- | --- | --- |
+| `radar` | Escalas en ejes, zonas de luz y de sombra, índice de equilibrio | Rueda (implementado), SDT | Kaizen, Eudaimonía |
+| `pillars` | Escalas como columnas, la más fuerte y la más débil | PERMA | Logoterapia (3 vías), Flow |
+| `venn` | Afinidades que se cruzan entre N círculos e intersecciones con nombre | Ikigai (4), Erizo (3) | Zona de Genio, Raison d'être, Vocación |
+| `sentence` | Frase plantilla con el top de selecciones y afinidades | Círculo Dorado | Misión personal, Dharma |
+
+### Rueda de la vida · `radar` (v0.1, jugable)
+
+- **Dimensiones:** las 8 `area.*`, con `need` = 1 por área.
+- **Lectura:** el radar dibujado; las 2 áreas más bajas como «zonas en sombra» y las 2 más altas como «zonas de luz»; un índice de equilibrio (desviación típica entre áreas) presentado como texto en tres bandas, nunca como nota.
+- **Pendiente:** arrastrar los radios directamente sobre el radar y una segunda pasada «¿dónde te gustaría estar en un año?» para mostrar la brecha.
+
+### Ikigai · `venn`
+
+- **Dimensiones:** `pasion`, `talento`, `necesidad`, `sustento`, con `need` = 4 por dimensión.
+- **Lectura:** dominios que aparecen en el top de las 4 dimensiones (centro) y las 4 intersecciones del diagrama de Zuzunaga: pasión, misión, vocación y profesión. Si un dominio está en 3 de 4, se dice qué círculo falta.
+- **Nota del Grimorio:** se presenta como el diagrama occidental, no como «tu ikigai» en sentido japonés.
+
+### Erizo · `venn`
+
+- **Dimensiones:** `pasion`, `talento` (con peso extra en «podrías ser de los mejores») y `sustento`, con `need` = 4.
+- **Lectura:** el dominio con mayor afinidad mínima en los 3 círculos, presentado como tu «concepto erizo». Si ninguno pasa el corte, qué círculo está más vacío.
+
+### PERMA · `pillars`
+
+- **Dimensiones:** los 5 pilares, con `need` = 3 por pilar.
+- **Lectura:** las 5 puntuaciones, el pilar más fuerte y el más débil, y una sugerencia de reflexión por pilar.
+
+### Autodeterminación · `radar` de 3 ejes (triángulo)
+
+- **Dimensiones:** `sdt.autonomia`, `sdt.competencia`, `sdt.vinculo`, con `need` = 3.
+- **Lectura:** las 3 puntuaciones y la necesidad menos satisfecha, explicada en lenguaje llano.
+
+### Círculo Dorado · `sentence`
+
+- **Dimensiones:** `valores` (por qué, `need` 3), `estilo` (cómo, `need` 2), `necesidad` y `pasion` (qué, `need` 2).
+- **Lectura:** «Hago [qué] [cómo] porque [por qué]», por ejemplo «Hago enseñar con rigor y cercanía porque la libertad y el aprendizaje importan». El «porqué» usa `scope: lens` para respetar el orden propio de esta rama (D4). El jugador puede editar la frase y guardarla en el diario.
+
+## Derechos, marcas y licencias
+
+Dar crédito no da permiso para copiar: Estrella Polar se inspira en los marcos, pero dibuja sus propios diagramas y escribe sus propias preguntas y textos.
+
+| Elemento | Situación | Qué hacemos |
+| --- | --- | --- |
+| Wheel of Life | Marca de Meyer Resource Group | «Rueda de la vida» en español y «Life Balance Wheel» en inglés, con crédito a Meyer y aviso (D9) |
+| PERMA | Penn lo presenta como PERMA™ | Nombre con crédito a Seligman y aviso de marca |
+| Figura del Erizo | Copyright de Jim Collins | Círculos propios; paráfrasis, sin textos del libro |
+| PERMA-Profiler | Instrumento con ítems propios | No reutilizar sus ítems; solo enlazarlo |
+| Diagrama de Zuzunaga | Obra de Andrés Zuzunaga | Dibujo propio y crédito explícito |
+| Portadas, fotos y citas | Material con derechos | Sin portadas ni fotos; citas muy breves o paráfrasis; solo enlaces |
+| Fuentes | Cinzel, EB Garamond, Inter (OFL 1.1) | Servidas desde el propio sitio, con su licencia en `/licenses/` |
+
+**Licencias (D8):** el código va bajo MIT y el contenido propio bajo CC BY 4.0; los terceros se listan en `NOTICE.md`. Son licencias permisivas e irrevocables, así que nadie tendrá que retirar nada en el futuro. Las contribuciones entran bajo las mismas licencias. Esto no es asesoramiento legal; si el proyecto se monetiza, conviene revisarlo con un profesional.
+
+## Vista cenital
+
+Se calcula solo con reglas fijas, sin LLM: es gratis, reproducible y funciona sin conexión.
+
+- **Radar de dimensiones:** el perfil común del jugador.
+- **Una tarjeta por herramienta:** su lectura propia, marcada como provisional o completa.
+- **Coincidencias:** reglas que detectan cuándo varios enfoques apuntan a lo mismo.
+- **Tensiones:** reglas que detectan choques.
+- **Diario:** las notas de «Matizar», junto a la pregunta que las originó.
+
+## Catálogo inicial de reglas
+
+Cada regla es una condición declarativa sobre el perfil y un texto. Solo se evalúan si todas sus ramas tienen al menos resultado provisional, y se muestran como mucho 3 coincidencias y 3 tensiones, por prioridad. Los textos describen, nunca prescriben.
+
+| Id | Tipo | Condición | Texto (es) | Estado |
+| --- | --- | --- | --- | --- |
+| t.salud-ambicion | Tensión | `area.salud` ≤ 30 y `perma.a` ≥ 70 | «Logras mucho, pero tu salud paga la factura.» | En el YAML |
+| t.autonomia-carrera | Tensión | `sdt.autonomia` ≤ 30 y `area.carrera` ≤ 40 | «Sientes que tus días los deciden otros.» | En el YAML |
+| t.vinculo-aislado | Tensión | `sdt.vinculo` ≤ 30 y `perma.r` ≤ 30 | «Tu camino parece solitario ahora mismo.» | En el YAML |
+| c.lazos-fuertes | Coincidencia | `area.familia` ≥ 70 y `area.amistad` ≥ 70 | «Tus lazos brillan; tienes gente cerca.» | En el YAML |
+| c.dominio-triple | Coincidencia | Un dominio en el top 3 de al menos 3 afinidades | «Tres caminos apuntan a {dominio}.» | v0.3 |
+| c.erizo-ikigai | Coincidencia | El concepto erizo coincide con el centro del Ikigai | «El Erizo y el Ikigai señalan el mismo lugar: {dominio}.» | v0.3 |
+| c.sentido-proposito | Coincidencia | `perma.m` ≥ 70 y Círculo Dorado completo | «Tu porqué no es solo una frase: lo vives.» | v0.3 |
+| t.pasion-sin-sustento | Tensión | Top de `pasion` sin afinidad en `sustento` | «Amas {dominio}, pero aún no ves cómo te sostendría.» | v0.3 |
+| t.talento-oculto | Tensión | Top de `talento` sin presencia en `pasion` | «Se te da bien {dominio}, pero no te enciende.» | v0.3 |
+
+Operadores disponibles: `all`, `any` y hojas `{score: <dim>, lte|lt|gte|gt: n}`. En la v0.3 se añadirán `top_shared`, `top_missing` y `lens_status` para las reglas de afinidades.
+
+## Progresión: XP, niveles y logros
+
+La progresión premia explorar y reflexionar, nunca la velocidad.
+
+- **XP:** 10 por respuesta, 5 por cada matiz, 30 por nodo encendido y 150 por rama completa.
+- **Niveles:** Errante (0) → Buscador (300) → Navegante (900) → Guardián de la Estrella (2000).
+- **Logros:** Primera luz, Puente entre mundos, Erudito (abrir una fuente del Grimorio), Cronista (10 matices), Rama encendida y Constelación (todas las ramas abiertas completas). Se definen con métricas en `content/progression.yaml`.
+
+## Experiencia de usuario: pantallas y flujo
+
+Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segundos.
+
+**Primera visita**
+
+1. Portada: la estrella, la premisa, «esto es un espejo, no un test», «tus respuestas no salen de tu navegador». Un solo botón.
+2. Idioma (detectado del navegador) y estilo de juego, en una sola pantalla.
+3. Primera pregunta directamente en modo Viaje. Al encender el primer nodo aparecen la recompensa y el logro «Primera luz».
+
+| Pantalla | Ruta | Qué muestra |
+| --- | --- | --- |
+| Árbol | `#/` | Estrella, constelaciones, ramas, nodos, % y lista accesible |
+| Viaje | `#/viaje` | Preguntas del nodo propuesto y, al terminar, la recompensa |
+| Rama | `#/rama/<id>` | Progreso, lectura, nodos con sus respuestas y «Cambiar» |
+| Especialización | `#/rama/<id>/subir` | Preguntas de la rama, nodo a nodo |
+| Cambiar respuesta | `#/pregunta/<id>` | Una pregunta con su respuesta actual |
+| Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
+| Diario | `#/diario` | Nivel, XP, logros y notas de «Matizar» |
+| Ajustes | `#/ajustes` | Idioma, estilo, exportar, importar y borrar todo (con confirmación) |
+| Vista cenital | v0.3 | Radar, tarjetas, coincidencias y tensiones |
+
+La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados.
+
+## Diseño visual de fantasía oscura
+
+Oscuridad por defecto y luz como recompensa.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--abismo` | #0B0D14 | Fondo principal |
+| `--niebla` | #141826 | Paneles |
+| `--piedra` | #1C2133 | Tarjetas y nodos apagados |
+| `--grieta` | #2E3550 | Bordes y líneas del árbol |
+| `--pergamino` | #E8E4D8 | Texto principal |
+| `--ceniza` | #A7A3B8 | Texto secundario |
+| `--estrella` | #F2C46D | Luz: nodos encendidos, XP, la estrella |
+| `--estrella-viva` | #FFE3A3 | Brillo |
+| `--brasa` | #C8553D | Tensiones y zonas en sombra |
+| `--escarcha` | #7FB3C8 | Coincidencias, enlaces y nodos puente |
+
+**Tipografía** (OFL, servida localmente): Cinzel para títulos y ramas, EB Garamond para el lore y el Grimorio, e Inter para preguntas, opciones y números.
+
+**Animación:** solo `transform` y `opacity`, de 200 a 600 ms, y todo se desactiva con `prefers-reduced-motion`.
+
+**Accesibilidad:** contraste AA, foco visible, el estado nunca depende solo del color y botones de al menos 44 px.
+
+## Arquitectura técnica y coste: 0 €
+
+1. **Contenido en YAML** (`content/`), con todos los textos en `es` y `en`.
+2. **Validación y build en Python** (`tools/`, uv, pydantic v2): modelos estrictos, validaciones cruzadas y compilación a `web/public/content.json` con datos precalculados (dimensiones por pregunta, evidencia por nodo y nodos puente).
+3. **Motor de referencia en Python** y **motor del navegador en TypeScript**, con fixtures compartidos.
+4. **Frontend:** Svelte 5 + TypeScript + Vite (D7).
+5. **GitHub Actions:** CI en cada push y PR; despliegue a Pages en cada push a `main`. Si algo falla, no se publica.
+
+**Datos del jugador:** solo `localStorage`, con exportar e importar en JSON. Ningún dato sale del dispositivo.
+
+## Modelo de datos
+
+| Fichero | Contiene |
+| --- | --- |
+| `content/meta.yaml` | Versión del contenido e idiomas |
+| `content/catalogs/*.yaml` | Catálogos: dominios, valores, estilos (y los que vengan) |
+| `content/dimensions.yaml` | Dimensiones, tipo y catálogo |
+| `content/groups.yaml` | Constelaciones |
+| `content/lenses/<id>.yaml` | Una rama: estado, constelación, dimensiones con `need`, umbrales, nodos, lectura, créditos |
+| `content/questions/<rama>.yaml` | Preguntas agrupadas por rama de origen |
+| `content/rules.yaml` | Coincidencias y tensiones |
+| `content/progression.yaml` | XP, niveles y logros |
+| `content/ui.yaml` | Textos de interfaz |
+
+**Rama (ejemplo abreviado)**
+
+```yaml
+id: erizo
+status: sealed            # active | sealed
+group: brujula
+order: 2
+name: { es: Erizo, en: Hedgehog Concept }
+byline: { es: Jim Collins, en: Jim Collins }
+planned_reading: venn     # en activas: reading: { kind: venn, ... }
+dimensions:
+  pasion: { need: 4 }
+  talento: { need: 4 }
+  sustento: { need: 4 }
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+credits:
+  authors: [Jim Collins]
+  work: { es: Good to Great (cap. 5), en: Good to Great (ch. 5) }
+  year: 2001
+  summary: { es: …, en: … }
+  links:
+    - { label: The Hedgehog Concept, url: "https://jimcollins.com/concepts/the-hedgehog-concept.html" }
+```
+
+**Validaciones del build** (si alguna falla, no se publica):
+
+- Todo texto tiene `es` y `en`, y los campos desconocidos son un error.
+- Todo id es único y toda referencia existe: dimensión, catálogo, elemento, nodo, rama o constelación.
+- Los efectos son coherentes con el tipo de dimensión: escalas con valor, afinidades y selecciones con `item`.
+- Cada rama activa alcanza su `need` con el banco, tiene lectura y nodos no vacíos; toda pregunta tiene un nodo de una rama activa.
+- Toda rama tiene crédito con al menos un enlace.
+- Toda regla referencia ramas y escalas existentes.
+- Toda clave `t('…')` usada en `web/src` existe en `content/ui.yaml`.
+- Los fixtures están al día con el motor y el contenido.
+
+## Estado del jugador y versiones del contenido
+
+Vive en `localStorage` bajo la clave `estrella-polar:v1`.
+
+```json
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.0",
+  "createdAt": "2026-12-01T10:00:00Z",
+  "settings": { "lang": "es", "style": "equilibrado" },
+  "seed": 48213,
+  "answers": {
+    "q.rueda.salud": { "value": 6, "at": "2026-12-01T10:03:40Z" }
+  },
+  "skipped": [],
+  "notes": { "q.rueda.salud": "Duermo poco" },
+  "sourcesOpened": ["rueda:0"],
+  "seenAchievements": ["primera-luz"]
+}
+```
+
+- XP, nivel, logros, progreso y resultados se derivan; `seenAchievements` solo evita repetir el aviso de un logro.
+- Si el contenido cambia, las respuestas a preguntas u opciones que ya no existen se ignoran sin borrarse, y las preguntas nuevas aparecen como nodos por encender.
+- `schemaVersion` permite migrar el formato con funciones probadas; los ficheros corruptos se reparan campo a campo o se rechazan.
+- Exportar descarga un `.json`; importar lo valida y pide confirmación; borrar todo pide confirmación explícita.
+- Sin analítica, sin cookies y sin llamadas de red con datos del jugador.
+
+## Estructura del repo
+
+```text
+proyecto-estrella-polar/
+├── CLAUDE.md · README.md · LICENSE · LICENSE-CONTENT.md · NOTICE.md · CONTRIBUTING.md
+├── content/            # todo el contenido, YAML es/en
+├── tools/              # Python 3.12 + uv: models, validate, compile, engine, fixtures, cli
+├── fixtures/           # estado -> resultado esperado (Python y TS)
+├── notebooks/          # calibración y simulación
+├── web/                # Svelte 5 + TS + Vite
+│   └── src/ engine/ state/ i18n/ lib/ screens/ ui/
+├── docs/               # definicion.md, decisiones.md
+└── .github/workflows/  # ci.yml, deploy.yml
+```
+
+## Calidad: tests, accesibilidad y rendimiento
+
+- **Python:** tests del motor con contenido sintético calculado a mano, tests de propiedades (el progreso nunca baja ni supera el 100 % y el resultado es determinista) y tests de validación.
+- **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
+- **Simulación** en notebook (v0.2): miles de jugadores aleatorios para detectar ramas que no se completan, reglas que no saltan o dominios que siempre ganan.
+- **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
+- **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
+
+## Principios y riesgos
+
+| Riesgo | Cómo lo abordamos |
+| --- | --- |
+| Parecer un diagnóstico psicológico | Un espejo, no un test, avisado en la portada, en el pie y en cada lectura |
+| Cuestionarios validados con condiciones de uso | Preguntas propias, con el crédito en el Grimorio |
+| Alcance de 28 marcos | Arquitectura por datos y tipos de lectura reutilizables (D1); se abren por versiones |
+| Privacidad | Nada sale del navegador |
+| Atribuciones erróneas | Verificar cada fuente antes de abrir una rama; el CI exige crédito |
+| Problemas de licencia futuros | Licencias permisivas e irrevocables y solo material propio o OFL (D8) |
+
+## Roadmap por versiones
+
+1. **v0.1 — Esqueleto (hecho):** repo, CI, pipeline YAML → JSON, motores Python y TS con fixtures, la Rueda jugable de punta a punta, las 5 ramas restantes selladas con su Grimorio, XP, niveles, logros, diario, ajustes y despliegue en Pages.
+2. **v0.2 — Las 6 ramas:** banco de 60–80 preguntas, nodos puente, lecturas `pillars`, `venn` y `sentence`, interfaces propias de cada rama y simulación en notebook.
+3. **v0.3 — Vista cenital:** radar global, tarjetas, reglas de afinidades, diario integrado y modificadores culturales.
+4. **v0.4 — Juego y estética:** pulido de animaciones, sonido opcional, revisión del inglés y radios arrastrables en la Rueda.
+5. **v1.0 — Lanzamiento:** accesibilidad AA verificada, pruebas con personas reales, revisión de textos y créditos.
+
+**Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
+
+| Constelación (provisional) | Marcos | Origen habitual (por verificar) |
+| --- | --- | --- |
+| Medir de verdad | Flow, Zona de Genio | Mihaly Csikszentmihalyi; Gay Hendricks |
+| Cerrar el bucle | Odyssey Plans, Kaizen, Plan de vida | Bill Burnett y Dave Evans; tradición japonesa |
+| Propósito y valores | Misión personal, Logoterapia, Estoicismo, Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
+| Modificadores culturales | Lagom, Oubaitori, Wabi-sabi, Sisu, Ubuntu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
+
+Los modificadores culturales no son ramas con preguntas: actúan sobre la vista cenital. Por ejemplo, Oubaitori prohíbe comparar al jugador con otros y Lagom penaliza las lecturas desequilibradas.
+
+## Próximos pasos y decisiones pendientes
+
+- [x] Conectar el repo, montar la v0.1 y el despliegue en Pages
+- [x] Frontend (Svelte), licencias (MIT + CC BY 4.0), nombre en inglés de la Rueda, `estilo`, orden de valores, Rueda/PERMA (D2–D10)
+- [ ] Activar GitHub Pages con «GitHub Actions» como fuente (lo hace el dueño del repo)
+- [ ] Revisar las 8 preguntas de la Rueda y los textos de su lectura
+- [ ] Cerrar los catálogos: 16 dominios, 20 valores y 12 estilos
+- [ ] Redactar las 60–80 preguntas de la v0.2, marcando los puentes, para revisión
+- [ ] Calibrar `need`, umbrales y pesos con una simulación en notebook
+- [ ] Cerrar los nombres de niveles y la lista de logros
+- [ ] Verificar las atribuciones de los marcos posteriores al MVP antes de abrirlos
+
+## Glosario
+
+| Término | Significado |
+| --- | --- |
+| Estrella polar | La meta compartida; en pantalla, el indicador de progreso total |
+| Constelación | Grupo de ramas en el árbol (`group`) |
+| Rama | Una herramienta o marco; en código, *lens* |
+| Rama sellada | Rama con crédito pero aún sin preguntas |
+| Nodo | Bloque de 3 a 5 preguntas dentro de una rama |
+| Nodo puente | Nodo cuyas preguntas suman en dos o más ramas |
+| Dimensión | Variable del perfil común: escala, afinidad o selección |
+| Catálogo | Lista de elementos (dominios, valores, estilos) para afinidades y selecciones |
+| Evidencia / `need` | Lo que aporta una pregunta / lo que necesita una rama por dimensión |
+| Tipo de lectura | Cálculo y visual reutilizable: radar, pillars, venn, sentence |
+| Viaje / Especialización | El juego elige / el jugador sube una rama |
+| Vista cenital | Resumen comparado con coincidencias y tensiones |
+| Grimorio | Créditos y «Para profundizar» |
+| Matizar | Texto opcional por pregunta; va al diario y no puntúa |
+| Telos | Documento anterior con 28 marcos y el modelo de perfil común |
+
+## Fuentes
+
+Consultadas el 1 de diciembre de 2026 para el Grimorio y los derechos:
+
+- [Ikigai Misunderstood — Ikigai Tribe](https://ikigaitribe.com/ikigai/ikigai-misunderstood/)
+- [Ikigai FAQ and Facts — Ikigai Tribe](https://ikigaitribe.com/ikigai-faq/)
+- [Ikigai Meaning — The Meaning Movement](https://themeaningmovement.com/ikigai-meaning/)
+- [The Truth about the Ikigai Diagram — Sloww](https://www.sloww.co/ikigai/)
+- [The Hedgehog Concept — Jim Collins](https://jimcollins.com/concepts/the-hedgehog-concept.html)
+- [La rueda de la vida — PositivePsychology.com](https://www.positivepsychology.com/es/wheel-of-life-coaching/)
+- [The Wheel of Life — Mindtools](https://www.mindtools.com/ak6jd6w/thewheeloflife/)
+- [PERMA Theory of Well-Being — Penn](https://ppc.sas.upenn.edu/node/708)
+- [The PERMA-Profiler — International Journal of Wellbeing](https://internationaljournalofwellbeing.org/index.php/ijow/article/view/526)
+- [Ryan y Deci (2000) — PubMed](https://pubmed.ncbi.nlm.nih.gov/11392867/)
+- [Self-determination theory — APA](https://apa.org/research-practice/conduct-research/self-determination-theory)
+- [How great leaders inspire action — TED](https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action)

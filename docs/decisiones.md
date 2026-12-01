@@ -1,0 +1,86 @@
+# Registro de decisiones
+
+Decisiones tomadas el 1 de diciembre de 2026 al arrancar la v0.1. Cada una dice
+qué se decidió, por qué y qué consecuencias tiene. Si una decisión cambia, se
+añade una nueva entrada que la sustituye; no se borra la anterior.
+
+---
+
+## D1 · Escalar a 28 marcos sin cambiar la lógica
+
+**Decisión.** El MVP tiene 6 ramas, pero todo está diseñado para 28:
+
+1. **Una rama = un fichero YAML.** Añadir un marco es escribir `content/lenses/<id>.yaml` y sus preguntas. No hace falta tocar código salvo que necesite un tipo de lectura nuevo.
+2. **Catálogo cerrado de tipos de lectura.** Las lecturas no se programan por marco, sino por tipo: `radar` (escalas: Rueda, SDT y futuras), `pillars` (PERMA, Logoterapia…), `venn` (afinidades que se cruzan: Ikigai, Erizo, Raison d'être…) y `sentence` (frase plantilla: Círculo Dorado, Misión personal…). Un marco nuevo elige un tipo y lo configura en YAML. Un tipo nuevo es una función en el motor (Python y TS) y un componente de Svelte, y desde ese momento sirve para todos los marcos.
+3. **Dimensiones con espacio de nombres** (`area.*`, `perma.*`, `sdt.*`…) para que 28 marcos convivan sin colisiones, y **catálogos genéricos** (`content/catalogs/`: dominios, valores, estilos) que cualquier marco puede reutilizar o ampliar.
+4. **Constelaciones.** Las ramas se agrupan en `content/groups.yaml`. El árbol se dibuja con un algoritmo (`web/src/ui/treeLayout.ts`): con 8 ramas o menos se despliega todo; con más, solo la constelación elegida y las demás quedan plegadas. Está probado con 4 × 7 = 28 ramas.
+5. **Ramas selladas.** Una rama puede existir con su crédito y sus dimensiones pero sin preguntas (`status: sealed`). Aparece en el árbol y en el Grimorio, y se abre cuando tenga banco. Las 5 ramas del MVP que aún no tienen preguntas están así.
+6. **Nodos puente automáticos.** No se marcan a mano: el compilador detecta qué nodos tocan dimensiones de dos o más ramas.
+7. **Coste de cálculo lineal.** El compilador precalcula la evidencia de cada nodo. Elegir el siguiente nodo cuesta nodos × ramas (unos 110 × 28 con todo el contenido), que es instantáneo en el navegador.
+8. **Modificadores culturales** (Lagom, Oubaitori…): quedan reservados como un tipo de rama distinto que actúa sobre la vista cenital, sin preguntas. Se diseñarán cuando llegue la v0.3.
+
+## D2 · Orden de arranque
+
+**Decisión.** La v0.1 se cierra con la Rueda de la vida de punta a punta (8 preguntas, contenido → motor → web → Pages). El banco de 60–80 preguntas de las otras 5 ramas se diseña en paralelo, como propuesta para revisión.
+
+**Por qué.** La Rueda solo usa sliders, lo que permite validar la tubería completa sin depender del banco grande.
+
+## D3 · «Estilo» como dimensión
+
+**Decisión.** Se define `estilo` como dimensión de **selección** sobre un catálogo nuevo de 12 estilos (`content/catalogs/styles.yaml`: rigor, imaginación, cercanía, calma…). Cada estilo lleva una `phrase` («con rigor») para las frases plantilla.
+
+**Por qué.** El «cómo» de Sinek es una manera de hacer, no un dominio: «Hago X de forma analizar» no se lee bien, y «Hago X con rigor» sí. Además, el catálogo servirá a marcos posteriores como Shokunin, Zona de Genio o Kaizen.
+
+## D4 · Valores ordenados dentro de cada rama, no entre ramas
+
+**Decisión.**
+
+- Las preguntas de formato `rank` guardan el orden y dan pesos decrecientes: para k elegidos, la posición i (desde 0) pesa (k − i) / k.
+- El **perfil global** suma los pesos que llegan de todas las preguntas, sin imponer un orden común entre ramas.
+- Cada lectura declara su `scope`: `global` (usa todo el perfil, para aprovechar los nodos puente) o `lens` (solo las respuestas de sus propios nodos, para conservar su orden y su coherencia). El Círculo Dorado usará `scope: lens` para su «porqué».
+
+**Por qué.** Es lo que se pidió: dentro de una herramienta el orden importa; entre herramientas, lo que completas en una no tiene por qué ordenar las demás.
+
+## D5 · La Rueda y PERMA no se conectan de forma implícita
+
+**Decisión.** PERMA no consume las `area.*`. Dos ramas solo se conectan de dos maneras explícitas: una **pregunta puente** cuyos efectos tocan dimensiones de ambas (por ejemplo, «¿con cuántas personas podrías hablar de algo importante?» → `sdt.vinculo`, `perma.r`, `area.amistad`) o una **regla** de la vista cenital.
+
+**Por qué.** «Indirectamente» no se puede validar ni explicar al jugador. Una conexión declarada sí.
+
+## D6 · Evidencia por pregunta, no por opción
+
+**Decisión.** Cada pregunta tiene `evidence` (1 por defecto) y suma esa cantidad a cada dimensión que toca, se elijan las opciones que se elijan. `need` se mide, por tanto, en «preguntas respondidas».
+
+**Por qué.** Si contaran las opciones, elegir 3 chips completaría una rama 3 veces más rápido que elegir 1, y el progreso dependería de cómo responde cada persona.
+
+## D7 · Frontend: Svelte 5 + TypeScript + Vite
+
+**Decisión.** Svelte 5 (runes) con TypeScript y Vite.
+
+**Por qué.** Es lo que se ve más profesional en un juego basado en pantallas con mucho estado: transiciones y animaciones integradas, reactividad fina para la XP, el árbol y las recompensas, y un bundle pequeño (unos 37 KB comprimidos en la v0.1). Un motor de juego como Phaser o Pixi rinde peor en accesibilidad y texto, que aquí es el núcleo. TypeScript puro obligaría a reescribir a mano lo que Svelte ya resuelve.
+
+## D8 · Licencias: MIT para el código y CC BY 4.0 para el contenido
+
+**Decisión.** El código va bajo MIT (`LICENSE`), el contenido propio bajo CC BY 4.0 (`LICENSE-CONTENT.md`) y el material de terceros se lista en `NOTICE.md`.
+
+**Por qué.**
+
+- Son licencias permisivas, irrevocables y estándar: cualquiera puede usar, adaptar y redistribuir, también con fines comerciales, solo citando. No hay que quitar nada ni relicenciar en el futuro.
+- Se evitan cláusulas que luego atan, como ShareAlike o NoCommercial.
+- **El riesgo legal real no está en la licencia, sino en lo que se incluye.** Por eso las preguntas, los diagramas y los textos son propios, solo se citan y enlazan las obras originales, no se usan portadas ni fotos, y las fuentes son OFL (su licencia se publica en `/licenses/`).
+- Como titular de los derechos, Alberto puede publicar versiones futuras bajo otra licencia si lo necesita. Lo ya publicado sigue siendo MIT o CC BY.
+- `CONTRIBUTING.md` fija que las contribuciones entran bajo las mismas licencias.
+
+Esto no es asesoramiento legal; si el proyecto se monetiza, conviene revisarlo con un profesional.
+
+## D9 · Nombre en inglés de la Rueda de la vida
+
+**Decisión.** «Life Balance Wheel», con crédito a Paul J. Meyer y aviso de que «Wheel of Life» figura como marca de Meyer Resource Group.
+
+**Por qué.** Es la opción sin riesgo de marca y se entiende igual.
+
+## D10 · Efectos sobre catálogos con `item`
+
+**Decisión.** Los efectos sobre afinidades y selecciones usan `item` (antes `domain`): `{dim: talento, item: ensenar}`.
+
+**Por qué.** El mismo campo sirve para dominios, valores, estilos y cualquier catálogo futuro.

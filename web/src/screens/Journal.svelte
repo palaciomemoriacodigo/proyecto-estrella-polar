@@ -1,0 +1,69 @@
+<script lang="ts">
+  import { game } from '../state/game.svelte';
+  import { href } from '../lib/router.svelte';
+  import { indexOf } from '../engine/engine';
+  import { t, tx } from '../i18n/i18n';
+
+  const content = $derived(game.content!);
+  const ix = $derived(indexOf(content));
+  const d = $derived(game.derived!);
+  const prog = $derived(d.progression);
+  const level = $derived(content.progression.levels.find((l) => l.id === prog.level)!);
+  const next = $derived(content.progression.levels.find((l) => l.id === prog.next_level));
+  const notes = $derived(
+    Object.entries(game.state!.notes).filter(([q, text]) => ix.questions.has(q) && text.trim()),
+  );
+</script>
+
+<section class="stack rise">
+  <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
+  <h1>{t('nav.journal')}</h1>
+
+  <div class="panel stack">
+    <div class="spread">
+      <strong class="lvl">{tx(level.name)}</strong>
+      <span>{prog.xp} XP</span>
+    </div>
+    {#if next}
+      <div class="bar"><span style="width: {((prog.xp - level.xp) / (next.xp - level.xp)) * 100}%"></span></div>
+      <span class="muted small">{t('journal.next-level', { level: tx(next.name), xp: next.xp - prog.xp })}</span>
+    {/if}
+  </div>
+
+  <h2>{t('journal.achievements')}</h2>
+  <ul class="ach">
+    {#each content.progression.achievements as a}
+      {@const got = prog.achievements.includes(a.id)}
+      <li class="panel" class:got>
+        <span aria-hidden="true">{got ? '✦' : '·'}</span>
+        <div>
+          <strong>{tx(a.name)}</strong>
+          <span class="sr-only">{got ? t('journal.unlocked') : t('journal.locked')}</span>
+          <div class="muted small">{tx(a.description)}</div>
+        </div>
+      </li>
+    {/each}
+  </ul>
+
+  <h2>{t('journal.notes')}</h2>
+  {#if notes.length}
+    {#each notes as [qid, text]}
+      <article class="panel">
+        <p class="muted small">{tx(ix.questions.get(qid)!.text)}</p>
+        <p class="lore">{text}</p>
+        <a class="small" href={href({ name: 'question', id: qid })}>{t('journal.edit')}</a>
+      </article>
+    {/each}
+  {:else}
+    <p class="muted">{t('journal.empty')}</p>
+  {/if}
+</section>
+
+<style>
+  .lvl { font-family: var(--f-titulo); color: var(--estrella); font-size: 1.2rem; }
+  .ach { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .ach li { display: flex; gap: 12px; align-items: center; opacity: 0.6; }
+  .ach li.got { opacity: 1; border-color: var(--estrella); }
+  .ach li.got > span { color: var(--estrella); }
+  .lore { white-space: pre-wrap; margin: 0.3em 0; }
+</style>

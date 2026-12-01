@@ -1,0 +1,52 @@
+// Router mínimo por hash (#/ruta), compatible con GitHub Pages sin configuración.
+
+export type Route =
+  | { name: 'tree' }
+  | { name: 'travel' }
+  | { name: 'lens'; id: string }
+  | { name: 'climb'; id: string }
+  | { name: 'question'; id: string }
+  | { name: 'grimoire'; id?: string }
+  | { name: 'journal' }
+  | { name: 'settings' };
+
+function parse(hash: string): Route {
+  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  switch (parts[0]) {
+    case 'viaje': return { name: 'travel' };
+    case 'rama': return parts[2] === 'subir' ? { name: 'climb', id: parts[1] } : { name: 'lens', id: parts[1] };
+    case 'pregunta': return { name: 'question', id: parts[1] };
+    case 'grimorio': return { name: 'grimoire', id: parts[1] };
+    case 'diario': return { name: 'journal' };
+    case 'ajustes': return { name: 'settings' };
+    default: return { name: 'tree' };
+  }
+}
+
+export function href(route: Route): string {
+  switch (route.name) {
+    case 'travel': return '#/viaje';
+    case 'lens': return `#/rama/${route.id}`;
+    case 'climb': return `#/rama/${route.id}/subir`;
+    case 'question': return `#/pregunta/${route.id}`;
+    case 'grimoire': return route.id ? `#/grimorio/${route.id}` : '#/grimorio';
+    case 'journal': return '#/diario';
+    case 'settings': return '#/ajustes';
+    default: return '#/';
+  }
+}
+
+class Router {
+  route = $state<Route>(parse(location.hash));
+  constructor() {
+    addEventListener('hashchange', () => {
+      this.route = parse(location.hash);
+      scrollTo({ top: 0 });
+    });
+  }
+  go(route: Route) {
+    location.hash = href(route);
+  }
+}
+
+export const router = new Router();

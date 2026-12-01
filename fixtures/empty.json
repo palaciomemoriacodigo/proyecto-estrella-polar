@@ -1,0 +1,172 @@
+{
+  "expected": {
+    "evidence": {},
+    "next": "rueda.cimientos",
+    "next_by_lens": {
+      "rueda": "rueda.cimientos"
+    },
+    "nodes": {
+      "rueda.cimientos": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "rueda.lazos": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      }
+    },
+    "profile": {
+      "affinities": {},
+      "scales": {},
+      "selections": {}
+    },
+    "progress": {
+      "circulo": {
+        "dims": {
+          "estilo": 0.0,
+          "necesidad": 0.0,
+          "pasion": 0.0,
+          "valores": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "erizo": {
+        "dims": {
+          "pasion": 0.0,
+          "sustento": 0.0,
+          "talento": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "ikigai": {
+        "dims": {
+          "necesidad": 0.0,
+          "pasion": 0.0,
+          "sustento": 0.0,
+          "talento": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "perma": {
+        "dims": {
+          "perma.a": 0.0,
+          "perma.e": 0.0,
+          "perma.m": 0.0,
+          "perma.p": 0.0,
+          "perma.r": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "rueda": {
+        "dims": {
+          "area.amistad": 0.0,
+          "area.carrera": 0.0,
+          "area.crecimiento": 0.0,
+          "area.dinero": 0.0,
+          "area.familia": 0.0,
+          "area.ocio": 0.0,
+          "area.pareja": 0.0,
+          "area.salud": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
+      },
+      "sdt": {
+        "dims": {
+          "sdt.autonomia": 0.0,
+          "sdt.competencia": 0.0,
+          "sdt.vinculo": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      }
+    },
+    "progression": {
+      "achievements": [],
+      "level": "errante",
+      "metrics": {
+        "active_lenses_remaining": 1,
+        "bridge_nodes_lit": 0,
+        "lenses_complete": 0,
+        "nodes_lit": 0,
+        "notes": 0,
+        "sources_opened": 0
+      },
+      "next_level": "buscador",
+      "next_level_xp": 300,
+      "xp": 0
+    },
+    "readings": {
+      "rueda": {
+        "balance": null,
+        "highest": [],
+        "kind": "radar",
+        "lowest": [],
+        "status": "open",
+        "values": [
+          {
+            "dim": "area.salud",
+            "score": null
+          },
+          {
+            "dim": "area.dinero",
+            "score": null
+          },
+          {
+            "dim": "area.carrera",
+            "score": null
+          },
+          {
+            "dim": "area.crecimiento",
+            "score": null
+          },
+          {
+            "dim": "area.familia",
+            "score": null
+          },
+          {
+            "dim": "area.pareja",
+            "score": null
+          },
+          {
+            "dim": "area.amistad",
+            "score": null
+          },
+          {
+            "dim": "area.ocio",
+            "score": null
+          }
+        ]
+      }
+    },
+    "rules": {
+      "coincidences": [],
+      "tensions": []
+    }
+  },
+  "state": {
+    "answers": {},
+    "contentVersion": "2026.12.0",
+    "createdAt": "2026-12-01T10:00:00Z",
+    "notes": {},
+    "schemaVersion": 1,
+    "seed": 48213,
+    "seenAchievements": [],
+    "settings": {
+      "lang": "es",
+      "style": "equilibrado"
+    },
+    "skipped": [],
+    "sourcesOpened": []
+  }
+}

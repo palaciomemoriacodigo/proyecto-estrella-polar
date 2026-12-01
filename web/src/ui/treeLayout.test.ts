@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { layoutTree, MAX_OPEN, W } from './treeLayout';
+import type { Content, Lens } from '../engine/types';
+
+const t = (s: string) => ({ es: s, en: s });
+
+function fakeContent(groups: number, perGroup: number): Content {
+  const lenses: Lens[] = [];
+  for (let g = 0; g < groups; g++) {
+    for (let i = 0; i < perGroup; i++) {
+      lenses.push({
+        id: `l${g}-${i}`, status: 'active', group: `g${g}`, order: i, name: t(`Rama ${g}-${i}`), byline: t(''),
+        tagline: t(''), dimensions: {}, thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1 },
+        nodes: [{ id: `n${g}-${i}`, name: t('n'), lens: `l${g}-${i}`, questions: [], evidence: {}, lenses: [], bridge: false }],
+        credits: { authors: ['x'], work: t(''), year: 2000, summary: t(''), links: [] },
+      });
+    }
+  }
+  return {
+    version: 'x', default_lang: 'es', langs: ['es', 'en'], catalogs: {}, dimensions: [], questions: [], rules: [],
+    groups: Array.from({ length: groups }, (_, g) => ({ id: `g${g}`, order: g, name: t(`G${g}`) })),
+    lenses, progression: { xp: { answer: 0, nuance: 0, node_complete: 0, branch_complete: 0 }, levels: [], achievements: [] },
+    ui: {},
+  };
+}
+
+describe('layoutTree', () => {
+  it('con pocas ramas despliega todo dentro del ancho', () => {
+    const lay = layoutTree(fakeContent(2, 3), 'es');
+    expect(lay.groups.every((g) => g.open)).toBe(true);
+    const xs = lay.groups.flatMap((g) => g.lenses.map((l) => l.x));
+    expect(xs).toHaveLength(6);
+    expect(Math.min(...xs)).toBeGreaterThan(0);
+    expect(Math.max(...xs)).toBeLessThan(W);
+  });
+
+  it('con 28 ramas pliega las constelaciones y mantiene una separación legible', () => {
+    const c = fakeContent(4, 7);
+    expect(c.lenses.length).toBeGreaterThan(MAX_OPEN);
+    const lay = layoutTree(c, 'es', 'g2');
+    expect(lay.groups.filter((g) => g.open).map((g) => g.id)).toEqual(['g2']);
+    const xs = lay.groups.flatMap((g) => g.lenses.map((l) => l.x)).sort((a, b) => a - b);
+    expect(xs).toHaveLength(7);
+    for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(35);
+  });
+});

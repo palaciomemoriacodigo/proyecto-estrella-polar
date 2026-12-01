@@ -1,0 +1,86 @@
+// Estado reactivo del juego (Svelte 5 runes). Única fuente de verdad en la UI.
+
+import { derive, indexOf, nextNode } from '../engine/engine';
+import type { Content, Derived, Lang, PlayerState, Style } from '../engine/types';
+import { clearState, loadState, newState, saveState } from './storage';
+
+class Game {
+  content = $state.raw<Content | null>(null);
+  state = $state<PlayerState | null>(null);
+  error = $state<string | null>(null);
+  /** Idioma elegido en la portada antes de crear la partida. */
+  uiLang = $state<Lang | null>(null);
+
+  derived: Derived | null = $derived(
+    this.content && this.state ? derive(this.content, $state.snapshot(this.state) as PlayerState) : null,
+  );
+
+  get lang(): Lang {
+    return this.state?.settings.lang ?? this.uiLang ?? (navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es');
+  }
+
+  async load(url: string) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(String(res.status));
+      this.content = (await res.json()) as Content;
+      this.state = loadState();
+    } catch (e) {
+      this.error = String(e);
+    }
+  }
+
+  start(lang: Lang, style: Style) {
+    this.state = newState(lang, style, this.content!.version);
+  }
+
+  persist() {
+    if (this.state) {
+      this.state.contentVersion = this.content?.version ?? this.state.contentVersion;
+      saveState($state.snapshot(this.state) as PlayerState);
+    }
+  }
+
+  answer(qid: string, payload: { value?: number; options?: string[] }) {
+    const s = this.state!;
+    s.answers[qid] = { ...payload, at: new Date().toISOString() };
+    s.skipped = s.skipped.filter((q) => q !== qid);
+  }
+
+  skip(qid: string) {
+    const s = this.state!;
+    if (!s.skipped.includes(qid)) s.skipped.push(qid);
+  }
+
+  note(qid: string, text: string) {
+    const s = this.state!;
+    if (text.trim()) s.notes[qid] = text;
+    else delete s.notes[qid];
+  }
+
+  openSource(key: string) {
+    const s = this.state!;
+    if (!s.sourcesOpened.includes(key)) s.sourcesOpened.push(key);
+  }
+
+  markSeen(ids: string[]) {
+    const s = this.state!;
+    for (const id of ids) if (!s.seenAchievements.includes(id)) s.seenAchievements.push(id);
+  }
+
+  nextFor(lensId?: string): string | null {
+    if (!this.content || !this.state) return null;
+    return nextNode(indexOf(this.content), $state.snapshot(this.state) as PlayerState, lensId);
+  }
+
+  reset() {
+    clearState();
+    this.state = null;
+  }
+
+  replace(s: PlayerState) {
+    this.state = s;
+  }
+}
+
+export const game = new Game();

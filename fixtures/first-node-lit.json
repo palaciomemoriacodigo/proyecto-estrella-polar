@@ -1,0 +1,212 @@
+{
+  "expected": {
+    "evidence": {
+      "area.carrera": 1.0,
+      "area.crecimiento": 1.0,
+      "area.dinero": 1.0,
+      "area.salud": 1.0
+    },
+    "next": "rueda.lazos",
+    "next_by_lens": {
+      "rueda": "rueda.lazos"
+    },
+    "nodes": {
+      "rueda.cimientos": {
+        "answered": 4,
+        "lit": true,
+        "lit_at": "2026-12-01T10:03:00Z",
+        "skipped": 0,
+        "total": 4
+      },
+      "rueda.lazos": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      }
+    },
+    "profile": {
+      "affinities": {},
+      "scales": {
+        "area.carrera": 40.0,
+        "area.crecimiento": 80.0,
+        "area.dinero": 60.0,
+        "area.salud": 30.0
+      },
+      "selections": {}
+    },
+    "progress": {
+      "circulo": {
+        "dims": {
+          "estilo": 0.0,
+          "necesidad": 0.0,
+          "pasion": 0.0,
+          "valores": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "erizo": {
+        "dims": {
+          "pasion": 0.0,
+          "sustento": 0.0,
+          "talento": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "ikigai": {
+        "dims": {
+          "necesidad": 0.0,
+          "pasion": 0.0,
+          "sustento": 0.0,
+          "talento": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "perma": {
+        "dims": {
+          "perma.a": 0.0,
+          "perma.e": 0.0,
+          "perma.m": 0.0,
+          "perma.p": 0.0,
+          "perma.r": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      },
+      "rueda": {
+        "dims": {
+          "area.amistad": 0.0,
+          "area.carrera": 1.0,
+          "area.crecimiento": 1.0,
+          "area.dinero": 1.0,
+          "area.familia": 0.0,
+          "area.ocio": 0.0,
+          "area.pareja": 0.0,
+          "area.salud": 1.0
+        },
+        "progress": 0.5,
+        "status": "open"
+      },
+      "sdt": {
+        "dims": {
+          "sdt.autonomia": 0.0,
+          "sdt.competencia": 0.0,
+          "sdt.vinculo": 0.0
+        },
+        "progress": 0.0,
+        "status": "sealed"
+      }
+    },
+    "progression": {
+      "achievements": [
+        "primera-luz"
+      ],
+      "level": "errante",
+      "metrics": {
+        "active_lenses_remaining": 1,
+        "bridge_nodes_lit": 0,
+        "lenses_complete": 0,
+        "nodes_lit": 1,
+        "notes": 1,
+        "sources_opened": 0
+      },
+      "next_level": "buscador",
+      "next_level_xp": 300,
+      "xp": 75
+    },
+    "readings": {
+      "rueda": {
+        "balance": {
+          "band": 1,
+          "sd": 19.20286436967152
+        },
+        "highest": [
+          "area.crecimiento",
+          "area.dinero"
+        ],
+        "kind": "radar",
+        "lowest": [
+          "area.salud",
+          "area.carrera"
+        ],
+        "status": "open",
+        "values": [
+          {
+            "dim": "area.salud",
+            "score": 30.0
+          },
+          {
+            "dim": "area.dinero",
+            "score": 60.0
+          },
+          {
+            "dim": "area.carrera",
+            "score": 40.0
+          },
+          {
+            "dim": "area.crecimiento",
+            "score": 80.0
+          },
+          {
+            "dim": "area.familia",
+            "score": null
+          },
+          {
+            "dim": "area.pareja",
+            "score": null
+          },
+          {
+            "dim": "area.amistad",
+            "score": null
+          },
+          {
+            "dim": "area.ocio",
+            "score": null
+          }
+        ]
+      }
+    },
+    "rules": {
+      "coincidences": [],
+      "tensions": []
+    }
+  },
+  "state": {
+    "answers": {
+      "q.rueda.carrera": {
+        "at": "2026-12-01T10:02:00Z",
+        "value": 4
+      },
+      "q.rueda.crecimiento": {
+        "at": "2026-12-01T10:03:00Z",
+        "value": 8
+      },
+      "q.rueda.dinero": {
+        "at": "2026-12-01T10:01:00Z",
+        "value": 6
+      },
+      "q.rueda.salud": {
+        "at": "2026-12-01T10:00:00Z",
+        "value": 3
+      }
+    },
+    "contentVersion": "2026.12.0",
+    "createdAt": "2026-12-01T10:00:00Z",
+    "notes": {
+      "q.rueda.salud": "Duermo poco"
+    },
+    "schemaVersion": 1,
+    "seed": 48213,
+    "seenAchievements": [],
+    "settings": {
+      "lang": "es",
+      "style": "equilibrado"
+    },
+    "skipped": [],
+    "sourcesOpened": []
+  }
+}

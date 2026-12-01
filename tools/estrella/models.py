@@ -1,0 +1,351 @@
+"""Modelos pydantic v2 del contenido en YAML.
+
+Son deliberadamente estrictos (extra="forbid"): un campo mal escrito en el YAML
+falla en la validación en lugar de ignorarse en silencio.
+"""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal, Union
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+
+Id = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Text(Strict):
+    """Texto visible: siempre en español e inglés."""
+
+    es: Annotated[str, Field(min_length=1)]
+    en: Annotated[str, Field(min_length=1)]
+
+
+# --------------------------------------------------------------------------- meta
+
+
+class Meta(Strict):
+    version: Annotated[str, Field(pattern=r"^\d{4}\.\d{2}\.\d+$")]
+    default_lang: Literal["es", "en"]
+    langs: list[Literal["es", "en"]]
+
+
+# ----------------------------------------------------------------------- catálogos
+
+
+class CatalogItem(Strict):
+    id: Id
+    name: Text
+    phrase: Text | None = None
+
+
+class Catalog(Strict):
+    id: Id
+    name: Text
+    items: list[CatalogItem]
+
+
+# ---------------------------------------------------------------------- dimensiones
+
+DimKind = Literal["scale", "affinity", "selection"]
+
+
+class Dimension(Strict):
+    id: Id
+    kind: DimKind
+    name: Text
+    description: Text | None = None
+    catalog: Id | None = None
+
+    @model_validator(mode="after")
+    def _catalog_matches_kind(self) -> "Dimension":
+        if self.kind == "scale" and self.catalog is not None:
+            raise ValueError(f"{self.id}: una escala no lleva catálogo")
+        if self.kind != "scale" and self.catalog is None:
+            raise ValueError(f"{self.id}: afinidades y selecciones necesitan catálogo")
+        return self
+
+
+class DimensionsFile(Strict):
+    dimensions: list[Dimension]
+
+
+class Group(Strict):
+    id: Id
+    order: int
+    name: Text
+    description: Text | None = None
+
+
+class GroupsFile(Strict):
+    groups: list[Group]
+
+
+# ------------------------------------------------------------------------- ramas
+
+ReadingKind = Literal["radar", "pillars", "venn", "sentence"]
+IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar"})
+
+
+class DimNeed(Strict):
+    need: Annotated[float, Field(gt=0)]
+
+
+class Thresholds(Strict):
+    provisional: Annotated[float, Field(gt=0, le=1)] = 0.6
+    min_dim: Annotated[float, Field(ge=0, le=1)] = 0.3
+    complete: Annotated[float, Field(gt=0, le=1)] = 1.0
+
+
+class Node(Strict):
+    id: Id
+    name: Text
+    lore: Text | None = None
+
+
+class Link(Strict):
+    label: str
+    url: HttpUrl
+
+
+class Credits(Strict):
+    authors: Annotated[list[str], Field(min_length=1)]
+    origin: Text | None = None
+    work: Text
+    year: int
+    summary: Text
+    notice: Text | None = None
+    links: Annotated[list[Link], Field(min_length=1)]
+
+
+class Band(Strict):
+    max: float
+    text: Text
+
+
+class Balance(Strict):
+    min_answered: int = 3
+    bands: Annotated[list[Band], Field(min_length=1)]
+
+
+class Highlights(Strict):
+    lowest: int = 2
+    highest: int = 2
+
+
+class RadarLabels(Strict):
+    lowest: Text
+    highest: Text
+    balance: Text
+
+
+class RadarReading(Strict):
+    kind: Literal["radar"]
+    scope: Literal["global", "lens"] = "global"
+    axes: Annotated[list[Id], Field(min_length=3)]
+    highlights: Highlights = Highlights()
+    labels: RadarLabels
+    balance: Balance | None = None
+
+
+# Cuando se implementen pillars, venn y sentence, se añaden aquí como miembros
+# de la unión discriminada por `kind`.
+Reading = Annotated[Union[RadarReading], Field(discriminator="kind")]
+
+
+class Lens(Strict):
+    id: Id
+    status: Literal["active", "sealed"]
+    group: Id
+    order: int
+    name: Text
+    byline: Text
+    tagline: Text
+    dimensions: dict[Id, DimNeed]
+    thresholds: Thresholds = Thresholds()
+    nodes: list[Node] = []
+    reading: Reading | None = None
+    planned_reading: ReadingKind | None = None
+    credits: Credits
+
+    @model_validator(mode="after")
+    def _active_is_playable(self) -> "Lens":
+        if not self.dimensions:
+            raise ValueError(f"{self.id}: la rama no declara dimensiones")
+        if self.status == "active":
+            if not self.nodes:
+                raise ValueError(f"{self.id}: una rama activa necesita nodos")
+            if self.reading is None:
+                raise ValueError(f"{self.id}: una rama activa necesita `reading`")
+        return self
+
+
+# ---------------------------------------------------------------------- preguntas
+
+Format = Literal["slider", "chips", "dilemma", "rank"]
+
+
+class ScaleEffect(Strict):
+    """Efecto en una escala. En opciones lleva `value` (0–1); en sliders lo pone la respuesta."""
+
+    dim: Id
+    value: Annotated[float, Field(ge=0, le=1)] | None = None
+    weight: Annotated[float, Field(gt=0)] = 1.0
+
+
+class CatalogEffect(Strict):
+    """Efecto en una afinidad (`domain`) o una selección (`item`)."""
+
+    dim: Id
+    item: Id
+    weight: Annotated[float, Field(gt=0)] = 1.0
+
+
+Effect = Union[CatalogEffect, ScaleEffect]
+
+
+class Option(Strict):
+    id: Id
+    text: Text
+    effects: list[Effect] = []
+
+
+class SliderLabels(Strict):
+    min: Text
+    max: Text
+
+
+class Question(Strict):
+    id: Id
+    node: Id
+    format: Format
+    text: Text
+    evidence: Annotated[float, Field(gt=0)] = 1.0
+    # slider
+    min: int = 0
+    max: int = 10
+    labels: SliderLabels | None = None
+    effects: list[ScaleEffect] = []
+    # chips / dilemma / rank
+    pick: int | None = None  # chips: máximo de opciones; rank: cuántas se ordenan
+    exact: bool = False
+    options: list[Option] = []
+
+    @model_validator(mode="after")
+    def _shape(self) -> "Question":
+        if self.format == "slider":
+            if not self.effects or self.options:
+                raise ValueError(f"{self.id}: un slider lleva `effects` y no `options`")
+            if self.max <= self.min:
+                raise ValueError(f"{self.id}: max debe ser mayor que min")
+            for e in self.effects:
+                if e.value is not None:
+                    raise ValueError(f"{self.id}: en un slider el valor lo pone la respuesta")
+        else:
+            if self.effects or len(self.options) < 2:
+                raise ValueError(f"{self.id}: {self.format} lleva al menos 2 `options` y no `effects`")
+            if self.format in ("chips", "rank") and (self.pick is None or self.pick < 1):
+                raise ValueError(f"{self.id}: {self.format} necesita `pick` >= 1")
+            for o in self.options:
+                for e in o.effects:
+                    if isinstance(e, ScaleEffect) and e.value is None:
+                        raise ValueError(f"{self.id}.{o.id}: un efecto de escala en una opción necesita `value`")
+        return self
+
+
+class QuestionsFile(Strict):
+    questions: list[Question]
+
+
+# -------------------------------------------------------------------------- reglas
+
+
+class Leaf(Strict):
+    score: Id
+    lte: float | None = None
+    lt: float | None = None
+    gte: float | None = None
+    gt: float | None = None
+
+    @model_validator(mode="after")
+    def _one_op(self) -> "Leaf":
+        ops = [v for v in (self.lte, self.lt, self.gte, self.gt) if v is not None]
+        if len(ops) != 1:
+            raise ValueError(f"condición sobre {self.score}: exactamente un operador")
+        return self
+
+
+class All(Strict):
+    all: list["Condition"]
+
+
+class Any_(Strict):
+    any: list["Condition"]
+
+
+Condition = Union[All, Any_, Leaf]
+All.model_rebuild()
+Any_.model_rebuild()
+
+
+class Rule(Strict):
+    id: Id
+    kind: Literal["coincidence", "tension"]
+    priority: int
+    requires_lenses: Annotated[list[Id], Field(min_length=1)]
+    when: Condition
+    text: Text
+
+
+class RulesFile(Strict):
+    rules: list[Rule]
+
+
+# ---------------------------------------------------------------------- progresión
+
+Metric = Literal[
+    "nodes_lit", "bridge_nodes_lit", "notes", "lenses_complete", "active_lenses_remaining", "sources_opened"
+]
+
+
+class Compare(Strict):
+    gte: float | None = None
+    lte: float | None = None
+
+
+class XP(Strict):
+    answer: int
+    nuance: int
+    node_complete: int
+    branch_complete: int
+
+
+class Level(Strict):
+    id: Id
+    xp: int
+    name: Text
+
+
+class Achievement(Strict):
+    id: Id
+    when: dict[Metric, Compare]
+    name: Text
+    description: Text
+
+
+class Progression(Strict):
+    xp: XP
+    levels: Annotated[list[Level], Field(min_length=1)]
+    achievements: list[Achievement]
+
+
+# ----------------------------------------------------------------------------- ui
+
+
+class UiFile(Strict):
+    """Textos de interfaz: un diccionario plano clave -> {es, en}."""
+
+    strings: dict[str, Text]

@@ -1,0 +1,62 @@
+# Dimensiones canónicas del perfil común.
+#   scale:     cuánto de algo hay en tu vida (0–100)
+#   affinity:  a qué elementos de un catálogo apuntas (top N por dimensión)
+#   selection: elementos de un catálogo elegidos (y, si la pregunta es de ordenar, ordenados)
+# Los ids usan espacios de nombres con punto (area.*, perma.*, sdt.*) para que
+# los 28 marcos convivan sin colisiones.
+dimensions:
+  # --- Afinidades (Ikigai, Erizo, Círculo Dorado) ---
+  - id: pasion
+    kind: affinity
+    catalog: domains
+    name: { es: Pasión, en: Passion }
+    description: { es: Lo que amas hacer, en: What you love doing }
+  - id: talento
+    kind: affinity
+    catalog: domains
+    name: { es: Talento, en: Talent }
+    description: { es: Lo que se te da bien o podrías hacer mejor que casi nadie, en: What you are good at or could be among the best at }
+  - id: necesidad
+    kind: affinity
+    catalog: domains
+    name: { es: Necesidad, en: Need }
+    description: { es: Lo que crees que el mundo necesita, en: What you believe the world needs }
+  - id: sustento
+    kind: affinity
+    catalog: domains
+    name: { es: Sustento, en: Livelihood }
+    description: { es: Por lo que te pagarían, en: What you could be paid for }
+
+  # --- Escalas: Rueda de la vida ---
+  - { id: area.salud, kind: scale, name: { es: Salud, en: Health } }
+  - { id: area.dinero, kind: scale, name: { es: Dinero, en: Money } }
+  - { id: area.carrera, kind: scale, name: { es: Trabajo, en: Work } }
+  - { id: area.crecimiento, kind: scale, name: { es: Crecimiento, en: Growth } }
+  - { id: area.familia, kind: scale, name: { es: Familia, en: Family } }
+  - { id: area.pareja, kind: scale, name: { es: Pareja, en: Partner } }
+  - { id: area.amistad, kind: scale, name: { es: Amistad, en: Friendship } }
+  - { id: area.ocio, kind: scale, name: { es: Ocio, en: Leisure } }
+
+  # --- Escalas: PERMA ---
+  - { id: perma.p, kind: scale, name: { es: Emoción positiva, en: Positive emotion } }
+  - { id: perma.e, kind: scale, name: { es: Compromiso, en: Engagement } }
+  - { id: perma.r, kind: scale, name: { es: Relaciones, en: Relationships } }
+  - { id: perma.m, kind: scale, name: { es: Sentido, en: Meaning } }
+  - { id: perma.a, kind: scale, name: { es: Logro, en: Accomplishment } }
+
+  # --- Escalas: Autodeterminación ---
+  - { id: sdt.autonomia, kind: scale, name: { es: Autonomía, en: Autonomy } }
+  - { id: sdt.competencia, kind: scale, name: { es: Competencia, en: Competence } }
+  - { id: sdt.vinculo, kind: scale, name: { es: Vínculo, en: Relatedness } }
+
+  # --- Selecciones ---
+  - id: valores
+    kind: selection
+    catalog: values
+    name: { es: Valores, en: Values }
+    description: { es: Los valores sin los que no serías tú, en: The values without which you would not be you }
+  - id: estilo
+    kind: selection
+    catalog: styles
+    name: { es: Estilo, en: Style }
+    description: { es: Cómo haces las cosas cuando te salen bien, en: How you do things when they go well }

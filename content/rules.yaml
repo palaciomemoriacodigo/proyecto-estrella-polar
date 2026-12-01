@@ -1,0 +1,53 @@
+# Reglas de la vista cenital: condiciones declarativas sobre el perfil.
+# Solo se evalúan si todas las ramas de `requires_lenses` tienen al menos
+# resultado provisional. Se muestran como mucho 3 coincidencias y 3 tensiones,
+# por prioridad. Los textos describen, nunca prescriben.
+#
+# Operadores disponibles (v0.1): all, any, y hojas {score: <dim>, lte|lt|gte|gt: n}.
+# Previstos para v0.3: top_shared (dominio en el top de varias afinidades),
+# top_missing, lens_status.
+rules:
+  - id: t.salud-ambicion
+    kind: tension
+    priority: 80
+    requires_lenses: [rueda, perma]
+    when:
+      all:
+        - { score: area.salud, lte: 30 }
+        - { score: perma.a, gte: 70 }
+    text:
+      es: Logras mucho, pero tu salud paga la factura.
+      en: You achieve a lot, but your health is paying the bill.
+  - id: t.autonomia-carrera
+    kind: tension
+    priority: 70
+    requires_lenses: [rueda, sdt]
+    when:
+      all:
+        - { score: sdt.autonomia, lte: 30 }
+        - { score: area.carrera, lte: 40 }
+    text:
+      es: Sientes que tus días los deciden otros.
+      en: You feel that others decide your days.
+  - id: t.vinculo-aislado
+    kind: tension
+    priority: 60
+    requires_lenses: [sdt, perma]
+    when:
+      all:
+        - { score: sdt.vinculo, lte: 30 }
+        - { score: perma.r, lte: 30 }
+    text:
+      es: Tu camino parece solitario ahora mismo.
+      en: Your path looks lonely right now.
+  - id: c.lazos-fuertes
+    kind: coincidence
+    priority: 50
+    requires_lenses: [rueda]
+    when:
+      all:
+        - { score: area.familia, gte: 70 }
+        - { score: area.amistad, gte: 70 }
+    text:
+      es: Tus lazos brillan; tienes gente cerca.
+      en: Your bonds shine; you have people close by.

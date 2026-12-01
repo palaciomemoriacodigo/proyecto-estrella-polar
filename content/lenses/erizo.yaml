@@ -1,0 +1,30 @@
+id: erizo
+status: sealed
+group: brujula
+order: 2
+name: { es: Erizo, en: Hedgehog Concept }
+byline: { es: Jim Collins, en: Jim Collins }
+tagline:
+  es: Una sola gran idea, en el cruce de tres círculos.
+  en: One big idea, where three circles meet.
+planned_reading: venn
+
+dimensions:
+  pasion: { need: 4 }
+  talento: { need: 4 }
+  sustento: { need: 4 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+credits:
+  authors: [Jim Collins]
+  work: { es: Good to Great (cap. 5), en: Good to Great (ch. 5) }
+  year: 2001
+  summary:
+    es: Las organizaciones excelentes se centran en la intersección de lo que les apasiona, en qué pueden ser las mejores del mundo y qué mueve su motor económico.
+    en: Great organisations focus on the intersection of what they are passionate about, what they can be best in the world at and what drives their economic engine.
+  notice:
+    es: Dibujamos nuestros propios círculos; la figura del libro tiene copyright de Jim Collins.
+    en: We draw our own circles; the book's figure is copyrighted by Jim Collins.
+  links:
+    - { label: "The Hedgehog Concept (jimcollins.com)", url: "https://jimcollins.com/concepts/the-hedgehog-concept.html" }

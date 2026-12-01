@@ -1,0 +1,33 @@
+id: perma
+status: sealed
+group: espejo
+order: 2
+name: { es: PERMA, en: PERMA }
+byline: { es: Martin Seligman, en: Martin Seligman }
+tagline:
+  es: Los cinco pilares del bienestar.
+  en: The five pillars of well-being.
+planned_reading: pillars
+
+dimensions:
+  perma.p: { need: 3 }
+  perma.e: { need: 3 }
+  perma.r: { need: 3 }
+  perma.m: { need: 3 }
+  perma.a: { need: 3 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+credits:
+  authors: [Martin Seligman]
+  work: { es: Flourish, en: Flourish }
+  year: 2011
+  summary:
+    es: "El bienestar se apoya en cinco pilares medibles por separado: emoción positiva, compromiso, relaciones, sentido y logro."
+    en: "Well-being rests on five pillars that can be measured separately: positive emotion, engagement, relationships, meaning and accomplishment."
+  notice:
+    es: PERMA™ es un nombre presentado como marca por la Universidad de Pensilvania. Nuestras preguntas son propias; no reutilizamos los ítems del PERMA-Profiler.
+    en: PERMA™ is presented as a trademark by the University of Pennsylvania. Our questions are our own; we do not reuse PERMA-Profiler items.
+  links:
+    - { label: "PERMA Theory of Well-Being (Penn)", url: "https://ppc.sas.upenn.edu/node/708" }
+    - { label: "The PERMA-Profiler (Butler y Kern, 2016)", url: "https://internationaljournalofwellbeing.org/index.php/ijow/article/view/526" }

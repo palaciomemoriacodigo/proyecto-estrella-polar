@@ -1,0 +1,94 @@
+<script lang="ts">
+  import { game } from '../state/game.svelte';
+  import { href, router } from '../lib/router.svelte';
+  import { t } from '../i18n/i18n';
+  import { exportState, importState } from '../state/storage';
+  import type { PlayerState, Style } from '../engine/types';
+
+  let pending = $state<PlayerState | null>(null);
+  let importError = $state('');
+  let confirmDelete = $state(false);
+
+  const s = $derived(game.state!);
+  const styles: Style[] = ['explorador', 'equilibrado', 'cronista'];
+  const styleName = (x: Style) =>
+    x === 'explorador' ? t('style.explorador') : x === 'equilibrado' ? t('style.equilibrado') : t('style.cronista');
+
+  function download() {
+    const blob = new Blob([exportState($state.snapshot(s) as PlayerState)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `estrella-polar-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  async function pick(e: Event) {
+    importError = '';
+    pending = null;
+    const file = (e.currentTarget as HTMLInputElement).files?.[0];
+    if (!file) return;
+    try {
+      pending = importState(await file.text());
+    } catch {
+      importError = t('settings.import.error');
+    }
+  }
+</script>
+
+<section class="stack rise">
+  <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
+  <h1>{t('nav.settings')}</h1>
+
+  <h2>{t('setup.lang')}</h2>
+  <div class="row">
+    <button class="chip" aria-pressed={s.settings.lang === 'es'} onclick={() => (s.settings.lang = 'es')}>Español</button>
+    <button class="chip" aria-pressed={s.settings.lang === 'en'} onclick={() => (s.settings.lang = 'en')}>English</button>
+  </div>
+
+  <h2>{t('setup.style')}</h2>
+  <div class="row">
+    {#each styles as st}
+      <button class="chip" aria-pressed={s.settings.style === st} onclick={() => (s.settings.style = st)}>{styleName(st)}</button>
+    {/each}
+  </div>
+
+  <h2>{t('settings.data')}</h2>
+  <p class="muted small">{t('intro.private')}</p>
+  <div class="row">
+    <button onclick={download}>{t('settings.export')}</button>
+    <label class="btn">
+      {t('settings.import')}
+      <input type="file" accept="application/json,.json" class="sr-only" onchange={pick} />
+    </label>
+  </div>
+  {#if importError}<p class="warn" role="alert">{importError}</p>{/if}
+  {#if pending}
+    <div class="panel stack" role="alert">
+      <p>{t('settings.import.confirm', { n: Object.keys(pending.answers).length })}</p>
+      <div class="row">
+        <button class="primary" onclick={() => { game.replace(pending!); pending = null; router.go({ name: 'tree' }); }}>{t('settings.import.yes')}</button>
+        <button class="ghost" onclick={() => (pending = null)}>{t('play.cancel')}</button>
+      </div>
+    </div>
+  {/if}
+
+  <h2>{t('settings.danger')}</h2>
+  {#if !confirmDelete}
+    <button class="danger" onclick={() => (confirmDelete = true)}>{t('settings.delete')}</button>
+  {:else}
+    <div class="panel stack" role="alert">
+      <p>{t('settings.delete.confirm')}</p>
+      <div class="row">
+        <button class="danger" onclick={() => { game.reset(); location.hash = '#/'; }}>{t('settings.delete.yes')}</button>
+        <button class="ghost" onclick={() => (confirmDelete = false)}>{t('play.cancel')}</button>
+      </div>
+    </div>
+  {/if}
+
+  <p class="muted small">{t('settings.version', { v: game.content!.version })}</p>
+</section>
+
+<style>
+  .warn { color: #f0b3a6; }
+</style>

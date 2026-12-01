@@ -1,0 +1,18 @@
+# Estilos: cómo haces las cosas. Alimentan el "cómo" del Círculo Dorado y,
+# más adelante, marcos como Shokunin, Zona de Genio o Kaizen.
+# `phrase` se usa en frases plantilla: "Hago X {phrase} porque Y".
+id: styles
+name: { es: Estilos, en: Styles }
+items:
+  - { id: rigor, name: { es: Rigor, en: Rigour }, phrase: { es: con rigor, en: with rigour } }
+  - { id: imaginacion, name: { es: Imaginación, en: Imagination }, phrase: { es: con imaginación, en: with imagination } }
+  - { id: cercania, name: { es: Cercanía, en: Warmth }, phrase: { es: con cercanía, en: with warmth } }
+  - { id: calma, name: { es: Calma, en: Calm }, phrase: { es: con calma, en: calmly } }
+  - { id: energia, name: { es: Energía, en: Energy }, phrase: { es: con energía, en: with energy } }
+  - { id: autonomia, name: { es: Autonomía, en: Autonomy }, phrase: { es: por mi cuenta, en: on my own terms } }
+  - { id: equipo, name: { es: En equipo, en: Teamwork }, phrase: { es: en equipo, en: as part of a team } }
+  - { id: curiosidad, name: { es: Curiosidad, en: Curiosity }, phrase: { es: con curiosidad, en: with curiosity } }
+  - { id: metodo, name: { es: Método, en: Method }, phrase: { es: con método, en: methodically } }
+  - { id: humor, name: { es: Humor, en: Humour }, phrase: { es: con humor, en: with humour } }
+  - { id: valentia, name: { es: Valentía, en: Courage }, phrase: { es: con valentía, en: with courage } }
+  - { id: sencillez, name: { es: Sencillez, en: Simplicity }, phrase: { es: con sencillez, en: simply } }

@@ -1,0 +1,24 @@
+# Valores que el jugador puede elegir y ordenar. Propuesta inicial, pendiente de cierre.
+id: values
+name: { es: Valores, en: Values }
+items:
+  - { id: libertad, name: { es: Libertad, en: Freedom } }
+  - { id: seguridad, name: { es: Seguridad, en: Security } }
+  - { id: familia, name: { es: Familia, en: Family } }
+  - { id: aprendizaje, name: { es: Aprendizaje, en: Learning } }
+  - { id: creatividad, name: { es: Creatividad, en: Creativity } }
+  - { id: justicia, name: { es: Justicia, en: Justice } }
+  - { id: honestidad, name: { es: Honestidad, en: Honesty } }
+  - { id: aventura, name: { es: Aventura, en: Adventure } }
+  - { id: reconocimiento, name: { es: Reconocimiento, en: Recognition } }
+  - { id: servicio, name: { es: Servicio, en: Service } }
+  - { id: belleza, name: { es: Belleza, en: Beauty } }
+  - { id: excelencia, name: { es: Excelencia, en: Excellence } }
+  - { id: comunidad, name: { es: Comunidad, en: Community } }
+  - { id: tradicion, name: { es: Tradición, en: Tradition } }
+  - { id: independencia, name: { es: Independencia, en: Independence } }
+  - { id: salud, name: { es: Salud, en: Health } }
+  - { id: alegria, name: { es: Alegría, en: Joy } }
+  - { id: influencia, name: { es: Influencia, en: Influence } }
+  - { id: paz, name: { es: Paz, en: Peace } }
+  - { id: curiosidad, name: { es: Curiosidad, en: Curiosity } }

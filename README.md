@@ -1,0 +1,59 @@
+# ✦ Estrella Polar
+
+**Un juego gratuito para mirar tu vida desde varios marcos de propósito.**
+Cada respuesta enciende un nodo de tu árbol de habilidades, y al final obtienes
+una vista cenital: qué dice cada enfoque, dónde coinciden y dónde chocan.
+
+> Esto es un espejo, no un test. Tus respuestas no salen de tu navegador.
+
+🌐 **Jugar:** <https://palaciomemoriacodigo.github.io/proyecto-estrella-polar/>
+
+## Estado
+
+**v0.1 — Esqueleto.** La *Rueda de la vida* se juega de punta a punta. Las otras
+5 ramas del MVP (Ikigai, Erizo, PERMA, Autodeterminación y Círculo Dorado) ya
+aparecen selladas en el árbol, con su crédito en el Grimorio. El objetivo final
+son 28 marcos.
+
+## Cómo funciona
+
+```text
+content/*.yaml ──► tools/ (Python: valida y compila) ──► web/public/content.json
+                                                              │
+                         fixtures/ ◄── motor de referencia     ▼
+                              │         (Python)          web/ (Svelte + TS)
+                              └──── misma salida exigida ───► motor del navegador
+```
+
+- **Todo el contenido es YAML** legible: preguntas, ramas, créditos, reglas y textos en español e inglés.
+- **Dos motores idénticos:** Python para validar y calibrar, TypeScript para jugar. Los fixtures compartidos garantizan que calculan lo mismo.
+- **Coste 0 €:** web estática en GitHub Pages, sin backend, sin cookies y sin analítica.
+
+## Desarrollo
+
+Requisitos: [uv](https://docs.astral.sh/uv/) y Node 22 o superior.
+
+```bash
+cd tools
+uv run estrella validate     # valida content/
+uv run estrella build        # genera web/public/content.json
+uv run pytest                # tests del motor de referencia
+uv run estrella fixtures     # regenera fixtures/ si cambias motor o contenido
+
+cd ../web
+npm install
+npm run dev                  # http://localhost:5173/proyecto-estrella-polar/
+npm test                     # paridad TS ↔ Python
+npm run build
+```
+
+## Créditos y licencias
+
+Cada rama da crédito a sus autores en el Grimorio, con enlaces para profundizar.
+Estrella Polar no está afiliado a ninguno de ellos (ver [NOTICE.md](NOTICE.md)).
+
+- Código: [MIT](LICENSE)
+- Contenido propio (preguntas, textos, reglas, documentación): [CC BY 4.0](LICENSE-CONTENT.md)
+- Fuentes Cinzel, EB Garamond e Inter: SIL Open Font License 1.1
+
+Documentación: [definición del proyecto](docs/definicion.md) · [decisiones](docs/decisiones.md) · [contribuir](CONTRIBUTING.md)

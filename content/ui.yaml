@@ -1,0 +1,105 @@
+# Textos de interfaz. Ninguna cadena visible se escribe en el código del frontend.
+# Las llaves {x} se rellenan desde el código.
+strings:
+  app.title: { es: Estrella Polar, en: Pole Star }
+
+  # Portada y primera visita
+  intro.premise:
+    es: Existe una estrella que nos guía a todos, pero cada persona la ve desde su propio cielo. Enciende las ramas de tu árbol para que la tuya brille más.
+    en: There is a star that guides us all, but each of us sees it from our own sky. Light the branches of your tree to make yours shine brighter.
+  intro.mirror: { es: "Esto es un espejo, no un test.", en: "This is a mirror, not a test." }
+  intro.private: { es: Tus respuestas no salen de tu navegador., en: Your answers never leave your browser. }
+  intro.free: { es: "Sin cuenta, gratis y sin anuncios.", en: "No account, free and ad-free." }
+  intro.start: { es: Empezar, en: Begin }
+  setup.lang: { es: Idioma, en: Language }
+  setup.style: { es: Tu forma de jugar, en: Your way of playing }
+  setup.style.help: { es: "Cambia la interfaz, no tus resultados.", en: "It changes the interface, not your results." }
+  setup.changeable: { es: Puedes cambiar ambas cosas cuando quieras en Ajustes., en: You can change both at any time in Settings. }
+  setup.go: { es: Encender la primera luz, en: Light the first light }
+  style.explorador: { es: Explorador, en: Explorer }
+  style.explorador.help: { es: Solo toques. Rápido y directo., en: Taps only. Quick and direct. }
+  style.equilibrado: { es: Equilibrado, en: Balanced }
+  style.equilibrado.help: { es: Toques y deslizadores., en: Taps and sliders. }
+  style.cronista: { es: Cronista, en: Chronicler }
+  style.cronista.help: { es: "Todo lo anterior, con espacio para matizar siempre abierto.", en: "All of the above, with room to add nuance always open." }
+
+  # Navegación
+  nav.tree: { es: Árbol, en: Tree }
+  nav.grimoire: { es: Grimorio, en: Grimoire }
+  nav.journal: { es: Diario, en: Journal }
+  nav.settings: { es: Ajustes, en: Settings }
+  footer.source: { es: Código abierto, en: Open source }
+
+  # Árbol
+  tree.aria: { es: Árbol de habilidades con la estrella polar en lo alto, en: Skill tree with the pole star at the top }
+  tree.continue: { es: Continuar el viaje, en: Continue the journey }
+  tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
+  status.open: { es: En camino, en: Under way }
+  status.provisional: { es: Lectura provisional, en: Provisional reading }
+  status.complete: { es: Completa, en: Complete }
+  node.lit: { es: Encendido, en: Lit }
+  node.bridge: { es: Puente, en: Bridge }
+
+  # Partida
+  play.continue: { es: Continuar, en: Continue }
+  play.skip: { es: Saltar, en: Skip }
+  play.cancel: { es: Cancelar, en: Cancel }
+  play.nuance: { es: Matizar, en: Add nuance }
+  play.nuance.help: { es: "Opcional: no puntúa, se guarda en tu diario.", en: "Optional: it isn't scored, it goes into your journal." }
+  play.step: { es: "Pregunta {n} de {total}", en: "Question {n} of {total}" }
+  play.keys: { es: "Teclado: números para elegir, Intro para continuar, Esc para volver.", en: "Keyboard: numbers to choose, Enter to continue, Esc to go back." }
+  slider.min: { es: Nada, en: Not at all }
+  slider.max: { es: Plenamente, en: Completely }
+  chips.count: { es: "{n} de {max}", en: "{n} of {max}" }
+
+  # Recompensa
+  reward.lit: { es: "Nodo encendido: {node}", en: "Node alight: {node}" }
+  reward.progress: { es: Tu estrella avanza, en: Your star moves on }
+  reward.level: { es: "Nuevo nivel: {level}", en: "New level: {level}" }
+  reward.branch-complete: { es: Rama completa, en: Branch complete }
+  reward.achievement: { es: Logro, en: Achievement }
+  reward.next: { es: Siguiente nodo, en: Next node }
+  reward.see-branch: { es: Ver la rama, en: See the branch }
+
+  # Rama
+  lens.sealed: { es: Sellada, en: Sealed }
+  lens.sealed.help: { es: Esta rama aún está sellada. Su página del Grimorio ya está abierta., en: This branch is still sealed. Its Grimoire page is already open. }
+  lens.grimoire: { es: En el Grimorio, en: In the Grimoire }
+  lens.climb: { es: Subir esta rama, en: Climb this branch }
+  lens.reading: { es: Tu lectura, en: Your reading }
+  lens.reading.pending: { es: Sigue respondiendo para ver tus zonas de luz y de sombra., en: Keep answering to see your areas of light and shadow. }
+  lens.mirror: { es: "Es un reflejo de cómo lo ves hoy, no un diagnóstico.", en: "It reflects how you see it today; it is not a diagnosis." }
+  lens.nodes: { es: Nodos, en: Nodes }
+  lens.missing: { es: Esta rama no existe., en: This branch does not exist. }
+  answer.none: { es: Sin responder, en: Not answered }
+  answer.skipped: { es: Saltada, en: Skipped }
+  answer.change: { es: Cambiar, en: Change }
+
+  # Grimorio
+  grimoire.intro: { es: Cada rama nace de la obra de alguien. Aquí está su crédito y por dónde seguir leyendo., en: Every branch comes from someone's work. Here is their credit and where to read further. }
+  grimoire.authors: { es: Autoría, en: Authors }
+  grimoire.work: { es: Obra, en: Work }
+  grimoire.deeper: { es: Para profundizar, en: Go deeper }
+  grimoire.to-branch: { es: Ir a la rama, en: Go to the branch }
+
+  # Diario
+  journal.achievements: { es: Logros, en: Achievements }
+  journal.unlocked: { es: Conseguido, en: Unlocked }
+  journal.locked: { es: Por conseguir, en: Locked }
+  journal.notes: { es: Tus matices, en: Your nuances }
+  journal.empty: { es: Aún no has matizado ninguna respuesta., en: You haven't added nuance to any answer yet. }
+  journal.edit: { es: Editar, en: Edit }
+  journal.next-level: { es: "Te faltan {xp} XP para {level}", en: "{xp} XP to {level}" }
+
+  # Ajustes
+  settings.data: { es: Tus datos, en: Your data }
+  settings.export: { es: Exportar (JSON), en: Export (JSON) }
+  settings.import: { es: Importar, en: Import }
+  settings.import.error: { es: Ese fichero no es una partida válida de Estrella Polar., en: That file is not a valid Pole Star save. }
+  settings.import.confirm: { es: "Este fichero trae {n} respuestas y sustituirá tu partida actual. ¿Seguimos?", en: "This file has {n} answers and will replace your current save. Continue?" }
+  settings.import.yes: { es: Sustituir mi partida, en: Replace my save }
+  settings.danger: { es: Empezar de cero, en: Start over }
+  settings.delete: { es: Borrar todo, en: Delete everything }
+  settings.delete.confirm: { es: "Se borrarán todas tus respuestas, notas y logros de este navegador. No se puede deshacer.", en: "All your answers, notes and achievements in this browser will be deleted. This cannot be undone." }
+  settings.delete.yes: { es: "Sí, borrar todo", en: "Yes, delete everything" }
+  settings.version: { es: "Contenido v{v}", en: "Content v{v}" }

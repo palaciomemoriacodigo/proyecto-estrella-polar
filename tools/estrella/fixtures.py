@@ -1,0 +1,100 @@
+"""Fixtures compartidos: estados de jugador -> resultado esperado del motor.
+
+Los genera el motor de referencia en Python a partir del contenido real, y los
+tests de TypeScript (Vitest) comprueban que el motor del navegador produce
+exactamente lo mismo. Si cambias el contenido o el motor, regenera con
+`uv run estrella fixtures`; el CI falla si están desactualizados.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .engine import derive, next_node, Index
+from .load import ROOT
+
+FIXTURES = ROOT / "fixtures"
+
+T0 = "2026-12-01T10:00:00Z"
+
+
+def _at(i: int) -> str:
+    return f"2026-12-01T10:{i:02d}:00Z"
+
+
+def _state(**kw) -> dict:
+    base = {
+        "schemaVersion": 1,
+        "contentVersion": "2026.12.0",
+        "createdAt": T0,
+        "settings": {"lang": "es", "style": "equilibrado"},
+        "seed": 48213,
+        "answers": {},
+        "skipped": [],
+        "notes": {},
+        "sourcesOpened": [],
+        "seenAchievements": [],
+    }
+    base.update(kw)
+    return base
+
+
+RUEDA = ["salud", "dinero", "carrera", "crecimiento", "familia", "pareja", "amistad", "ocio"]
+
+
+def scenarios() -> dict[str, dict]:
+    full = {f"q.rueda.{a}": {"value": v, "at": _at(i)} for i, (a, v) in enumerate(zip(RUEDA, [3, 6, 4, 8, 9, 5, 7, 2]))}
+    half = {k: v for k, v in full.items() if k.split(".")[-1] in RUEDA[:4]}
+    return {
+        "empty": _state(),
+        "one-answer": _state(answers={"q.rueda.salud": {"value": 7, "at": _at(1)}}),
+        "first-node-lit": _state(answers=half, notes={"q.rueda.salud": "Duermo poco"}),
+        "skip-and-retry": _state(
+            answers={k: v for k, v in full.items() if not k.endswith("pareja")},
+            skipped=["q.rueda.pareja"],
+        ),
+        "rueda-complete": _state(answers=full, sourcesOpened=["rueda:0"]),
+        "flat-wheel": _state(answers={f"q.rueda.{a}": {"value": 5, "at": _at(i)} for i, a in enumerate(RUEDA)}),
+        "garbage-tolerant": _state(
+            seed=7,
+            answers={
+                "q.rueda.salud": {"value": 42, "at": _at(1)},
+                "q.ya-no-existe": {"value": 3, "at": _at(2)},
+                "q.rueda.dinero": {"value": "mucho", "at": _at(3)},
+            },
+            skipped=["q.rueda.dinero", "q.inventada"],
+            notes={"q.inventada": "x", "q.rueda.salud": "   "},
+        ),
+    }
+
+
+def build(content: dict) -> dict[str, dict]:
+    ix = Index(content)
+    out = {}
+    for name, state in scenarios().items():
+        expected = derive(content, state)
+        expected["next_by_lens"] = {lens["id"]: next_node(ix, state, lens["id"]) for lens in ix.active}
+        out[name] = {"state": state, "expected": expected}
+    return out
+
+
+def write(content: dict, folder: Path = FIXTURES) -> list[Path]:
+    folder.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, data in build(content).items():
+        path = folder / f"{name}.json"
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        paths.append(path)
+    return paths
+
+
+def stale(content: dict, folder: Path = FIXTURES) -> list[str]:
+    """Nombres de fixtures que no coinciden con lo que genera el motor ahora."""
+    bad = []
+    for name, data in build(content).items():
+        path = folder / f"{name}.json"
+        fresh = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+        if not path.exists() or path.read_text(encoding="utf-8") != fresh:
+            bad.append(name)
+    return bad

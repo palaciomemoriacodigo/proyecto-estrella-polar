@@ -1,0 +1,28 @@
+id: sdt
+status: sealed
+group: espejo
+order: 3
+name: { es: Autodeterminación, en: Self-Determination }
+byline: { es: Edward L. Deci y Richard M. Ryan, en: Edward L. Deci and Richard M. Ryan }
+tagline:
+  es: Las tres necesidades que encienden la motivación.
+  en: The three needs that fuel motivation.
+planned_reading: radar
+
+dimensions:
+  sdt.autonomia: { need: 3 }
+  sdt.competencia: { need: 3 }
+  sdt.vinculo: { need: 3 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+credits:
+  authors: [Edward L. Deci, Richard M. Ryan]
+  work: { es: Intrinsic Motivation and Self-Determination in Human Behavior, en: Intrinsic Motivation and Self-Determination in Human Behavior }
+  year: 1985
+  summary:
+    es: "La motivación propia florece cuando se cubren tres necesidades psicológicas básicas: autonomía, competencia y vínculo."
+    en: "Self-driven motivation thrives when three basic psychological needs are met: autonomy, competence and relatedness."
+  links:
+    - { label: "Ryan y Deci (2000), American Psychologist (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/11392867/" }
+    - { label: "Self-determination theory (APA)", url: "https://apa.org/research-practice/conduct-research/self-determination-theory" }

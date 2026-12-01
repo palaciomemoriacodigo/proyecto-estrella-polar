@@ -1,0 +1,20 @@
+# Python
+tools/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Generado por `uv run estrella build`
+web/public/content.json
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+web/public/licenses/

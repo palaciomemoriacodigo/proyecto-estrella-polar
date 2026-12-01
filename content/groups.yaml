@@ -1,0 +1,11 @@
+# Constelaciones: agrupan las ramas en el árbol. Con 28 marcos el árbol
+# se dibuja por constelaciones (plegables), no como 28 ramas sueltas.
+groups:
+  - id: brujula
+    order: 1
+    name: { es: La Brújula, en: The Compass }
+    description: { es: Qué hacer y por qué, en: What to do and why }
+  - id: espejo
+    order: 2
+    name: { es: El Espejo, en: The Mirror }
+    description: { es: Cómo estás hoy, en: How you are today }

@@ -1,0 +1,72 @@
+# Preguntas de la Rueda de la vida (BORRADOR para revisión).
+# Formato slider: el valor elegido se traduce a v = (valor - min) / (max - min).
+# `evidence` (por defecto 1) es cuánto cuenta la pregunta para el `need` de cada
+# dimensión que toca, independientemente de cuántas opciones se elijan.
+questions:
+  # --- Nodo: Los cimientos ---
+  - id: q.rueda.salud
+    node: rueda.cimientos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tu salud y tu energía?
+      en: How satisfied do you feel today with your health and energy?
+    effects:
+      - { dim: area.salud }
+  - id: q.rueda.dinero
+    node: rueda.cimientos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tu situación económica?
+      en: How satisfied do you feel today with your financial situation?
+    effects:
+      - { dim: area.dinero }
+  - id: q.rueda.carrera
+    node: rueda.cimientos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tu trabajo o tus estudios?
+      en: How satisfied do you feel today with your work or studies?
+    effects:
+      - { dim: area.carrera }
+  - id: q.rueda.crecimiento
+    node: rueda.cimientos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con lo que aprendes y cómo creces como persona?
+      en: How satisfied do you feel today with what you are learning and how you are growing?
+    effects:
+      - { dim: area.crecimiento }
+
+  # --- Nodo: Los lazos ---
+  - id: q.rueda.familia
+    node: rueda.lazos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tu relación con tu familia?
+      en: How satisfied do you feel today with your relationship with your family?
+    effects:
+      - { dim: area.familia }
+  - id: q.rueda.pareja
+    node: rueda.lazos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tu vida en pareja, o con no tenerla?
+      en: How satisfied do you feel today with your love life, or with not having a partner?
+    effects:
+      - { dim: area.pareja }
+  - id: q.rueda.amistad
+    node: rueda.lazos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tus amistades y tu vida social?
+      en: How satisfied do you feel today with your friendships and social life?
+    effects:
+      - { dim: area.amistad }
+  - id: q.rueda.ocio
+    node: rueda.lazos
+    format: slider
+    text:
+      es: ¿Qué satisfacción sientes hoy con tu tiempo libre y cómo lo disfrutas?
+      en: How satisfied do you feel today with your free time and how you enjoy it?
+    effects:
+      - { dim: area.ocio }

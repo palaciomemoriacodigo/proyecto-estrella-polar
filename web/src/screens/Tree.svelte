@@ -1,0 +1,56 @@
+<script lang="ts">
+  import { game } from '../state/game.svelte';
+  import { href } from '../lib/router.svelte';
+  import { t, tx, pct } from '../i18n/i18n';
+  import StarTree from '../ui/StarTree.svelte';
+
+  const content = $derived(game.content!);
+  const d = $derived(game.derived!);
+  let openGroup = $state<string | undefined>(undefined);
+
+  const statusKey = (s: string) =>
+    s === 'complete' ? t('status.complete') : s === 'provisional' ? t('status.provisional') : s === 'sealed' ? t('lens.sealed') : t('status.open');
+</script>
+
+<section class="stack">
+  <StarTree bind:openGroup />
+
+  <div class="row center">
+    {#if d.next}
+      <a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a>
+    {:else}
+      <p class="lore">{t('tree.all-lit')}</p>
+    {/if}
+  </div>
+
+  {#each content.groups as g}
+    <h2>{tx(g.name)} <span class="muted small">· {tx(g.description)}</span></h2>
+    <ul class="lenses">
+      {#each content.lenses.filter((l) => l.group === g.id) as l}
+        {@const p = d.progress[l.id]}
+        <li>
+          <a class="panel lens" class:sealed={l.status === 'sealed'} href={href(l.status === 'sealed' ? { name: 'grimoire', id: l.id } : { name: 'lens', id: l.id })}>
+            <div class="spread">
+              <strong>{tx(l.name)}</strong>
+              <span class="badge" class:lit={p.status === 'complete' || p.status === 'provisional'}>{statusKey(p.status)}</span>
+            </div>
+            <span class="muted small">{tx(l.byline)}</span>
+            {#if l.status === 'active'}
+              <div class="bar" aria-hidden="true"><span style="width: {p.progress * 100}%"></span></div>
+              <span class="sr-only">{pct(p.progress)}</span>
+            {/if}
+          </a>
+        </li>
+      {/each}
+    </ul>
+  {/each}
+</section>
+
+<style>
+  .center { justify-content: center; }
+  .lenses { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .lens { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+  .lens strong { font-family: var(--f-titulo); }
+  .lens.sealed { opacity: 0.7; border-style: dashed; }
+  h2 .small { font-family: var(--f-ui); letter-spacing: 0; font-weight: 400; }
+</style>

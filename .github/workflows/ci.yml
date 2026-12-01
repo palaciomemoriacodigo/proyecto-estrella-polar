@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]   # main lo cubre deploy.yml, que ejecuta las mismas comprobaciones
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Validar contenido
+        working-directory: tools
+        run: uv run estrella validate
+      - name: Tests de Python
+        working-directory: tools
+        run: uv run pytest -q
+      - name: Fixtures al día
+        working-directory: tools
+        run: uv run estrella fixtures --check
+      - name: Compilar contenido
+        working-directory: tools
+        run: uv run estrella build
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - working-directory: web
+        run: npm ci
+      - name: Tipos y Svelte
+        working-directory: web
+        run: npm run check
+      - name: Tests del motor (paridad con Python)
+        working-directory: web
+        run: npm test
+      - name: Build de la web
+        working-directory: web
+        run: npm run build

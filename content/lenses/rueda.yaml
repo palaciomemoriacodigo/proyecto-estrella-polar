@@ -1,0 +1,77 @@
+id: rueda
+status: active          # active | sealed
+group: espejo
+order: 1
+name: { es: Rueda de la vida, en: Life Balance Wheel }
+byline: { es: Paul J. Meyer, en: Paul J. Meyer }
+tagline:
+  es: Ocho áreas de tu vida, vistas a la vez.
+  en: Eight areas of your life, seen at once.
+
+dimensions:
+  area.salud: { need: 1 }
+  area.dinero: { need: 1 }
+  area.carrera: { need: 1 }
+  area.crecimiento: { need: 1 }
+  area.familia: { need: 1 }
+  area.pareja: { need: 1 }
+  area.amistad: { need: 1 }
+  area.ocio: { need: 1 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+nodes:
+  - id: rueda.cimientos
+    name: { es: Los cimientos, en: The foundations }
+    lore:
+      es: Lo que te sostiene cada día.
+      en: What holds you up every day.
+  - id: rueda.lazos
+    name: { es: Los lazos, en: The bonds }
+    lore:
+      es: Lo que te une a los demás y a ti mismo.
+      en: What ties you to others and to yourself.
+
+reading:
+  kind: radar
+  scope: global
+  axes: [area.salud, area.dinero, area.carrera, area.crecimiento, area.familia, area.pareja, area.amistad, area.ocio]
+  highlights: { lowest: 2, highest: 2 }
+  labels:
+    lowest: { es: Zonas en sombra, en: Areas in shadow }
+    highest: { es: Zonas de luz, en: Areas in light }
+    balance: { es: Equilibrio, en: Balance }
+  # Índice de equilibrio = desviación típica de las áreas respondidas (0–100).
+  # Se muestra como texto, nunca como nota.
+  balance:
+    min_answered: 3
+    bands:
+      - max: 12
+        text:
+          es: Tu rueda gira bastante redonda; las áreas están parejas.
+          en: Your wheel turns fairly round; the areas are even.
+      - max: 22
+        text:
+          es: Tu rueda tiene algún bache; hay áreas que tiran más que otras.
+          en: Your wheel has a few bumps; some areas pull more than others.
+      - max: 100
+        text:
+          es: Tu rueda tiene contrastes marcados entre unas áreas y otras.
+          en: Your wheel shows sharp contrasts between some areas and others.
+
+credits:
+  authors: [Paul J. Meyer]
+  origin:
+    es: Paul J. Meyer, fundador del Success Motivation Institute (1960), popularizó esta herramienta de coaching en los años 60.
+    en: Paul J. Meyer, founder of the Success Motivation Institute (1960), popularised this coaching tool in the 1960s.
+  work: { es: Herramienta de coaching sin obra única de referencia, en: Coaching tool with no single reference work }
+  year: 1960
+  summary:
+    es: Divide la vida en áreas y puntúa tu satisfacción en cada una. La forma de la rueda muestra dónde está el desequilibrio.
+    en: It splits life into areas and rates your satisfaction in each. The shape of the wheel shows where the imbalance is.
+  notice:
+    es: «Wheel of Life» figura como marca de Meyer Resource Group. Estrella Polar no está afiliada a ellos; en inglés usamos un nombre genérico.
+    en: “Wheel of Life” is listed as a trademark of Meyer Resource Group. Estrella Polar is not affiliated with them; in English we use a generic name.
+  links:
+    - { label: "La rueda de la vida (PositivePsychology.com)", url: "https://www.positivepsychology.com/es/wheel-of-life-coaching/" }
+    - { label: "The Wheel of Life (Mindtools)", url: "https://www.mindtools.com/ak6jd6w/thewheeloflife/" }

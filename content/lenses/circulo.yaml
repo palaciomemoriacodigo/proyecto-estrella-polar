@@ -1,0 +1,29 @@
+id: circulo
+status: sealed
+group: brujula
+order: 3
+name: { es: Círculo Dorado, en: Golden Circle }
+byline: { es: Simon Sinek, en: Simon Sinek }
+tagline:
+  es: Empieza por el porqué.
+  en: Start with why.
+planned_reading: sentence
+
+# Por qué = valores (ordenados dentro de esta rama), cómo = estilo, qué = necesidad y pasión.
+dimensions:
+  valores: { need: 3 }
+  estilo: { need: 2 }
+  necesidad: { need: 2 }
+  pasion: { need: 2 }
+
+thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
+
+credits:
+  authors: [Simon Sinek]
+  work: { es: How great leaders inspire action (TEDxPuget Sound) · Start With Why, en: How great leaders inspire action (TEDxPuget Sound) · Start With Why }
+  year: 2009
+  summary:
+    es: Lo que inspira no es qué haces ni cómo, sino por qué lo haces. Tres anillos, del porqué hacia fuera.
+    en: What inspires is not what you do or how, but why you do it. Three rings, from the why outwards.
+  links:
+    - { label: "How great leaders inspire action (TED)", url: "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action" }
