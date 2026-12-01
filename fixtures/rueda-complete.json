@@ -56,6 +56,7 @@
       "flow": "flow.cauce",
       "genio": "genio.zonas",
       "ikigai": "ikigai.llama",
+      "odisea": "odisea.a",
       "perma": "perma.chispa",
       "rueda": null,
       "sdt": "sdt.timon"
@@ -130,6 +131,27 @@
         "lit_at": "",
         "skipped": 0,
         "total": 3
+      },
+      "odisea.a": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "odisea.b": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
+      },
+      "odisea.c": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
       },
       "perma.chispa": {
         "answered": 0,
@@ -251,6 +273,24 @@
         "progress": 0.0,
         "status": "open"
       },
+      "odisea": {
+        "dims": {
+          "odisea.a.agrado": 0.0,
+          "odisea.a.coherencia": 0.0,
+          "odisea.a.confianza": 0.0,
+          "odisea.a.recursos": 0.0,
+          "odisea.b.agrado": 0.0,
+          "odisea.b.coherencia": 0.0,
+          "odisea.b.confianza": 0.0,
+          "odisea.b.recursos": 0.0,
+          "odisea.c.agrado": 0.0,
+          "odisea.c.coherencia": 0.0,
+          "odisea.c.confianza": 0.0,
+          "odisea.c.recursos": 0.0
+        },
+        "progress": 0.0,
+        "status": "open"
+      },
       "perma": {
         "dims": {
           "perma.a": 0.0,
@@ -295,7 +335,7 @@
       ],
       "level": "errante",
       "metrics": {
-        "active_lenses_remaining": 7,
+        "active_lenses_remaining": 8,
         "bridge_nodes_lit": 0,
         "coincidences": 1,
         "lenses_complete": 1,
@@ -441,6 +481,43 @@
         "kind": "venn",
         "near": [],
         "status": "open"
+      },
+      "odisea": {
+        "complete": false,
+        "kind": "scoreboard",
+        "leaders": {
+          "agrado": [],
+          "coherencia": [],
+          "confianza": [],
+          "recursos": []
+        },
+        "ranking": [],
+        "status": "open",
+        "table": {
+          "a": {
+            "agrado": null,
+            "coherencia": null,
+            "confianza": null,
+            "recursos": null
+          },
+          "b": {
+            "agrado": null,
+            "coherencia": null,
+            "confianza": null,
+            "recursos": null
+          },
+          "c": {
+            "agrado": null,
+            "coherencia": null,
+            "confianza": null,
+            "recursos": null
+          }
+        },
+        "totals": {
+          "a": null,
+          "b": null,
+          "c": null
+        }
       },
       "perma": {
         "kind": "pillars",

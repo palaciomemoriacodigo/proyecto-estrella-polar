@@ -171,3 +171,14 @@ strings:
   settings.delete.confirm: { es: "Se borrarán todas tus respuestas, notas y logros de este navegador. No se puede deshacer.", en: "All your answers, notes and achievements in this browser will be deleted. This cannot be undone." }
   settings.delete.yes: { es: "Sí, borrar todo", en: "Yes, delete everything" }
   settings.version: { es: "Contenido v{v}", en: "Content v{v}" }
+
+  # --- Marcador (opciones × criterios: Planes Odisea) ---
+  scoreboard.title.placeholder: { es: "Un título de unas seis palabras", en: "A title of about six words" }
+  scoreboard.criterion: { es: Indicador, en: Indicator }
+  scoreboard.total: { es: Media, en: Average }
+  scoreboard.best: { es: La opción con mejor marcador, en: The option with the best score }
+  scoreboard.leads: { es: lidera este indicador, en: leads this indicator }
+  scoreboard.scale: { es: "Puntuaciones de 0 a 10. ✦ marca quién lidera cada indicador.", en: "Scores from 0 to 10. ✦ marks who leads each indicator." }
+  scoreboard.tie: { es: "Empate en la media: el marcador no decide por ti, y eso también dice algo.", en: "A tie on average: the score won't decide for you, and that says something too." }
+  scoreboard.hidden: { es: "{option} lidera en {criteria} aunque no en la media. ¿Qué le falta para el resto?", en: "{option} leads in {criteria} though not on average. What is it missing for the rest?" }
+  scoreboard.none: { es: "Aún no has puntuado ninguna opción.", en: "You haven't scored any option yet." }

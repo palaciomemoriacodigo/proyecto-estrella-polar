@@ -5,7 +5,7 @@
 import type {
   Answer, Condition, Content, Derived, FiredRule, Lens, LensProgress, LensStatus, Node, NodeState,
   PillarsReading, PillarsReadingCfg, PlayerState, QuadrantReading, QuadrantReadingCfg, Profile, ProgressionResult, Question,
-  RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, SentenceReading, SentenceReadingCfg,
+  RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, ScoreboardReading, ScoreboardReadingCfg, SentenceReading, SentenceReadingCfg,
   VennReading, VennReadingCfg,
 } from './types';
 
@@ -404,12 +404,45 @@ function readingQuadrant(ix: Index, lens: Lens, answers: Answers, status: LensSt
   return { kind: 'quadrant', status, catalog: ix.dims.get(cfg.x)!.catalog!, points, zones };
 }
 
+function readingScoreboard(ix: Index, lens: Lens, answers: Answers, status: LensStatus): ScoreboardReading {
+  const cfg = lens.reading as ScoreboardReadingCfg;
+  const scales = scoped(ix, lens, answers, cfg.scope).scales;
+  const cell = (o: string, c: string) => cfg.pattern.replace('{option}', o).replace('{criterion}', c);
+  const table: ScoreboardReading['table'] = {};
+  const totals: ScoreboardReading['totals'] = {};
+  for (const o of cfg.options) {
+    const row: Record<string, number | null> = {};
+    for (const c of cfg.criteria) {
+      const k = cell(o.id, c.id);
+      row[c.id] = k in scales ? scales[k] : null;
+    }
+    table[o.id] = row;
+    const vals = Object.values(row).filter((v): v is number => v !== null);
+    totals[o.id] = vals.length ? sum(vals) / vals.length : null;
+  }
+  const order = new Map(cfg.options.map((o, i) => [o.id, i]));
+  const ranking = Object.keys(totals)
+    .filter((o) => totals[o] !== null)
+    .sort((a, b) => totals[b]! - totals[a]! || order.get(a)! - order.get(b)!);
+  const leaders: ScoreboardReading['leaders'] = {};
+  for (const c of cfg.criteria) {
+    const vals = cfg.options
+      .map((o) => [table[o.id][c.id], o.id] as const)
+      .filter((x): x is readonly [number, string] => x[0] !== null);
+    const top = vals.length ? Math.max(...vals.map(([v]) => v)) : 0;
+    leaders[c.id] = vals.filter(([v]) => v >= top - EPS).map(([, o]) => o);
+  }
+  const complete = Object.values(table).every((row) => Object.values(row).every((v) => v !== null));
+  return { kind: 'scoreboard', status, table, totals, ranking, leaders, complete };
+}
+
 const READINGS: Record<string, (ix: Index, lens: Lens, a: Answers, s: LensStatus) => Reading> = {
   radar: readingRadar,
   pillars: readingPillars,
   venn: readingVenn,
   sentence: readingSentence,
   quadrant: readingQuadrant,
+  scoreboard: readingScoreboard,
 };
 
 export function computeReadings(ix: Index, answers: Answers, progress: Record<string, LensProgress>) {

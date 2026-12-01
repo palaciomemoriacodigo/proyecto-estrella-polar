@@ -36,7 +36,7 @@ ROUTES = [
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
     ("viaje", HALF, "#/viaje"),
-    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio"]],
+    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea"]],
     ("cenital", FULL, "#/cenital"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
     ("evolución vacía", FULL, "#/evolucion"),
@@ -49,6 +49,7 @@ ROUTES = [
     ("pregunta chips", FULL, "#/pregunta/q.pasion.flow"),
     ("pregunta ordenar", FULL, "#/pregunta/q.valores.top"),
     ("pregunta slider", FULL, "#/pregunta/q.rueda.salud"),
+    ("pregunta odisea", FULL, "#/pregunta/q.odisea.a.recursos"),
 ]
 
 JS = """async (tags) => {

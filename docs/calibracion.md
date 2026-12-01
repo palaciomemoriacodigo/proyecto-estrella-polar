@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.5 · 300 jugadores al azar en modo Viaje · 66 preguntas · 18 nodos.
+Contenido v2026.12.6 · 300 jugadores al azar en modo Viaje · 78 preguntas · 21 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 
@@ -9,24 +9,26 @@ Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen
 | Hito | Mediana | Mín | Máx | Jugadores que lo alcanzan |
 | --- | --- | --- | --- | --- |
 | `ikigai:provisional` | 5 | 3 | 9 | 100 % |
-| `ikigai:complete` | 9 | 6 | 23 | 100 % |
+| `ikigai:complete` | 9 | 6 | 26 | 100 % |
 | `erizo:provisional` | 3 | 2 | 5 | 100 % |
-| `erizo:complete` | 5 | 4 | 19 | 100 % |
-| `circulo:provisional` | 8 | 5 | 18 | 100 % |
-| `circulo:complete` | 10 | 5 | 22 | 100 % |
-| `flow:provisional` | 9 | 5 | 20 | 100 % |
-| `flow:complete` | 10 | 6 | 23 | 100 % |
+| `erizo:complete` | 5 | 4 | 22 | 100 % |
+| `circulo:provisional` | 8 | 5 | 21 | 100 % |
+| `circulo:complete` | 10 | 5 | 26 | 100 % |
+| `flow:provisional` | 9 | 5 | 24 | 100 % |
+| `flow:complete` | 10 | 6 | 25 | 100 % |
 | `genio:provisional` | 2 | 2 | 3 | 100 % |
-| `genio:complete` | 3 | 2 | 19 | 100 % |
-| `rueda:provisional` | 13 | 10 | 22 | 100 % |
-| `rueda:complete` | 13 | 10 | 22 | 100 % |
-| `perma:provisional` | 15 | 12 | 18 | 100 % |
-| `perma:complete` | 18 | 13 | 23 | 100 % |
-| `sdt:provisional` | 14 | 11 | 18 | 100 % |
-| `sdt:complete` | 16 | 12 | 21 | 100 % |
-| `all:provisional` | 16 | 15 | 22 | 100 % |
+| `genio:complete` | 3 | 2 | 22 | 100 % |
+| `odisea:provisional` | 18 | 15 | 21 | 100 % |
+| `odisea:complete` | 21 | 16 | 27 | 100 % |
+| `rueda:provisional` | 13 | 10 | 26 | 100 % |
+| `rueda:complete` | 13 | 10 | 26 | 100 % |
+| `perma:provisional` | 15 | 12 | 21 | 100 % |
+| `perma:complete` | 21 | 13 | 28 | 100 % |
+| `sdt:provisional` | 14 | 11 | 21 | 100 % |
+| `sdt:complete` | 16 | 12 | 24 | 100 % |
+| `all:provisional` | 19 | 17 | 26 | 100 % |
 
-Partida completa: 21 nodos de mediana.
+Partida completa: 24 nodos de mediana.
 
 ## 2. Exposición: opciones que apuntan a cada elemento
 
@@ -41,42 +43,42 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 
 ## 3. Lecturas al final de la partida
 
-- **ikigai** (venn): centro vacío en el 93 % · mejor elemento más frecuente: ensenar 30, construir 23, emprender 22, cuidar 22 · más presentes en los tops: cuidar 372, ensenar 366, emprender 356, crear 350
-- **erizo** (venn): centro vacío en el 76 % · mejor elemento más frecuente: construir 39, cuidar 34, emprender 31, analizar 31 · más presentes en los tops: analizar 257, cuidar 251, ensenar 245, crear 245
-- **circulo.porque** (sentence): excelencia 37, honestidad 36, justicia 35, servicio 34, libertad 33
-- **circulo.como** (sentence): autonomia 87, equipo 76, cercania 75, curiosidad 73, calma 71
-- **circulo.que** (sentence): ciencia 44, ensenar 33, crear 33, cuidar 31, comunidad 26
-- **flow** (radar): zonas en sombra {'flow.foco': 72, 'flow.metas': 58, 'flow.feedback': 57, 'flow.control': 57, 'flow.reto': 56}
-- **rueda** (radar): zonas en sombra {'area.familia': 94, 'area.dinero': 93, 'area.salud': 92, 'area.carrera': 80, 'area.pareja': 77, 'area.ocio': 68, 'area.amistad': 49, 'area.crecimiento': 47} · bandas de equilibrio {1: 43, 2: 257}
-- **perma** (pillars): más fuerte {'perma.p': 67, 'perma.a': 67, 'perma.r': 65, 'perma.m': 54, 'perma.e': 47} · más débil {'perma.p': 81, 'perma.a': 64, 'perma.e': 54, 'perma.r': 52, 'perma.m': 49}
-- **sdt** (radar): zonas en sombra {'sdt.autonomia': 118, 'sdt.competencia': 95, 'sdt.vinculo': 87}
+- **ikigai** (venn): centro vacío en el 95 % · mejor elemento más frecuente: ensenar 35, cuidar 28, emprender 24, construir 21 · más presentes en los tops: cuidar 368, ensenar 366, emprender 363, crear 342
+- **erizo** (venn): centro vacío en el 77 % · mejor elemento más frecuente: cuidar 40, construir 39, analizar 33, ensenar 30 · más presentes en los tops: analizar 258, cuidar 246, ensenar 245, emprender 244
+- **circulo.porque** (sentence): libertad 37, honestidad 35, excelencia 34, aprendizaje 33, curiosidad 33
+- **circulo.como** (sentence): autonomia 90, curiosidad 77, cercania 75, equipo 71, calma 67
+- **circulo.que** (sentence): ciencia 41, ensenar 37, comunidad 35, cuidar 34, crear 32
+- **flow** (radar): zonas en sombra {'flow.foco': 72, 'flow.feedback': 57, 'flow.control': 57, 'flow.reto': 57, 'flow.metas': 57}
+- **rueda** (radar): zonas en sombra {'area.familia': 96, 'area.dinero': 95, 'area.salud': 87, 'area.carrera': 78, 'area.pareja': 77, 'area.ocio': 71, 'area.crecimiento': 51, 'area.amistad': 45} · bandas de equilibrio {0: 1, 1: 50, 2: 249}
+- **perma** (pillars): más fuerte {'perma.p': 70, 'perma.r': 67, 'perma.e': 57, 'perma.a': 54, 'perma.m': 52} · más débil {'perma.p': 79, 'perma.a': 71, 'perma.e': 52, 'perma.r': 50, 'perma.m': 48}
+- **sdt** (radar): zonas en sombra {'sdt.autonomia': 118, 'sdt.competencia': 96, 'sdt.vinculo': 86}
 
 ## 4. Reglas de la vista cenital
 
 | Regla | Salta en |
 | --- | --- |
-| `c.erizo-ikigai` | 6 % |
+| `c.erizo-ikigai` | 4 % |
 | `c.dominio-triple` | 2 % |
-| `c.sentido-proposito` | 12 % |
-| `c.porque-mundo` | 3 % |
+| `c.sentido-proposito` | 13 % |
+| `c.porque-mundo` | 2 % |
 | `c.talento-valorado` | 9 % |
 | `c.timon-y-fuego` | 2 % |
-| `c.flujo-vivo` | 6 % |
-| `c.lazos-fuertes` | 6 % |
-| `t.salud-ambicion` | 8 % |
-| `t.pasion-sin-sustento` | 43 % |
+| `c.flujo-vivo` | 7 % |
+| `c.lazos-fuertes` | 8 % |
+| `t.salud-ambicion` | 7 % |
+| `t.pasion-sin-sustento` | 45 % |
 | `t.autonomia-carrera` | 7 % |
-| `t.talento-oculto` | 31 % |
-| `t.vinculo-aislado` | 2 % |
-| `t.sentido-sin-rumbo` | 20 % |
-| `t.reto-desajustado` | 16 % |
+| `t.talento-oculto` | 33 % |
+| `t.vinculo-aislado` | 4 % |
+| `t.sentido-sin-rumbo` | 18 % |
+| `t.reto-desajustado` | 17 % |
 | `t.crecer-sin-tiempo` | 5 % |
 
 ## 5. Miradas del mundo
 
 | Reflexión | Aparece en |
 | --- | --- |
-| `lagom.rueda-desigual` | 98 % |
+| `lagom.rueda-desigual` | 97 % |
 | `lagom.rueda-justa` | 0 % |
 | `lagom.pilares` | 53 % |
 | `oubaitori.sin-comparar` | 100 % |

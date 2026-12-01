@@ -30,10 +30,10 @@ La premisa: existe una estrella que nos guía a todos, pero cada persona la ve d
 De arriba abajo: **estrella → constelaciones → ramas → nodos**.
 
 - **Estrella:** crece y gana rayos con el progreso medio de las ramas abiertas.
-- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) y *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio). Los 28 marcos se repartirán en 4 o 5 constelaciones.
+- **Constelaciones** (`content/groups.yaml`): *La Brújula* (qué hacer y por qué: Ikigai, Erizo, Círculo Dorado), *El Espejo* (cómo estás hoy: Rueda, PERMA, SDT) *El Crisol* (dónde fluyes y brillas: Flow, Zona de Genio) y *La Encrucijada* (cerrar el bucle, de lo que ves a lo que decides: Planes Odisea). Los 28 marcos se repartirán en 4 o 5 constelaciones.
 - **Ramas:** un rombo con la inicial de la rama y su porcentaje. Las ramas **selladas** (aún sin preguntas) se dibujan con borde discontinuo y llevan a su página del Grimorio.
 - **Nodos:** círculos bajo cada rama. Están apagados, a medias (con un arco que muestra cuánto falta) o encendidos (ámbar, con brillo y un ✓). Los **nodos puente** llevan un segundo anillo discontinuo y el nodo que el juego propone a continuación late.
-- **Escala:** la disposición se calcula con un algoritmo, nada se coloca a mano. Con 8 ramas o menos se despliega todo; con más, solo la constelación elegida, y el resto queda plegado como un astro que se despliega al tocarlo.
+- **Escala:** la disposición se calcula con un algoritmo, nada se coloca a mano. Con 8 ramas o menos se despliega todo. Con más, las constelaciones forman su propia fila a todo lo ancho, cada una con su inicial (o un signo propio, `glyph`, como la X de La Encrucijada) y el nombre alternando de altura para no pisarse; solo la elegida despliega sus ramas debajo, y al entrar se abre la que contiene el siguiente nodo (D25).
 - **Alternativa accesible:** bajo el árbol, la misma información en una lista de tarjetas por constelación.
 
 ## Modos de juego
@@ -205,8 +205,9 @@ Ejemplo en YAML:
 | SDT | El timón, La forja, El lazo | 9 | Sliders y dilemas |
 | Flow | El cauce, La corriente | 9 | Dilemas (uno no monótono: aburrimiento y agobio puntúan igual de bajo) y sliders |
 | Zona de Genio | Las cuatro zonas | 3 | Chips de dominios que suman en talento, pasión o ambos |
+| Planes Odisea | La senda conocida, La senda cerrada, La senda libre | 12 | Sliders: cada vida con recursos, agrado, confianza y coherencia |
 
-Total: **66 preguntas en 18 nodos**, dentro del objetivo de 60–80.
+Total: **78 preguntas en 21 nodos**, dentro del objetivo de 60–80.
 
 Preguntas puente explícitas: `q.vinculo.importante` (SDT, PERMA, Rueda), `q.competencia.bien` (SDT, PERMA), `q.sdt.aut.coherencia` (SDT, PERMA), `q.sdt.comp.mejora` (SDT, Rueda), `q.sdt.vinc.grupo` (SDT, PERMA), `q.porque.cambio` (Círculo, Ikigai) y `q.sustento.repetir` (Erizo, pasión). Además, todo lo que alimenta pasión, talento y sustento suma a la vez en Ikigai y Erizo.
 
@@ -241,6 +242,7 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 | `venn` | Afinidades que se cruzan entre N círculos e intersecciones con nombre | Ikigai (4), Erizo (3) | Zona de Genio, Raison d'être, Vocación |
 | `sentence` | Frase plantilla con el top de selecciones y afinidades | Círculo Dorado | Misión personal, Dharma |
 | `quadrant` | Cada elemento en un plano de dos afinidades, repartido en cuatro zonas | Zona de Genio (talento × pasión) | Cualquier matriz 2×2 sobre dominios o valores |
+| `scoreboard` | Tabla opciones × criterios: cada celda es una escala; media por opción, orden y quién lidera cada criterio | Planes Odisea (3 vidas × 4 indicadores) | Plan de vida, comparar ofertas o cualquier decisión entre opciones |
 
 ### Flow · `radar` de 5 condiciones (constelación El Crisol)
 
@@ -253,6 +255,14 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 - **Dimensiones:** `talento` y `pasion` (`need` 4), compartidas con Ikigai y Erizo, más tres preguntas propias: lo que harías horas y te sale como a nadie, lo que te sale bien pero te deja vacío y lo que te encanta aunque aún lo hagas con torpeza.
 - **Lectura:** cada dominio en un plano talento × pasión. Las cuatro zonas son genio, excelencia, «por cultivar» (nuestra) y competencia. Las marcas agrupan los dominios que coinciden y los nombres se leen en las tarjetas de cada zona.
 - **Crédito honesto:** Hendricks describe las zonas por destreza y disfrute; el plano y la zona «por cultivar» son nuestra forma de dibujarlas, y así lo dice el Grimorio.
+
+### Planes Odisea · `scoreboard` (constelación La Encrucijada)
+
+- **Método** (Burnett y Evans, *Designing Your Life*, 2016): imaginar tres vidas a cinco años —la que ya llevas o la idea que rumias, la que harías si esa desapareciera y la que harías si el dinero y la imagen no importaran— y mirarlas con los mismos cuatro indicadores: recursos, agrado, confianza y coherencia.
+- **Dimensiones:** 12 escalas `odisea.<vida>.<indicador>` con `need` 1, una pregunta slider cada una. Con dos vidas puntuadas la lectura es provisional; con las tres, completa. Son de la rama (`scope: lens`), así que no se mezclan con el resto del perfil.
+- **Título propio:** cada vida admite un título de unas seis palabras, como en el método, guardado en el diario como `titulo:odisea.<vida>`. No da XP ni entra en el motor; solo se muestra.
+- **Lectura:** una tabla HTML real (legible con lector de pantalla) con barras, la media de cada vida, ✦ en quien lidera cada indicador y, como espejo, las vidas que lideran algún indicador sin liderar la media. Cierra recordando que no es una votación: el método propone contarlas, hablar con quien ya vive algo parecido y probar una versión pequeña.
+- **Crédito honesto:** las hojas de trabajo originales son de Burnett, Evans y Stanford; las preguntas y el diseño son propios.
 
 ### Rueda de la vida · `radar` (v0.1, jugable)
 
@@ -570,7 +580,7 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) y las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21), y los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25).
    - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -578,7 +588,7 @@ proyecto-estrella-polar/
 | Constelación (provisional) | Marcos | Origen habitual (por verificar) |
 | --- | --- | --- |
 | Medir de verdad (El Crisol) | ~~Flow~~ y ~~Zona de Genio~~: hechas | Mihaly Csikszentmihalyi (1990); Gay Hendricks (2009), verificados |
-| Cerrar el bucle | Odyssey Plans, Kaizen, Plan de vida | Bill Burnett y Dave Evans; tradición japonesa |
+| Cerrar el bucle (La Encrucijada) | ~~Odyssey Plans~~: hecha; Kaizen, Plan de vida | Bill Burnett y Dave Evans (2016), verificados; tradición japonesa |
 | Propósito y valores | Misión personal, Logoterapia, Estoicismo, Dharma, Eudaimonía, Raison d'être, Vocación, Shokunin | Stephen Covey; Viktor Frankl; estoicos; tradición india; Aristóteles; tradición francesa; varias; tradición artesana japonesa |
 | Modificadores culturales | Lagom, Oubaitori, Wabi-sabi, Sisu, Ubuntu, Hygge, Sumak kawsay, Pura vida | Tradiciones sueca, japonesa, finlandesa, del sur de África, danesa, andina y costarricense |
 
@@ -594,6 +604,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Miradas del mundo, frase editable, Rueda arrastrable y español primero (D16–D17)
 - [x] Accesibilidad AA en el CI, modo sin conexión e instalable, «Tu evolución» (D18–D20)
 - [x] Flow, Zona de Genio y lectura `quadrant`; tarjeta resumen; fixtures de reglas automáticos (D21–D23)
+- [x] Planes Odisea con la lectura `scoreboard`; árbol plegado con fila de constelaciones (D24–D25)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

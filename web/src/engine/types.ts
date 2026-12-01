@@ -11,7 +11,7 @@ export interface Catalog { id: string; name: Text; items: CatalogItem[] }
 export type DimKind = 'scale' | 'affinity' | 'selection';
 export interface Dimension { id: string; kind: DimKind; name: Text; description?: Text; catalog?: string }
 
-export interface Group { id: string; order: number; name: Text; description?: Text }
+export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string }
 
 export interface ScaleEffect { dim: string; weight: number; value?: number }
 export interface CatalogEffect { dim: string; item: string; weight: number }
@@ -94,7 +94,17 @@ export interface QuadrantReadingCfg {
   axis_labels: { x?: Text; y?: Text };
 }
 
-export type ReadingCfg = RadarReadingCfg | PillarsReadingCfg | VennReadingCfg | SentenceReadingCfg | QuadrantReadingCfg;
+export interface ScoreboardReadingCfg {
+  kind: 'scoreboard';
+  scope: Scope;
+  pattern: string;
+  options: { id: string; name: Text; description?: Text }[];
+  criteria: { id: string; name: Text; description?: Text }[];
+  labels: { best?: Text; total?: Text; next?: Text };
+}
+
+export type ReadingCfg =
+  | RadarReadingCfg | PillarsReadingCfg | VennReadingCfg | SentenceReadingCfg | QuadrantReadingCfg | ScoreboardReadingCfg;
 
 export interface Credits {
   authors: string[];
@@ -260,7 +270,17 @@ export interface QuadrantReading {
   zones: Record<string, string[]>;
 }
 
-export type Reading = RadarReading | PillarsReading | VennReading | SentenceReading | QuadrantReading;
+export interface ScoreboardReading {
+  kind: 'scoreboard';
+  status: LensStatus;
+  table: Record<string, Record<string, number | null>>;
+  totals: Record<string, number | null>;
+  ranking: string[];
+  leaders: Record<string, string[]>;
+  complete: boolean;
+}
+
+export type Reading = RadarReading | PillarsReading | VennReading | SentenceReading | QuadrantReading | ScoreboardReading;
 
 export interface ProgressionResult {
   xp: number;

@@ -159,3 +159,34 @@ def test_quadrant_places_items_by_two_affinities():
     assert r["zones"] == {"genio": ["a"], "exc": ["b"], "cult": ["d"], "resto": []}
     assert r["catalog"] == "domains"
     assert [p["item"] for p in r["points"]] == ["a", "b", "d"]
+
+
+def test_scoreboard_table_totals_ranking_and_leaders():
+    cells = [f"s.{o}.{c}" for o in "abc" for c in ("r", "g")]
+    c = {
+        **CONTENT,
+        "dimensions": CONTENT["dimensions"] + [{"id": d, "kind": "scale", "name": text(d)} for d in cells],
+        "questions": CONTENT["questions"] + [slider(f"q{d}", "sb.n", d) for d in cells],
+        "lenses": CONTENT["lenses"] + [{
+            "id": "sb", "status": "active", "group": "g", "order": 9, "thresholds": TH,
+            "dimensions": {d: {"need": 1} for d in cells},
+            "reading": {"kind": "scoreboard", "scope": "lens", "pattern": "s.{option}.{criterion}",
+                        "options": [{"id": o, "name": text(o)} for o in "abc"],
+                        "criteria": [{"id": "r", "name": text("r")}, {"id": "g", "name": text("g")}], "labels": {}},
+            "nodes": [{"id": "sb.n", "lens": "sb", "questions": [f"q{d}" for d in cells], "evidence": {}, "lenses": [], "bridge": False}],
+        }],
+    }
+    # a: r=40 g=80 (60) · b: r=80 g=40 (60) · c: solo r=100 (incompleta)
+    vals = {"s.a.r": 4, "s.a.g": 8, "s.b.r": 8, "s.b.g": 4, "s.c.r": 10}
+    answers = {f"q{d}": {"value": v, "at": "1"} for d, v in vals.items()}
+    r = e.derive(c, {"seed": 1, "answers": answers})["readings"]["sb"]
+    assert r["table"]["c"] == {"r": pytest.approx(100.0), "g": None}
+    assert r["totals"]["a"] == pytest.approx(60.0) and r["totals"]["b"] == pytest.approx(60.0)
+    # Empate a/b: manda el orden declarado de las opciones.
+    assert r["ranking"] == ["c", "a", "b"]
+    assert r["leaders"] == {"r": ["c"], "g": ["a"]}
+    assert r["complete"] is False
+    # Sin respuestas: nada que ordenar.
+    empty = e.derive(c, {"seed": 1, "answers": {}})["readings"]["sb"]
+    assert empty["ranking"] == [] and empty["totals"] == {"a": None, "b": None, "c": None}
+    assert empty["leaders"] == {"r": [], "g": []}

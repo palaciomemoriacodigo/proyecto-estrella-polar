@@ -126,6 +126,16 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .badge.lit { border-color: var(--estrella); color: var(--estrella); }
 .badge.frost { border-color: var(--escarcha); color: var(--escarcha); }
 
+input[type='text'] {
+  font: inherit;
+  color: var(--pergamino);
+  background: var(--piedra);
+  border: 1px solid var(--grieta);
+  border-radius: var(--radio);
+  padding: 6px 10px;
+}
+input[type='text']::placeholder, textarea::placeholder { color: var(--ceniza); opacity: 1; }
+
 textarea {
   width: 100%;
   min-height: 90px;

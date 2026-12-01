@@ -95,6 +95,12 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
         if r.x in dims and r.y in dims and dims[r.x].catalog != dims[r.y].catalog:
             errors.append(f"{where}: los ejes del cuadrante deben compartir catálogo")
         errors += _dupes(f"zona de {lens.id}", [q.id for q in r.quadrants])
+    elif isinstance(r, m.ScoreboardReading):
+        errors += _dupes(f"opción de {lens.id}", [o.id for o in r.options])
+        errors += _dupes(f"criterio de {lens.id}", [c.id for c in r.criteria])
+        for o in r.options:
+            for c in r.criteria:
+                need(r.cell(o.id, c.id), {"scale"}, "la celda")
     elif isinstance(r, m.SentenceReading):
         for part in r.parts:
             for d in part.dims:

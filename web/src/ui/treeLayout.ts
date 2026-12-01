@@ -16,56 +16,74 @@ export interface TreeNode { id: string; x: number; y: number; bridge: boolean }
 export interface TreeLens {
   id: string; x: number; y: number; sealed: boolean; glyph: string; nodes: TreeNode[];
 }
-export interface TreeGroup { id: string; x: number; y: number; open: boolean; lenses: TreeLens[] }
-export interface TreeLayout { width: number; height: number; star: { x: number; y: number }; groups: TreeGroup[] }
+export interface TreeGroup {
+  id: string; x: number; y: number; open: boolean; lenses: TreeLens[];
+  /** Inicial o signo para la constelación plegada. */
+  glyph: string;
+  /** Fila de su nombre (0 o 1): al plegar, los nombres se alternan en altura para no pisarse. */
+  labelRow: 0 | 1;
+}
+export interface TreeLayout { width: number; height: number; star: { x: number; y: number }; folded: boolean; groups: TreeGroup[] }
 
 export function glyphOf(name: string): string {
   return name.trim().charAt(0).toUpperCase();
 }
 
+/** «La Encrucijada» → «E»: la inicial sin artículo. */
+export function groupGlyph(name: string): string {
+  return glyphOf(name.trim().replace(/^(el|la|los|las|the)\s+/i, ''));
+}
+
 export function layoutTree(content: Content, lang: 'es' | 'en', openGroup?: string): TreeLayout {
   const groups = [...content.groups].sort((a, b) => a.order - b.order);
-  const totalLenses = content.lenses.length;
-  const allOpen = totalLenses <= MAX_OPEN;
-  const open = (gid: string) => allOpen || gid === (openGroup ?? groups[0]?.id);
-
-  const openLensCount = groups
-    .filter((g) => open(g.id))
-    .reduce((n, g) => n + content.lenses.filter((l) => l.group === g.id).length, 0);
-  // Ancho proporcional a ramas desplegadas; las constelaciones plegadas ocupan un hueco fijo.
-  const closedCount = groups.filter((g) => !open(g.id)).length;
-  const slot = W / Math.max(1, openLensCount + closedCount * 0.8);
-
-  let cursor = 0;
-  let maxNodes = 0;
-  const out: TreeGroup[] = groups.map((g) => {
-    const lenses = content.lenses.filter((l) => l.group === g.id).sort((a, b) => a.order - b.order);
-    const isOpen = open(g.id);
-    const span = isOpen ? lenses.length * slot : 0.8 * slot;
-    const left = cursor;
-    cursor += span;
-    const x = left + span / 2;
-    const placed: TreeLens[] = isOpen
-      ? lenses.map((l, i) => {
-          const lx = left + slot * (i + 0.5);
-          maxNodes = Math.max(maxNodes, l.nodes.length);
-          return {
-            id: l.id,
-            x: lx,
-            y: LENS_Y,
-            sealed: l.status === 'sealed',
-            glyph: glyphOf(l.name[lang] ?? l.name.es),
-            nodes: l.nodes.map((n, j) => ({ id: n.id, x: lx, y: NODE_Y0 + j * NODE_GAP, bridge: n.bridge })),
-          };
-        })
-      : [];
-    return { id: g.id, x, y: HUB_Y, open: isOpen, lenses: placed };
+  const folded = content.lenses.length > MAX_OPEN;
+  const openId = folded ? (groups.some((g) => g.id === openGroup) ? openGroup : groups[0]?.id) : undefined;
+  const isOpen = (gid: string) => !folded || gid === openId;
+  const lensesOf = (gid: string) => content.lenses.filter((l) => l.group === gid).sort((a, b) => a.order - b.order);
+  const place = (l: Content['lenses'][number], lx: number): TreeLens => ({
+    id: l.id,
+    x: lx,
+    y: LENS_Y,
+    sealed: l.status === 'sealed',
+    glyph: glyphOf(l.name[lang] ?? l.name.es),
+    nodes: l.nodes.map((n, j) => ({ id: n.id, x: lx, y: NODE_Y0 + j * NODE_GAP, bridge: n.bridge })),
   });
 
+  let out: TreeGroup[];
+  if (!folded) {
+    // Todo desplegado: cada constelación ocupa el ancho de sus ramas.
+    const slot = W / Math.max(1, content.lenses.length);
+    let cursor = 0;
+    out = groups.map((g) => {
+      const ls = lensesOf(g.id);
+      const left = cursor;
+      cursor += ls.length * slot;
+      return {
+        id: g.id, x: left + (ls.length * slot) / 2, y: HUB_Y, open: true, labelRow: 0,
+        glyph: g.glyph ?? groupGlyph(g.name[lang] ?? g.name.es),
+        lenses: ls.map((l, i) => place(l, left + slot * (i + 0.5))),
+      };
+    });
+  } else {
+    // Plegado: las constelaciones forman una fila propia a todo lo ancho y la
+    // abierta despliega sus ramas debajo, también a todo lo ancho.
+    const gslot = W / Math.max(1, groups.length);
+    out = groups.map((g, i) => {
+      const ls = isOpen(g.id) ? lensesOf(g.id) : [];
+      const slot = W / Math.max(1, ls.length);
+      return {
+        id: g.id, x: gslot * (i + 0.5), y: HUB_Y, open: isOpen(g.id), labelRow: (groups.length > 3 ? i % 2 : 0) as 0 | 1,
+        glyph: g.glyph ?? groupGlyph(g.name[lang] ?? g.name.es),
+        lenses: ls.map((l, j) => place(l, slot * (j + 0.5))),
+      };
+    });
+  }
+  const maxNodes = Math.max(1, ...out.flatMap((g) => g.lenses.map((l) => l.nodes.length)));
   return {
     width: W,
-    height: NODE_Y0 + Math.max(1, maxNodes) * NODE_GAP,
+    height: NODE_Y0 + maxNodes * NODE_GAP,
     star: { x: W / 2, y: STAR_Y },
+    folded,
     groups: out,
   };
 }

@@ -79,6 +79,8 @@ class Group(Strict):
     order: int
     name: Text
     description: Text | None = None
+    # Letra o signo de la constelación plegada en el árbol (por defecto, la inicial sin artículo).
+    glyph: Annotated[str, Field(min_length=1, max_length=2)] | None = None
 
 
 class GroupsFile(Strict):
@@ -87,8 +89,8 @@ class GroupsFile(Strict):
 
 # ------------------------------------------------------------------------- ramas
 
-ReadingKind = Literal["radar", "pillars", "venn", "sentence", "quadrant"]
-IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar", "pillars", "venn", "sentence", "quadrant"})
+ReadingKind = Literal["radar", "pillars", "venn", "sentence", "quadrant", "scoreboard"]
+IMPLEMENTED_READINGS: frozenset[str] = frozenset({"radar", "pillars", "venn", "sentence", "quadrant", "scoreboard"})
 Scope = Literal["global", "lens"]
 
 
@@ -241,8 +243,35 @@ class QuadrantReading(Strict):
         return self
 
 
+class ScoreOption(Strict):
+    id: Id
+    name: Text
+    description: Text | None = None
+
+
+class ScoreCriterion(Strict):
+    id: Id
+    name: Text
+    description: Text | None = None
+
+
+class ScoreboardReading(Strict):
+    """Opciones × criterios (Odyssey Plans, comparar decisiones…). Cada celda es una
+    escala cuyo id sale de `pattern`, p. ej. "odisea.{option}.{criterion}"."""
+
+    kind: Literal["scoreboard"]
+    scope: Scope = "lens"
+    pattern: Annotated[str, Field(pattern=r"\{option\}.*\{criterion\}|\{criterion\}.*\{option\}")]
+    options: Annotated[list[ScoreOption], Field(min_length=2)]
+    criteria: Annotated[list[ScoreCriterion], Field(min_length=1)]
+    labels: dict[Literal["best", "total", "next"], Text] = {}
+
+    def cell(self, option: str, criterion: str) -> str:
+        return self.pattern.replace("{option}", option).replace("{criterion}", criterion)
+
+
 Reading = Annotated[
-    Union[RadarReading, PillarsReading, VennReading, SentenceReading, QuadrantReading],
+    Union[RadarReading, PillarsReading, VennReading, SentenceReading, QuadrantReading, ScoreboardReading],
     Field(discriminator="kind"),
 ]
 
@@ -465,6 +494,7 @@ READING_FIELDS: dict[str, frozenset[str]] = {
     "venn": frozenset({"best", "center", "near"}),
     "sentence": frozenset(),  # parts.<id>
     "quadrant": frozenset(),  # quadrant.<id>
+    "scoreboard": frozenset(),
 }
 All.model_rebuild()
 Any_.model_rebuild()

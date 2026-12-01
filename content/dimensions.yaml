@@ -56,6 +56,20 @@ dimensions:
   - { id: flow.foco, kind: scale, name: { es: Concentración, en: Focus } }
   - { id: flow.control, kind: scale, name: { es: Control, en: Control }, description: { es: Sensación de control sobre la tarea, en: Sense of control over the task } }
 
+  # --- Escalas: Planes Odisea (vida × indicador) ---
+  - { id: odisea.a.recursos, kind: scale, name: { es: Vida A · Recursos, en: Life A · Resources } }
+  - { id: odisea.a.agrado, kind: scale, name: { es: Vida A · Agrado, en: Life A · Liking } }
+  - { id: odisea.a.confianza, kind: scale, name: { es: Vida A · Confianza, en: Life A · Confidence } }
+  - { id: odisea.a.coherencia, kind: scale, name: { es: Vida A · Coherencia, en: Life A · Coherence } }
+  - { id: odisea.b.recursos, kind: scale, name: { es: Vida B · Recursos, en: Life B · Resources } }
+  - { id: odisea.b.agrado, kind: scale, name: { es: Vida B · Agrado, en: Life B · Liking } }
+  - { id: odisea.b.confianza, kind: scale, name: { es: Vida B · Confianza, en: Life B · Confidence } }
+  - { id: odisea.b.coherencia, kind: scale, name: { es: Vida B · Coherencia, en: Life B · Coherence } }
+  - { id: odisea.c.recursos, kind: scale, name: { es: Vida C · Recursos, en: Life C · Resources } }
+  - { id: odisea.c.agrado, kind: scale, name: { es: Vida C · Agrado, en: Life C · Liking } }
+  - { id: odisea.c.confianza, kind: scale, name: { es: Vida C · Confianza, en: Life C · Confidence } }
+  - { id: odisea.c.coherencia, kind: scale, name: { es: Vida C · Coherencia, en: Life C · Coherence } }
+
   # --- Selecciones ---
   - id: valores
     kind: selection

@@ -7,6 +7,7 @@
   import Venn from './Venn.svelte';
   import Rings from './Rings.svelte';
   import Quadrant from './Quadrant.svelte';
+  import Scoreboard from './Scoreboard.svelte';
   import type { Lens, Reading, Text } from '../engine/types';
   import { sentenceText } from './summary';
   import { game } from '../state/game.svelte';
@@ -177,6 +178,9 @@
       {/each}
     </div>
   {/if}
+
+{:else if reading.kind === 'scoreboard' && cfg.kind === 'scoreboard'}
+  <Scoreboard {lens} {reading} {cfg} {shown} />
 
 {:else if reading.kind === 'sentence' && cfg.kind === 'sentence'}
   {@const filled = cfg.parts.map((p) => (reading.parts[p.id]?.items.length ?? 0) > 0)}

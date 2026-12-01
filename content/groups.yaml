@@ -9,6 +9,11 @@ groups:
     order: 3
     name: { es: El Crisol, en: The Crucible }
     description: { es: Dónde fluyes y dónde brillas de verdad, en: Where you truly flow and shine }
+  - id: encrucijada
+    order: 4
+    glyph: X
+    name: { es: La Encrucijada, en: The Crossroads }
+    description: { es: "Cerrar el bucle: de lo que ves a lo que decides", en: "Closing the loop: from what you see to what you decide" }
   - id: espejo
     order: 2
     name: { es: El Espejo, en: The Mirror }

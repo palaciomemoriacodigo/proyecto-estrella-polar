@@ -48,7 +48,7 @@
     />
     {#each g.lenses as l}
       {@const lp = d.progress[l.id]}
-      <path d="M {g.x} {g.y + 14} L {l.x} {l.y - 18}" class="crack" class:lit={lp.progress > 0} />
+      <path d="M {g.x} {g.y + (lay.folded ? 15 : 14)} L {l.x} {l.y - 18}" class="crack" class:lit={lp.progress > 0} />
       {#each l.nodes as n, j}
         {@const prevY = j === 0 ? l.y + 34 : l.nodes[j - 1].y + 14}
         <line x1={n.x} y1={prevY} x2={n.x} y2={n.y - 14} class="crack" class:lit={d.nodes[n.id]?.lit} />
@@ -60,15 +60,23 @@
 
   {#each lay.groups as g}
     {@const group = content.groups.find((x) => x.id === g.id)!}
-    <g class="hub">
-      {#if g.open}
+    {@const ly = g.y - 18 - g.labelRow * 14}
+    <g class="hub" class:folded={lay.folded}>
+      {#if !lay.folded}
         <circle cx={g.x} cy={g.y} r="7" class="hub-dot" class:lit={groupLit(g.id)} />
         <text x={g.x} y={g.y - 16} text-anchor="middle" class="group-name">{tx(group.name)}</text>
       {:else}
-        <a href="#/" onclick={(e) => { e.preventDefault(); openGroup = g.id; }} aria-label={tx(group.name)}>
-          <circle cx={g.x} cy={g.y} r="12" class="hub-dot closed" />
-          <text x={g.x} y={g.y + 28} text-anchor="middle" class="group-name" aria-hidden="true">{tx(group.name)}</text>
+        <a
+          href="#/"
+          onclick={(e) => { e.preventDefault(); openGroup = g.id; }}
+          aria-label={tx(group.name)}
+          aria-current={g.open ? 'true' : undefined}
+        >
+          <circle cx={g.x} cy={g.y} r="13" class="hub-dot" class:closed={!g.open} class:lit={g.open && groupLit(g.id)} class:open={g.open} />
+          <text x={g.x} y={ly} text-anchor="middle" class="group-name" class:current={g.open} aria-hidden="true">{tx(group.name)}</text>
         </a>
+        <!-- La inicial va fuera del enlace: su nombre accesible es el de la constelación. -->
+        <text x={g.x} y={g.y + 4.5} text-anchor="middle" class="hub-glyph" class:open={g.open} class:dim={g.open && !groupLit(g.id)} aria-hidden="true">{g.glyph}</text>
       {/if}
     </g>
 
@@ -114,6 +122,13 @@
   .hub-dot { fill: var(--piedra); stroke: var(--grieta); stroke-width: 1.5; }
   .hub-dot.lit { fill: var(--estrella); stroke: var(--estrella-viva); }
   .hub-dot.closed { fill: var(--niebla); stroke: var(--escarcha); stroke-dasharray: 3 3; }
+  .hub-dot.open { stroke: var(--estrella-viva); stroke-width: 2; }
+  .hub-dot.open:not(.lit) { fill: var(--piedra); }
+  .hub-glyph { font-family: var(--f-titulo); font-size: 13px; font-weight: 700; fill: var(--escarcha); pointer-events: none; }
+  .hub-glyph.open { fill: var(--abismo); }
+  .hub-glyph.open.dim { fill: var(--estrella-viva); }
+  .folded .group-name { font-size: 10px; }
+  .group-name.current { fill: var(--estrella-viva); }
   .group-name { font-family: var(--f-titulo); font-size: 11px; fill: var(--ceniza); letter-spacing: 0.08em; paint-order: stroke; stroke: var(--abismo); stroke-width: 5px; stroke-linejoin: round; }
   .lens rect { fill: var(--niebla); stroke: var(--estrella); stroke-width: 1.4; }
   .lens.done rect { fill: rgba(242, 196, 109, 0.22); }

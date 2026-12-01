@@ -6,7 +6,12 @@
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
-  let openGroup = $state<string | undefined>(undefined);
+  // Al llegar, se despliega la constelación donde está el siguiente nodo.
+  const groupOfNext = () => {
+    const next = game.derived?.next;
+    return next ? game.content!.lenses.find((l) => l.nodes.some((n) => n.id === next))?.group : undefined;
+  };
+  let openGroup = $state<string | undefined>(groupOfNext());
 
   const statusKey = (s: string) =>
     s === 'complete' ? t('status.complete') : s === 'provisional' ? t('status.provisional') : s === 'sealed' ? t('lens.sealed') : t('status.open');

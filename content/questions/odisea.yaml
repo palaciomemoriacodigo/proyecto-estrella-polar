@@ -1,0 +1,192 @@
+# Planes Odisea (BORRADOR, pendiente de revisión). Preguntas propias; no reproducen las hojas de trabajo de Burnett y Evans.
+# Cada vida se puntúa con los cuatro indicadores del método: recursos, agrado, confianza y coherencia.
+questions:
+- id: q.odisea.a.recursos
+  node: odisea.a
+  format: slider
+  text:
+    es: 'Vida A — La vida que ya llevas, o la idea que llevas tiempo rumiando, dentro de cinco años. ¿Tienes lo
+      que hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con
+      tus palabras.)'
+    en: 'Life A — Your current life, or the idea you''ve been mulling, five years from now. Do you have what it
+      takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
+  labels:
+    min:
+      es: Me falta casi todo
+      en: I lack almost everything
+    max:
+      es: Lo tengo casi todo
+      en: I have almost everything
+  effects:
+  - dim: odisea.a.recursos
+- id: q.odisea.a.agrado
+  node: odisea.a
+  format: slider
+  text:
+    es: Vida A. ¿Cuánto te enciende imaginarla?
+    en: Life A. How much does imagining it light you up?
+  labels:
+    min:
+      es: Me deja frío
+      en: It leaves me cold
+    max:
+      es: Me enciende
+      en: It lights me up
+  effects:
+  - dim: odisea.a.agrado
+- id: q.odisea.a.confianza
+  node: odisea.a
+  format: slider
+  text:
+    es: Vida A. ¿Cuánto crees que te saldría si lo intentaras?
+    en: Life A. How sure are you that it would work out if you tried?
+  labels:
+    min:
+      es: Nada seguro
+      en: Not sure at all
+    max:
+      es: Muy seguro
+      en: Very sure
+  effects:
+  - dim: odisea.a.confianza
+- id: q.odisea.a.coherencia
+  node: odisea.a
+  format: slider
+  text:
+    es: Vida A. ¿Cuánto encaja con lo que para ti significan el trabajo y la vida?
+    en: Life A. How well does it fit what work and life mean to you?
+  labels:
+    min:
+      es: No encaja conmigo
+      en: It doesn't fit me
+    max:
+      es: Encaja del todo
+      en: It fits completely
+  effects:
+  - dim: odisea.a.coherencia
+- id: q.odisea.b.recursos
+  node: odisea.b
+  format: slider
+  text:
+    es: 'Vida B — La vida que harías si la primera desapareciera de golpe, dentro de cinco años. ¿Tienes lo que
+      hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con tus
+      palabras.)'
+    en: 'Life B — The life you''d lead if the first one suddenly vanished, five years from now. Do you have what
+      it takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
+  labels:
+    min:
+      es: Me falta casi todo
+      en: I lack almost everything
+    max:
+      es: Lo tengo casi todo
+      en: I have almost everything
+  effects:
+  - dim: odisea.b.recursos
+- id: q.odisea.b.agrado
+  node: odisea.b
+  format: slider
+  text:
+    es: Vida B. ¿Cuánto te enciende imaginarla?
+    en: Life B. How much does imagining it light you up?
+  labels:
+    min:
+      es: Me deja frío
+      en: It leaves me cold
+    max:
+      es: Me enciende
+      en: It lights me up
+  effects:
+  - dim: odisea.b.agrado
+- id: q.odisea.b.confianza
+  node: odisea.b
+  format: slider
+  text:
+    es: Vida B. ¿Cuánto crees que te saldría si lo intentaras?
+    en: Life B. How sure are you that it would work out if you tried?
+  labels:
+    min:
+      es: Nada seguro
+      en: Not sure at all
+    max:
+      es: Muy seguro
+      en: Very sure
+  effects:
+  - dim: odisea.b.confianza
+- id: q.odisea.b.coherencia
+  node: odisea.b
+  format: slider
+  text:
+    es: Vida B. ¿Cuánto encaja con lo que para ti significan el trabajo y la vida?
+    en: Life B. How well does it fit what work and life mean to you?
+  labels:
+    min:
+      es: No encaja conmigo
+      en: It doesn't fit me
+    max:
+      es: Encaja del todo
+      en: It fits completely
+  effects:
+  - dim: odisea.b.coherencia
+- id: q.odisea.c.recursos
+  node: odisea.c
+  format: slider
+  text:
+    es: 'Vida C — La vida que harías si el dinero y la imagen no importaran, dentro de cinco años. ¿Tienes lo que
+      hace falta para vivirla: tiempo, dinero, habilidades y contactos? (En «Matizar» puedes describirla con tus
+      palabras.)'
+    en: 'Life C — The life you''d lead if money and image didn''t matter, five years from now. Do you have what
+      it takes to live it: time, money, skills and contacts? (Use «Add nuance» to describe it in your own words.)'
+  labels:
+    min:
+      es: Me falta casi todo
+      en: I lack almost everything
+    max:
+      es: Lo tengo casi todo
+      en: I have almost everything
+  effects:
+  - dim: odisea.c.recursos
+- id: q.odisea.c.agrado
+  node: odisea.c
+  format: slider
+  text:
+    es: Vida C. ¿Cuánto te enciende imaginarla?
+    en: Life C. How much does imagining it light you up?
+  labels:
+    min:
+      es: Me deja frío
+      en: It leaves me cold
+    max:
+      es: Me enciende
+      en: It lights me up
+  effects:
+  - dim: odisea.c.agrado
+- id: q.odisea.c.confianza
+  node: odisea.c
+  format: slider
+  text:
+    es: Vida C. ¿Cuánto crees que te saldría si lo intentaras?
+    en: Life C. How sure are you that it would work out if you tried?
+  labels:
+    min:
+      es: Nada seguro
+      en: Not sure at all
+    max:
+      es: Muy seguro
+      en: Very sure
+  effects:
+  - dim: odisea.c.confianza
+- id: q.odisea.c.coherencia
+  node: odisea.c
+  format: slider
+  text:
+    es: Vida C. ¿Cuánto encaja con lo que para ti significan el trabajo y la vida?
+    en: Life C. How well does it fit what work and life mean to you?
+  labels:
+    min:
+      es: No encaja conmigo
+      en: It doesn't fit me
+    max:
+      es: Encaja del todo
+      en: It fits completely
+  effects:
+  - dim: odisea.c.coherencia

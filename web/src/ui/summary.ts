@@ -4,6 +4,18 @@ import { t, tx } from '../i18n/i18n';
 import { dimName, itemName, joinList } from './names';
 import type { FiredRule, Lens, Reading, RuleVar, SentenceReading, SentenceReadingCfg } from '../engine/types';
 
+/** Nota del diario donde vive el título propio de una opción de un marcador. */
+export const titleKey = (lens: string, option: string) => `titulo:${lens}.${option}`;
+
+/** «Vida B · Volver a la costa» si el jugador le puso título; si no, «Vida B». */
+export function optionLabel(lens: Lens, option: string): string {
+  const cfg = lens.reading!;
+  const o = cfg.kind === 'scoreboard' ? cfg.options.find((x) => x.id === option) : undefined;
+  const base = o ? tx(o.name) : option;
+  const own = game.state?.notes[titleKey(lens.id, option)]?.trim();
+  return own ? `${base} · «${own}»` : base;
+}
+
 export function sentenceText(r: SentenceReading, c: SentenceReadingCfg): string {
   let out = tx(c.template);
   for (const p of c.parts) {
@@ -36,6 +48,7 @@ export function hasSubstance(lens: Lens, reading: Reading): boolean {
     return (reading.zones[best.id] ?? []).length > 0;
   }
   if (reading.kind === 'sentence') return Object.values(reading.parts).every((p) => p.items.length > 0);
+  if (reading.kind === 'scoreboard') return reading.ranking.length >= 2;
   return true;
 }
 
@@ -67,6 +80,13 @@ export function summarize(lens: Lens, reading: Reading): string {
     const best = cfg.quadrants.find((q) => q.x === 'high' && q.y === 'high')!;
     const items = reading.zones[best.id] ?? [];
     return `${tx(best.name)}: ${items.length ? joinList(items.slice(0, 3).map((k) => itemName(reading.catalog, k))) : '—'}`;
+  }
+  if (reading.kind === 'scoreboard' && cfg.kind === 'scoreboard') {
+    if (!reading.ranking.length) return t('scoreboard.none');
+    const top = reading.ranking[0];
+    const score = (Math.round(reading.totals[top]!) / 10).toLocaleString('es-ES', { maximumFractionDigits: 1 });
+    const label = cfg.labels.best ? tx(cfg.labels.best) : t('scoreboard.best');
+    return `${label}: ${optionLabel(lens, top)} (${score}/10)`;
   }
   return '';
 }

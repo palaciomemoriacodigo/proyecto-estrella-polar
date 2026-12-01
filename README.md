@@ -10,9 +10,10 @@ una vista cenital: qué dice cada enfoque, dónde coinciden y dónde chocan.
 
 ## Estado
 
-**v1.0 en curso.** Se juegan ocho ramas: las seis del MVP (Rueda de la vida, Ikigai,
-Erizo, Círculo Dorado, PERMA y Autodeterminación) más Flow y Zona de Genio. Son
-66 preguntas en 18 nodos, con
+**v1.0 en curso.** Se juegan nueve ramas: las seis del MVP (Rueda de la vida, Ikigai,
+Erizo, Círculo Dorado, PERMA y Autodeterminación) más Flow, Zona de Genio y los
+**Planes Odisea**, que comparan tres vidas posibles a cinco años para ayudarte a
+decidir. Son 78 preguntas en 21 nodos, con
 puentes entre ramas y una lectura propia en cada una. La vista cenital junta
 todas las ramas, con coincidencias y tensiones detectadas por 16 reglas fijas,
 y se puede mirar desde tres **miradas del mundo** (Lagom, Oubaitori y

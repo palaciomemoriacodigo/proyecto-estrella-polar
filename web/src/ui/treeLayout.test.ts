@@ -42,5 +42,22 @@ describe('layoutTree', () => {
     const xs = lay.groups.flatMap((g) => g.lenses.map((l) => l.x)).sort((a, b) => a - b);
     expect(xs).toHaveLength(7);
     for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(35);
+    // Las constelaciones forman su propia fila y alternan la altura del nombre.
+    const hubs = lay.groups.map((g) => g.x);
+    for (let i = 1; i < hubs.length; i++) expect(hubs[i] - hubs[i - 1]).toBeGreaterThanOrEqual(W / 7);
+    expect(lay.groups.map((g) => g.labelRow)).toEqual([0, 1, 0, 1]);
+  });
+
+  it('nueve ramas ya pliegan y una constelación desconocida abre la primera', () => {
+    const lay = layoutTree(fakeContent(3, 3), 'es', 'nope');
+    expect(lay.folded).toBe(true);
+    expect(lay.groups.filter((g) => g.open).map((g) => g.id)).toEqual(['g0']);
+  });
+
+  it('la inicial de la constelación se salta el artículo', async () => {
+    const { groupGlyph } = await import('./treeLayout');
+    expect(groupGlyph('La Encrucijada')).toBe('E');
+    expect(groupGlyph('El Crisol')).toBe('C');
+    expect(groupGlyph('Compass')).toBe('C');
   });
 });

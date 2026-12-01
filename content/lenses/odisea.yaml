@@ -1,0 +1,84 @@
+id: odisea
+status: active
+group: encrucijada
+order: 1
+name: { es: Planes Odisea, en: Odyssey Plans }
+byline: { es: Bill Burnett y Dave Evans, en: Bill Burnett and Dave Evans }
+tagline:
+  es: Tres vidas posibles a cinco años, puestas una al lado de la otra.
+  en: Three possible lives five years out, side by side.
+
+dimensions:
+  odisea.a.recursos: { need: 1 }
+  odisea.a.agrado: { need: 1 }
+  odisea.a.confianza: { need: 1 }
+  odisea.a.coherencia: { need: 1 }
+  odisea.b.recursos: { need: 1 }
+  odisea.b.agrado: { need: 1 }
+  odisea.b.confianza: { need: 1 }
+  odisea.b.coherencia: { need: 1 }
+  odisea.c.recursos: { need: 1 }
+  odisea.c.agrado: { need: 1 }
+  odisea.c.confianza: { need: 1 }
+  odisea.c.coherencia: { need: 1 }
+
+# Con dos vidas puntuadas la lectura ya es provisional; con las tres, completa.
+thresholds: { provisional: 0.6, min_dim: 0, complete: 1.0 }
+
+nodes:
+  - id: odisea.a
+    name: { es: La senda conocida, en: The known path }
+    lore: { es: "La vida que ya llevas, o la idea que llevas tiempo rumiando.", en: "The life you already lead, or the idea you've been mulling for a while." }
+  - id: odisea.b
+    name: { es: La senda cerrada, en: The closed path }
+    lore: { es: "Si la primera desapareciera mañana, ¿qué harías?", en: "If the first one vanished tomorrow, what would you do?" }
+  - id: odisea.c
+    name: { es: La senda libre, en: The free path }
+    lore: { es: "Lo que harías si el dinero y la imagen no importaran.", en: "What you'd do if money and image didn't matter." }
+
+reading:
+  kind: scoreboard
+  scope: lens
+  pattern: "odisea.{option}.{criterion}"
+  options:
+    - id: a
+      name: { es: Vida A, en: Life A }
+      description: { es: La senda conocida, en: The known path }
+    - id: b
+      name: { es: Vida B, en: Life B }
+      description: { es: La senda cerrada, en: The closed path }
+    - id: c
+      name: { es: Vida C, en: Life C }
+      description: { es: La senda libre, en: The free path }
+  criteria:
+    - id: recursos
+      name: { es: Recursos, en: Resources }
+      description: { es: "Tiempo, dinero, habilidades y contactos", en: "Time, money, skills and contacts" }
+    - id: agrado
+      name: { es: Agrado, en: Liking }
+      description: { es: Cuánto te enciende, en: How much it lights you up }
+    - id: confianza
+      name: { es: Confianza, en: Confidence }
+      description: { es: Cuánto crees que te saldría, en: How sure you are you could pull it off }
+    - id: coherencia
+      name: { es: Coherencia, en: Coherence }
+      description: { es: Cuánto encaja con lo que para ti es el trabajo y la vida, en: How well it fits what work and life mean to you }
+  labels:
+    best: { es: La vida con mejor marcador, en: The life with the best score }
+    total: { es: Media, en: Average }
+    next:
+      es: "Esto no es una votación: el marcador sirve para ver qué te dice cada vida. El método propone contárselas a alguien de confianza, hablar con quien ya vive algo parecido y probar una versión pequeña antes de decidir."
+      en: "This isn't a vote: the score helps you see what each life tells you. The method suggests sharing them with someone you trust, talking to someone already living something similar and trying a small version before deciding."
+
+credits:
+  authors: [Bill Burnett, Dave Evans]
+  work: { es: "Diseña tu vida (Designing Your Life)", en: "Designing Your Life" }
+  year: 2016
+  summary:
+    es: "Proponen imaginar tres vidas distintas para los próximos cinco años —la que ya llevas, la que harías si esa desapareciera y la que harías si el dinero y la imagen no importaran— y mirarlas con los mismos indicadores: recursos, agrado, confianza y coherencia. No se trata de elegir la ganadora, sino de ver qué te dice cada una, compartirla con gente de confianza y probar versiones pequeñas antes de decidir."
+    en: "They suggest imagining three different lives for the next five years —the one you already lead, the one you'd lead if that disappeared, and the one you'd lead if money and image didn't matter— and looking at them with the same gauges: resources, liking, confidence and coherence. The point is not to pick a winner but to see what each one tells you, share them with people you trust and try small versions before deciding."
+  notice:
+    es: "Las hojas de trabajo originales son de Burnett, Evans y la Universidad de Stanford. Aquí usamos nuestras propias preguntas y nuestro propio diseño."
+  links:
+    - { label: "Designing Your Life (web oficial)", url: "https://designingyour.life/" }
+    - { label: "Stanford Life Design Lab · Odyssey Planning", url: "https://lifedesignlab.stanford.edu/resources" }

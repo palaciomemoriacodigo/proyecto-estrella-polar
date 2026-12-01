@@ -374,12 +374,50 @@ def reading_quadrant(ix: Index, lens: Json, answers: dict[str, Json], status: st
     }
 
 
+def reading_scoreboard(ix: Index, lens: Json, answers: dict[str, Json], status: str) -> Json:
+    cfg = lens["reading"]
+    scales = _scoped(ix, lens, answers, cfg["scope"])["scales"]
+
+    def cell(o: str, c: str) -> str:
+        return cfg["pattern"].replace("{option}", o).replace("{criterion}", c)
+
+    table: Json = {}
+    totals: Json = {}
+    for o in cfg["options"]:
+        row = {c["id"]: scales.get(cell(o["id"], c["id"])) for c in cfg["criteria"]}
+        table[o["id"]] = row
+        vals = [v for v in row.values() if v is not None]
+        totals[o["id"]] = _sum(vals) / len(vals) if vals else None
+    order = {o["id"]: i for i, o in enumerate(cfg["options"])}
+    rated = [o for o in totals if totals[o] is not None]
+    ranking = sorted(rated, key=lambda o: (-totals[o], order[o]))
+    leaders: Json = {}
+    for c in cfg["criteria"]:
+        vals = [(table[o["id"]][c["id"]], o["id"]) for o in cfg["options"] if table[o["id"]][c["id"]] is not None]
+        if vals:
+            top = max(v for v, _ in vals)
+            leaders[c["id"]] = [o for v, o in vals if v >= top - EPS]
+        else:
+            leaders[c["id"]] = []
+    complete = all(v is not None for row in table.values() for v in row.values())
+    return {
+        "kind": "scoreboard",
+        "status": status,
+        "table": table,
+        "totals": totals,
+        "ranking": ranking,
+        "leaders": leaders,
+        "complete": complete,
+    }
+
+
 READINGS = {
     "radar": reading_radar,
     "pillars": reading_pillars,
     "venn": reading_venn,
     "sentence": reading_sentence,
     "quadrant": reading_quadrant,
+    "scoreboard": reading_scoreboard,
 }
 
 

@@ -207,3 +207,22 @@ En el plano, los dominios que caen en el mismo punto se agrupan en una marca con
 **Decisión.** Además de los escenarios fijos, `estrella fixtures` busca entre 300 partidas aleatorias y elige, de forma voraz, hasta cuatro que cubran el máximo de reglas y reflexiones distintas (`rules-cover-1…4`).
 
 **Por qué.** Las semillas elegidas a mano dejaban de cubrir condiciones en cuanto cambiaba el contenido. Ahora la paridad Python/TS cubre todos los tipos de condición (21 de las 24 reglas y reflexiones; las tres restantes solo usan puntuaciones) sin mantenimiento manual.
+
+## D24 · Planes Odisea y la lectura `scoreboard`
+
+**Decisión.** Abrimos la constelación La Encrucijada («cerrar el bucle») con los Planes Odisea de Burnett y Evans (*Designing Your Life*, 2016). Necesitan un tipo de lectura nuevo, `scoreboard`: una tabla de opciones × criterios en la que cada celda es una escala cuyo id sale de un patrón (`odisea.{option}.{criterion}`). El motor devuelve la tabla, la media de cada opción, el orden (empates por el orden declarado) y quién lidera cada criterio (con empates).
+
+- Cada vida puede llevar un título propio, guardado como nota `titulo:<rama>.<opción>`. No cambia el estado (sigue siendo formato 2), no da XP y el motor lo ignora.
+- La interfaz es una tabla HTML de verdad, no un SVG, porque son datos tabulares y así se leen bien con lector de pantalla.
+- El texto final insiste en que no es una votación y recuerda los siguientes pasos del método (contarlas, hablar con quien ya vive algo parecido, probar en pequeño).
+
+**Por qué.** Es la primera rama que ayuda a decidir y no solo a mirarse, que es el objetivo práctico del juego. El tipo `scoreboard` sirve después para el Plan de vida o para comparar cualquier conjunto de opciones con los mismos criterios. Las preguntas y el diseño son propios; las hojas originales son de Burnett, Evans y Stanford, y así lo dice el Grimorio.
+
+**Calibración.** En modo viaje la rama llega tarde (mediana en el nodo 18–21 de 27), lo cual encaja: primero te miras y luego decides. No añade reglas por ahora.
+
+## D25 · Árbol plegado: fila de constelaciones
+
+**Decisión.** Al pasar de 8 ramas, el árbol pliega las constelaciones. El primer diseño las metía en la misma fila que las ramas abiertas y, con 9 ramas, los nombres se pisaban. Ahora las constelaciones forman su propia fila a todo lo ancho, cada una con su inicial sin artículo (o un `glyph` propio en `groups.yaml`, como la X de La Encrucijada), y los nombres alternan de altura. La constelación abierta despliega sus ramas debajo, también a todo lo ancho, y al entrar se abre la que contiene el siguiente nodo.
+
+**Por qué.** Con 28 ramas en 4–7 constelaciones, cada constelación tiene al menos W/7 de ancho y las ramas abiertas al menos 35 unidades de separación (lo comprueban los tests de `treeLayout`). La inicial queda fuera del enlace para que el nombre accesible coincida con el texto visible.
+
