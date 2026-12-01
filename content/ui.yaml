@@ -13,6 +13,13 @@ strings:
   intro.start: { es: Empezar, en: Begin }
   setup.lang: { es: Idioma, en: Language }
   setup.style: { es: Tu forma de jugar, en: Your way of playing }
+  setup.focus: { es: "¿Qué te trae aquí?", en: "What brings you here?" }
+  setup.focus.help: { es: "El viaje empezará por esa constelación y luego seguirá por el resto. Puedes cambiarlo cuando quieras.", en: "The journey will start with that constellation and then continue with the rest. You can change it at any time." }
+  setup.focus.none: { es: Un poco de todo, en: A bit of everything }
+  setup.focus.none.help: { es: "El viaje elige cada paso por ti.", en: "The journey picks each step for you." }
+  settings.focus.help: { es: "El viaje recorre primero la constelación que elijas.", en: "The journey goes through the constellation you choose first." }
+  tree.focus: { es: "Rumbo: {group}", en: "Heading: {group}" }
+  tree.focus.change: { es: cambiar, en: change }
   setup.style.help: { es: "Cambia la interfaz, no tus resultados.", en: "It changes the interface, not your results." }
   setup.changeable: { es: Puedes cambiarlo cuando quieras en Ajustes., en: You can change it at any time in Settings. }
   setup.go: { es: Encender la primera luz, en: Light the first light }

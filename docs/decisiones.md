@@ -247,3 +247,13 @@ Al haber cinco constelaciones, el nombre de la última se salía del lienzo en e
 
 **Calibración.** La rama llega hacia la mitad-final del viaje (mediana en el nodo 20–23). Las reglas no cambian de forma notable; siguen pendientes de revisión `t.pasion-sin-sustento` (35 %) y `t.talento-oculto` (32 %), que ya estaban por encima del 20 % con jugadores al azar.
 
+## D28 · Rumbo al empezar y ramas secuenciales
+
+**Decisión.** Al crear la partida, el juego pregunta «¿Qué te trae aquí?» y ofrece una invitación por constelación (`invite` en `groups.yaml`) o «Un poco de todo». La elección se guarda en `settings.focus` y el modo Viaje solo propone nodos de esa constelación mientras le quede alguno pendiente; luego sigue con el resto como siempre. Se cambia en Ajustes y el árbol lo muestra («Rumbo: La Encrucijada · cambiar»).
+
+Además, una rama puede declararse `sequential: true` y entonces el viaje solo ofrece su primer nodo pendiente. Los Planes Odisea lo usan: antes el desempate podía proponer la Vida B antes que la A.
+
+**Estado.** `focus` es un ajuste opcional que las versiones anteriores ignoran, así que **no** se sube `schemaVersion`: subirlo haría que una versión antigua de la web, aún en caché, rechazara la partida como «de un formato más nuevo». La regla queda así: un campo nuevo *opcional* que lo antiguo puede ignorar no cambia el formato; un cambio de forma sí.
+
+**Por qué.** Con 10 ramas y 87 preguntas, quien llega con una necesidad concreta («tengo que decidir algo») no debería esperar a la pregunta 60 para verla. El rumbo no cambia ningún cálculo de lecturas ni reglas, solo el orden del viaje, y lo cubren dos fixtures (`with-focus`, `with-unknown-focus`) y un test en Python.
+

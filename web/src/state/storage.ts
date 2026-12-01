@@ -12,12 +12,12 @@ export const MAX_STEPS = 200;
 const STYLES: Style[] = ['explorador', 'equilibrado', 'cronista'];
 const LANGS: Lang[] = ['es', 'en'];
 
-export function newState(lang: Lang, style: Style, contentVersion: string, seed?: number): PlayerState {
+export function newState(lang: Lang, style: Style, contentVersion: string, seed?: number, focus?: string): PlayerState {
   return {
     schemaVersion: 3,
     contentVersion,
     createdAt: new Date().toISOString(),
-    settings: { lang, style, modifiers: [] },
+    settings: { lang, style, modifiers: [], ...(focus ? { focus } : {}) },
     seed: seed ?? randomSeed(),
     answers: {},
     skipped: [],
@@ -90,6 +90,7 @@ export function parseState(raw: unknown): PlayerState {
       lang: LANGS.includes(settings.lang as Lang) ? (settings.lang as Lang) : 'es',
       style: STYLES.includes(settings.style as Style) ? (settings.style as Style) : 'equilibrado',
       modifiers: strList(settings.modifiers),
+      ...(typeof settings.focus === 'string' && settings.focus ? { focus: settings.focus } : {}),
     },
     seed: typeof s.seed === 'number' && Number.isInteger(s.seed) ? s.seed : randomSeed(),
     answers: Object.fromEntries(

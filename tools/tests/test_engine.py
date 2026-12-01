@@ -254,3 +254,22 @@ def test_properties(seed):
         for sc in d["profile"]["scales"].values():
             assert 0 <= sc <= 100 and not math.isnan(sc)
         prev = d["progress"]
+
+
+def test_focus_makes_travel_visit_that_constellation_first():
+    from estrella.compile import compile_content
+    from estrella.load import load
+
+    c = compile_content(load())
+    ix = e.Index(c)
+    base = {"seed": 3, "answers": {}, "skipped": []}
+    free = e.next_node(ix, base)
+    focused = e.next_node(ix, {**base, "settings": {"focus": "encrucijada"}})
+    assert focused == "odisea.a"  # rama secuencial: la Vida A va primero
+    assert ix.lenses[ix.nodes[free]["lens"]]["group"] != "encrucijada"
+    # Una constelación que no existe se ignora.
+    assert e.next_node(ix, {**base, "settings": {"focus": "nada"}}) == free
+    # Cuando la constelación del rumbo está completa, el viaje sigue por el resto.
+    done = {q: {"value": 5, "at": "1"} for q in ix.questions if q.startswith("q.odisea.")}
+    after = e.next_node(ix, {**base, "answers": done, "settings": {"focus": "encrucijada"}})
+    assert after is not None and ix.lenses[ix.nodes[after]["lens"]]["group"] != "encrucijada"

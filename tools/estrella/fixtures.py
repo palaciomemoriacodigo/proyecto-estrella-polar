@@ -88,6 +88,16 @@ def scenarios(content: dict) -> dict[str, dict]:
                 "basura",
             ],
         ),
+        # Rumbo elegido: el viaje recorre primero La Encrucijada; una constelación
+        # inexistente no cambia nada.
+        "with-focus": _state(
+            settings={"lang": "es", "style": "equilibrado", "focus": "encrucijada"},
+            answers=half,
+        ),
+        "with-unknown-focus": _state(
+            settings={"lang": "es", "style": "equilibrado", "focus": "no-existe"},
+            answers=half,
+        ),
         "flat-wheel": _state(answers={f"q.rueda.{a}": {"value": 5, "at": _at(i)} for i, a in enumerate(RUEDA)}),
         "garbage-tolerant": _state(
             seed=7,

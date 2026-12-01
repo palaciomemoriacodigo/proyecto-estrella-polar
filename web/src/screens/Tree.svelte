@@ -21,6 +21,14 @@
   <h1 class="sr-only">{t('tree.title')}</h1>
   <StarTree bind:openGroup />
 
+  {#if game.state!.settings.focus}
+    {@const g = content.groups.find((x) => x.id === game.state!.settings.focus)}
+    {#if g}
+      <p class="center muted small">
+        {t('tree.focus', { group: tx(g.name) })} · <a href={href({ name: 'settings' })}>{t('tree.focus.change')}</a>
+      </p>
+    {/if}
+  {/if}
   <div class="row center">
     {#if d.next}
       <a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a>

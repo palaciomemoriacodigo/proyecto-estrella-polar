@@ -11,7 +11,7 @@ export interface Catalog { id: string; name: Text; items: CatalogItem[] }
 export type DimKind = 'scale' | 'affinity' | 'selection';
 export interface Dimension { id: string; kind: DimKind; name: Text; description?: Text; catalog?: string }
 
-export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string }
+export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text }
 
 export interface ScaleEffect { dim: string; weight: number; value?: number }
 export interface CatalogEffect { dim: string; item: string; weight: number }
@@ -120,6 +120,8 @@ export interface Lens {
   id: string;
   status: 'active' | 'sealed';
   group: string;
+  /** Nodos en orden: el viaje solo propone el primero pendiente. */
+  sequential?: boolean;
   order: number;
   name: Text;
   byline: Text;
@@ -218,7 +220,8 @@ export interface PlayerState {
   contentVersion: string;
   createdAt: string;
   /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
-  settings: { lang: Lang; style: Style; modifiers?: string[] };
+  /** `focus`: constelación elegida como rumbo (el viaje la recorre primero). */
+  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string };
   seed: number;
   answers: Record<string, Answer>;
   skipped: string[];

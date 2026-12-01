@@ -1,13 +1,20 @@
 <script lang="ts">
   import { game } from '../state/game.svelte';
   import { router } from '../lib/router.svelte';
-  import { t } from '../i18n/i18n';
+  import { t, tx } from '../i18n/i18n';
   import Star from '../ui/Star.svelte';
   import type { Lang, Style } from '../engine/types';
 
   let step = $state<'intro' | 'setup'>('intro');
   let lang = $state<Lang>('es');
   let style = $state<Style>('equilibrado');
+  let focus = $state<string | null>(null);
+  // Rumbos: constelaciones con invitación y alguna rama jugable.
+  const rumbos = $derived(
+    [...game.content!.groups]
+      .sort((a, b) => a.order - b.order)
+      .filter((g) => g.invite && game.content!.lenses.some((l) => l.group === g.id && l.status === 'active')),
+  );
 
   // Mientras se elige idioma, la portada ya habla en ese idioma.
   $effect(() => {
@@ -16,7 +23,7 @@
   });
 
   function begin() {
-    game.start(lang, style);
+    game.start(lang, style, focus ?? undefined);
     router.go({ name: 'travel' });
   }
 </script>
@@ -50,6 +57,19 @@
   </section>
 {:else}
   <section class="stack rise">
+    <h1 class="setup-title">{t('setup.focus')}</h1>
+    <p class="muted small">{t('setup.focus.help')}</p>
+    <div class="styles" role="radiogroup" aria-label={t('setup.focus')}>
+      {#each rumbos as g (g.id)}
+        <button class="panel card" role="radio" aria-checked={focus === g.id} onclick={() => (focus = g.id)}>
+          <strong>{tx(g.invite!)}</strong><span class="muted small">{tx(g.name)} · {tx(g.description!)}</span>
+        </button>
+      {/each}
+      <button class="panel card" role="radio" aria-checked={focus === null} onclick={() => (focus = null)}>
+        <strong>{t('setup.focus.none')}</strong><span class="muted small">{t('setup.focus.none.help')}</span>
+      </button>
+    </div>
+
     <h2>{t('setup.style')}</h2>
     <p class="muted small">{t('setup.style.help')}</p>
     <div class="styles" role="radiogroup" aria-label={t('setup.style')}>
@@ -70,6 +90,7 @@
 
 <style>
   .intro { text-align: center; padding-top: 6vh; }
+  .setup-title { font-size: 1.5rem; margin-bottom: 0; }
   .hero { width: 200px; height: 160px; margin: 0 auto; display: block; }
   .promises { list-style: none; padding: 0; margin: 1.2em 0 1.6em; display: grid; gap: 4px; }
   .big { min-width: 200px; font-size: 1.05rem; }

@@ -200,7 +200,10 @@ export function nextNode(ix: Index, state: Partial<PlayerState>, lensId?: string
       if (lensId !== undefined && lens.id !== lensId) continue;
       for (const n of lens.nodes) {
         const pending = n.questions.filter((q) => !(q in answers) && (!skipAware || !skipped.has(q)));
-        if (pending.length) found.push([n, pending]);
+        if (pending.length) {
+          found.push([n, pending]);
+          if (lens.sequential) break;
+        }
       }
     }
     return found;
@@ -210,6 +213,12 @@ export function nextNode(ix: Index, state: Partial<PlayerState>, lensId?: string
   if (!candidates.length) candidates = gather(false);
   if (!candidates.length) return null;
   if (lensId !== undefined) return candidates[0][0].id;
+  // Rumbo: si el jugador eligió una constelación, el viaje la recorre primero.
+  const focus = (state.settings as { focus?: unknown } | undefined)?.focus;
+  if (typeof focus === 'string') {
+    const focused = candidates.filter(([n]) => ix.lenses.get(n.lens)?.group === focus);
+    if (focused.length) candidates = focused;
+  }
 
   const evidence = computeEvidence(ix, answers);
   const base = computeProgress(ix, evidence);

@@ -25,6 +25,9 @@ dimensions:
 # Con dos vidas puntuadas la lectura ya es provisional; con las tres, completa.
 thresholds: { provisional: 0.6, min_dim: 0, complete: 1.0 }
 
+# Las vidas se imaginan en orden: primero la conocida, luego la cerrada y al final la libre.
+sequential: true
+
 nodes:
   - id: odisea.a
     name: { es: La senda conocida, en: The known path }

@@ -18,16 +18,16 @@ Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen
 | `flow:complete` | 10 | 6 | 29 | 100 % |
 | `genio:provisional` | 2 | 2 | 3 | 100 % |
 | `genio:complete` | 3 | 2 | 25 | 100 % |
-| `odisea:provisional` | 21 | 16 | 24 | 100 % |
-| `odisea:complete` | 22 | 17 | 30 | 100 % |
+| `odisea:provisional` | 21 | 17 | 24 | 100 % |
+| `odisea:complete` | 23 | 18 | 30 | 100 % |
 | `rueda:provisional` | 13 | 10 | 29 | 100 % |
 | `rueda:complete` | 13 | 10 | 29 | 100 % |
 | `perma:provisional` | 15 | 12 | 24 | 100 % |
-| `perma:complete` | 23 | 13 | 30 | 100 % |
+| `perma:complete` | 23 | 13 | 31 | 100 % |
 | `sdt:provisional` | 15 | 11 | 23 | 100 % |
 | `sdt:complete` | 17 | 12 | 27 | 100 % |
 | `sentido:provisional` | 20 | 14 | 24 | 100 % |
-| `sentido:complete` | 23 | 15 | 31 | 100 % |
+| `sentido:complete` | 22 | 15 | 31 | 100 % |
 | `all:provisional` | 23 | 20 | 29 | 100 % |
 
 Partida completa: 28 nodos de mediana.
@@ -45,35 +45,35 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 
 ## 3. Lecturas al final de la partida
 
-- **ikigai** (venn): centro vacío en el 92 % · mejor elemento más frecuente: emprender 29, ensenar 29, comunicar 24, cuidar 22 · más presentes en los tops: cuidar 365, crear 361, ensenar 358, emprender 355
-- **erizo** (venn): centro vacío en el 78 % · mejor elemento más frecuente: emprender 37, construir 35, crear 32, cuidar 31 · más presentes en los tops: crear 255, analizar 247, cuidar 243, emprender 237
-- **circulo.porque** (sentence): honestidad 39, libertad 39, excelencia 37, servicio 35, curiosidad 34
-- **circulo.como** (sentence): autonomia 88, cercania 84, curiosidad 75, calma 72, equipo 72
-- **circulo.que** (sentence): ciencia 47, cuidar 37, crear 36, ensenar 31, emprender 26
-- **flow** (radar): zonas en sombra {'flow.foco': 71, 'flow.metas': 59, 'flow.reto': 58, 'flow.feedback': 57, 'flow.control': 55}
-- **rueda** (radar): zonas en sombra {'area.familia': 92, 'area.dinero': 90, 'area.salud': 85, 'area.carrera': 82, 'area.pareja': 72, 'area.ocio': 68, 'area.crecimiento': 63, 'area.amistad': 48} · bandas de equilibrio {0: 1, 1: 47, 2: 252}
-- **perma** (pillars): más fuerte {'perma.p': 67, 'perma.r': 61, 'perma.m': 59, 'perma.a': 57, 'perma.e': 56} · más débil {'perma.a': 80, 'perma.p': 72, 'perma.e': 53, 'perma.r': 52, 'perma.m': 43}
-- **sdt** (radar): zonas en sombra {'sdt.competencia': 112, 'sdt.vinculo': 100, 'sdt.autonomia': 88}
-- **sentido** (pillars): más fuerte {'sentido.actitud': 107, 'sentido.vivir': 97, 'sentido.crear': 96} · más débil {'sentido.crear': 119, 'sentido.vivir': 103, 'sentido.actitud': 78}
+- **ikigai** (venn): centro vacío en el 93 % · mejor elemento más frecuente: ensenar 30, emprender 29, comunicar 24, cuidar 22 · más presentes en los tops: cuidar 368, ensenar 364, crear 357, emprender 356
+- **erizo** (venn): centro vacío en el 78 % · mejor elemento más frecuente: emprender 36, construir 36, cuidar 31, crear 31 · más presentes en los tops: crear 251, analizar 249, cuidar 245, ensenar 240
+- **circulo.porque** (sentence): honestidad 40, libertad 39, curiosidad 35, servicio 35, excelencia 35
+- **circulo.como** (sentence): autonomia 88, cercania 81, curiosidad 77, calma 73, equipo 73
+- **circulo.que** (sentence): ciencia 46, cuidar 38, crear 34, ensenar 31, comunidad 27
+- **flow** (radar): zonas en sombra {'flow.foco': 72, 'flow.metas': 61, 'flow.reto': 58, 'flow.feedback': 57, 'flow.control': 52}
+- **rueda** (radar): zonas en sombra {'area.dinero': 91, 'area.familia': 91, 'area.salud': 85, 'area.carrera': 82, 'area.pareja': 71, 'area.ocio': 68, 'area.crecimiento': 61, 'area.amistad': 51} · bandas de equilibrio {0: 1, 1: 49, 2: 250}
+- **perma** (pillars): más fuerte {'perma.p': 67, 'perma.a': 62, 'perma.m': 59, 'perma.e': 56, 'perma.r': 56} · más débil {'perma.a': 77, 'perma.p': 74, 'perma.e': 52, 'perma.r': 49, 'perma.m': 48}
+- **sdt** (radar): zonas en sombra {'sdt.competencia': 114, 'sdt.vinculo': 99, 'sdt.autonomia': 87}
+- **sentido** (pillars): más fuerte {'sentido.vivir': 109, 'sentido.actitud': 97, 'sentido.crear': 94} · más débil {'sentido.crear': 109, 'sentido.vivir': 103, 'sentido.actitud': 88}
 
 ## 4. Reglas de la vista cenital
 
 | Regla | Salta en |
 | --- | --- |
-| `c.erizo-ikigai` | 6 % |
+| `c.erizo-ikigai` | 5 % |
 | `c.dominio-triple` | 2 % |
 | `c.sentido-proposito` | 11 % |
 | `c.porque-mundo` | 4 % |
-| `c.talento-valorado` | 8 % |
+| `c.talento-valorado` | 7 % |
 | `c.timon-y-fuego` | 3 % |
 | `c.flujo-vivo` | 7 % |
-| `c.lazos-fuertes` | 9 % |
+| `c.lazos-fuertes` | 10 % |
 | `t.salud-ambicion` | 8 % |
-| `t.pasion-sin-sustento` | 35 % |
-| `t.autonomia-carrera` | 5 % |
-| `t.talento-oculto` | 32 % |
+| `t.pasion-sin-sustento` | 36 % |
+| `t.autonomia-carrera` | 4 % |
+| `t.talento-oculto` | 31 % |
 | `t.vinculo-aislado` | 3 % |
-| `t.sentido-sin-rumbo` | 15 % |
+| `t.sentido-sin-rumbo` | 17 % |
 | `t.reto-desajustado` | 17 % |
 | `t.crecer-sin-tiempo` | 7 % |
 
@@ -83,7 +83,7 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 | --- | --- |
 | `lagom.rueda-desigual` | 97 % |
 | `lagom.rueda-justa` | 0 % |
-| `lagom.pilares` | 49 % |
+| `lagom.pilares` | 50 % |
 | `oubaitori.sin-comparar` | 100 % |
 | `oubaitori.a-su-tiempo` | 0 % |
 | `wabisabi.sombra` | 100 % |

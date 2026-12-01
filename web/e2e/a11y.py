@@ -33,6 +33,7 @@ FULL = fixture_state("rules-cover-1")
 HALF = fixture_state("all-lenses-half")
 ROUTES = [
     ("portada", None, ""),
+    ("portada: rumbo y estilo", None, "click:.primary.big"),
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
     ("viaje", HALF, "#/viaje"),
@@ -75,9 +76,13 @@ async def main() -> int:
                 await page.evaluate("localStorage.clear()")
             else:
                 await page.evaluate("s => localStorage.setItem('estrella-polar:v1', JSON.stringify(s))", state)
-            await page.goto(BASE + route)
+            click = route.startswith("click:")
+            await page.goto(BASE + ("" if click else route))
             await page.reload()
             await page.wait_for_timeout(600)
+            if click:  # pantallas a las que se llega pulsando, no por ruta
+                await page.click(route[len("click:"):])
+                await page.wait_for_timeout(300)
             await page.add_script_tag(path=str(AXE))
             violations = await page.evaluate(JS, TAGS)
             status = "ok " if not violations else "MAL"

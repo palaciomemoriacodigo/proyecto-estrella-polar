@@ -123,6 +123,11 @@ E_d es la suma de la `evidence` de las preguntas respondidas que tocan d. El top
 3. Penalización por variedad: si los dos últimos nodos encendidos son de la misma rama, los candidatos de esa rama puntúan la mitad.
 4. Desempate con mulberry32, con semilla guardada en el estado más el número de respuestas, para que sea reproducible.
 
+Antes de puntuar se aplican dos filtros:
+
+- **Rumbo** (`settings.focus`): si el jugador eligió una constelación, solo compiten sus nodos mientras le quede alguno pendiente; después, todos (D28).
+- **Ramas secuenciales** (`sequential: true`, como los Planes Odisea): solo se ofrece su primer nodo pendiente, para que la Vida A vaya antes que la B y la C.
+
 Si solo quedan preguntas saltadas, se vuelven a ofrecer. En el modo Especialización se sigue el orden de los nodos de la rama.
 
 **Saltar.** Cada pregunta tiene «Saltar». Una pregunta saltada no puntúa, cuenta para encender su nodo y el juego puede volver a ofrecerla.
@@ -399,7 +404,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 **Primera visita**
 
 1. Portada: la estrella, la premisa, «esto es un espejo, no un test», «tus respuestas no salen de tu navegador». Un solo botón.
-2. Estilo de juego (Explorador, Equilibrado, Cronista). El idioma es siempre español; debajo del botón de la portada hay un enlace discreto «Read in English».
+2. «¿Qué te trae aquí?»: un rumbo por constelación con su invitación (`invite` en `groups.yaml`: «Quiero saber hacia dónde ir», «Quiero ver cómo estoy», «Quiero saber en qué brillo», «Tengo que decidir algo», «Busco sentido») o «Un poco de todo». Después, el estilo de juego (Explorador, Equilibrado, Cronista). El idioma es siempre español; debajo del botón de la portada hay un enlace discreto «Read in English».
 3. Primera pregunta directamente en modo Viaje. Al encender el primer nodo aparecen la recompensa y el logro «Primera luz».
 
 | Pantalla | Ruta | Qué muestra |
@@ -413,7 +418,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
 | Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
 | Pequeños pasos | `#/pasos` | Preguntas pequeñas nacidas de tus lecturas, hasta 3 pasos en marcha («Hecho» o «Dejarlo», sin culpa) y bitácora de pasos cumplidos (D26) |
-| Ajustes | `#/ajustes` | Idioma, estilo, exportar, importar y borrar todo (con confirmación) |
+| Ajustes | `#/ajustes` | Rumbo, estilo, exportar, importar, idioma y borrar todo (con confirmación) |
 | Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
 
 La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados.
@@ -592,7 +597,7 @@ proyecto-estrella-polar/
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
-   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21), los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25) los pequeños pasos de Kaizen (D26) y las tres vías del sentido de Frankl, solo con YAML (D27).
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19), «Tu evolución» con instantáneas (D18), tarjeta resumen (D22) las dos primeras ramas tras el MVP, Flow y Zona de Genio, con la lectura `quadrant` (D21), los Planes Odisea con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25) los pequeños pasos de Kaizen (D26) las tres vías del sentido de Frankl, solo con YAML (D27), y el rumbo al empezar con ramas secuenciales (D28).
    - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
@@ -619,6 +624,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Planes Odisea con la lectura `scoreboard`; árbol plegado con fila de constelaciones (D24–D25)
 - [x] Pequeños pasos (Kaizen) y estado en formato 3 (D26)
 - [x] Las tres vías del sentido (Frankl), primera rama de El Santuario (D27)
+- [x] Rumbo al empezar («¿Qué te trae aquí?») y ramas secuenciales (D28)
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

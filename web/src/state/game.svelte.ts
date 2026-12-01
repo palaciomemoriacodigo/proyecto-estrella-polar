@@ -31,8 +31,14 @@ class Game {
     }
   }
 
-  start(lang: Lang, style: Style) {
-    this.state = newState(lang, style, this.content!.version);
+  start(lang: Lang, style: Style, focus?: string) {
+    this.state = newState(lang, style, this.content!.version, undefined, focus);
+  }
+
+  setFocus(focus: string | null) {
+    const s = this.state!.settings;
+    if (focus) s.focus = focus;
+    else delete s.focus;
   }
 
   persist() {

@@ -24,7 +24,8 @@ navegador, «Añadir a la pantalla de inicio»). Con **Tu evolución** guardas
 instantáneas y comparas cómo cambia tu perfil con el tiempo. Y con los
 **pequeños pasos** (kaizen) conviertes lo que ves en acciones diminutas que tú
 mismo escribes, con su bitácora.
-El contenido es un borrador en revisión. El objetivo final son 28 marcos.
+Al empezar eliges un rumbo («Tengo que decidir algo», «Busco sentido»…) y el
+viaje recorre primero esa constelación. El contenido es un borrador en revisión. El objetivo final son 28 marcos.
 
 ## Cómo funciona
 

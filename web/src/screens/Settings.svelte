@@ -1,7 +1,7 @@
 <script lang="ts">
   import { game } from '../state/game.svelte';
   import { href, router } from '../lib/router.svelte';
-  import { t } from '../i18n/i18n';
+  import { t, tx } from '../i18n/i18n';
   import { exportState, importState } from '../state/storage';
   import type { PlayerState, Style } from '../engine/types';
 
@@ -39,6 +39,15 @@
 <section class="stack rise">
   <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
   <h1>{t('nav.settings')}</h1>
+
+  <h2>{t('setup.focus')}</h2>
+  <p class="muted small">{t('settings.focus.help')}</p>
+  <div class="row">
+    {#each [...game.content!.groups].sort((a, b) => a.order - b.order).filter((g) => g.invite) as g (g.id)}
+      <button class="chip" aria-pressed={s.settings.focus === g.id} onclick={() => game.setFocus(g.id)}>{tx(g.invite!)}</button>
+    {/each}
+    <button class="chip" aria-pressed={!s.settings.focus} onclick={() => game.setFocus(null)}>{t('setup.focus.none')}</button>
+  </div>
 
   <h2>{t('setup.style')}</h2>
   <div class="row">

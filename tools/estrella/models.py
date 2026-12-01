@@ -81,6 +81,8 @@ class Group(Strict):
     description: Text | None = None
     # Letra o signo de la constelación plegada en el árbol (por defecto, la inicial sin artículo).
     glyph: Annotated[str, Field(min_length=1, max_length=2)] | None = None
+    # Cómo se ofrece como rumbo al empezar («Tengo que decidir algo»…).
+    invite: Text | None = None
 
 
 class GroupsFile(Strict):
@@ -289,6 +291,8 @@ class Lens(Strict):
     nodes: list[Node] = []
     reading: Reading | None = None
     planned_reading: ReadingKind | None = None
+    # Nodos en orden: el viaje solo propone el primero pendiente (p. ej. Vida A antes que B).
+    sequential: bool = False
     credits: Credits
 
     @model_validator(mode="after")

@@ -193,6 +193,8 @@ def next_node(ix: Index, state: Json, lens_id: str | None = None) -> str | None:
                 pending = [q for q in n["questions"] if q not in answers and (not skip_aware or q not in skipped)]
                 if pending:
                     found.append((n, pending))
+                    if lens.get("sequential"):
+                        break
         return found
 
     candidates = gather(True) or gather(False)
@@ -200,6 +202,12 @@ def next_node(ix: Index, state: Json, lens_id: str | None = None) -> str | None:
         return None
     if lens_id is not None:
         return candidates[0][0]["id"]
+    # Rumbo: si el jugador eligió una constelación, el viaje la recorre primero.
+    focus = (state.get("settings") or {}).get("focus")
+    if isinstance(focus, str):
+        focused = [c for c in candidates if ix.lenses[c[0]["lens"]].get("group") == focus]
+        if focused:
+            candidates = focused
 
     evidence = compute_evidence(ix, answers)
     base = compute_progress(ix, evidence)
