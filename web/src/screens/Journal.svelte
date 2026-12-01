@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
@@ -23,6 +24,7 @@
 
 <section class="stack rise">
   <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
+  <PlaceStrip place="bitacora" />
   <h1>{t('nav.journal')}</h1>
 
   <div class="panel stack">

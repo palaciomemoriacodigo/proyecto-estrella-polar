@@ -194,7 +194,7 @@
 
 {#if !finished}
   {#if question}
-    <section class="stack rise">
+    <section class="stack rise" style:--region={regionColor}>
       <div class="spread small">
         <a href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
         {#if lens}<span class="muted">{tx(lens.name)}{node ? ` · ${tx(node.name)}` : ''}</span>{/if}

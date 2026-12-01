@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceStrip from '../ui/PlaceStrip.svelte';
   // Tu evolución: guarda instantáneas de tus respuestas y compáralas con el presente.
   // La comparación se calcula con el mismo motor, así que respeta las reglas del juego.
   import { game } from '../state/game.svelte';
@@ -63,6 +64,7 @@
 
 <section class="stack rise">
   <a class="small" href={href({ name: 'cenital' })}>← {t('nav.cenital')}</a>
+  <PlaceStrip place="reloj" />
   <h1>{t('evolution.title')}</h1>
   <p class="lore">{t('evolution.intro')}</p>
 

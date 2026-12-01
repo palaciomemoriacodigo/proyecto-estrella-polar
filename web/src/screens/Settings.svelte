@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceStrip from '../ui/PlaceStrip.svelte';
   import { game } from '../state/game.svelte';
   import { href, router } from '../lib/router.svelte';
   import { t, tx } from '../i18n/i18n';
@@ -38,6 +39,7 @@
 
 <section class="stack rise">
   <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
+  <PlaceStrip place="campamento" />
   <h1>{t('nav.settings')}</h1>
 
   <h2>{t('setup.focus')}</h2>

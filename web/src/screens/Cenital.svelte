@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
   // Vista cenital: todas las ramas a la vez, con lo que coincide y lo que choca.
   // Solo reglas fijas (content/rules.yaml); nada se genera con IA.
@@ -97,6 +98,7 @@
 
 <section class="stack rise cenital">
   <a class="small no-print" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
+  <div class="no-print"><PlaceStrip place="mirador" /></div>
   <header class="head">
     <Summit level={overall} size={88} />
     <div>

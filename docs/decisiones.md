@@ -423,3 +423,19 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** Los tests del trazado comprueban el nuevo sentido (cada parada más abajo que la anterior, cumbre por debajo de todas, franjas contiguas desde el borde superior). axe en verde en 36 pantallas y prueba sin conexión correcta.
 
+## D42 · Pantalla de título, respuestas de juego y un lugar para cada pantalla
+
+**Decisión.**
+
+- **Pantalla de título.** La portada pasa a ser una escena ilustrada a pantalla completa: el rótulo «Estrella Polar» entra de golpe sobre el cielo; debajo, la montaña con la bandera, el camino que se estrecha hacia ella flanqueado por las cinco regiones (flores, señales, cristales, lago y bosque) y, en primer plano, el campamento con la hoguera y el búho saludando. El texto de bienvenida y «Empezar» van en una carta al pie.
+- **Respuestas con aspecto de juego** (mismos botones accesibles, otro aspecto), con el color de la región que se juega:
+  - fichas: losetas con su número como sello; las elegidas se llenan de color, llevan una marca y hay un contador de rombos;
+  - ordenar: medallas 1, 2 y 3;
+  - dilemas: líneas de diálogo de juego de rol con flecha «▸»;
+  - deslizador: medallón con el valor y pista gruesa que se llena del color de la región.
+- **Un lugar para cada pantalla** (`ui/PlaceStrip.svelte`): Cenital es un mirador con catalejo; Grimorio, una biblioteca con libros de los colores de las regiones y un libro abierto; Diario, una bitácora con vela y pluma; Pequeños pasos, piedras para cruzar un arroyo; Ajustes, el campamento; Tu evolución, un reloj de arena entre el antes y el ahora.
+
+**Por qué.** El mapa ya parecía un juego, pero la portada, las respuestas y las pantallas secundarias seguían pareciendo una web. Son lo primero que se ve y lo que más se usa.
+
+**Calidad.** Todo SVG y CSS propios. Las ilustraciones no se anuncian a los lectores de pantalla; la viñeta del Cenital no se imprime. «Reducir movimiento» detiene las animaciones. axe en verde en 36 pantallas y prueba sin conexión correcta.
+

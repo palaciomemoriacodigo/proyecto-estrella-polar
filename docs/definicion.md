@@ -482,6 +482,9 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Sonido** (`lib/sound.ts`): efectos sintetizados, apagados por defecto; se encienden en Ajustes.
 - **Voz del búho y presentación** (D39–D41): frase de cada región al llegar (`guide` en `groups.yaml`), frase del momento en la recompensa y una presentación del viaje al empezar (`#/prologo`) que va del campamento a la cumbre, región por región, y acaba en tu primer nodo; se puede saltar.
 - **Orientación en el mapa** (D40): rótulos «Campamento» y «Cumbre» y botón «Volver al búho» cuando te alejas de él.
+- **Pantalla de título** (D42): escena ilustrada con el rótulo, la montaña, el camino entre las cinco regiones, el campamento y el búho.
+- **Respuestas** (D42): losetas con sello de número y color de región, medallas para ordenar, líneas de diálogo para los dilemas y medallón con pista de color para el deslizador.
+- **Lugares** (`ui/PlaceStrip.svelte`, D42): mirador (Cenital), biblioteca (Grimorio), bitácora (Diario), piedras del arroyo (Pequeños pasos), campamento (Ajustes) y reloj de arena (Tu evolución).
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €

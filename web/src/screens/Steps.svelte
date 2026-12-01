@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
   // Pequeños pasos (Kaizen): de lo que ves a una acción diminuta.
   // Las preguntas pequeñas nacen de tus lecturas; el paso lo escribes tú.
@@ -36,6 +37,7 @@
 
 <section class="stack rise">
   <a class="small" href={href({ name: 'cenital' })}>← {t('nav.cenital')}</a>
+  <PlaceStrip place="pasos" />
   <h1>{tx(cfg.name)}</h1>
   <p class="byline">{tx(cfg.byline)} · <a href={href({ name: 'grimoire', id: cfg.id })}>{t('lens.grimoire')}</a></p>
   <p class="lore">{tx(cfg.tagline)} {t('steps.intro')}</p>

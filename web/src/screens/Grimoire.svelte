@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Emblem from '../ui/Emblem.svelte';
   // El Grimorio: el crédito a cada autor nunca está bloqueado.
   import { game } from '../state/game.svelte';
@@ -47,6 +48,7 @@
       {/if}
     </article>
   {:else}
+    <PlaceStrip place="biblioteca" />
     <h1>{t('nav.grimoire')}</h1>
     <p class="lore">{t('grimoire.intro')}</p>
     <ul class="list">
