@@ -551,6 +551,7 @@ def compute_progression(
         "active_lenses_remaining": len(ix.active) - len(complete),
         "sources_opened": len(set(state.get("sourcesOpened") or [])),
         "coincidences": len(rules["coincidences"]),
+        "snapshots": len(state.get("snapshots") or []),
     }
     x = p["xp"]
     xp = (

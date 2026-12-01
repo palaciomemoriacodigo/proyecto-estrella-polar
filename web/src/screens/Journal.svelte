@@ -35,6 +35,8 @@
     {/if}
   </div>
 
+  <a class="btn ghost" href={href({ name: 'evolution' })}>{t('evolution.title')}</a>
+
   <h2>{t('journal.achievements')}</h2>
   <ul class="ach">
     {#each content.progression.achievements as a}

@@ -93,7 +93,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .stack { display: grid; gap: 12px; }
 .spread { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 8px; flex-wrap: wrap; }
 .topbar a { text-decoration: none; }
 
 .bar { height: 8px; border-radius: 99px; background: var(--piedra); overflow: hidden; border: 1px solid var(--grieta); }

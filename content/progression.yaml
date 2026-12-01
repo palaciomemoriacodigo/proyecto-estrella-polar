@@ -12,7 +12,7 @@ levels:
   - { id: guardian, xp: 2000, name: { es: Guardián de la Estrella, en: Keeper of the Star } }
 
 # Métricas disponibles: nodes_lit, bridge_nodes_lit, notes, lenses_complete,
-# active_lenses_remaining, sources_opened, coincidences. Comparadores: gte, lte.
+# active_lenses_remaining, sources_opened, coincidences, snapshots. Comparadores: gte, lte.
 achievements:
   - id: primera-luz
     when: { nodes_lit: { gte: 1 } }
@@ -38,6 +38,10 @@ achievements:
     when: { coincidences: { gte: 1 } }
     name: { es: Cartógrafo, en: Cartographer }
     description: { es: Descubriste tu primera coincidencia en la vista cenital., en: You found your first agreement in the overview. }
+  - id: bitacora
+    when: { snapshots: { gte: 1 } }
+    name: { es: Bitácora, en: Logbook }
+    description: { es: Guardaste tu primera instantánea para ver tu evolución., en: You saved your first snapshot to see how you change. }
   - id: constelacion
     when: { active_lenses_remaining: { lte: 0 } }
     name: { es: Constelación, en: Constellation }

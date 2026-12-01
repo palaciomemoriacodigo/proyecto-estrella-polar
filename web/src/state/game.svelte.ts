@@ -2,7 +2,7 @@
 
 import { derive, indexOf, nextNode } from '../engine/engine';
 import type { Content, Derived, Lang, PlayerState, Style } from '../engine/types';
-import { clearState, loadState, newState, saveState } from './storage';
+import { MAX_SNAPSHOTS, clearState, loadState, newState, saveState } from './storage';
 
 class Game {
   content = $state.raw<Content | null>(null);
@@ -62,6 +62,23 @@ class Game {
   openSource(key: string) {
     const s = this.state!;
     if (!s.sourcesOpened.includes(key)) s.sourcesOpened.push(key);
+  }
+
+  takeSnapshot(label: string) {
+    const s = this.state!;
+    const at = new Date().toISOString();
+    s.snapshots.push({
+      id: `${at}-${Math.random().toString(36).slice(2, 7)}`,
+      at,
+      ...(label.trim() ? { label: label.trim() } : {}),
+      answers: $state.snapshot(s.answers) as PlayerState['answers'],
+    });
+    if (s.snapshots.length > MAX_SNAPSHOTS) s.snapshots.splice(0, s.snapshots.length - MAX_SNAPSHOTS);
+  }
+
+  deleteSnapshot(id: string) {
+    const s = this.state!;
+    s.snapshots = s.snapshots.filter((x) => x.id !== id);
   }
 
   toggleModifier(id: string) {

@@ -41,6 +41,13 @@ jobs:
           npm run check
           npm test
           npm run build
+      - name: Accesibilidad (axe-core, WCAG 2.1 AA) y modo sin conexión
+        working-directory: web
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx wait-on -t 30000 http://localhost:4173/proyecto-estrella-polar/
+          uv run --project ../tools --with playwright python e2e/a11y.py http://localhost:4173/proyecto-estrella-polar/ "$(which google-chrome)"
+          uv run --project ../tools --with playwright python e2e/offline.py http://localhost:4173/proyecto-estrella-polar/ "$(which google-chrome)"
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

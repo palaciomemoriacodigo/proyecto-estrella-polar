@@ -483,7 +483,7 @@ class Modifier(Strict):
 
 Metric = Literal[
     "nodes_lit", "bridge_nodes_lit", "notes", "lenses_complete", "active_lenses_remaining", "sources_opened",
-    "coincidences",
+    "coincidences", "snapshots",
 ]
 
 

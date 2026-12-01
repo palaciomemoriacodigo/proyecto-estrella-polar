@@ -10,6 +10,7 @@
   import Journal from './screens/Journal.svelte';
   import Settings from './screens/Settings.svelte';
   import Cenital from './screens/Cenital.svelte';
+  import Evolution from './screens/Evolution.svelte';
 
   game.load(`${import.meta.env.BASE_URL}content.json`);
 
@@ -53,7 +54,7 @@
 {:else if !game.content}
   <p class="muted loading" aria-busy="true">✦</p>
 {:else if !game.state}
-  <Welcome />
+  <main><Welcome /></main>
 {:else}
   <header class="topbar no-print">
     <a href={href({ name: 'tree' })} class="brand" aria-label={t('app.title')}>✦<span class="brand-name"> {t('app.title')}</span></a>
@@ -63,10 +64,10 @@
       <a href={href({ name: 'journal' })}>{t('nav.journal')}</a>
       <a href={href({ name: 'settings' })} aria-label={t('nav.settings')}>⚙</a>
     </nav>
+    {#if level && game.derived}
+      <p class="lvl small muted">{tx(level.name)} · {game.derived.progression.xp} XP</p>
+    {/if}
   </header>
-  {#if level && game.derived}
-    <p class="lvl small muted no-print">{tx(level.name)} · {game.derived.progression.xp} XP</p>
-  {/if}
 
   <main>
     {#if router.route.name === 'travel'}
@@ -83,6 +84,8 @@
       <Journal />
     {:else if router.route.name === 'cenital'}
       <Cenital />
+    {:else if router.route.name === 'evolution'}
+      <Evolution />
     {:else if router.route.name === 'settings'}
       <Settings />
     {:else}
@@ -107,7 +110,7 @@
   nav a { color: var(--ceniza); text-decoration: none; padding: 10px 2px; }
   nav { gap: 8px; }
   nav a:hover { color: var(--pergamino); }
-  .lvl { margin: 0 0 8px; }
+  .lvl { margin: 0; flex-basis: 100%; order: 3; }
   footer { margin-top: 48px; text-align: center; border-top: 1px solid var(--grieta); padding-top: 12px; }
   footer p { margin: 4px 0; }
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); border-color: var(--estrella); box-shadow: var(--sombra-luz); z-index: 10; }

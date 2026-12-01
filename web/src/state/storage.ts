@@ -1,17 +1,18 @@
 // Persistencia del estado en localStorage, con migraciones y exportar/importar.
 // El estado guarda solo lo que hizo el jugador; todo lo demás se deriva.
 
-import type { Lang, PlayerState, Style } from '../engine/types';
+import type { Lang, PlayerState, Snapshot, Style } from '../engine/types';
 
 export const STORAGE_KEY = 'estrella-polar:v1';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
+export const MAX_SNAPSHOTS = 24;
 
 const STYLES: Style[] = ['explorador', 'equilibrado', 'cronista'];
 const LANGS: Lang[] = ['es', 'en'];
 
 export function newState(lang: Lang, style: Style, contentVersion: string, seed?: number): PlayerState {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     contentVersion,
     createdAt: new Date().toISOString(),
     settings: { lang, style, modifiers: [] },
@@ -21,6 +22,7 @@ export function newState(lang: Lang, style: Style, contentVersion: string, seed?
     notes: {},
     sourcesOpened: [],
     seenAchievements: [],
+    snapshots: [],
   };
 }
 
@@ -31,7 +33,10 @@ export function randomSeed(): number {
 }
 
 /** Migraciones por versión de esquema: MIGRATIONS[n] lleva de n a n + 1. */
-const MIGRATIONS: Record<number, (s: Record<string, unknown>) => Record<string, unknown>> = {};
+export const MIGRATIONS: Record<number, (s: Record<string, unknown>) => Record<string, unknown>> = {
+  // v1 -> v2: aparecen las instantáneas de «Tu evolución».
+  1: (s) => ({ ...s, schemaVersion: 2, snapshots: [] }),
+};
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
@@ -53,8 +58,17 @@ export function parseState(raw: unknown): PlayerState {
   const answers = isObj(s.answers) ? s.answers : {};
   const notes = isObj(s.notes) ? s.notes : {};
   const strList = (x: unknown) => (Array.isArray(x) ? x.filter((i): i is string => typeof i === 'string') : []);
+  const snapshots: Snapshot[] = (Array.isArray(s.snapshots) ? s.snapshots : [])
+    .filter((x): x is Record<string, unknown> => isObj(x) && typeof x.id === 'string' && typeof x.at === 'string' && isObj(x.answers))
+    .slice(-MAX_SNAPSHOTS)
+    .map((x) => ({
+      id: x.id as string,
+      at: x.at as string,
+      ...(typeof x.label === 'string' && x.label.trim() ? { label: x.label } : {}),
+      answers: Object.fromEntries(Object.entries(x.answers as object).filter(([, a]) => isObj(a))) as Snapshot['answers'],
+    }));
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     contentVersion: typeof s.contentVersion === 'string' ? s.contentVersion : '',
     createdAt: typeof s.createdAt === 'string' ? s.createdAt : new Date().toISOString(),
     settings: {
@@ -70,6 +84,7 @@ export function parseState(raw: unknown): PlayerState {
     notes: Object.fromEntries(Object.entries(notes).filter(([, t]) => typeof t === 'string')) as Record<string, string>,
     sourcesOpened: strList(s.sourcesOpened),
     seenAchievements: strList(s.seenAchievements),
+    snapshots,
   };
 }
 

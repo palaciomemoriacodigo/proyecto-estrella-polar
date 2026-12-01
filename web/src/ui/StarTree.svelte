@@ -27,7 +27,7 @@
   }
 </script>
 
-<svg viewBox="0 0 {lay.width} {lay.height}" class="tree" role="img" aria-label={t('tree.aria')}>
+<svg viewBox="0 0 {lay.width} {lay.height}" class="tree" role="group" aria-label={t('tree.aria')}>
   <defs>
     <radialGradient id="halo">
       <stop offset="0%" stop-color="#f2c46d" stop-opacity="0.45" />
@@ -67,7 +67,7 @@
       {:else}
         <a href="#/" onclick={(e) => { e.preventDefault(); openGroup = g.id; }} aria-label={tx(group.name)}>
           <circle cx={g.x} cy={g.y} r="12" class="hub-dot closed" />
-          <text x={g.x} y={g.y + 28} text-anchor="middle" class="group-name">{tx(group.name)}</text>
+          <text x={g.x} y={g.y + 28} text-anchor="middle" class="group-name" aria-hidden="true">{tx(group.name)}</text>
         </a>
       {/if}
     </g>
@@ -81,12 +81,12 @@
       >
         <g class="lens" class:sealed={l.sealed} class:done={lp.status === 'complete'}>
           <rect x={l.x - 16} y={l.y - 16} width="32" height="32" rx="4" transform="rotate(45 {l.x} {l.y})" />
-          <text x={l.x} y={l.y + 5} text-anchor="middle" class="glyph">{l.glyph}</text>
-          <text x={l.x} y={l.y + 32} text-anchor="middle" class="pct">
-            {l.sealed ? '✦' : pct(lp.progress)}
-          </text>
         </g>
       </a>
+      <g class="lens-label" class:sealed={l.sealed} aria-hidden="true">
+        <text x={l.x} y={l.y + 5} text-anchor="middle" class="glyph">{l.glyph}</text>
+        <text x={l.x} y={l.y + 32} text-anchor="middle" class="pct">{l.sealed ? '✦' : pct(lp.progress)}</text>
+      </g>
       {#each l.nodes as n}
         {@const ns = d.nodes[n.id]}
         {@const node = nodeById.get(n.id)!}
@@ -118,9 +118,10 @@
   .lens rect { fill: var(--niebla); stroke: var(--estrella); stroke-width: 1.4; }
   .lens.done rect { fill: rgba(242, 196, 109, 0.22); }
   .lens.sealed rect { stroke: var(--grieta); stroke-dasharray: 4 3; }
-  .lens .glyph { font-family: var(--f-titulo); font-size: 15px; font-weight: 700; fill: var(--estrella-viva); }
-  .lens.sealed .glyph { fill: var(--ceniza); }
-  .lens .pct { font-size: 10px; fill: var(--ceniza); font-variant-numeric: tabular-nums; }
+  .lens-label { pointer-events: none; }
+  .lens-label .glyph { font-family: var(--f-titulo); font-size: 15px; font-weight: 700; fill: var(--estrella-viva); }
+  .lens-label.sealed .glyph { fill: var(--ceniza); }
+  .lens-label .pct { font-size: 10px; fill: var(--ceniza); font-variant-numeric: tabular-nums; }
   .node-body { fill: var(--piedra); stroke: var(--grieta); stroke-width: 1.5; transition: fill 500ms ease; }
   .node.lit .node-body { fill: var(--estrella); stroke: var(--estrella-viva); }
   .node-arc { fill: none; stroke: var(--estrella); stroke-width: 3; stroke-linecap: round; }

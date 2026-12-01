@@ -9,6 +9,7 @@ export type Route =
   | { name: 'grimoire'; id?: string }
   | { name: 'journal' }
   | { name: 'cenital' }
+  | { name: 'evolution' }
   | { name: 'settings' };
 
 function parse(hash: string): Route {
@@ -20,6 +21,7 @@ function parse(hash: string): Route {
     case 'grimorio': return { name: 'grimoire', id: parts[1] };
     case 'diario': return { name: 'journal' };
     case 'cenital': return { name: 'cenital' };
+    case 'evolucion': return { name: 'evolution' };
     case 'ajustes': return { name: 'settings' };
     default: return { name: 'tree' };
   }
@@ -34,6 +36,7 @@ export function href(route: Route): string {
     case 'grimoire': return route.id ? `#/grimorio/${route.id}` : '#/grimorio';
     case 'journal': return '#/diario';
     case 'cenital': return '#/cenital';
+    case 'evolution': return '#/evolucion';
     case 'settings': return '#/ajustes';
     default: return '#/';
   }

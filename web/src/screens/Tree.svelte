@@ -13,6 +13,7 @@
 </script>
 
 <section class="stack">
+  <h1 class="sr-only">{t('tree.title')}</h1>
   <StarTree bind:openGroup />
 
   <div class="row center">

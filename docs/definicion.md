@@ -371,7 +371,8 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Especialización | `#/rama/<id>/subir` | Preguntas de la rama, nodo a nodo |
 | Cambiar respuesta | `#/pregunta/<id>` | Una pregunta con su respuesta actual |
 | Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
-| Diario | `#/diario` | Nivel, XP, logros y notas de «Matizar» |
+| Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
+| Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
 | Ajustes | `#/ajustes` | Idioma, estilo, exportar, importar y borrar todo (con confirmación) |
 | Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, una línea por rama, perfil común (dominios que se repiten, valores, estilo, escalas) y últimos matices; imprimir o guardar en PDF |
 
@@ -477,11 +478,11 @@ credits:
 
 ## Estado del jugador y versiones del contenido
 
-Vive en `localStorage` bajo la clave `estrella-polar:v1`.
+Vive en `localStorage` bajo la clave `estrella-polar:v1` (la clave no cambia; la versión va dentro, en `schemaVersion`). El formato actual es el **2**, que añade `snapshots` y `settings.modifiers`; las partidas en formato 1 se migran solas al cargarlas (D18).
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "contentVersion": "2026.12.0",
   "createdAt": "2026-12-01T10:00:00Z",
   "settings": { "lang": "es", "style": "equilibrado" },
@@ -492,7 +493,10 @@ Vive en `localStorage` bajo la clave `estrella-polar:v1`.
   "skipped": [],
   "notes": { "q.rueda.salud": "Duermo poco" },
   "sourcesOpened": ["rueda:0"],
-  "seenAchievements": ["primera-luz"]
+  "seenAchievements": ["primera-luz"],
+  "snapshots": [
+    { "id": "…", "at": "2026-12-01T10:05:00Z", "label": "Antes de cambiar de trabajo", "answers": { "…": "…" } }
+  ]
 }
 ```
 
@@ -523,6 +527,8 @@ proyecto-estrella-polar/
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** en notebook (v0.2): miles de jugadores aleatorios para detectar ramas que no se completan, reglas que no saltan o dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 22 pantallas y estados; el CI falla con cualquier violación.
+- **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 
 ## Principios y riesgos
@@ -542,7 +548,9 @@ proyecto-estrella-polar/
 2. **v0.2 — Las 6 ramas (hecha, contenido en revisión):** banco de 54 preguntas en 15 nodos con puentes, lecturas `pillars`, `venn` y `sentence` en ambos motores, visuales propios (templo, círculos, anillos, triángulo) y `estrella simulate` con su informe en `docs/calibracion.md`. Pendiente para llegar a 60–80 preguntas: más variedad en PERMA y SDT y equilibrar la exposición de dominios.
 3. **v0.3 — Vista cenital (hecha, reglas en revisión):** pantalla `#/cenital`, lenguaje de reglas con dominios, lecturas y estados (D15), 14 reglas calibradas con la simulación, top con empates sin sesgo alfabético (D14), versión imprimible y logro Cartógrafo.
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
-5. **v1.0 — Lanzamiento:** accesibilidad AA verificada, pruebas con personas reales, revisión de textos y créditos en español.
+5. **v1.0 — Lanzamiento (en curso):**
+   - Hecho: accesibilidad AA verificada y automatizada en el CI (D20), funcionamiento sin conexión e instalable como app (D19) y «Tu evolución» con instantáneas (D18).
+   - Falta: pruebas con personas reales y revisión de textos y créditos en español.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
 
@@ -563,6 +571,8 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Banco v0.2 de las 6 ramas, lecturas y simulación (D11–D13)
 - [x] Vista cenital y reglas v0.3 (D14–D15)
 - [x] Miradas del mundo, frase editable, Rueda arrastrable y español primero (D16–D17)
+- [x] Accesibilidad AA en el CI, modo sin conexión e instalable, «Tu evolución» (D18–D20)
+- [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`
 - [ ] Cerrar los catálogos: 16 dominios, 20 valores y 12 estilos

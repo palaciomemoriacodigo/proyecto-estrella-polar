@@ -16,6 +16,22 @@ describe('estado', () => {
     expect(() => importState('{"schemaVersion": 99}')).toThrow('newer-schema');
   });
 
+  it('migra el formato 1 al 2 sin perder nada', () => {
+    const v1 = { schemaVersion: 1, settings: { lang: 'es', style: 'cronista' }, answers: { a: { value: 3, at: 'x' } }, seed: 9 };
+    const s = parseState(v1);
+    expect(s.schemaVersion).toBe(2);
+    expect(s.snapshots).toEqual([]);
+    expect(s.answers).toEqual({ a: { value: 3, at: 'x' } });
+    expect(s.settings.style).toBe('cronista');
+  });
+
+  it('filtra instantáneas corruptas y limita cuántas se guardan', () => {
+    const many = Array.from({ length: 30 }, (_, i) => ({ id: `s${i}`, at: `t${i}`, answers: {} }));
+    const s = parseState({ schemaVersion: 2, snapshots: [...many, { id: 1 }, 'x', { id: 'ok', at: 't', answers: 'no' }] });
+    expect(s.snapshots).toHaveLength(24);
+    expect(s.snapshots[0].id).toBe('s6');
+  });
+
   it('repara campos corruptos sin perder lo válido', () => {
     const s = parseState({
       schemaVersion: 1,

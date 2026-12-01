@@ -210,6 +210,7 @@
   {/if}
 
   <div class="row no-print">
+    <a class="btn" href={href({ name: 'evolution' })}>{t('evolution.title')}</a>
     <button onclick={() => print()}>{t('cenital.print')}</button>
     <a class="btn ghost" href={href({ name: 'settings' })}>{t('settings.export')}</a>
   </div>

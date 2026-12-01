@@ -144,7 +144,14 @@
         {#if lens}<span class="muted">{tx(lens.name)}{node ? ` · ${tx(node.name)}` : ''}</span>{/if}
       </div>
       {#if queue.length > 1}
-        <div class="dots" aria-label={t('play.step', { n: step + 1, total: queue.length })}>
+        <div
+          class="dots"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={queue.length}
+          aria-valuenow={step + 1}
+          aria-label={t('play.step', { n: step + 1, total: queue.length })}
+        >
           {#each queue as _, i}<span class:done={i < step} class:now={i === step}></span>{/each}
         </div>
       {/if}

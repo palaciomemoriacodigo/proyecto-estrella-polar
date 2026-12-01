@@ -1,0 +1,92 @@
+"""Auditoría de accesibilidad (WCAG 2.1 A/AA + buenas prácticas) con axe-core.
+
+Recorre todas las pantallas con partidas de los fixtures y falla si axe
+encuentra alguna violación. Requiere la web servida (npm run preview) y Chrome.
+
+Uso: python e2e/a11y.py [URL_BASE] [RUTA_CHROME]
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:4173/proyecto-estrella-polar/"
+CHROME = sys.argv[2] if len(sys.argv) > 2 else "/usr/bin/google-chrome"
+AXE = ROOT / "web" / "node_modules" / "axe-core" / "axe.min.js"
+TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]
+
+
+def fixture_state(name: str) -> dict:
+    state = json.loads((ROOT / "fixtures" / f"{name}.json").read_text(encoding="utf-8"))["state"]
+    state["seenAchievements"] = ["primera-luz", "puente", "rama-completa", "constelacion", "cartografo", "erudito"]
+    state["settings"]["modifiers"] = ["lagom", "oubaitori", "wabisabi"]
+    return state
+
+
+FULL = fixture_state("rules-status-coincidence")
+HALF = fixture_state("all-lenses-half")
+ROUTES = [
+    ("portada", None, ""),
+    ("árbol", FULL, "#/"),
+    ("árbol a medias", HALF, "#/"),
+    ("viaje", HALF, "#/viaje"),
+    *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt"]],
+    ("cenital", FULL, "#/cenital"),
+    ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
+    ("evolución vacía", FULL, "#/evolucion"),
+    ("evolución con instantánea", fixture_state("with-snapshot"), "#/evolucion"),
+    ("grimorio", FULL, "#/grimorio"),
+    ("grimorio ikigai", FULL, "#/grimorio/ikigai"),
+    ("grimorio oubaitori", FULL, "#/grimorio/oubaitori"),
+    ("diario", FULL, "#/diario"),
+    ("ajustes", FULL, "#/ajustes"),
+    ("pregunta chips", FULL, "#/pregunta/q.pasion.flow"),
+    ("pregunta ordenar", FULL, "#/pregunta/q.valores.top"),
+    ("pregunta slider", FULL, "#/pregunta/q.rueda.salud"),
+]
+
+JS = """async (tags) => {
+  const r = await axe.run(document, { runOnly: { type: 'tag', values: tags } });
+  return r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help,
+    targets: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }));
+}"""
+
+
+async def main() -> int:
+    failures = 0
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        page = await browser.new_page(viewport={"width": 390, "height": 844}, locale="es-ES")
+        errors: list[str] = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        for name, state, route in ROUTES:
+            await page.goto(BASE)
+            if state is None:
+                await page.evaluate("localStorage.clear()")
+            else:
+                await page.evaluate("s => localStorage.setItem('estrella-polar:v1', JSON.stringify(s))", state)
+            await page.goto(BASE + route)
+            await page.reload()
+            await page.wait_for_timeout(600)
+            await page.add_script_tag(path=str(AXE))
+            violations = await page.evaluate(JS, TAGS)
+            status = "ok " if not violations else "MAL"
+            print(f"{status} {name}")
+            for v in violations:
+                failures += 1
+                print(f"    [{v['impact']}] {v['id']}: {v['help']} → {', '.join(v['targets'])}")
+        await browser.close()
+    for e in errors:
+        failures += 1
+        print(f"MAL error de JavaScript: {e}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))

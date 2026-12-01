@@ -342,6 +342,7 @@
         "lenses_complete": 6,
         "nodes_lit": 15,
         "notes": 0,
+        "snapshots": 0,
         "sources_opened": 0
       },
       "next_level": "guardian",
@@ -1044,7 +1045,7 @@
     "contentVersion": "2026.12.0",
     "createdAt": "2026-12-01T10:00:00Z",
     "notes": {},
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "seed": 11,
     "seenAchievements": [],
     "settings": {
@@ -1052,6 +1053,7 @@
       "style": "equilibrado"
     },
     "skipped": [],
+    "snapshots": [],
     "sourcesOpened": []
   }
 }

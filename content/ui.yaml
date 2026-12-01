@@ -32,6 +32,7 @@ strings:
   footer.source: { es: Código abierto, en: Open source }
 
   # Árbol
+  tree.title: { es: Tu árbol, en: Your tree }
   tree.aria: { es: Árbol de habilidades con la estrella polar en lo alto, en: Skill tree with the pole star at the top }
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
@@ -122,6 +123,26 @@ strings:
   summary.center: { es: Centro, en: Centre }
   summary.near: { es: Casi en el centro, en: Almost at the centre }
   summary.missing: { es: "falta", en: "missing" }
+
+  # Tu evolución
+  evolution.title: { es: Tu evolución, en: How you change }
+  evolution.intro: { es: "Guarda cómo estás hoy y vuelve dentro de unas semanas o unos meses: verás qué se ha movido en tu árbol. Útil antes y después de una decisión importante.", en: "Save how you are today and come back in a few weeks or months: you'll see what has moved in your tree. Useful before and after an important decision." }
+  evolution.label: { es: "Nombre de la instantánea (opcional)", en: "Snapshot name (optional)" }
+  evolution.label.placeholder: { es: "Por ejemplo: antes de cambiar de trabajo", en: "For example: before changing jobs" }
+  evolution.save: { es: Guardar instantánea de hoy, en: Save today's snapshot }
+  evolution.private: { es: "Se guarda solo en este navegador, junto a tu partida, y viaja con la exportación.", en: "It's stored only in this browser, with your save, and travels with the export." }
+  evolution.none: { es: "Aún no tienes instantáneas. Guarda la primera y cambia tus respuestas cuando tu vida cambie.", en: "You have no snapshots yet. Save the first one and update your answers when your life changes." }
+  evolution.compare: { es: Comparar el presente con…, en: Compare the present with… }
+  evolution.delete: { es: Borrar instantánea, en: Delete snapshot }
+  evolution.delete.yes: { es: Borrar, en: Delete }
+  evolution.moved: { es: Lo que más se ha movido, en: What has moved most }
+  evolution.moved.help: { es: "El punto gris es entonces; el de color, ahora (escala 0–10).", en: "The grey dot is then; the coloured one, now (0–10 scale)." }
+  evolution.still: { es: "Desde entonces nada se ha movido más de medio punto.", en: "Nothing has moved more than half a point since then." }
+  evolution.rules: { es: Lo que aparece y lo que se va, en: What appears and what fades }
+  evolution.readings: { es: Tus lecturas entonces y ahora, en: Your readings then and now }
+  evolution.same: { es: Sin cambios en, en: No change in }
+  evolution.then: { es: Entonces, en: Then }
+  evolution.now: { es: Ahora, en: Now }
 
   # Diario
   journal.achievements: { es: Logros, en: Achievements }

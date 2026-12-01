@@ -220,6 +220,7 @@
         "lenses_complete": 0,
         "nodes_lit": 0,
         "notes": 0,
+        "snapshots": 0,
         "sources_opened": 0
       },
       "next_level": "buscador",
@@ -438,7 +439,7 @@
       "q.inventada": "x",
       "q.rueda.salud": "   "
     },
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "seed": 7,
     "seenAchievements": [],
     "settings": {
@@ -449,6 +450,7 @@
       "q.rueda.dinero",
       "q.inventada"
     ],
+    "snapshots": [],
     "sourcesOpened": []
   }
 }

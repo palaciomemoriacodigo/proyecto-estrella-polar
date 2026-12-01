@@ -228,6 +228,7 @@
         "lenses_complete": 0,
         "nodes_lit": 1,
         "notes": 1,
+        "snapshots": 0,
         "sources_opened": 0
       },
       "next_level": "buscador",
@@ -456,7 +457,7 @@
     "notes": {
       "q.rueda.salud": "Duermo poco"
     },
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "seed": 48213,
     "seenAchievements": [],
     "settings": {
@@ -464,6 +465,7 @@
       "style": "equilibrado"
     },
     "skipped": [],
+    "snapshots": [],
     "sourcesOpened": []
   }
 }

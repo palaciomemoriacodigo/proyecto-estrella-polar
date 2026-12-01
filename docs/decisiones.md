@@ -143,3 +143,40 @@ Las etiquetas del YAML deciden qué muestra cada rama: el Ikigai, centro e inter
 **Decisión.** Las tradiciones culturales (Lagom, Oubaitori, Wabi-sabi…) se implementan como **miradas**: un YAML en `content/modifiers/` con crédito verificado y **reflexiones** escritas con el lenguaje de reglas. Pueden no tener condición (`when` opcional) ni ramas requeridas. El motor calcula siempre las reflexiones que se cumplen (paridad Python/TS). El jugador activa las miradas que quiera en la vista cenital y se guardan en `settings.modifiers`, sin cambiar ningún cálculo. Se añaden las condiciones `spread` (distancia entre escalas) y `has` (tomar un elemento de una lectura).
 
 **Por qué.** Estas tradiciones no son cuestionarios, sino formas de mirar. Como reflexiones opcionales no imponen una lectura y no fuerzan a nadie a verlas, y añadir una nueva es solo YAML, lo que sirve para el plan de 28. Las atribuciones se verificaron con fuentes (Visit Sweden y Wikipedia para Lagom; Soka Gakkai y Wikipedia para Oubaitori, con aviso de que la autoría del Ongi Kuden es discutida; Merriam-Webster y Wikipedia para Wabi-sabi).
+
+---
+
+## D18 · «Tu evolución» y estado en formato 2
+
+**Decisión.** El jugador puede guardar instantáneas con nombre (una copia de sus respuestas, como mucho 24) y comparar el presente con cualquiera de ellas. La comparación pasa las respuestas de la instantánea por el mismo motor y muestra:
+
+- las escalas que más se han movido (medio punto o más);
+- las coincidencias y tensiones que aparecen o se van;
+- las lecturas que cambiaron.
+
+Para guardarlas, el estado pasa al formato 2 (`snapshots`), con migración automática desde el 1 y tests. Hay un logro nuevo, Bitácora.
+
+**Por qué.** El objetivo final es ayudar a tomar decisiones y ver la propia vida. Un retrato fijo sirve una vez; ver cómo cambia antes y después de una decisión es lo que hace que la herramienta vuelva a ser útil. Todo se queda en el navegador y viaja con la exportación, así que se mantienen el coste 0 € y la privacidad.
+
+## D19 · Funciona sin conexión e instalable
+
+**Decisión.** Hay un manifiesto de app, iconos propios (SVG y PNG generados a partir de él) y un service worker escrito a mano (`web/sw-plugin.ts`) que se genera en cada build con la lista exacta de ficheros:
+
+- el HTML y `content.json` piden primero la red y, si no hay, usan la copia guardada;
+- el resto de ficheros, que llevan un hash en el nombre, usan primero la copia guardada;
+- cada build usa una caché versionada que borra las anteriores;
+- la búsqueda en caché ignora la cabecera `Vary`, porque GitHub Pages la envía y sin esto las peticiones con `Origin` no encontraban su copia.
+
+**Por qué.** Es un juego para el móvil: instalarlo y jugar en el metro sin cobertura es parte de la experiencia. Además, cuesta 0 € y no necesita dependencias.
+
+## D20 · Accesibilidad automatizada en el CI
+
+**Decisión.** `web/e2e/a11y.py` recorre 22 pantallas y estados con partidas de los fixtures y pasa axe-core (WCAG 2.1 A/AA y buenas prácticas). El CI y el despliegue fallan con cualquier violación. La primera pasada corrigió:
+
+- contenido fuera de las regiones de la página;
+- un SVG del árbol marcado como imagen que contenía enlaces;
+- el nombre accesible de las ramas, que no coincidía con el texto visible;
+- la falta de título h1 en el árbol;
+- un ARIA inválido en el progreso de las preguntas.
+
+**Por qué.** La accesibilidad AA es un requisito de la v1.0, y solo se mantiene si se comprueba en cada cambio.

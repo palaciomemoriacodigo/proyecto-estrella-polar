@@ -176,8 +176,11 @@ export type Style = 'explorador' | 'equilibrado' | 'cronista';
 export interface Answer { value?: number; options?: string[]; at: string }
 export type Draft = { value?: number; options?: string[] };
 
+/** Instantánea de las respuestas en un momento, para comparar con el presente. */
+export interface Snapshot { id: string; at: string; label?: string; answers: Record<string, Answer> }
+
 export interface PlayerState {
-  schemaVersion: 1;
+  schemaVersion: 2;
   contentVersion: string;
   createdAt: string;
   /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
@@ -188,6 +191,7 @@ export interface PlayerState {
   notes: Record<string, string>;
   sourcesOpened: string[];
   seenAchievements: string[];
+  snapshots: Snapshot[];
 }
 
 // ------------------------------------------------------------- resultados

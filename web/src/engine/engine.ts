@@ -560,6 +560,7 @@ export function computeProgression(
     active_lenses_remaining: ix.active.length - complete.length,
     sources_opened: new Set(state.sourcesOpened ?? []).size,
     coincidences: rules.coincidences.length,
+    snapshots: Array.isArray(state.snapshots) ? state.snapshots.length : 0,
   };
   const x = p.xp;
   const xp = x.answer * Object.keys(answers).length + x.nuance * notes + x.node_complete * lit.length
