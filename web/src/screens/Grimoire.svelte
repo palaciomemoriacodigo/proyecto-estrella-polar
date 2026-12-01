@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Emblem from '../ui/Emblem.svelte';
   // El Grimorio: el crédito a cada autor nunca está bloqueado.
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
@@ -51,9 +52,9 @@
     <ul class="list">
       {#each content.lenses as l}
         <li>
-          <a class="panel entry" href={href({ name: 'grimoire', id: l.id })}>
-            <strong>{tx(l.name)}</strong>
-            <span class="muted small">{tx(l.byline)}</span>
+          <a class="panel entry with-emblem" href={href({ name: 'grimoire', id: l.id })}>
+            <Emblem icon={l.icon} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : 'active'} size={38} />
+            <span class="entry-text"><strong>{tx(l.name)}</strong><span class="muted small">{tx(l.byline)}</span></span>
           </a>
         </li>
       {/each}
@@ -91,5 +92,7 @@
   dd { margin: 0; }
   .list { list-style: none; padding: 0; display: grid; gap: 10px; }
   .entry { display: grid; gap: 2px; color: inherit; text-decoration: none; }
+  .entry.with-emblem { grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+  .entry-text { display: grid; gap: 2px; }
   .entry strong { font-family: var(--f-titulo); }
 </style>

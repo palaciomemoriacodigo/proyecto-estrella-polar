@@ -122,6 +122,8 @@ export interface Lens {
   group: string;
   /** Nodos en orden: el viaje solo propone el primero pendiente. */
   sequential?: boolean;
+  /** Icono propio del árbol (ui/icons.ts); si falta, se usa la inicial. */
+  icon?: string;
   order: number;
   name: Text;
   byline: Text;

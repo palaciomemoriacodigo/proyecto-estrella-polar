@@ -7,14 +7,14 @@ import type { Content } from '../engine/types';
 export const W = 360;
 const STAR_Y = 62;
 const HUB_Y = 158;
-const LENS_Y = 228;
-const NODE_Y0 = 290;
+const LENS_Y = 232;
+const NODE_Y0 = 302;
 const NODE_GAP = 54;
 export const MAX_OPEN = 8;
 
 export interface TreeNode { id: string; x: number; y: number; bridge: boolean }
 export interface TreeLens {
-  id: string; x: number; y: number; sealed: boolean; glyph: string; nodes: TreeNode[];
+  id: string; x: number; y: number; sealed: boolean; glyph: string; icon?: string; nodes: TreeNode[];
 }
 export interface TreeGroup {
   id: string; x: number; y: number; open: boolean; lenses: TreeLens[];
@@ -55,6 +55,7 @@ export function layoutTree(content: Content, lang: 'es' | 'en', openGroup?: stri
     y: LENS_Y,
     sealed: l.status === 'sealed',
     glyph: glyphOf(l.name[lang] ?? l.name.es),
+    icon: l.icon,
     nodes: l.nodes.map((n, j) => ({ id: n.id, x: lx, y: NODE_Y0 + j * NODE_GAP, bridge: n.bridge })),
   });
 

@@ -2,6 +2,7 @@ id: eudaimonia
 status: active
 group: santuario
 order: 3
+icon: brote
 name: { es: La vida buena, en: The good life }
 byline: { es: Aristóteles, en: Aristotle }
 tagline:

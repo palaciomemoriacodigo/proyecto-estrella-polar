@@ -65,7 +65,7 @@ strings:
   rank.position: { es: "Puesto {n}", en: "Rank {n}" }
 
   # Recompensa
-  reward.lit: { es: "Nodo encendido: {node}", en: "Node alight: {node}" }
+  reward.banner: { es: Nodo encendido, en: Node lit }
   reward.progress: { es: Tu estrella avanza, en: Your star moves on }
   reward.level: { es: "Nuevo nivel: {level}", en: "New level: {level}" }
   reward.branch-complete: { es: Rama completa, en: Branch complete }

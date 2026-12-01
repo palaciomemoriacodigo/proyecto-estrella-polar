@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Emblem from '../ui/Emblem.svelte';
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
@@ -11,7 +12,8 @@
     const next = game.derived?.next;
     return next ? game.content!.lenses.find((l) => l.nodes.some((n) => n.id === next))?.group : undefined;
   };
-  let openGroup = $state<string | undefined>(groupOfNext());
+  // Sin siguiente nodo (todo encendido), se abre la constelación del rumbo.
+  let openGroup = $state<string | undefined>(groupOfNext() ?? game.state?.settings.focus);
 
   const statusKey = (s: string) =>
     s === 'complete' ? t('status.complete') : s === 'provisional' ? t('status.provisional') : s === 'sealed' ? t('lens.sealed') : t('status.open');
@@ -48,15 +50,18 @@
         {@const p = d.progress[l.id]}
         <li>
           <a class="panel lens" class:sealed={l.status === 'sealed'} href={href(l.status === 'sealed' ? { name: 'grimoire', id: l.id } : { name: 'lens', id: l.id })}>
-            <div class="spread">
-              <strong>{tx(l.name)}</strong>
-              <span class="badge" class:lit={p.status === 'complete' || p.status === 'provisional'}>{statusKey(p.status)}</span>
+            <Emblem icon={l.icon} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={46} />
+            <div class="lens-body">
+              <div class="spread">
+                <strong>{tx(l.name)}</strong>
+                <span class="badge" class:lit={p.status === 'complete' || p.status === 'provisional'}>{statusKey(p.status)}</span>
+              </div>
+              <span class="muted small">{tx(l.byline)}</span>
+              {#if l.status === 'active'}
+                <div class="bar" aria-hidden="true"><span style="width: {p.progress * 100}%"></span></div>
+                <span class="sr-only">{pct(p.progress)}</span>
+              {/if}
             </div>
-            <span class="muted small">{tx(l.byline)}</span>
-            {#if l.status === 'active'}
-              <div class="bar" aria-hidden="true"><span style="width: {p.progress * 100}%"></span></div>
-              <span class="sr-only">{pct(p.progress)}</span>
-            {/if}
           </a>
         </li>
       {/each}
@@ -67,7 +72,9 @@
 <style>
   .center { justify-content: center; }
   .lenses { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .lens { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+  .lens { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+  .lens-body { display: grid; gap: 6px; min-width: 0; }
+  .lens:hover { border-color: rgba(240, 192, 104, 0.45); }
   .lens strong { font-family: var(--f-titulo); }
   .lens.sealed { opacity: 0.7; border-style: dashed; }
   h2 .small { font-family: var(--f-ui); letter-spacing: 0; font-weight: 400; }

@@ -2,6 +2,7 @@ id: sdt
 status: active
 group: espejo
 order: 3
+icon: triada
 name: { es: Autodeterminación, en: Self-Determination }
 byline: { es: Edward L. Deci y Richard M. Ryan, en: Edward L. Deci and Richard M. Ryan }
 tagline:

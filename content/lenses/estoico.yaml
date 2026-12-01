@@ -2,6 +2,7 @@ id: estoico
 status: active
 group: santuario
 order: 2
+icon: balanza
 name: { es: La dicotomía del control, en: The dichotomy of control }
 byline: { es: Epicteto, en: Epictetus }
 tagline:

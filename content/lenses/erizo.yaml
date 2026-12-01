@@ -2,6 +2,7 @@ id: erizo
 status: active
 group: brujula
 order: 2
+icon: foco
 # Nombre propio: «Hedgehog Concept» figura como marca solicitada por Jim Collins (D32).
 name: { es: El Foco, en: The Focus }
 byline: { es: Jim Collins, en: Jim Collins }

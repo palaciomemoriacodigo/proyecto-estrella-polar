@@ -2,6 +2,7 @@ id: ikigai
 status: active
 group: brujula
 order: 1
+icon: ikigai
 name: { es: Ikigai, en: Ikigai }
 byline:
   es: Tradición japonesa · diagrama de Andrés Zuzunaga

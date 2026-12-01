@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Emblem from '../ui/Emblem.svelte';
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { indexOf } from '../engine/engine';
@@ -30,7 +31,8 @@
 {:else}
   <section class="stack rise">
     <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
-    <header>
+    <header class="lens-head">
+      <Emblem icon={lens.icon} glyph={tx(lens.name).charAt(0)} state={lens.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={64} />
       <h1>{tx(lens.name)}</h1>
       <p class="muted">{tx(lens.byline)} · <a href={href({ name: 'grimoire', id: lens.id })}>{t('lens.grimoire')}</a></p>
       <p class="lore">{tx(lens.tagline)}</p>
@@ -93,6 +95,10 @@
 {/if}
 
 <style>
+  .lens-head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .lens-head > :global(svg) { grid-row: span 2; }
+  .lens-head h1, .lens-head p { margin: 0; }
+  .lens-head .lore { grid-column: 1 / -1; margin-top: 10px; }
   .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .qs li { display: grid; gap: 2px; border-top: 1px solid var(--grieta); padding-top: 8px; }
   h3 { margin: 0; }

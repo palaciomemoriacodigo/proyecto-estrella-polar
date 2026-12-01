@@ -16,7 +16,11 @@
 </script>
 
 <g class="star" aria-hidden="true">
-  <circle cx={x} cy={y} r={r * 2.2} fill="url(#halo)" />
+  <circle cx={x} cy={y} r={r * 2.6} fill="url(#halo)" />
+  <!-- Destello en cruz, como una estrella vista a través del frío. -->
+  <line x1={x - r * 3.4} y1={y} x2={x + r * 3.4} y2={y} class="flare" />
+  <line x1={x} y1={y - r * 2.6} x2={x} y2={y + r * 2.6} class="flare" />
+  <g class="rays" style:transform-origin="{x}px {y}px">
   {#each Array(rays) as _, i}
     {@const a = ((2 * Math.PI) / rays) * i}
     <line
@@ -30,10 +34,14 @@
       stroke-linecap="round"
     />
   {/each}
+  </g>
   <polygon {points} fill="var(--estrella-viva)" stroke="var(--estrella)" stroke-width="1" class="core" />
 </g>
 
 <style>
-  .core { animation: pulse 4s ease-in-out infinite; transform-origin: center; }
+  .core { animation: pulse 4s ease-in-out infinite; transform-origin: center; filter: drop-shadow(0 0 6px #ffd98f); }
+  .flare { stroke: #fff4d6; stroke-opacity: 0.35; stroke-width: 0.8; stroke-linecap: round; }
+  .rays { animation: spin 90s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
 </style>

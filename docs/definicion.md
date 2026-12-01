@@ -444,20 +444,34 @@ La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ram
 
 ## Diseño visual de fantasía oscura
 
-Oscuridad por defecto y luz como recompensa.
+Un santuario bajo el cielo nocturno: piedra tallada, oro antiguo, ascuas y escarcha. Oscuridad por defecto y luz como recompensa (D34).
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--abismo` | #0B0D14 | Fondo principal |
-| `--niebla` | #141826 | Paneles |
-| `--piedra` | #1C2133 | Tarjetas y nodos apagados |
-| `--grieta` | #2E3550 | Bordes y líneas del árbol |
-| `--pergamino` | #E8E4D8 | Texto principal |
-| `--ceniza` | #A7A3B8 | Texto secundario |
-| `--estrella` | #F2C46D | Luz: nodos encendidos, XP, la estrella |
-| `--estrella-viva` | #FFE3A3 | Brillo |
+| `--abismo` | #05070F | Cielo de fondo |
+| `--niebla` | #11141F | Base de las losas |
+| `--piedra` | #1A1E2D | Botones y tablillas |
+| `--grieta` | #2D3249 | Bordes apagados |
+| `--pergamino` | #ECE5D2 | Texto principal |
+| `--ceniza` | #AAA6BB | Texto secundario |
+| `--estrella` | #F0C068 | Oro: nodos encendidos, XP, filos y esquinas |
+| `--estrella-viva` | #FFE2A0 | Brillo y títulos |
+| `--oro-viejo` | #A8782E | Sombra del oro en títulos y sellos |
+| `--ascua` | #FF8A4C | Gemas a medio llenar y destellos |
 | `--brasa` | #C8553D | Tensiones y zonas en sombra |
-| `--escarcha` | #7FB3C8 | Coincidencias, enlaces y nodos puente |
+| `--escarcha` | #8FC7D8 | Coincidencias, enlaces, nodos puente y constelaciones plegadas |
+
+**Materiales y piezas (D34).**
+
+- **Cielo** (`ui/Sky.svelte`): estrellas generadas con semilla (siempre el mismo cielo), unas pocas que titilan, nebulosa violeta y turquesa que deriva muy despacio y viñeta.
+- **Losas** (`.panel`): piedra con biselado interior y esquinas engastadas en oro.
+- **Sellos** (`.primary`): botones de oro batido con texto en Cinzel; los secundarios, piedra con filo de oro.
+- **Tablillas** (`.chip`): opciones que se encienden al elegirlas.
+- **Barras de esencia**: oro líquido con marcas cada 10 %.
+- **HUD**: emblema de la estrella, nivel en Cinzel, barra de XP del nivel y navegación con iconos propios.
+- **Árbol**: cada rama es un engaste octogonal con su icono y un anillo de progreso; cada nodo, una gema que se llena de luz pregunta a pregunta y se enciende al completarse; el camino al siguiente nodo fluye.
+- **Recompensa**: estandarte «Nodo encendido» que cruza la pantalla, el emblema de la rama en oro y rayos que giran.
+- **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML) y por sección. Si una rama no tiene icono, se dibuja su inicial.
 
 **Tipografía** (OFL, servida localmente): Cinzel para títulos y ramas, EB Garamond para el lore y el Grimorio, e Inter para preguntas, opciones y números.
 

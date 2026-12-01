@@ -293,6 +293,8 @@ class Lens(Strict):
     planned_reading: ReadingKind | None = None
     # Nodos en orden: el viaje solo propone el primero pendiente (p. ej. Vida A antes que B).
     sequential: bool = False
+    # Icono propio del árbol (web/src/ui/icons.ts); si no existe, se dibuja la inicial.
+    icon: Id | None = None
     credits: Credits
 
     @model_validator(mode="after")

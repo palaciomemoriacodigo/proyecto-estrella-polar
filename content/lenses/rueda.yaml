@@ -2,6 +2,7 @@ id: rueda
 status: active          # active | sealed
 group: espejo
 order: 1
+icon: rueda
 # Nombre propio: «Wheel of Life» figura como marca en EE. UU. (D9, D32).
 name: { es: Rueda del equilibrio, en: Life Balance Wheel }
 byline: { es: Paul J. Meyer, en: Paul J. Meyer }

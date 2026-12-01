@@ -2,6 +2,7 @@ id: circulo
 status: active
 group: brujula
 order: 3
+icon: circulo
 name: { es: Círculo Dorado, en: Golden Circle }
 byline: { es: Simon Sinek, en: Simon Sinek }
 tagline:

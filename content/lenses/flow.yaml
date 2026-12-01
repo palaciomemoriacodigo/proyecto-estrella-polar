@@ -2,6 +2,7 @@ id: flow
 status: active
 group: crisol
 order: 1
+icon: ola
 name: { es: Flow, en: Flow }
 byline: { es: Mihaly Csikszentmihalyi, en: Mihaly Csikszentmihalyi }
 tagline:

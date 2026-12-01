@@ -2,6 +2,7 @@ id: sentido
 status: active
 group: santuario
 order: 1
+icon: llama
 name: { es: Las tres vías del sentido, en: The three paths to meaning }
 byline: { es: Viktor E. Frankl, en: Viktor E. Frankl }
 tagline:

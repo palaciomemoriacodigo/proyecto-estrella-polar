@@ -2,6 +2,7 @@ id: odisea
 status: active
 group: encrucijada
 order: 1
+icon: sendas
 # Nombre propio: el método se llama «Odyssey Plans» en «Designing Your Life» (marca registrada) (D32).
 name: { es: Tres vidas posibles, en: Three possible lives }
 byline: { es: Bill Burnett y Dave Evans, en: Bill Burnett and Dave Evans }

@@ -316,3 +316,19 @@ Se mantienen Ikigai, Círculo Dorado (no se encontró «Golden Circle» como mar
 
 **Corrección de paso.** Al revisar la rama se vio que su radar, y también los de la SDT y Flow, se ofrecían como «arrastrables» aunque cada eje mezcla un slider con dilemas: arrastrar cambiaba solo el slider y el punto no quedaba donde se soltaba. Ahora un radar solo es editable si cada eje lo alimenta una única pregunta de la rama y es un slider; en la práctica, solo la Rueda del equilibrio.
 
+## D34 · Identidad visual de videojuego
+
+**Decisión.** El juego se veía como una web oscura con botones de píldora. Se rehace la piel sin tocar el motor ni el contenido:
+
+- un cielo nocturno vivo detrás de todo (estrellas con semilla, nebulosa, viñeta);
+- materiales de santuario: losas de piedra con esquinas de oro, sellos de oro batido, tablillas rúnicas y barras de esencia;
+- un HUD de juego con emblema, nivel, barra de XP e iconos;
+- el árbol como mapa celeste: engastes octogonales con icono por rama y anillo de progreso, gemas que se llenan de luz y un camino que fluye hacia el siguiente nodo;
+- un único momento orquestado de recompensa: el estandarte «Nodo encendido».
+
+Los iconos son trazos propios (`ui/icons.ts`); cada rama elige el suyo con `icon` en su YAML (dato opcional, no afecta al motor ni a los fixtures).
+
+**Por qué.** La promesa es «como un videojuego, pero útil». La identidad se apoya en lo que ya es el juego (la estrella polar, el árbol, la luz como recompensa) en vez de añadir adornos genéricos: la audacia se concentra en el cielo y el árbol, y el resto se mantiene sobrio. Todo es CSS y SVG propios, sin imágenes ni fuentes nuevas, así que el coste sigue en 0 € y funciona sin conexión.
+
+**Calidad.** Las animaciones se desactivan con «reducir movimiento»; el cielo no recibe eventos ni lo leen los lectores de pantalla; la auditoría axe pasa en las 35 pantallas (los textos de la navegación quedan para lectores de pantalla en móviles estrechos) y la impresión sigue en papel claro.
+

@@ -2,6 +2,7 @@ id: perma
 status: active
 group: espejo
 order: 2
+icon: pilares
 # Nombre propio: PERMA ha figurado como marca registrada en EE. UU. a nombre de Martin Seligman (D32).
 name: { es: Los cinco pilares, en: The five pillars }
 byline: { es: Martin Seligman, en: Martin Seligman }

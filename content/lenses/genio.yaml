@@ -2,6 +2,7 @@ id: genio
 status: active
 group: crisol
 order: 2
+icon: cuadrante
 # Nombre propio: «Zone of Genius» figura como marca registrada en EE. UU. (D32).
 name: { es: Las cuatro zonas, en: The four zones }
 byline: { es: Gay Hendricks, en: Gay Hendricks }

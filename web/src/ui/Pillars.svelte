@@ -47,11 +47,11 @@
 
 <style>
   .pillars { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
-  .pediment { fill: none; stroke: var(--grieta); stroke-width: 1.5; }
-  .beam { fill: var(--piedra); stroke: var(--grieta); }
-  .ghost { fill: none; stroke: var(--grieta); stroke-dasharray: 3 4; }
-  .col { fill: rgba(242, 196, 109, 0.35); stroke: var(--estrella); stroke-width: 1.2; transition: all 500ms ease; }
-  .col.strong { fill: var(--estrella); }
+  .pediment { fill: rgba(10, 12, 24, 0.5); stroke: rgba(240, 192, 104, 0.4); stroke-width: 1.5; }
+  .beam { fill: #1a1e2d; stroke: rgba(240, 192, 104, 0.35); }
+  .ghost { fill: none; stroke: rgba(240, 192, 104, 0.2); stroke-dasharray: 3 4; }
+  .col { fill: rgba(242, 196, 109, 0.32); stroke: var(--estrella); stroke-width: 1.2; transition: all 500ms ease; }
+  .col.strong { fill: var(--estrella); filter: drop-shadow(0 0 10px rgba(255, 190, 100, 0.7)); }
   .col.weak { fill: rgba(200, 85, 61, 0.35); stroke: var(--brasa); }
   .score { font-size: 11px; fill: var(--ceniza); font-variant-numeric: tabular-nums; }
   .name { font-size: 11px; fill: var(--pergamino); }
