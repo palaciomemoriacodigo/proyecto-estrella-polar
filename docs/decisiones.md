@@ -571,3 +571,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 
 **Calidad.** Tests de `calmFor` y de `parseState` para el ajuste nuevo. Comprobado en escritorio con «reducir movimiento»: «Con animaciones» anima las 102 partículas del clima; «Sin animaciones» las para todas.
 
+
+## D56 · El Grimorio es una estantería
+
+**Decisión.** La portada del Grimorio deja de ser una lista de tarjetas y pasa a ser una estantería: un estante por región, en el orden del viaje, con un libro por rama. El lomo lleva el color de la región, el icono de la rama y su nombre en vertical; la altura y el grosor salen de un hash del id (siempre el mismo estante) y del largo del título. Un sello marca las ramas completas y una cinta roja de marcapáginas los libros de los que el jugador ya abrió alguna fuente (se deriva de `sourcesOpened`, sin datos nuevos). Cada estante acaba con un adorno de su bioma (pino en maceta, pecera, cristales, vela, flores) y dos libros tumbados; Pequeños pasos y las miradas del mundo tienen su propio estante (escalera y globo). La página de cada obra abre con una cubierta del mismo color, con el emblema y la cinta si procede.
+
+**Por qué.** Era la pantalla con menos aspecto de juego. Una biblioteca que se va marcando a medida que lees convierte el crédito a los autores en algo que apetece recorrer.
+
+**Calidad.** Cada libro es un enlace con nombre accesible (título, autoría, estado y cinta); la madera y los adornos son decorativos. El texto del lomo mantiene contraste con el color mezclado al 40 %. Textos nuevos en `ui.yaml` (`grimoire.legend`, `grimoire.marked`), pendientes de revisión.

@@ -1,5 +1,6 @@
 <script lang="ts">
   import PlaceStrip from '../ui/PlaceStrip.svelte';
+  import Shelf, { type Book } from '../ui/Shelf.svelte';
   import Emblem from '../ui/Emblem.svelte';
   // El Grimorio: el crédito a cada autor nunca está bloqueado.
   import { game } from '../state/game.svelte';
@@ -13,13 +14,69 @@
   const mod = $derived(id && !lens ? content.modifiers.find((m) => m.id === id) : undefined);
   const kaizen = $derived(id && id === content.steps.id ? content.steps : undefined);
   const page = $derived(lens ?? mod ?? kaizen);
+
+  // Estantería: un estante por región, en el orden del viaje.
+  const marked = (key: string) => game.state!.sourcesOpened.some((s) => s.startsWith(`${key}:`));
+  const shelves = $derived(
+    [...content.groups]
+      .sort((a, b) => a.order - b.order)
+      .map((g) => ({
+        group: g,
+        books: content.lenses
+          .filter((l) => l.group === g.id)
+          .map(
+            (l): Book => ({
+              id: l.id,
+              href: href({ name: 'grimoire', id: l.id }),
+              title: tx(l.name),
+              sub: tx(l.byline),
+              color: g.color ?? '#3ee6cf',
+              icon: l.icon,
+              sealed: l.status === 'sealed',
+              done: game.derived?.progress[l.id]?.status === 'complete',
+              marked: marked(l.id),
+            }),
+          ),
+      }))
+      .filter((s) => s.books.length),
+  );
+  const pageColor = $derived(
+    lens ? (content.groups.find((g) => g.id === lens.group)?.color ?? '#3ee6cf') : mod ? '#8fb8ff' : '#8ee05a',
+  );
+  const pageIcon = $derived(lens?.icon ?? (kaizen ? 'escalera' : undefined));
+  const kaizenBook: Book = $derived({
+    id: content.steps.id,
+    href: href({ name: 'grimoire', id: content.steps.id }),
+    title: tx(content.steps.name),
+    sub: tx(content.steps.byline),
+    color: '#8ee05a',
+    icon: 'escalera',
+    marked: marked(content.steps.id),
+  });
+  const modBooks = $derived(
+    content.modifiers.map(
+      (m): Book => ({
+        id: m.id,
+        href: href({ name: 'grimoire', id: m.id }),
+        title: tx(m.name),
+        sub: tx(m.byline),
+        color: '#8fb8ff',
+        marked: marked(m.id),
+      }),
+    ),
+  );
 </script>
 
 <section class="stack rise">
   <a class="small" href={href(id ? { name: 'grimoire' } : { name: 'tree' })}>← {id ? t('nav.grimoire') : t('nav.tree')}</a>
 
   {#if page}
-    <article class="page panel stack">
+    <article class="page panel stack" style:--c={pageColor}>
+      <div class="cover" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <Emblem icon={pageIcon} color={pageColor} glyph={tx(page.name).charAt(0)} state={lens?.status === 'sealed' ? 'sealed' : 'done'} size={64} />
+        {#if marked(page.id)}<span class="ribbon"></span>{/if}
+      </div>
       <h1>{tx(page.name)}</h1>
       <p class="byline">{tx(page.byline)}</p>
       {#if lens?.status === 'sealed'}<p class="badge">{t('lens.sealed')}</p>{/if}
@@ -51,50 +108,48 @@
     <PlaceStrip place="biblioteca" />
     <h1>{t('nav.grimoire')}</h1>
     <p class="lore">{t('grimoire.intro')}</p>
-    <ul class="list">
-      {#each content.lenses as l}
-        <li>
-          <a class="panel entry with-emblem" href={href({ name: 'grimoire', id: l.id })}>
-            <Emblem icon={l.icon} color={content.groups.find((g) => g.id === l.group)?.color} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : 'active'} size={38} />
-            <span class="entry-text"><strong>{tx(l.name)}</strong><span class="muted small">{tx(l.byline)}</span></span>
-          </a>
-        </li>
-      {/each}
-    </ul>
+    <p class="muted small legend"><span class="mini-ribbon" aria-hidden="true"></span>{t('grimoire.legend')}</p>
+    {#each shelves as sh (sh.group.id)}
+      <h2 class="shelf-name" style:--c={sh.group.color}>{tx(sh.group.name)}</h2>
+      <Shelf label={tx(sh.group.name)} books={sh.books} deco={sh.group.biome} />
+    {/each}
     <h2>{t('steps.grimoire')}</h2>
-    <ul class="list">
-      <li>
-        <a class="panel entry" href={href({ name: 'grimoire', id: content.steps.id })}>
-          <strong>{tx(content.steps.name)}</strong>
-          <span class="muted small">{tx(content.steps.byline)} · {tx(content.steps.tagline)}</span>
-        </a>
-      </li>
-    </ul>
+    <Shelf label={t('steps.grimoire')} books={[kaizenBook]} deco="escalera" />
     <h2>{t('cenital.modifiers')}</h2>
     <p class="muted small">{t('cenital.modifiers.help')}</p>
-    <ul class="list">
-      {#each content.modifiers as m}
-        <li>
-          <a class="panel entry" href={href({ name: 'grimoire', id: m.id })}>
-            <strong>{tx(m.name)}</strong>
-            <span class="muted small">{tx(m.byline)} · {tx(m.tagline)}</span>
-          </a>
-        </li>
-      {/each}
-    </ul>
+    <Shelf label={t('cenital.modifiers')} books={modBooks} deco="globo" />
   {/if}
 </section>
 
 <style>
   .page { font-family: var(--f-lore); font-size: 1.08rem; }
   .page h1 { margin-bottom: 0; }
+  .cover {
+    position: relative;
+    margin: -16px -16px 4px;
+    height: 104px;
+    display: grid;
+    place-items: center;
+    border-bottom: 3px solid var(--tinta);
+    border-radius: 12px 12px 0 0;
+    background:
+      radial-gradient(circle at 50% 55%, rgb(255 255 255 / 0.14), transparent 45%),
+      repeating-linear-gradient(90deg, transparent 0 14px, rgb(0 0 0 / 0.08) 14px 15px),
+      color-mix(in oklab, var(--c) 42%, #1a1220);
+  }
+  .corner { position: absolute; width: 22px; height: 22px; border: 3px solid color-mix(in oklab, var(--c) 70%, #fff 10%); }
+  .corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; border-radius: 6px 0 0 0; }
+  .corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; border-radius: 0 6px 0 0; }
+  .ribbon {
+    position: absolute; bottom: -26px; right: 28px; width: 12px; height: 30px; background: var(--carmin);
+    border: 2px solid var(--tinta); border-top: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  }
   .byline { font-family: var(--f-titulo); color: var(--estrella); margin: 0; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
   dt { color: var(--ceniza); }
   dd { margin: 0; }
-  .list { list-style: none; padding: 0; display: grid; gap: 10px; }
-  .entry { display: grid; gap: 2px; color: inherit; text-decoration: none; }
-  .entry.with-emblem { grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
-  .entry-text { display: grid; gap: 2px; }
-  .entry strong { font-family: var(--f-titulo); }
+  .shelf-name { display: flex; align-items: center; gap: 8px; margin-bottom: 0; }
+  .shelf-name::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 2px solid var(--tinta); }
+  .legend { display: flex; align-items: center; gap: 8px; }
+  .mini-ribbon { flex: none; width: 8px; height: 16px; background: var(--carmin); border: 1.5px solid var(--tinta); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
 </style>

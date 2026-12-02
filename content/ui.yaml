@@ -178,6 +178,8 @@ strings:
   cenital.modifiers.help: { es: "Tradiciones de otras culturas que no hacen preguntas: miran tu vista cenital de otra manera. Actívalas si quieres.", en: "Traditions from other cultures that ask no questions: they look at your overview in another way. Turn them on if you like." }
   cenital.modifiers.quiet: { es: "Esta mirada aún no tiene nada que decir sobre tus respuestas.", en: "This view has nothing to say about your answers yet." }
   grimoire.to-cenital: { es: Ir a la vista cenital, en: Go to the overview }
+  grimoire.marked: { es: Ya abriste una de sus fuentes, en: You have opened one of its sources }
+  grimoire.legend: { es: "Toca un libro para leer su crédito. La cinta roja marca los que ya consultaste fuera del juego.", en: "Tap a book to read its credit. The red ribbon marks the ones you have already looked up outside the game." }
   card.make: { es: Crear mi tarjeta, en: Create my card }
   card.private: { es: "La tarjeta se dibuja en tu navegador. Tú decides si la guardas o la compartes.", en: "The card is drawn in your browser. You decide whether to save or share it." }
   card.downloaded: { es: Tarjeta descargada., en: Card downloaded. }
