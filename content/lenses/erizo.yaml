@@ -37,7 +37,7 @@ reading:
 
 credits:
   authors: [Jim Collins]
-  work: { es: Good to Great (cap. 5), en: Good to Great (ch. 5) }
+  work: { es: "Empresas que sobresalen (Good to Great), cap. 5", en: Good to Great (ch. 5) }
   year: 2001
   summary:
     es: Las organizaciones excelentes se centran en la intersección de lo que les apasiona, en qué pueden ser las mejores del mundo y qué mueve su motor económico.
@@ -47,3 +47,4 @@ credits:
     en: "Collins calls it the Hedgehog Concept, a name listed as a trademark application in his name in the US; we use another name and are not affiliated with him. We draw our own circles; the book's figure is copyrighted by Jim Collins."
   links:
     - { label: "The Hedgehog Concept (jimcollins.com)", url: "https://jimcollins.com/concepts/the-hedgehog-concept.html" }
+    - { label: "Jim Collins en Planeta de Libros («Empresas que sobresalen», Deusto; en español)", url: "https://www.planetadelibros.com/autor/jim-collins/000022012" }

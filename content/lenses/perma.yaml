@@ -46,7 +46,7 @@ reading:
 
 credits:
   authors: [Martin Seligman]
-  work: { es: Flourish, en: Flourish }
+  work: { es: "La vida que florece (Flourish)", en: Flourish }
   year: 2011
   summary:
     es: "El bienestar se apoya en cinco pilares medibles por separado: emoción positiva, compromiso, relaciones, sentido y logro."
@@ -57,3 +57,4 @@ credits:
   links:
     - { label: "PERMA Theory of Well-Being (Penn)", url: "https://ppc.sas.upenn.edu/node/708" }
     - { label: "The PERMA-Profiler (Butler y Kern, 2016)", url: "https://internationaljournalofwellbeing.org/index.php/ijow/article/view/526" }
+    - { label: "Explicación del modelo PERMA+ de Seligman (PositivePsychology.com, en español)", url: "https://www.positivepsychology.com/es/perma-model/" }

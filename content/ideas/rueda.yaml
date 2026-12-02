@@ -10,7 +10,7 @@ ideas:
     effort: semana
     title: { es: Diez minutos de paseo }
     text: { es: "Durante una semana, sal a caminar diez minutos al día sin más objetivo que fijarte en cómo vuelves. Si un día no puedes, retómalo al siguiente sin compensar." }
-    source: { label: "Savoring Walk (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/savoring_walk" }
+    source: { label: "Saborear en psicología positiva (PositivePsychology.com, en español)", url: "https://www.positivepsychology.com/es/savoring/" }
   - id: i.rueda.dinero
     node: rueda.cimientos
     priority: 70
@@ -86,7 +86,7 @@ exercise:
   effort: semana
   title: { es: Una semana de equilibrio }
   intro: { es: "Un plan de siete días para un área en sombra. No se trata de arreglarla, sino de darle un poco de luz cada día." }
-  source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés; libro en español: «Hábitos mínimos», Urano)", url: "https://tinyhabits.com/" }
+  source: { label: "El método de Stanford para cambiar de hábitos (El Tiempo, sobre BJ Fogg; en español; libro: «Hábitos mínimos», Urano)", url: "https://www.eltiempo.com/salud/metodo-de-stanford-para-cambiar-de-habitos-546505" }
   steps:
     - id: area
       prompt: { es: "¿Qué área quieres cuidar esta semana y por qué esa?" }

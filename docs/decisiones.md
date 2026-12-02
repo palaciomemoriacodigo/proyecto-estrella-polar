@@ -720,3 +720,16 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Por qué.** Una lectura que no se entiende no ayuda. Las fuentes en inglés se mantienen solo cuando no hay una alternativa en español igual de fiable, y lo dicen en su etiqueta.
 
 **Calidad.** Cada enlace se abrió antes de añadirlo. Test de `spanishFirst`.
+
+## D71 · Más lecturas en español: las ramas que faltaban
+
+**Contexto.** Tras D70 quedaban cinco ramas sin ninguna obra en español en su crédito (Rueda, El Foco, Las cuatro zonas, Tres vidas posibles y Los cinco pilares) y cuatro prácticas con fuente solo en inglés.
+
+**Decisión.**
+- **Prácticas:** el paseo de «Diez minutos de paseo» enlaza a «Saborear en psicología positiva» (PositivePsychology.com, en español); los hábitos mínimos («Un hábito de un minuto» y «Una semana de equilibrio») enlazan a un artículo de El Tiempo sobre el método de BJ Fogg, con el título del libro en español («Hábitos mínimos», Urano); «Si nada pesara» enlaza a la hoja «Mi mejor yo posible» de The Wellness Society, en español. Solo queda en inglés el artículo de Jim Collins sobre la lista de lo que dejar de hacer: no hay traducción fiable.
+- **Créditos:** El Foco cita la edición española, «Empresas que sobresalen» (Deusto), con la ficha del autor en Planeta de Libros; Los cinco pilares cita «La vida que florece» y suma la explicación del modelo en PositivePsychology.com en español; Tres vidas posibles suma un artículo de Forbes España sobre el método; Las cuatro zonas indica el título en español («Tu gran salto»), sin enlace porque no se encontró una ficha editorial fiable; el enlace en español de la Rueda lo dice en su etiqueta para que se ordene primero.
+- Los enlaces nuevos van al final de `credits.links` (D70) para no mover los índices de las fuentes abiertas.
+
+**Por qué.** Las doce ramas tienen ya al menos una lectura o una obra identificada en español, y todas las prácticas salvo una se pueden leer en español.
+
+**Calidad.** Cada enlace se abrió o se comprobó en búsqueda antes de añadirlo (PositivePsychology.com no deja abrir sus páginas desde aquí; se verificaron por su contenido indexado).

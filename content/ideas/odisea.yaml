@@ -54,7 +54,7 @@ ideas:
     effort: minutos
     title: { es: Si nada pesara }
     text: { es: "Si el dinero y la opinión ajena no contaran, ¿qué vida probarías? Apunta qué te atrae de ella: quizá cabe en tu vida de hoy." }
-    source: { label: "Best Possible Self (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/best_possible_self" }
+    source: { label: "El ejercicio «Mi mejor yo posible» (The Wellness Society, hoja en español, PDF)", url: "https://thewellnesssociety.org/wp-content/uploads/2020/04/BPS-Spanish.pdf" }
 
 exercise:
   id: e.odisea

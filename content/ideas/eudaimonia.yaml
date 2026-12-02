@@ -8,7 +8,7 @@ ideas:
     effort: semana
     title: { es: Un hábito de un minuto }
     text: { es: "Elige una virtud que quieras practicar y conviértela en un gesto de un minuto atado a algo que ya haces (después del café, al salir de casa)." }
-    source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés; libro en español: «Hábitos mínimos», Urano)", url: "https://tinyhabits.com/" }
+    source: { label: "El método de Stanford para cambiar de hábitos (El Tiempo, sobre BJ Fogg; en español; libro: «Hábitos mínimos», Urano)", url: "https://www.eltiempo.com/salud/metodo-de-stanford-para-cambiar-de-habitos-546505" }
   - id: i.vida.medida
     node: eudaimonia.caracter
     priority: 70
