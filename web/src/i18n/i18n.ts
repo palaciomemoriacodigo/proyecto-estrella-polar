@@ -18,5 +18,5 @@ export function tx(text: Text | undefined): string {
 }
 
 export function pct(x: number): string {
-  return `${Math.round(x * 100)} %`;
+  return `${Math.round(x * 100)}\u00a0%`; // espacio de no separación: «100 %» nunca se parte en dos líneas
 }

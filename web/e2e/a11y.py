@@ -75,6 +75,20 @@ JS = """async (tags) => {
     targets: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }));
 }"""
 
+# Texto que se sale por un lado en un móvil estrecho (320 px): el HTML recorta el
+# desbordamiento lateral (no hay scroll), así que hay que buscarlo elemento a elemento.
+# La decoración (SVG y aria-hidden) puede sangrar a propósito.
+OVERFLOW = """() => {
+  const W = document.documentElement.clientWidth, out = [];
+  for (const e of document.querySelectorAll('body *')) {
+    if (e.closest('svg, [aria-hidden="true"], .no-print[hidden]')) continue;
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
+    if (r.right > W + 1 || r.left < -1) out.push(e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]);
+  }
+  return out.slice(0, 3);
+}"""
+
 
 async def main() -> int:
     failures = 0
@@ -103,6 +117,13 @@ async def main() -> int:
             for v in violations:
                 failures += 1
                 print(f"    [{v['impact']}] {v['id']}: {v['help']} → {', '.join(v['targets'])}")
+            await page.set_viewport_size({"width": 320, "height": 640})
+            await page.wait_for_timeout(150)
+            overflow = await page.evaluate(OVERFLOW)
+            await page.set_viewport_size({"width": 390, "height": 844})
+            if overflow:
+                failures += 1
+                print(f"MAL {name}: se sale por el lado a 320 px → {', '.join(overflow)}")
         await browser.close()
     for e in errors:
         failures += 1

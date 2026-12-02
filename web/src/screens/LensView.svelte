@@ -132,7 +132,7 @@
 {/if}
 
 <style>
-  .title-row { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center; }
+  .title-row { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; }
   .title-row > :global(svg) { grid-row: span 2; }
   .title-row h1, .title-row p { margin: 0; grid-column: 2; }
   /* Con viñeta, el emblema se monta sobre su borde, como un avatar sobre una portada. */

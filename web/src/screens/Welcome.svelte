@@ -141,7 +141,7 @@
   .wordmark { margin: 18px 0 0; font-size: clamp(3rem, 15vw, 4.4rem); line-height: 0.95; animation: slam 700ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
   .wordmark span { display: inline-block; text-shadow: 3px 3px 0 var(--carmin), 6px 6px 0 var(--tinta); -webkit-text-stroke: 1px var(--tinta); }
   @keyframes slam { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
-  .scene { position: relative; flex: 1; min-height: max(290px, 42vh); width: calc(100% + 32px); max-width: 480px; margin: -6px auto 0; align-self: center; }
+  .scene { position: relative; flex: 1; min-height: max(290px, 42vh); width: calc(100% + 32px); max-width: 480px; margin: -6px 0 0; align-self: center; }
   .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* En pantallas anchas la escena se funde con el fondo por los lados en vez de cortarse. */
   @media (min-width: 560px) {

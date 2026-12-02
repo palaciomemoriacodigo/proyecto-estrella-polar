@@ -266,6 +266,12 @@
     nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     nav a { padding: 10px 6px; }
   }
+  /* En los más estrechos (hasta 380 px) la navegación baja a su propia fila
+     para que el nombre del nivel y la experiencia no se queden sin sitio. */
+  @media (max-width: 380px) {
+    .hud { grid-template-columns: auto 1fr; row-gap: 6px; padding-bottom: 4px; }
+    nav { grid-column: 1 / -1; justify-content: space-between; }
+  }
   footer { margin-top: 48px; text-align: center; border-top: 2px dashed var(--grieta); padding-top: 12px; }
   footer p { margin: 4px 0; }
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ambar); color: #241400; z-index: 10; }

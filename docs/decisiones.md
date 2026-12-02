@@ -733,3 +733,16 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Por qué.** Las doce ramas tienen ya al menos una lectura o una obra identificada en español, y todas las prácticas salvo una se pueden leer en español.
 
 **Calidad.** Cada enlace se abrió o se comprobó en búsqueda antes de añadirlo (PositivePsychology.com no deja abrir sus páginas desde aquí; se verificaron por su contenido indexado).
+
+## D72 · Móviles estrechos sin cortes
+
+**Contexto.** Una revisión a 320, 360 y 375 px encontró tres fallos: la portada abría scroll lateral (la escena sangraba 32 px pero solo hacia la derecha), el título «Autodeterminación» se salía de la cabecera de su rama y, en la cabecera del juego, el nombre del nivel y la experiencia se quedaban sin sitio («Guardi…», «371…») porque los cinco iconos de navegación ocupan casi todo el ancho.
+
+**Decisión.**
+- La escena de la portada sangra lo mismo por los dos lados, y `html, body` recortan el desbordamiento lateral (`overflow-x: clip`, que no rompe `position: sticky`).
+- Los `h1` escalan con el ancho (`clamp`) y parten palabras largas con guion (`hyphens: auto`, la página es `lang="es"`); la cabecera de la rama usa `minmax(0, 1fr)` para que el título pueda encoger.
+- Hasta 380 px, la navegación baja a su propia fila en la cabecera.
+- Los porcentajes llevan un espacio de no separación («100 %» no se parte).
+- La prueba de accesibilidad del CI (`web/e2e/a11y.py`) comprueba además, en cada una de sus pantallas, que ningún texto se sale por un lado a 320 px. Como el HTML ya no deja hacer scroll lateral, el fallo se busca elemento a elemento (la decoración en SVG o `aria-hidden` puede sangrar a propósito).
+
+**Por qué.** Muchos móviles Android miden 360 px de ancho; un texto cortado o un scroll lateral hacen que el juego parezca roto justo en la primera impresión.
