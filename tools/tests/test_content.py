@@ -41,3 +41,26 @@ def test_validation_catches_uncovered_need():
     object.__setattr__(broken, "questions", rueda_q)
     errors, _ = validate(broken)
     assert any("area.ocio" in err for err in errors)
+
+
+def test_every_lens_brings_ideas_and_an_exercise():
+    c = load()
+    with_ideas = {f.lens for f in c.ideas if f.ideas and f.exercise}
+    assert {lens.id for lens in c.lenses if lens.status == "active"} <= with_ideas
+
+
+def test_validation_catches_unbound_vars_in_ideas_and_proposals():
+    from estrella import models as m
+
+    c = load()
+    f = c.ideas[0]
+    bad_idea = f.ideas[0].model_copy(update={"text": m.Text(es="Hola {nadie}")})
+    bad_file = f.model_copy(update={"ideas": [bad_idea] + f.ideas[1:]})
+    rule = c.rules[0]
+    bad_rule = rule.model_copy(update={"propose": m.Proposal(effort="minutos", title=m.Text(es="{otro}"), text=m.Text(es="x"))})
+    broken = copy.copy(c)
+    object.__setattr__(broken, "ideas", [bad_file] + c.ideas[1:])
+    object.__setattr__(broken, "rules", [bad_rule] + c.rules[1:])
+    errors, _ = validate(broken)
+    assert any("{nadie}" in err for err in errors)
+    assert any("{otro}" in err for err in errors)

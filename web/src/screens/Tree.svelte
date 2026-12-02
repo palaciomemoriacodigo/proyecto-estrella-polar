@@ -8,7 +8,7 @@
   import { t, tx, pct } from '../i18n/i18n';
   import { calm } from '../lib/motion';
   import WorldMap from '../ui/WorldMap.svelte';
-  import { shownIdeas } from '../ui/ideas';
+  import { findingIdeas, shownIdeas } from '../ui/ideas';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
@@ -25,7 +25,7 @@
   const nextLens = $derived(d.next ? active.find((l) => l.nodes.some((n) => n.id === d.next)) : undefined);
   const hereGroup = $derived(nextLens ? content.groups.find((g) => g.id === nextLens.group) : undefined);
 
-  const ideaCount = $derived(shownIdeas().length);
+  const ideaCount = $derived(shownIdeas().length + findingIdeas().length);
 
   function goTo(gid: string) {
     document.getElementById(`map-${gid}`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });

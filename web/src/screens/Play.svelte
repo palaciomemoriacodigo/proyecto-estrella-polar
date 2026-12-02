@@ -155,7 +155,7 @@
   const rewardIdea = $derived.by(() => {
     if (!finished || !nodeLit || !node) return undefined;
     const all = shownIdeas();
-    return all.find((x) => x.idea.node === node!.id) ?? all.find((x) => x.idea.lens === node!.lens);
+    return all.find((x) => x.node === node!.id) ?? all.find((x) => x.lens === node!.lens);
   });
   const regionDone = (dd: Derived, gid: string) => {
     const ls = ix.active.filter((l) => l.group === gid);

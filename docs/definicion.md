@@ -375,6 +375,9 @@ Además de reflejar, el juego **propone**: cada rama tiene ideas concretas para 
 - **Ejercicio guiado:** pasos en orden con espacio para escribir; lo escrito se guarda en las notas de la partida (`ej:<ejercicio>:<paso>`), sin cambiar el formato del estado.
 - **Dónde aparecen:** en la recompensa al encender un nodo («Una idea para tu vida»), en la página de cada rama («Ideas para probar» y su ejercicio) y en **Tu plan** (`#/plan`), que las reúne por región con la frase `propose` de cada región, los ejercicios empezados y las lecturas para profundizar (los enlaces del crédito de cada rama).
 - **Me lo propongo:** convierte la idea en un pequeño paso en marcha (Kaizen, máximo 3), con la idea como origen.
+- **Hallazgos que proponen (D68):** cada regla puede llevar `propose`, una invitación a partir de esa coincidencia o tensión, visible en la vista cenital y en «Tu plan».
+- **Por dónde empezar (D68):** «Tu plan» abre con como mucho tres propuestas con su porqué (una tensión, tu rumbo y algo de unos minutos).
+- **¿Cómo te fue? (D68):** al cumplir un paso nacido de una idea, «Me sirvió / A medias / No encajó» lleva a repetirlo más grande, más pequeño o a otra idea de la misma rama.
 
 ## Catálogo de reglas
 

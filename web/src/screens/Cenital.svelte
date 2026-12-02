@@ -12,6 +12,8 @@
   import Summit from '../ui/Summit.svelte';
   import Icon from '../ui/Icon.svelte';
   import Emblem from '../ui/Emblem.svelte';
+  import IdeaCard from '../ui/IdeaCard.svelte';
+  import { findingIdea } from '../ui/ideas';
   import { renderCard, shareOrDownload } from '../ui/card';
 
   const CARD_ORDER = ['circulo', 'erizo', 'ikigai', 'genio', 'rueda', 'perma', 'sdt', 'flow'];
@@ -175,7 +177,18 @@
       <h2>{t('cenital.coincidences')}</h2>
       {#if d.rules.coincidences.length}
         <ul class="rules">
-          {#each d.rules.coincidences as r}<li class="panel coincidence"><span class="seal" aria-hidden="true"><Icon name="puente" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
+          {#each d.rules.coincidences as r}
+            {@const pr = findingIdea(r.id)}
+            <li class="finding">
+              <div class="panel coincidence"><span class="seal" aria-hidden="true"><Icon name="puente" size={22} /></span><span>{ruleText(r)}</span></div>
+              {#if pr}
+                <details class="try no-print">
+                  <summary>{t('cenital.try')}</summary>
+                  <IdeaCard shown={pr} showLens={false} />
+                </details>
+              {/if}
+            </li>
+          {/each}
         </ul>
       {:else}
         <p class="muted small">{t('cenital.no-coincidences')}</p>
@@ -184,7 +197,18 @@
       <h2>{t('cenital.tensions')}</h2>
       {#if d.rules.tensions.length}
         <ul class="rules">
-          {#each d.rules.tensions as r}<li class="panel tension"><span class="seal" aria-hidden="true"><Icon name="balanza" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
+          {#each d.rules.tensions as r}
+            {@const pr = findingIdea(r.id)}
+            <li class="finding">
+              <div class="panel tension"><span class="seal" aria-hidden="true"><Icon name="balanza" size={22} /></span><span>{ruleText(r)}</span></div>
+              {#if pr}
+                <details class="try no-print">
+                  <summary>{t('cenital.try')}</summary>
+                  <IdeaCard shown={pr} showLens={false} />
+                </details>
+              {/if}
+            </li>
+          {/each}
         </ul>
         <p class="muted small">{t('cenital.tensions.help')}</p>
       {:else}
@@ -374,6 +398,15 @@
   .head .lore { margin: 0.2em 0 0; }
   .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .coincidence, .tension { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; font-size: 1.02rem; color: var(--pergamino); }
+  .finding { display: grid; gap: 6px; }
+  .try summary {
+    cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; list-style: none;
+    color: var(--ambar); font-weight: 700; font-size: 0.92rem;
+  }
+  .try summary::before { content: '▸'; margin-right: 6px; transition: transform 0.2s; }
+  .try[open] summary::before { transform: rotate(90deg); }
+  .try summary::-webkit-details-marker { display: none; }
+  .try[open] summary { margin-bottom: 6px; }
   .coincidence { box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
   .tension { box-shadow: inset 4px 0 0 var(--brasa), 0 6px 0 var(--tinta); }
   .mirada { display: grid; gap: 4px; border-color: var(--grieta); border-left: 3px solid var(--escarcha); }

@@ -55,6 +55,11 @@ ROUTES = [
     ("tu plan", HALF, "#/plan"),
     ("tu plan con pasos", {**FULL, "steps": [{"id": "s1", "text": "Un plan con día y hora", "created": "2026-01-01T00:00:00Z", "prompt": "i.rueda.amistad"}]}, "#/plan"),
     ("tu plan vacío", {**FULL, "answers": {}}, "#/plan"),
+    ("tu plan con lo probado", {**FULL, "settings": {**FULL["settings"], "focus": "espejo"}, "notes": {"paso:s2": "no"}, "steps": [
+        {"id": "s1", "text": "Caminar diez minutos", "created": "2026-01-01T00:00:00Z", "prompt": "i.rueda.salud", "done": "2026-01-08T00:00:00Z"},
+        {"id": "s2", "text": "Escribir a una persona", "created": "2026-01-02T00:00:00Z", "prompt": "r:t.vinculo-aislado", "done": "2026-01-05T00:00:00Z"}]}, "#/plan"),
+    ("pequeños pasos con idea cumplida", {**FULL, "steps": [
+        {"id": "s1", "text": "Caminar diez minutos", "created": "2026-01-01T00:00:00Z", "prompt": "i.rueda.salud", "done": "2026-01-08T00:00:00Z"}]}, "#/pasos"),
     ("ejercicio", {**FULL, "notes": {"ej:e.rueda:area": "Amistad"}}, "#/ejercicio/e.rueda"),
     ("ajustes", FULL, "#/ajustes"),
     ("pregunta chips", FULL, "#/pregunta/q.pasion.flow"),

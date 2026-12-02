@@ -45,6 +45,33 @@ strings:
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
   nav.plan: { es: Plan, en: Plan }
   plan.title: { es: Tu plan, en: Your plan }
+  plan.start: { es: Por dónde empezar, en: Where to start }
+  plan.start.help: { es: "Tres propuestas elegidas entre todas, cada una con su porqué. Si no te encajan, más abajo tienes el resto.", en: "Three suggestions picked from all of them, each with its reason. If they don't fit, the rest are below." }
+  plan.why.tension: { es: "Porque es una tensión de tu vista cenital", en: "Because it's a tension in your overview" }
+  plan.why.focus: { es: "Porque {group} es tu rumbo", en: "Because {group} is your heading" }
+  plan.why.top: { es: "Porque es lo que más destaca de tus respuestas", en: "Because it stands out most in your answers" }
+  plan.why.quick: { es: "Para empezar hoy: son unos minutos", en: "To start today: it takes a few minutes" }
+  plan.why.finding: { es: "Porque sale de un hallazgo de tu vista cenital", en: "Because it comes from a finding in your overview" }
+  plan.findings: { es: Lo que proponen tus hallazgos, en: What your findings suggest }
+  plan.regions: { es: Región a región, en: Region by region }
+  plan.regions.help: { es: "Todas tus ideas, agrupadas por la región del mapa de la que nacen. Abre la que quieras.", en: "All your ideas, grouped by the map region they come from. Open whichever you like." }
+  plan.region.count: { es: "{n} ideas · {m} ejercicios", en: "{n} ideas · {m} exercises" }
+  plan.findings.help: { es: "Cada coincidencia o tensión de tu vista cenital trae algo que puedes probar.", en: "Each agreement or tension in your overview comes with something you can try." }
+  plan.from.tension: { es: Tensión, en: Tension }
+  plan.from.coincidence: { es: Coincidencia, en: Agreement }
+  plan.tried: { es: Lo que has probado, en: What you've tried }
+  plan.tried.count: { es: "{n} probadas · {k} te sirvieron", en: "{n} tried · {k} helped" }
+  plan.tried.more: { es: "Ver {n} más", en: "See {n} more" }
+  outcome.ask: { es: "¿Cómo te fue?", en: "How did it go?" }
+  outcome.bien: { es: Me sirvió, en: It helped }
+  outcome.medias: { es: A medias, en: Partly }
+  outcome.no: { es: No encajó, en: "Didn't fit" }
+  outcome.bien.next: { es: "Bien. El siguiente paso puede ser un poco más grande: repítelo otra semana o súbelo un punto.", en: "Good. The next step can be a little bigger: repeat it another week or raise it a notch." }
+  outcome.medias.next: { es: "Prueba una versión aún más pequeña o cámbiala de momento del día. Lo diminuto se sostiene mejor.", en: "Try an even smaller version or move it to another time of day. Tiny things last longer." }
+  outcome.no.next: { es: "No pasa nada: no todas las ideas encajan con todo el mundo. Prueba esta otra.", en: "That's fine: not every idea fits everyone. Try this one instead." }
+  outcome.bigger: { es: Repetirlo un poco más grande, en: Repeat it a little bigger }
+  outcome.smaller: { es: Repetirlo más pequeño, en: Repeat it smaller }
+  cenital.try: { es: Qué puedes probar, en: What you could try }
   plan.intro: { es: "Lo que tus respuestas te proponen probar en tu vida, región a región. Son invitaciones: tú eliges cuáles te propones y se convierten en pequeños pasos.", en: "What your answers suggest you try in your life, region by region. They are invitations: you choose which ones to take on and they become small steps." }
   plan.empty: { es: "Responde algunas preguntas y aquí irán apareciendo ideas para probar en tu vida.", en: "Answer a few questions and ideas to try in your life will start appearing here." }
   plan.active: { es: En marcha, en: Under way }
@@ -53,6 +80,7 @@ strings:
   plan.less: { es: Ver menos, en: See less }
   plan.exercises: { es: Ejercicios guiados, en: Guided exercises }
   plan.deeper: { es: Para profundizar, en: Go deeper }
+  plan.deeper.count: { es: "{n} obras", en: "{n} works" }
   plan.deeper.help: { es: "Las obras de las que nace cada rama que te propone algo. También están en el Grimorio.", en: "The works behind each branch that suggests something to you. They are also in the Grimoire." }
   plan.mirror: { es: "Son ideas para probar, no consejos profesionales: tú decides cuáles encajan contigo.", en: "These are ideas to try, not professional advice: you decide which ones fit you." }
   idea.take: { es: Me lo propongo, en: "I'll try it" }

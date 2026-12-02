@@ -519,6 +519,14 @@ All.model_rebuild()
 Any_.model_rebuild()
 
 
+class Proposal(Strict):
+    """Lo que un hallazgo propone probar (D68): una invitación con las mismas variables."""
+
+    effort: Literal["minutos", "rato", "semana"]
+    title: Text
+    text: Text
+
+
 class Rule(Strict):
     id: Id
     kind: Literal["coincidence", "tension"]
@@ -526,6 +534,8 @@ class Rule(Strict):
     requires_lenses: Annotated[list[Id], Field(min_length=1)]
     when: Condition
     text: Text
+    # Qué puedes probar a partir de este hallazgo (solo interfaz; D68).
+    propose: Proposal | None = None
 
 
 class RulesFile(Strict):

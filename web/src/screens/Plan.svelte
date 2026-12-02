@@ -1,7 +1,8 @@
 <script lang="ts">
-  // Tu plan (D67): lo que el juego te propone probar en tu vida, región a región,
-  // con los ejercicios guiados y las lecturas para profundizar. Nada se decide por ti:
-  // eliges qué ideas te propones y se convierten en pequeños pasos.
+  // Tu plan (D67, D68): lo que el juego te propone probar en tu vida. Primero, por dónde
+  // empezar; luego lo que tienes en marcha y lo que ya probaste (con «¿cómo te fue?»), lo
+  // que proponen tus hallazgos, las ideas región a región con sus ejercicios y las
+  // lecturas para profundizar. Nada se decide por ti: eliges qué te propones.
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx } from '../i18n/i18n';
@@ -9,11 +10,16 @@
   import Say from '../ui/Say.svelte';
   import Icon from '../ui/Icon.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
-  import { exerciseDone, shownIdeas } from '../ui/ideas';
+  import StepOutcome from '../ui/StepOutcome.svelte';
+  import { exerciseDone, findingIdeas, fromIdea, outcomeOf, shownIdeas, startHere } from '../ui/ideas';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
   const ideas = $derived(shownIdeas());
+  const findings = $derived(findingIdeas());
+  const start = $derived(startHere());
+  const startIds = $derived(new Set(start.map((x) => x.shown.id)));
+  const fs = $derived(findings.filter((x) => !startIds.has(x.id)));
   const started = (lensId: string) => (d.progress[lensId]?.progress ?? 0) > 0;
   const regions = $derived(
     [...content.groups]
@@ -22,7 +28,7 @@
         const lensIds = content.lenses.filter((l) => l.group === g.id && l.status === 'active').map((l) => l.id);
         return {
           group: g,
-          ideas: ideas.filter((x) => lensIds.includes(x.idea.lens)),
+          ideas: ideas.filter((x) => x.lens && lensIds.includes(x.lens)),
           exercises: (content.exercises ?? []).filter((e) => lensIds.includes(e.lens) && started(e.lens)),
         };
       })
@@ -30,11 +36,19 @@
   );
   // Lecturas: el crédito de cada rama que ya te propone algo (siempre desbloqueado).
   const reading = $derived(
-    content.lenses.filter((l) => ideas.some((x) => x.idea.lens === l.id) && l.credits.links.length),
+    content.lenses.filter((l) => ideas.some((x) => x.lens === l.id) && l.credits.links.length),
   );
-  const fromIdeas = $derived(game.activeSteps.filter((s) => s.prompt?.startsWith('i.')));
+  const steps = $derived(game.state!.steps);
+  const active = $derived(game.activeSteps.filter(fromIdea));
+  // Lo probado: pasos cumplidos que nacieron de una idea, del más reciente al más antiguo.
+  const tried = $derived(
+    steps.filter((s) => s.done && fromIdea(s)).sort((a, b) => (a.done! < b.done! ? 1 : a.done! > b.done! ? -1 : 0)),
+  );
+  const helped = $derived(tried.filter((s) => outcomeOf(s.id) === 'bien').length);
   let open = $state<Record<string, boolean>>({});
+  let showTried = $state(false);
   const SHOW = 3;
+  const focus = $derived(game.state!.settings.focus);
 </script>
 
 <section class="stack rise">
@@ -43,30 +57,84 @@
   <h1>{t('plan.title')}</h1>
   <p class="lore">{t('plan.intro')}</p>
 
-  {#if !ideas.length}
+  {#if !ideas.length && !findings.length}
     <Say mood="think" size={52}><p>{t('plan.empty')}</p></Say>
     {#if d.next}<a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a>{/if}
   {:else}
-    <div class="panel now">
+    {#if start.length}
+      <section aria-labelledby="plan-start">
+        <h2 id="plan-start">{t('plan.start')}</h2>
+        <p class="muted small">{t('plan.start.help')}</p>
+        <div class="ideas">
+          {#each start as s (s.shown.id)}<IdeaCard shown={s.shown} why={s.why} />{/each}
+        </div>
+      </section>
+    {/if}
+
+    <section class="panel now" aria-labelledby="plan-active">
       <div class="spread">
-        <strong>{t('plan.active')}</strong>
+        <h2 id="plan-active" class="h-small">{t('plan.active')}</h2>
         <span class="muted small">{game.activeSteps.length}/{content.steps.max_active}</span>
       </div>
-      {#if fromIdeas.length}
-        <ul class="active">{#each fromIdeas as s (s.id)}<li>{s.text}</li>{/each}</ul>
+      {#if active.length}
+        <ul class="active">{#each active as s (s.id)}<li>{s.text}</li>{/each}</ul>
       {:else}
         <p class="muted small">{t('plan.active.none')}</p>
       {/if}
       <a class="small" href={href({ name: 'steps' })}>{t('steps.go')}</a>
-    </div>
+    </section>
 
-    {#each regions as r (r.group.id)}
-      {@const more = r.ideas.length - SHOW}
-      <section class="region" style:--c={r.group.color} aria-labelledby="plan-{r.group.id}">
-        <h2 id="plan-{r.group.id}">{tx(r.group.name)}</h2>
+    {#if tried.length}
+      <section class="panel tried" aria-labelledby="plan-tried">
+        <div class="spread">
+          <h2 id="plan-tried" class="h-small">{t('plan.tried')}</h2>
+          <span class="muted small">{t('plan.tried.count', { n: tried.length, k: helped })}</span>
+        </div>
+        <ul class="tried-list">
+          {#each tried.slice(0, showTried ? tried.length : 2) as s (s.id)}
+            <li>
+              <p class="tried-text"><span class="tick" aria-hidden="true">✓</span> {s.text}</p>
+              <StepOutcome step={s} />
+            </li>
+          {/each}
+        </ul>
+        {#if tried.length > 2}
+          <button class="ghost" aria-expanded={showTried} onclick={() => (showTried = !showTried)}>
+            {showTried ? t('plan.less') : t('plan.tried.more', { n: tried.length - 2 })}
+          </button>
+        {/if}
+      </section>
+    {/if}
+
+    {#if fs.length}
+      <section aria-labelledby="plan-findings">
+        <h2 id="plan-findings">{t('plan.findings')}</h2>
+        <p class="muted small">{t('plan.findings.help')} <a href={href({ name: 'cenital' })}>{t('nav.cenital')}</a></p>
+        <div class="ideas">
+          {#each fs.slice(0, open._findings ? fs.length : 2) as shown (shown.id)}<IdeaCard {shown} />{/each}
+        </div>
+        {#if fs.length > 2}
+          <button class="ghost more" aria-expanded={!!open._findings} onclick={() => (open._findings = !open._findings)}>
+            {open._findings ? t('plan.less') : t('plan.more', { n: fs.length - 2 })}
+          </button>
+        {/if}
+      </section>
+    {/if}
+
+    <h2>{t('plan.regions')}</h2>
+    <p class="muted small">{t('plan.regions.help')}</p>
+    {#each regions as r, k (r.group.id)}
+      {@const rest = r.ideas.filter((x) => !startIds.has(x.id))}
+      {@const more = rest.length - SHOW}
+      <!-- Cada región se pliega: abierta la de tu rumbo (o la primera). -->
+      <details class="region" style:--c={r.group.color} open={focus ? r.group.id === focus : k === 0}>
+        <summary>
+          <span class="r-name">{tx(r.group.name)}</span>
+          <span class="r-count small">{t('plan.region.count', { n: rest.length, m: r.exercises.length })}</span>
+        </summary>
         {#if r.group.propose}<p class="propose">{tx(r.group.propose)}</p>{/if}
         <div class="ideas">
-          {#each r.ideas.slice(0, open[r.group.id] ? r.ideas.length : SHOW) as shown (shown.idea.id)}
+          {#each rest.slice(0, open[r.group.id] ? rest.length : SHOW) as shown (shown.id)}
             <IdeaCard {shown} />
           {/each}
         </div>
@@ -93,17 +161,17 @@
             {/each}
           </ul>
         {/if}
-      </section>
+      </details>
     {/each}
 
     {#if reading.length}
-      <section aria-labelledby="plan-deeper">
-        <h2 id="plan-deeper">{t('plan.deeper')}</h2>
+      <details class="deeper-box">
+        <summary><Icon name="grimorio" size={20} /> <span>{t('plan.deeper')}</span> <span class="r-count small">{t('plan.deeper.count', { n: reading.length })}</span></summary>
         <p class="muted small">{t('plan.deeper.help')}</p>
         <ul class="deeper">
           {#each reading as l (l.id)}
             <li class="panel">
-              <a class="lens-link" href={href({ name: 'grimoire', id: l.id })}><Icon name="grimorio" size={18} /> {tx(l.name)}</a>
+              <a class="lens-link" href={href({ name: 'grimoire', id: l.id })}>{tx(l.name)}</a>
               <ul>
                 {#each l.credits.links as link, i}
                   <li><a href={link.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${l.id}:${i}`)}>{link.label}</a></li>
@@ -112,18 +180,34 @@
             </li>
           {/each}
         </ul>
-      </section>
+      </details>
     {/if}
   {/if}
   <p class="muted small">{t('plan.mirror')}</p>
 </section>
 
 <style>
-  .now { display: grid; gap: 8px; }
+  .now, .tried { display: grid; gap: 8px; }
+  .h-small { margin: 0; font-size: 1.15rem; }
+  .h-small::after { display: none; }
   .active { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-  .region h2 { display: flex; align-items: center; gap: 10px; }
-  .region h2::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2.5px solid var(--tinta); }
-  .propose { margin: -4px 0 12px; font-family: var(--f-lore); font-size: 1.08rem; color: var(--pergamino); }
+  .tried-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .tried-list > li + li { border-top: 1px solid var(--grieta); padding-top: 12px; }
+  .tried-text { margin: 0 0 6px; font-family: var(--f-lore); font-size: 1.05rem; }
+  .tick { color: var(--estrella); font-weight: 800; }
+  .region { border-radius: 14px; border: 2px solid var(--tinta); background: color-mix(in srgb, var(--c) 6%, var(--abismo)); padding: 0 14px; }
+  .region[open] { padding-bottom: 16px; }
+  .region + .region { margin-top: 10px; }
+  .region summary {
+    display: flex; align-items: center; gap: 10px; min-height: 56px; cursor: pointer; list-style: none;
+  }
+  .region summary::-webkit-details-marker { display: none; }
+  .region summary::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2.5px solid var(--tinta); }
+  .region summary::after { content: '▸'; margin-left: auto; color: var(--ceniza); transition: transform 0.2s; }
+  .region[open] summary::after { transform: rotate(90deg); }
+  .r-name { font-family: var(--f-titulo); font-weight: 800; font-size: 1.3rem; color: var(--pergamino); }
+  .r-count { color: var(--ceniza); }
+  .propose { margin: 0 0 12px; font-family: var(--f-lore); font-size: 1.08rem; color: var(--pergamino); }
   .ideas { display: grid; gap: 12px; }
   .more { margin-top: 10px; }
   .ex-title { margin: 18px 0 8px; font-size: 1.1rem; }
@@ -136,8 +220,10 @@
   .ex-name { font-family: var(--f-titulo); font-weight: 700; color: var(--pergamino); }
   .ex-bar { display: block; height: 6px; border-radius: 99px; background: var(--tinta); overflow: hidden; }
   .ex-bar > span { display: block; height: 100%; background: var(--c); }
+  .deeper-box { margin-top: 18px; border-radius: 14px; border: 2px solid var(--tinta); background: var(--niebla); padding: 0 14px; }
+  .deeper-box[open] { padding-bottom: 14px; }
+  .deeper-box summary { display: flex; align-items: center; gap: 8px; min-height: 56px; cursor: pointer; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; }
   .deeper { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .deeper ul { margin: 6px 0 0; padding-left: 1.2em; }
   .lens-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-titulo); font-weight: 700; }
-  @media (min-width: 720px) { .ideas { grid-template-columns: 1fr 1fr; } }
 </style>

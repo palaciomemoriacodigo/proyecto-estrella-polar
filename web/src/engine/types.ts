@@ -159,6 +159,8 @@ export interface Rule {
   requires_lenses: string[];
   when: Condition;
   text: Text;
+  /** Qué puedes probar a partir de este hallazgo (D68). */
+  propose?: { effort: Effort; title: Text; text: Text };
 }
 
 export interface Reflection { id: string; priority: number; requires_lenses: string[]; when?: Condition; text: Text }

@@ -23,7 +23,7 @@
   const shown = $derived(p?.status === 'provisional' || p?.status === 'complete');
   const regionGroup = $derived(lens ? content.groups.find((g) => g.id === lens.group) : undefined);
   const region = $derived(regionGroup?.color);
-  const ideas = $derived(lens ? shownIdeas().filter((x) => x.idea.lens === lens.id) : []);
+  const ideas = $derived(lens ? shownIdeas().filter((x) => x.lens === lens.id) : []);
   const exercise = $derived(lens ? (content.exercises ?? []).find((e) => e.lens === lens.id) : undefined);
   const canClimb = $derived(lens ? game.nextFor(lens.id) !== null : false);
 
@@ -83,7 +83,7 @@
         <h2>{t('lens.ideas')}</h2>
         {#if ideas.length}
           <div class="ideas">
-            {#each ideas.slice(0, 3) as shown (shown.idea.id)}<IdeaCard {shown} showLens={false} />{/each}
+            {#each ideas.slice(0, 3) as shown (shown.id)}<IdeaCard {shown} showLens={false} />{/each}
           </div>
         {:else}
           <p class="muted small">{t('lens.ideas.pending')}</p>

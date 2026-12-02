@@ -3,6 +3,8 @@
 # Una regla se evalúa solo si todas las ramas de `requires_lenses` tienen al menos
 # lectura provisional. Se muestran como mucho 3 coincidencias y 3 tensiones, por
 # prioridad. Los textos DESCRIBEN, nunca prescriben: no dicen qué hacer con tu vida.
+# `propose` (opcional, D68) es aparte: una invitación a probar algo a partir del
+# hallazgo, con las mismas variables. Se muestra en la vista cenital y en «Tu plan».
 #
 # Condiciones (se pueden anidar con all / any):
 #   {score: <escala>, lte|lt|gte|gt: n}                       puntuación 0–100
@@ -25,6 +27,10 @@ rules:
     text:
       es: "Tu foco y tu Ikigai señalan el mismo lugar: {dominio}."
       en: "Your focus and your Ikigai point to the same place: {dominio}."
+    propose:
+      effort: rato
+      title: { es: "Ponle fecha a «{dominio}»" }
+      text: { es: "Tu foco y tu Ikigai coinciden. Elige una acción concreta relacionada con «{dominio}» y ponle fecha en las próximas dos semanas." }
 
   - id: c.dominio-triple
     kind: coincidence
@@ -35,6 +41,10 @@ rules:
     text:
       es: "Tres caminos apuntan a {dominio}."
       en: "Three paths point to {dominio}."
+    propose:
+      effort: semana
+      title: { es: "Un proyecto pequeño" }
+      text: { es: "Tres caminos apuntan a «{dominio}». Piensa en un proyecto de un mes, pequeño y con final, alrededor de eso, y escribe su primer paso." }
 
   - id: c.sentido-proposito
     kind: coincidence
@@ -47,6 +57,10 @@ rules:
     text:
       es: "Tu porqué no es solo una frase: lo vives."
       en: "Your why is not just a sentence: you live it."
+    propose:
+      effort: minutos
+      title: { es: "Dilo en voz alta" }
+      text: { es: "Tu porqué se nota en lo que haces. Escríbelo en una frase y compártelo con alguien cercano: contarlo ayuda a cuidarlo." }
 
   - id: c.porque-mundo
     kind: coincidence
@@ -57,6 +71,10 @@ rules:
     text:
       es: "Lo que quieres aportar ({dominio}) está también en el centro de tu Ikigai."
       en: "What you want to give ({dominio}) is also at the centre of your Ikigai."
+    propose:
+      effort: rato
+      title: { es: "Ofrecerlo una vez" }
+      text: { es: "Lo que quieres aportar y tu centro coinciden en «{dominio}». Busca un sitio donde ofrecerlo una vez: un voluntariado, un encargo, una charla." }
 
   - id: c.talento-valorado
     kind: coincidence
@@ -67,6 +85,10 @@ rules:
     text:
       es: "Lo que se te da bien ({dominio}) ya tiene quien lo valore."
       en: "What you are good at ({dominio}) already has people who value it."
+    propose:
+      effort: rato
+      title: { es: "Que te lo encarguen" }
+      text: { es: "Lo que se te da bien («{dominio}») ya tiene quien lo valore. ¿A quién podrías proponérselo de forma explícita este mes?" }
 
   - id: c.timon-y-fuego
     kind: coincidence
@@ -79,6 +101,10 @@ rules:
     text:
       es: "Eliges tu rumbo y te entregas a él."
       en: "You choose your course and give yourself to it."
+    propose:
+      effort: minutos
+      title: { es: "Proteger lo que funciona" }
+      text: { es: "Eliges tu rumbo y te entregas a él. Apunta qué lo hace posible (horarios, personas, condiciones) para protegerlo cuando la semana se complique." }
 
   - id: c.flujo-vivo
     kind: coincidence
@@ -90,6 +116,10 @@ rules:
         - { score: perma.e, gte: 70 }
     text:
       es: "Entras en flujo y se nota en tu día a día."
+    propose:
+      effort: semana
+      title: { es: "Dos bloques de flujo" }
+      text: { es: "Entras en flujo y se nota. Reserva en tu agenda dos bloques fijos a la semana para la actividad que más te lo da." }
 
   - id: c.lazos-fuertes
     kind: coincidence
@@ -102,6 +132,10 @@ rules:
     text:
       es: "Tus lazos brillan; tienes gente cerca."
       en: "Your bonds shine; you have people close by."
+    propose:
+      effort: rato
+      title: { es: "Devolver lo que recibes" }
+      text: { es: "Tienes gente cerca. Piensa en alguien de tu entorno que esté pasando una racha difícil y ofrécele algo concreto: tiempo, ayuda o compañía." }
 
   # ----------------------------------------------------------------- tensiones
   - id: t.salud-ambicion
@@ -115,6 +149,10 @@ rules:
     text:
       es: "Logras mucho, pero tu salud paga la factura."
       en: "You achieve a lot, but your health is paying the bill."
+    propose:
+      effort: semana
+      title: { es: "Un límite pequeño" }
+      text: { es: "Logras mucho, pero tu salud paga la factura. Elige un límite sencillo para esta semana: una hora de corte, un descanso sin pantallas, un paseo después de comer." }
 
   - id: t.pasion-sin-sustento
     kind: tension
@@ -125,6 +163,10 @@ rules:
     text:
       es: "Te encanta «{dominio}» y se te da bien, pero aún no ves cómo te sostendría."
       en: "You love {dominio} and you're good at it, but you can't yet see how it would sustain you."
+    propose:
+      effort: rato
+      title: { es: "Preguntar cómo empezaron" }
+      text: { es: "Te encanta «{dominio}» y se te da bien. Busca a dos personas que vivan de algo parecido y pregúntales cómo empezaron, sin dejar lo que tienes." }
 
   - id: t.autonomia-carrera
     kind: tension
@@ -137,6 +179,10 @@ rules:
     text:
       es: "Sientes que tus días los deciden otros."
       en: "You feel that others decide your days."
+    propose:
+      effort: semana
+      title: { es: "Un margen tuyo" }
+      text: { es: "Sientes que tus días los deciden otros. Elige un bloque pequeño de tu semana que puedas organizar tú y defiéndelo como una cita." }
 
   - id: t.talento-oculto
     kind: tension
@@ -147,6 +193,10 @@ rules:
     text:
       es: "Se te da bien «{dominio}» y hasta te pagarían por ello, pero no te enciende."
       en: "You are good at {dominio} and could even be paid for it, but it doesn't light you up."
+    propose:
+      effort: minutos
+      title: { es: "El talento, en otro sitio" }
+      text: { es: "Se te da bien «{dominio}», pero no te enciende. ¿Podrías usarlo para algo que sí te importe, o enseñárselo a alguien que empieza?" }
 
   - id: t.vinculo-aislado
     kind: tension
@@ -159,6 +209,10 @@ rules:
     text:
       es: "Tu camino parece solitario ahora mismo."
       en: "Your path looks lonely right now."
+    propose:
+      effort: minutos
+      title: { es: "Un encuentro con fecha" }
+      text: { es: "Tu camino parece solitario ahora. Escribe hoy a una persona y propón veros en los próximos diez días." }
 
   - id: t.sentido-sin-rumbo
     kind: tension
@@ -171,6 +225,10 @@ rules:
     text:
       es: "Sabes por qué te mueves, pero lo que haces hoy aún no lo refleja."
       en: "You know what drives you, but what you do today doesn't reflect it yet."
+    propose:
+      effort: semana
+      title: { es: "Un gesto de tu porqué" }
+      text: { es: "Sabes por qué te mueves, pero tu día a día aún no lo refleja. Elige un gesto semanal, pequeño, que vaya en esa dirección." }
 
   - id: t.reto-desajustado
     kind: tension
@@ -180,6 +238,10 @@ rules:
       { score: flow.reto, lte: 25 }
     text:
       es: "Tu reto diario no encaja con tu capacidad: o te sobra o te desborda."
+    propose:
+      effort: minutos
+      title: { es: "Recalibrar el reto" }
+      text: { es: "Si tu reto diario se te queda corto, busca algo un poco más difícil; si te desborda, parte la tarea grande en tres trozos y empieza por el primero." }
 
   - id: t.crecer-sin-tiempo
     kind: tension
@@ -192,3 +254,7 @@ rules:
     text:
       es: "Te sientes capaz, pero apenas te queda tiempo para ti."
       en: "You feel capable, but there's hardly any time left for you."
+    propose:
+      effort: semana
+      title: { es: "Quince minutos tuyos" }
+      text: { es: "Te sientes capaz, pero apenas te queda tiempo. Busca quince minutos fijos al día para algo tuyo, aunque sea al empezar la mañana." }

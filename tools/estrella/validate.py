@@ -204,6 +204,8 @@ def _check_rule(r: m.Rule | m.Reflection | m.Idea, lenses: dict[str, m.Lens], di
             if cond.agree.bind:
                 bound.add(cond.agree.bind)
     texts = [r.text] + ([r.title] if isinstance(r, m.Idea) else [])
+    if isinstance(r, m.Rule) and r.propose:
+        texts += [r.propose.title, r.propose.text]
     for txt in texts:
         for lang in ("es", "en"):
             for var in VAR.findall(getattr(txt, lang) or ""):

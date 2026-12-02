@@ -682,3 +682,17 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Límites.** Invitaciones, nunca «deberías»; nada de salud mental, diagnósticos ni cifras de dinero; ideas cotidianas (pasear, escribir a alguien, ordenar la agenda). Las lecturas para profundizar son, por ahora, los enlaces ya verificados de cada crédito; añadir otras exige verificarlas antes.
 
 **Calidad.** Validación: rama y nodo existentes, condiciones con el lenguaje de las reglas, variables ligadas y `item` dentro de los ejes de la lectura. Test de prioridad, de `has` con `item` y de ramas requeridas; paridad Python↔TS con los 19 fixtures; axe en 40 pantallas (Tu plan con y sin ideas, con pasos y el ejercicio). Todo el contenido nuevo (ideas, ejercicios, frases de región y textos de interfaz) es un borrador para revisar.
+
+## D68 · Tu plan aconseja por dónde empezar y aprende de lo que pruebas
+
+**Contexto.** Tras D67, «Tu plan» enseñaba muchas ideas a la vez, todas con el mismo peso, y no sabía qué pasaba después de probarlas. Las coincidencias y tensiones de la vista cenital, que son lo más personal del juego, no proponían nada.
+
+**Decisión.**
+- **Los hallazgos proponen.** Cada regla puede llevar `propose` (esfuerzo, título y texto, con las mismas variables): una invitación a partir de esa coincidencia o tensión. Las 16 reglas tienen la suya (borrador). Se ven en la vista cenital, bajo cada hallazgo («Qué puedes probar», plegado), y en «Tu plan» («Lo que proponen tus hallazgos»). La descripción del hallazgo sigue siendo de espejo; la propuesta va aparte. No cambia el motor.
+- **Por dónde empezar.** Arriba de «Tu plan», como mucho tres propuestas con su porqué: la de una tensión de tu vista cenital; la mejor de tu rumbo (o la que más destaca si no hay rumbo); y una de unos minutos para empezar hoy. Nunca repite ni ofrece lo que ya te has propuesto.
+- **¿Cómo te fue?** Al cumplir un paso nacido de una idea o de un hallazgo, el juego pregunta «Me sirvió / A medias / No encajó» (en «Pequeños pasos», justo después de cumplirlo, y en «Lo que has probado» de «Tu plan»). Según la respuesta, propone repetirlo un poco más grande, repetirlo más pequeño (la lógica del kaizen) u otra idea de la misma rama. Se guarda en las notas (`paso:<id>`), sin cambiar el formato del estado. «Tu plan» resume cuántas has probado y cuántas te sirvieron.
+- **Menos ruido.** Las regiones de «Tu plan» se pliegan (abierta la de tu rumbo, o la primera) con su recuento de ideas y ejercicios; los hallazgos enseñan dos y el resto bajo «ver más»; las lecturas se pliegan. La página pasa de unas 13 pantallas a unas 7 con una partida completa.
+
+**Por qué.** Muchas ideas sin orden paralizan; tres con su porqué invitan a empezar. Y la ayuda sirve de verdad si se ajusta a lo que le pasa a cada persona al probar: lo que funciona se amplía, lo que no se cambia.
+
+**Calidad.** La validación comprueba que las variables de `propose` estén ligadas por la condición de la regla; tests de que cada rama activa trae ideas y ejercicio y de las variables sueltas. axe en 42 pantallas, más la vista cenital con las propuestas desplegadas. Textos nuevos (propuestas de las reglas y `plan.*`, `outcome.*`, `cenital.try`), pendientes de revisión.
