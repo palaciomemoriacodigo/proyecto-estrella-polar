@@ -579,3 +579,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 **Por qué.** Era la pantalla con menos aspecto de juego. Una biblioteca que se va marcando a medida que lees convierte el crédito a los autores en algo que apetece recorrer.
 
 **Calidad.** Cada libro es un enlace con nombre accesible (título, autoría, estado y cinta); la madera y los adornos son decorativos. El texto del lomo mantiene contraste con el color mezclado al 40 %. Textos nuevos en `ui.yaml` (`grimoire.legend`, `grimoire.marked`), pendientes de revisión.
+
+## D57 · El HUD lleva el retrato del búho
+
+**Decisión.** El círculo con el número de nivel del HUD pasa a ser un retrato: la cabeza del búho, con el gorro y demás accesorios que lleve, dentro de un marco redondo, y el nivel en una pastilla carmín en la esquina. La barra de experiencia tiene marcas cada cuarto y el texto dice cuánto falta para el siguiente nivel (`10 / 300 XP`); en el nivel máximo solo muestra la experiencia total.
+
+**Por qué.** El HUD está en todas las pantallas. Ver al propio búho, con lo que ha ganado, recuerda que es tu personaje; y la cifra del siguiente nivel da una meta concreta.
+
+**Calidad.** El enlace conserva su nombre accesible («Nivel n · Árbol»); retrato, número y barra son decorativos. Dentro del retrato el búho no se balancea, para que el HUD no se mueva constantemente.

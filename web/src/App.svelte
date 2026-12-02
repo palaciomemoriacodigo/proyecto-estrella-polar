@@ -15,6 +15,7 @@
   import Evolution from './screens/Evolution.svelte';
   import Steps from './screens/Steps.svelte';
   import Prologue from './screens/Prologue.svelte';
+  import Guide from './ui/Guide.svelte';
   import Loading from './ui/Loading.svelte';
   import Backdrop from './ui/Backdrop.svelte';
   import Icon from './ui/Icon.svelte';
@@ -110,13 +111,14 @@
 {:else}
   <header class="hud no-print">
     <a href={href({ name: 'tree' })} class="badge-lvl" aria-label="{t('hud.level', { n: levelNum })} · {t('nav.tree')}">
-      <span aria-hidden="true">{levelNum}</span>
+      <span class="portrait" aria-hidden="true"><Guide size={60} /></span>
+      <span class="lvl-num" aria-hidden="true">{levelNum}</span>
     </a>
     {#if level && game.derived}
       <div class="lvl">
         <span class="lvl-name">{tx(level.name)}</span>
         <span class="xp-bar" aria-hidden="true"><span style:width="{Math.round(levelPct * 100)}%"></span></span>
-        <span class="xp small">{game.derived.progression.xp} XP</span>
+        <span class="xp small">{game.derived.progression.xp}{game.derived.progression.next_level_xp ? ` / ${game.derived.progression.next_level_xp}` : ''} XP</span>
       </div>
     {/if}
     <nav>
@@ -187,26 +189,55 @@
     z-index: 5;
     backdrop-filter: blur(6px);
   }
+  /* Retrato del búho con sus accesorios y el número de nivel, como en un RPG. */
   .badge-lvl {
+    position: relative;
+    display: block;
+    width: 50px;
+    height: 50px;
+    text-decoration: none;
+  }
+  .portrait {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    justify-items: center;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--tinta);
+    background: radial-gradient(circle at 50% 38%, #3a2c48, #1d1526 72%);
+    box-shadow: inset 0 0 0 2px var(--carmin), 0 4px 0 var(--tinta);
+  }
+  .portrait :global(svg) { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+  .portrait :global(.bob) { animation: none; }
+  .lvl-num {
+    position: absolute;
+    right: -6px;
+    bottom: -5px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    border-radius: 99px;
     background: var(--carmin);
-    border: 3px solid var(--tinta);
-    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--tinta);
+    border: 2.5px solid var(--tinta);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
     color: #1a060c;
     font-family: var(--f-titulo);
     font-weight: 800;
-    font-size: 1.5rem;
-    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1;
   }
+  .badge-lvl:hover .portrait, .badge-lvl:focus-visible .portrait { box-shadow: inset 0 0 0 2px var(--estrella), 0 4px 0 var(--tinta); }
   .lvl { display: grid; gap: 3px; min-width: 0; }
   /* El nombre del nivel se ve entero: si no cabe, pasa a dos líneas. */
   .lvl-name { font-family: var(--f-titulo); font-weight: 700; color: var(--pergamino); font-size: 1.02rem; line-height: 1.02; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .xp-bar { display: block; height: 10px; max-width: 170px; background: var(--tinta); border: 2px solid var(--tinta); border-radius: 99px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.15); }
+  .xp-bar { position: relative; }
   .xp-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--ambar); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+  /* Marcas cada cuarto: se ve cuánto falta de un vistazo. */
+  .xp-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), rgba(10, 7, 13, 0.55) calc(25% - 2px) 25%); }
   .xp { color: var(--ceniza); font-variant-numeric: tabular-nums; }
   nav { display: flex; gap: 2px; }
   nav a {
