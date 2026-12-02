@@ -201,6 +201,8 @@ strings:
   lens.sealed.help: { es: Esta rama aún está sellada. Su página del Grimorio ya está abierta., en: This branch is still sealed. Its Grimoire page is already open. }
   lens.grimoire: { es: En el Grimorio, en: In the Grimoire }
   lens.climb: { es: Subir esta rama, en: Climb this branch }
+  lens.bridge: { es: "Tus nodos de esta rama están hechos. Para completarla falta {missing}, que se pregunta en otras ramas. El siguiente paso es «{node}», de {lens}: lo que contestes cuenta en las dos.", en: "Your nodes in this branch are done. To complete it, it still needs {missing}, which is asked in other branches. The next step is «{node}», in {lens}: what you answer counts for both." }
+  lens.bridge.go: { es: "Ir a «{node}»", en: "Go to «{node}»" }
   lens.reading: { es: Tu lectura, en: Your reading }
   lens.reading.pending: { es: Sigue respondiendo para ver tus zonas de luz y de sombra., en: Keep answering to see your areas of light and shadow. }
   lens.mirror: { es: "Es un reflejo de cómo lo ves hoy, no un diagnóstico.", en: "It reflects how you see it today; it is not a diagnosis." }

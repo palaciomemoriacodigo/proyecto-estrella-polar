@@ -176,7 +176,7 @@
     "next": "ikigai.llama",
     "next_by_lens": {
       "circulo": "circulo.porque",
-      "erizo": "erizo.filo",
+      "erizo": "erizo.motor",
       "estoico": "estoico.peso",
       "eudaimonia": "eudaimonia.caracter",
       "flow": "flow.cauce",
@@ -202,13 +202,6 @@
         "lit_at": "",
         "skipped": 0,
         "total": 3
-      },
-      "erizo.filo": {
-        "answered": 0,
-        "lit": false,
-        "lit_at": "",
-        "skipped": 0,
-        "total": 4
       },
       "erizo.motor": {
         "answered": 0,
@@ -272,6 +265,13 @@
         "lit_at": "",
         "skipped": 0,
         "total": 3
+      },
+      "ikigai.don": {
+        "answered": 0,
+        "lit": false,
+        "lit_at": "",
+        "skipped": 0,
+        "total": 4
       },
       "ikigai.llama": {
         "answered": 0,
@@ -705,17 +705,17 @@
             "total": 0.0
           },
           {
-            "dim": "talento",
-            "top": [],
-            "total": 0.0
-          },
-          {
             "dim": "necesidad",
             "top": [],
             "total": 0.0
           },
           {
             "dim": "sustento",
+            "top": [],
+            "total": 0.0
+          },
+          {
+            "dim": "talento",
             "top": [],
             "total": 0.0
           }

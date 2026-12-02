@@ -265,3 +265,39 @@ def test_travel_walks_the_map_from_camp_to_summit():
     # Si juegas por tu cuenta una zona más adelante, el viaje sigue esperando donde iba.
     ahead = {q: {**_answer(rng, ix.questions[q]), "at": "1"} for q in ix.nodes[path[10]]["questions"]}
     assert e.next_node(ix, {**base, "answers": ahead}) == path[0]
+
+
+def test_ikigai_completes_with_its_own_nodes_and_lens_mode_crosses_bridges():
+    """El Ikigai se completa con sus cuatro nodos, sin depender de otras ramas. El Foco, en
+    cambio, toma la pasión y el talento del Ikigai: con su nodo hecho, el modo rama lleva a
+    esos nodos puente hasta completarla (D77)."""
+    import random
+
+    from estrella.compile import compile_content
+    from estrella.load import load
+    from estrella.simulate import _answer
+
+    c = compile_content(load())
+    ix = e.Index(c)
+    rng = random.Random(5)
+    answers: dict = {}
+    st = {"seed": 1, "answers": answers, "skipped": []}
+
+    def play(nid: str) -> None:
+        for q in ix.nodes[nid]["questions"]:
+            answers[q] = {**_answer(rng, ix.questions[q]), "at": f"{len(answers):04d}"}
+
+    for n in ix.lenses["erizo"]["nodes"]:
+        play(n["id"])
+    seen = []
+    while (nid := e.next_node(ix, st, "erizo")) is not None and len(seen) < 10:
+        assert ix.nodes[nid]["lens"] != "erizo"
+        seen.append(nid)
+        play(nid)
+    assert seen and e.derive(c, st)["progress"]["erizo"]["status"] == "complete"
+
+    answers.clear()
+    for n in ix.lenses["ikigai"]["nodes"]:
+        play(n["id"])
+    assert e.derive(c, st)["progress"]["ikigai"]["status"] == "complete"
+    assert e.next_node(ix, st, "ikigai") is None

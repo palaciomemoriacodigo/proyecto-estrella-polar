@@ -8,33 +8,33 @@ Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen
 
 | Hito | Mediana | Mín | Máx | Jugadores que lo alcanzan |
 | --- | --- | --- | --- | --- |
-| `ikigai:provisional` | 4 | 4 | 6 | 100 % |
-| `ikigai:complete` | 6 | 6 | 32 | 100 % |
-| `erizo:provisional` | 4 | 4 | 5 | 100 % |
-| `erizo:complete` | 5 | 5 | 31 | 100 % |
+| `ikigai:provisional` | 4 | 4 | 18 | 100 % |
+| `ikigai:complete` | 4 | 4 | 31 | 100 % |
+| `erizo:provisional` | 4 | 4 | 18 | 100 % |
+| `erizo:complete` | 5 | 5 | 30 | 100 % |
 | `circulo:provisional` | 7 | 7 | 7 | 100 % |
-| `circulo:complete` | 7 | 7 | 32 | 100 % |
-| `flow:provisional` | 17 | 17 | 32 | 100 % |
+| `circulo:complete` | 7 | 7 | 33 | 100 % |
+| `flow:provisional` | 17 | 17 | 31 | 100 % |
 | `flow:complete` | 17 | 17 | 37 | 100 % |
-| `genio:provisional` | 4 | 4 | 4 | 100 % |
-| `genio:complete` | 4 | 4 | 31 | 100 % |
+| `genio:provisional` | 2 | 2 | 18 | 100 % |
+| `genio:complete` | 2 | 2 | 30 | 100 % |
 | `odisea:provisional` | 20 | 20 | 21 | 100 % |
 | `odisea:complete` | 21 | 21 | 40 | 100 % |
 | `rueda:provisional` | 9 | 9 | 34 | 100 % |
 | `rueda:complete` | 9 | 9 | 34 | 100 % |
-| `perma:provisional` | 12 | 12 | 33 | 100 % |
-| `perma:complete` | 14 | 14 | 34 | 100 % |
+| `perma:provisional` | 12 | 12 | 12 | 100 % |
+| `perma:complete` | 14 | 14 | 36 | 100 % |
 | `sdt:provisional` | 14 | 14 | 15 | 100 % |
 | `sdt:complete` | 15 | 15 | 36 | 100 % |
 | `sentido:provisional` | 24 | 24 | 34 | 100 % |
-| `sentido:complete` | 24 | 24 | 40 | 100 % |
+| `sentido:complete` | 24 | 24 | 39 | 100 % |
 | `estoico:provisional` | 26 | 26 | 26 | 100 % |
-| `estoico:complete` | 26 | 26 | 38 | 100 % |
-| `eudaimonia:provisional` | 29 | 29 | 37 | 100 % |
-| `eudaimonia:complete` | 29 | 29 | 39 | 100 % |
-| `all:provisional` | 29 | 29 | 37 | 100 % |
+| `estoico:complete` | 26 | 26 | 39 | 100 % |
+| `eudaimonia:provisional` | 29 | 29 | 29 | 100 % |
+| `eudaimonia:complete` | 29 | 29 | 40 | 100 % |
+| `all:provisional` | 29 | 29 | 34 | 100 % |
 
-Partida completa: 33 nodos de mediana.
+Partida completa: 33.5 nodos de mediana.
 
 ## 2. Exposición: opciones que apuntan a cada elemento
 
@@ -51,37 +51,37 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 
 ## 3. Lecturas al final de la partida
 
-- **ikigai** (venn): centro vacío en el 95 % · mejor elemento más frecuente: ensenar 24, cuidar 24, crear 23, emprender 15 · más presentes en los tops: cuidar 383, ensenar 344, emprender 337, construir 319
-- **erizo** (venn): centro vacío en el 81 % · mejor elemento más frecuente: analizar 46, crear 35, cuidar 33, comunicar 27 · más presentes en los tops: cuidar 253, analizar 252, construir 237, ensenar 219
-- **circulo.porque** (sentence): libertad 40, influencia 38, salud 36, honestidad 35, alegria 34
-- **circulo.como** (sentence): autonomia 81, cercania 77, curiosidad 77, equipo 74, calma 73
-- **circulo.que** (sentence): ciencia 47, cuidar 36, emprender 33, comunidad 32, crear 28
-- **flow** (radar): zonas en sombra {'flow.metas': 73, 'flow.feedback': 61, 'flow.foco': 60, 'flow.reto': 57, 'flow.control': 49}
-- **rueda** (radar): zonas en sombra {'area.dinero': 104, 'area.salud': 93, 'area.carrera': 81, 'area.familia': 80, 'area.ocio': 74, 'area.pareja': 73, 'area.crecimiento': 49, 'area.amistad': 46} · bandas de equilibrio {0: 2, 1: 44, 2: 254}
-- **perma** (pillars): más fuerte {'perma.a': 70, 'perma.p': 63, 'perma.m': 62, 'perma.r': 56, 'perma.e': 49} · más débil {'perma.p': 73, 'perma.a': 63, 'perma.r': 57, 'perma.m': 55, 'perma.e': 52}
-- **sdt** (radar): zonas en sombra {'sdt.autonomia': 106, 'sdt.competencia': 106, 'sdt.vinculo': 88}
-- **sentido** (pillars): más fuerte {'sentido.crear': 106, 'sentido.vivir': 100, 'sentido.actitud': 94} · más débil {'sentido.vivir': 110, 'sentido.actitud': 100, 'sentido.crear': 90}
-- **eudaimonia** (radar): zonas en sombra {'vida.medida': 70, 'vida.juicio': 68, 'vida.habito': 65, 'vida.oficio': 50, 'vida.amistad': 47}
+- **ikigai** (venn): centro vacío en el 93 % · mejor elemento más frecuente: crear 27, cuidar 26, emprender 25, ensenar 23 · más presentes en los tops: cuidar 384, ensenar 354, crear 335, emprender 319
+- **erizo** (venn): centro vacío en el 80 % · mejor elemento más frecuente: analizar 41, construir 33, comunicar 32, crear 30 · más presentes en los tops: cuidar 265, analizar 253, ensenar 240, crear 235
+- **circulo.porque** (sentence): libertad 44, curiosidad 38, aprendizaje 38, excelencia 37, independencia 37
+- **circulo.como** (sentence): autonomia 83, curiosidad 76, energia 73, equipo 72, calma 71
+- **circulo.que** (sentence): cuidar 49, ciencia 45, crear 39, comunidad 35, ensenar 24
+- **flow** (radar): zonas en sombra {'flow.feedback': 66, 'flow.foco': 61, 'flow.metas': 61, 'flow.reto': 56, 'flow.control': 56}
+- **rueda** (radar): zonas en sombra {'area.dinero': 96, 'area.salud': 96, 'area.familia': 84, 'area.pareja': 78, 'area.carrera': 77, 'area.ocio': 71, 'area.crecimiento': 52, 'area.amistad': 46} · bandas de equilibrio {0: 2, 1: 41, 2: 257}
+- **perma** (pillars): más fuerte {'perma.p': 78, 'perma.a': 70, 'perma.r': 55, 'perma.m': 53, 'perma.e': 44} · más débil {'perma.p': 74, 'perma.a': 63, 'perma.m': 60, 'perma.e': 59, 'perma.r': 44}
+- **sdt** (radar): zonas en sombra {'sdt.autonomia': 110, 'sdt.competencia': 108, 'sdt.vinculo': 82}
+- **sentido** (pillars): más fuerte {'sentido.crear': 114, 'sentido.vivir': 94, 'sentido.actitud': 92} · más débil {'sentido.vivir': 105, 'sentido.actitud': 101, 'sentido.crear': 94}
+- **eudaimonia** (radar): zonas en sombra {'vida.juicio': 67, 'vida.medida': 65, 'vida.habito': 63, 'vida.amistad': 58, 'vida.oficio': 47}
 
 ## 4. Reglas de la vista cenital
 
 | Regla | Salta en |
 | --- | --- |
-| `c.erizo-ikigai` | 4 % |
+| `c.erizo-ikigai` | 6 % |
 | `c.dominio-triple` | 3 % |
-| `c.sentido-proposito` | 11 % |
-| `c.porque-mundo` | 3 % |
-| `c.talento-valorado` | 9 % |
-| `c.timon-y-fuego` | 2 % |
-| `c.flujo-vivo` | 5 % |
-| `c.lazos-fuertes` | 9 % |
+| `c.sentido-proposito` | 10 % |
+| `c.porque-mundo` | 4 % |
+| `c.talento-valorado` | 10 % |
+| `c.timon-y-fuego` | 1 % |
+| `c.flujo-vivo` | 7 % |
+| `c.lazos-fuertes` | 8 % |
 | `t.salud-ambicion` | 4 % |
-| `t.pasion-sin-sustento` | 22 % |
-| `t.autonomia-carrera` | 10 % |
-| `t.talento-oculto` | 19 % |
-| `t.vinculo-aislado` | 6 % |
-| `t.sentido-sin-rumbo` | 21 % |
-| `t.reto-desajustado` | 20 % |
+| `t.pasion-sin-sustento` | 25 % |
+| `t.autonomia-carrera` | 9 % |
+| `t.talento-oculto` | 21 % |
+| `t.vinculo-aislado` | 5 % |
+| `t.sentido-sin-rumbo` | 20 % |
+| `t.reto-desajustado` | 18 % |
 | `t.crecer-sin-tiempo` | 4 % |
 
 ## 5. Miradas del mundo
@@ -90,21 +90,21 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 | --- | --- |
 | `lagom.rueda-desigual` | 98 % |
 | `lagom.rueda-justa` | 0 % |
-| `lagom.pilares` | 52 % |
+| `lagom.pilares` | 51 % |
 | `oubaitori.sin-comparar` | 100 % |
 | `oubaitori.a-su-tiempo` | 0 % |
 | `wabisabi.sombra` | 100 % |
 | `wabisabi.pilar` | 100 % |
 | `wabisabi.incompleto` | 0 % |
 | `ubuntu.red-fuerte` | 3 % |
-| `ubuntu.red-floja` | 16 % |
+| `ubuntu.red-floja` | 12 % |
 | `ubuntu.sostener` | 100 % |
 
 ## 6. Ideas para tu vida
 
 Con la partida completa. Las ideas sin condición (`when`) son el respaldo de su nodo: la web solo las enseña si ninguna idea concreta de ese nodo salta.
 
-Ideas por jugador: mediana 63, mínimo 51, máximo 72.
+Ideas por jugador: mediana 63, mínimo 52, máximo 70.
 
 | Idea | Rama | Condición | Salta en |
 | --- | --- | --- | --- |
@@ -113,77 +113,77 @@ Ideas por jugador: mediana 63, mínimo 51, máximo 72.
 | `i.circulo.que` | circulo | sí | 100 % |
 | `i.circulo.frase` | circulo | respaldo | 100 % |
 | `i.circulo.manera` | circulo | respaldo | 100 % |
-| `i.erizo.filo` | erizo | sí | 82 % |
-| `i.erizo.motor` | erizo | sí | 76 % |
-| `i.erizo.foco` | erizo | sí | 98 % |
-| `i.estoico.accion` | estoico | sí | 90 % |
+| `i.erizo.motor` | erizo | sí | 73 % |
+| `i.erizo.foco` | erizo | sí | 97 % |
+| `i.estoico.accion` | estoico | sí | 91 % |
 | `i.estoico.soltar` | estoico | sí | 95 % |
 | `i.estoico.calma` | estoico | sí | 97 % |
 | `i.estoico.peso` | estoico | respaldo | 100 % |
 | `i.estoico.mano` | estoico | respaldo | 100 % |
-| `i.vida.habito` | eudaimonia | sí | 48 % |
+| `i.vida.habito` | eudaimonia | sí | 51 % |
 | `i.vida.medida` | eudaimonia | sí | 58 % |
-| `i.vida.juicio` | eudaimonia | sí | 53 % |
-| `i.vida.oficio` | eudaimonia | sí | 48 % |
-| `i.vida.amistad` | eudaimonia | sí | 64 % |
+| `i.vida.juicio` | eudaimonia | sí | 55 % |
+| `i.vida.oficio` | eudaimonia | sí | 47 % |
+| `i.vida.amistad` | eudaimonia | sí | 63 % |
 | `i.vida.flojo` | eudaimonia | sí | 100 % |
 | `i.vida.caracter` | eudaimonia | respaldo | 100 % |
 | `i.vida.obra` | eudaimonia | respaldo | 100 % |
 | `i.vida.amigos` | eudaimonia | respaldo | 100 % |
-| `i.flow.reto` | flow | sí | 58 % |
-| `i.flow.metas` | flow | sí | 57 % |
-| `i.flow.feedback` | flow | sí | 53 % |
-| `i.flow.foco` | flow | sí | 63 % |
-| `i.flow.control` | flow | sí | 53 % |
+| `i.flow.reto` | flow | sí | 56 % |
+| `i.flow.metas` | flow | sí | 52 % |
+| `i.flow.feedback` | flow | sí | 54 % |
+| `i.flow.foco` | flow | sí | 66 % |
+| `i.flow.control` | flow | sí | 57 % |
 | `i.flow.mejor` | flow | sí | 100 % |
 | `i.flow.cauce` | flow | respaldo | 100 % |
 | `i.flow.corriente` | flow | respaldo | 100 % |
-| `i.genio.genio` | genio | sí | 80 % |
-| `i.genio.excelencia` | genio | sí | 92 % |
+| `i.genio.genio` | genio | sí | 86 % |
+| `i.genio.excelencia` | genio | sí | 88 % |
 | `i.genio.cultivar` | genio | sí | 94 % |
 | `i.genio.zonas` | genio | respaldo | 100 % |
-| `i.ikigai.llama` | ikigai | sí | 89 % |
-| `i.ikigai.mundo` | ikigai | sí | 64 % |
-| `i.ikigai.oficio` | ikigai | sí | 76 % |
-| `i.ikigai.centro` | ikigai | sí | 4 % |
-| `i.ikigai.cerca` | ikigai | sí | 42 % |
+| `i.erizo.filo` | ikigai | sí | 85 % |
+| `i.ikigai.llama` | ikigai | sí | 87 % |
+| `i.ikigai.mundo` | ikigai | sí | 62 % |
+| `i.ikigai.oficio` | ikigai | sí | 73 % |
+| `i.ikigai.centro` | ikigai | sí | 7 % |
+| `i.ikigai.cerca` | ikigai | sí | 47 % |
 | `i.odisea.mejor` | odisea | sí | 100 % |
 | `i.odisea.agrado` | odisea | sí | 100 % |
-| `i.odisea.a.confianza` | odisea | sí | 53 % |
-| `i.odisea.b.confianza` | odisea | sí | 51 % |
-| `i.odisea.c.confianza` | odisea | sí | 46 % |
+| `i.odisea.a.confianza` | odisea | sí | 51 % |
+| `i.odisea.b.confianza` | odisea | sí | 45 % |
+| `i.odisea.c.confianza` | odisea | sí | 42 % |
 | `i.odisea.a` | odisea | respaldo | 100 % |
 | `i.odisea.b` | odisea | respaldo | 100 % |
 | `i.odisea.c` | odisea | respaldo | 100 % |
-| `i.perma.p` | perma | sí | 55 % |
-| `i.perma.e` | perma | sí | 51 % |
-| `i.perma.r` | perma | sí | 54 % |
-| `i.perma.m` | perma | sí | 50 % |
-| `i.perma.a` | perma | sí | 51 % |
+| `i.perma.p` | perma | sí | 52 % |
+| `i.perma.e` | perma | sí | 53 % |
+| `i.perma.r` | perma | sí | 51 % |
+| `i.perma.m` | perma | sí | 52 % |
+| `i.perma.a` | perma | sí | 50 % |
 | `i.perma.fuerte` | perma | sí | 100 % |
 | `i.perma.chispa` | perma | respaldo | 100 % |
 | `i.perma.raices` | perma | respaldo | 100 % |
 | `i.perma.cima` | perma | respaldo | 100 % |
-| `i.rueda.salud` | rueda | sí | 55 % |
-| `i.rueda.dinero` | rueda | sí | 52 % |
-| `i.rueda.carrera` | rueda | sí | 55 % |
-| `i.rueda.crecimiento` | rueda | sí | 54 % |
-| `i.rueda.familia` | rueda | sí | 60 % |
+| `i.rueda.salud` | rueda | sí | 56 % |
+| `i.rueda.dinero` | rueda | sí | 55 % |
+| `i.rueda.carrera` | rueda | sí | 53 % |
+| `i.rueda.crecimiento` | rueda | sí | 55 % |
+| `i.rueda.familia` | rueda | sí | 58 % |
 | `i.rueda.pareja` | rueda | sí | 55 % |
-| `i.rueda.amistad` | rueda | sí | 54 % |
-| `i.rueda.ocio` | rueda | sí | 55 % |
+| `i.rueda.amistad` | rueda | sí | 52 % |
+| `i.rueda.ocio` | rueda | sí | 52 % |
 | `i.rueda.puente` | rueda | sí | 100 % |
 | `i.rueda.cimientos` | rueda | respaldo | 100 % |
 | `i.rueda.lazos` | rueda | respaldo | 100 % |
-| `i.sdt.autonomia` | sdt | sí | 54 % |
-| `i.sdt.competencia` | sdt | sí | 55 % |
-| `i.sdt.vinculo` | sdt | sí | 47 % |
+| `i.sdt.autonomia` | sdt | sí | 55 % |
+| `i.sdt.competencia` | sdt | sí | 57 % |
+| `i.sdt.vinculo` | sdt | sí | 43 % |
 | `i.sdt.flojo` | sdt | sí | 100 % |
 | `i.sdt.timon` | sdt | respaldo | 100 % |
 | `i.sdt.forja` | sdt | respaldo | 100 % |
 | `i.sdt.lazo` | sdt | respaldo | 100 % |
-| `i.sentido.crear` | sentido | sí | 46 % |
-| `i.sentido.vivir` | sentido | sí | 50 % |
+| `i.sentido.crear` | sentido | sí | 47 % |
+| `i.sentido.vivir` | sentido | sí | 51 % |
 | `i.sentido.actitud` | sentido | sí | 51 % |
 | `i.sentido.abierta` | sentido | sí | 100 % |
 | `i.sentido.obra` | sentido | respaldo | 100 % |

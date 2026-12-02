@@ -184,16 +184,39 @@ def node_states(ix: Index, answers: dict[str, Json], skipped: set[str]) -> Json:
 
 def next_node(ix: Index, state: Json, lens_id: str | None = None) -> str | None:
     """Siguiente nodo del viaje: el primero pendiente siguiendo el camino del mapa, del
-    campamento a la cumbre (D76). Con `lens_id` (modo Especialización), el primero de esa rama.
-    Primero se buscan preguntas sin contestar ni saltar; si solo quedan saltadas, se vuelve a ellas."""
+    campamento a la cumbre (D76). Con `lens_id` (modo Especialización), el primero de esa rama;
+    si sus nodos están hechos pero aún le falta alguna dimensión que se pregunta en otra rama
+    (un puente, como el Talento del Ikigai, que vive en El Foco), el primer nodo del camino que
+    la alimenta (D77). Primero se buscan preguntas sin contestar ni saltar; si solo quedan
+    saltadas, se vuelve a ellas."""
     answers = normalize_answers(ix, state)
     skipped = normalize_skipped(ix, state, answers)
-    lenses = [lens for lens in ix.path if lens_id is None or lens["id"] == lens_id]
+    if lens_id is None:
+        own = ix.path
+        missing: set[str] = set()
+    else:
+        own = [lens for lens in ix.path if lens["id"] == lens_id]
+        dims = lens_progress(own[0], compute_evidence(ix, answers))["dims"] if own else {}
+        missing = {d for d, r in dims.items() if r < 1.0 - EPS}
+
+    def pending(n: Json, skip_aware: bool, feeds: set[str] | None = None) -> bool:
+        return any(
+            q not in answers
+            and (not skip_aware or q not in skipped)
+            and (feeds is None or feeds.intersection(ix.questions[q]["dims"]))
+            for q in n["questions"]
+        )
+
     for skip_aware in (True, False):
-        for lens in lenses:
+        for lens in own:
             for n in lens["nodes"]:
-                if any(q not in answers and (not skip_aware or q not in skipped) for q in n["questions"]):
+                if pending(n, skip_aware):
                     return n["id"]
+        if missing:
+            for lens in ix.path:
+                for n in lens["nodes"]:
+                    if pending(n, skip_aware, missing):
+                        return n["id"]
     return None
 
 

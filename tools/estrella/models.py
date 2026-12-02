@@ -206,6 +206,8 @@ class VennReading(Strict):
     circles: Annotated[list[Id], Field(min_length=2, max_length=5)]
     top: Annotated[int, Field(ge=1)] = 3
     intersections: list[Intersection] = []
+    # Nombre de cada círculo en el dibujo, si no basta el de su dimensión (Ikigai: «Lo que amas»).
+    circle_names: dict[Id, Text] = {}
     labels: VennLabels
 
 

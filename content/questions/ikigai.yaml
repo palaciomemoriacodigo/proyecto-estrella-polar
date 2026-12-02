@@ -206,6 +206,224 @@ questions:
     text: {es: A preguntar el porqué de todo, en: Asking why about everything}
     effects:
     - {dim: pasion, item: analizar}
+- id: q.talento.ayuda
+  node: ikigai.don
+  format: chips
+  pick: 3
+  text: {es: '¿En qué te suelen pedir ayuda los demás?', en: 'What do people usually ask you for help with?'}
+  options:
+  - id: explicar
+    text: {es: Explicar cosas difíciles, en: Explaining hard things}
+    effects:
+    - {dim: talento, item: ensenar}
+  - id: bonito
+    text: {es: Que algo quede bonito, en: Making something look good}
+    effects:
+    - {dim: talento, item: crear}
+  - id: redactar
+    text: {es: Redactar o revisar un texto, en: Writing or checking a text}
+    effects:
+    - {dim: talento, item: comunicar}
+  - id: datos
+    text: {es: Ordenar datos o números, en: Making sense of data or numbers}
+    effects:
+    - {dim: talento, item: analizar}
+  - id: aparatos
+    text: {es: Con el móvil o el ordenador, en: With their phone or computer}
+    effects:
+    - {dim: talento, item: tecnologia}
+  - id: casa
+    text: {es: Arreglar algo de casa, en: Fixing something at home}
+    effects:
+    - {dim: talento, item: construir}
+  - id: escuchar
+    text: {es: Escuchar y aconsejar, en: Listening and advising}
+    effects:
+    - {dim: talento, item: cuidar}
+  - id: planificar
+    text: {es: Planificar un viaje o un evento, en: Planning a trip or an event}
+    effects:
+    - {dim: talento, item: organizar}
+  - id: decidir
+    text: {es: Tomar una decisión difícil, en: Making a tough decision}
+    effects:
+    - {dim: talento, item: liderar}
+  - id: convencer
+    text: {es: Convencer o negociar, en: Persuading or negotiating}
+    effects:
+    - {dim: talento, item: emprender}
+  - id: forma
+    text: {es: Ponerse en forma, en: Getting fit}
+    effects:
+    - {dim: talento, item: cuerpo}
+  - id: mediar
+    text: {es: Poner paz en un conflicto, en: Making peace in a conflict}
+    effects:
+    - {dim: talento, item: comunidad}
+- id: q.talento.mejores
+  node: ikigai.don
+  format: chips
+  pick: 2
+  text: {es: '¿En qué podrías llegar a ser de los mejores si le dedicaras cinco años?', en: 'What could you become
+      one of the best at if you gave it five years?'}
+  options:
+  - id: ensenar
+    text: {es: Enseñar, en: Teaching}
+    effects:
+    - {dim: talento, item: ensenar, weight: 2}
+  - id: crear
+    text: {es: Crear y diseñar, en: Creating and designing}
+    effects:
+    - {dim: talento, item: crear, weight: 2}
+  - id: comunicar
+    text: {es: Escribir y comunicar, en: Writing and communicating}
+    effects:
+    - {dim: talento, item: comunicar, weight: 2}
+  - id: analizar
+    text: {es: Analizar e investigar, en: Analysing and researching}
+    effects:
+    - {dim: talento, item: analizar, weight: 2}
+  - id: ciencia
+    text: {es: Ciencia, en: Science}
+    effects:
+    - {dim: talento, item: ciencia, weight: 2}
+  - id: tecnologia
+    text: {es: Tecnología y programación, en: Technology and programming}
+    effects:
+    - {dim: talento, item: tecnologia, weight: 2}
+  - id: construir
+    text: {es: Construir y reparar, en: Building and repairing}
+    effects:
+    - {dim: talento, item: construir, weight: 2}
+  - id: cuidar
+    text: {es: Cuidar y sanar, en: Caring and healing}
+    effects:
+    - {dim: talento, item: cuidar, weight: 2}
+  - id: organizar
+    text: {es: Organizar y gestionar, en: Organising and managing}
+    effects:
+    - {dim: talento, item: organizar, weight: 2}
+  - id: liderar
+    text: {es: Liderar, en: Leading}
+    effects:
+    - {dim: talento, item: liderar, weight: 2}
+  - id: emprender
+    text: {es: Emprender y vender, en: Starting ventures and selling}
+    effects:
+    - {dim: talento, item: emprender, weight: 2}
+  - id: cuerpo
+    text: {es: Cuerpo y deporte, en: Body and sport}
+    effects:
+    - {dim: talento, item: cuerpo, weight: 2}
+- id: q.talento.facil
+  node: ikigai.don
+  format: chips
+  pick: 3
+  text: {es: '¿Qué te sale fácil y a otros les cuesta?', en: 'What comes easily to you but is hard for others?'}
+  options:
+  - id: didactica
+    text: {es: Hacer que otros entiendan, en: Making others understand}
+    effects:
+    - {dim: talento, item: ensenar}
+  - id: ojo
+    text: {es: Tener buen ojo para lo bonito, en: Having an eye for beauty}
+    effects:
+    - {dim: talento, item: crear}
+  - id: publico
+    text: {es: Hablar en público, en: Public speaking}
+    effects:
+    - {dim: talento, item: comunicar}
+  - id: logica
+    text: {es: Razonar con lógica y números, en: Reasoning with logic and numbers}
+    effects:
+    - {dim: talento, item: analizar}
+  - id: observar
+    text: {es: Observar y hacerte preguntas como en un laboratorio, en: Observing and asking questions like in a
+        lab}
+    effects:
+    - {dim: talento, item: ciencia}
+  - id: seres-vivos
+    text: {es: Entender a plantas y animales, en: Understanding plants and animals}
+    effects:
+    - {dim: talento, item: naturaleza}
+  - id: manos
+    text: {es: Trabajar con las manos, en: Working with your hands}
+    effects:
+    - {dim: talento, item: construir}
+  - id: empatia
+    text: {es: Ponerte en el lugar de otros, en: Putting yourself in others' shoes}
+    effects:
+    - {dim: talento, item: cuidar}
+  - id: orden
+    text: {es: Poner orden en el caos, en: Bringing order to chaos}
+    effects:
+    - {dim: talento, item: organizar}
+  - id: animar
+    text: {es: Mover a un grupo, en: Getting a group moving}
+    effects:
+    - {dim: talento, item: liderar}
+  - id: oportunidades
+    text: {es: Ver oportunidades de negocio, en: Spotting business opportunities}
+    effects:
+    - {dim: talento, item: emprender}
+  - id: orientarse
+    text: {es: Orientarte en sitios nuevos, en: Finding your way in new places}
+    effects:
+    - {dim: talento, item: explorar}
+- id: q.talento.elogio
+  node: ikigai.don
+  format: chips
+  pick: 2
+  text: {es: '¿Por qué te han felicitado más veces?', en: 'What have you been praised for most often?'}
+  options:
+  - id: claridad
+    text: {es: Por lo claro que explicas, en: How clearly you explain}
+    effects:
+    - {dim: talento, item: ensenar}
+  - id: ideas
+    text: {es: Por tus ideas originales, en: Your original ideas}
+    effects:
+    - {dim: talento, item: crear}
+  - id: palabras
+    text: {es: Por cómo escribes o hablas, en: How you write or speak}
+    effects:
+    - {dim: talento, item: comunicar}
+  - id: rigor
+    text: {es: Por tu rigor y tus análisis, en: Your rigour and analysis}
+    effects:
+    - {dim: talento, item: analizar}
+  - id: solucion
+    text: {es: Por resolver un problema técnico, en: Solving a technical problem}
+    effects:
+    - {dim: talento, item: tecnologia}
+  - id: obra
+    text: {es: Por un trabajo manual bien hecho, en: A well-made piece of handiwork}
+    effects:
+    - {dim: talento, item: construir}
+  - id: trato
+    text: {es: Por tu trato con la gente, en: The way you treat people}
+    effects:
+    - {dim: talento, item: cuidar}
+  - id: sacar
+    text: {es: Por sacar adelante algo complicado, en: Pulling off something complicated}
+    effects:
+    - {dim: talento, item: organizar}
+  - id: equipo
+    text: {es: Por cómo llevas a un equipo, en: How you lead a team}
+    effects:
+    - {dim: talento, item: liderar}
+  - id: clientes
+    text: {es: Por conseguir clientes o cerrar tratos, en: Winning clients or closing deals}
+    effects:
+    - {dim: talento, item: emprender}
+  - id: marca
+    text: {es: Por un logro deportivo, en: A sporting achievement}
+    effects:
+    - {dim: talento, item: cuerpo}
+  - id: mirada
+    text: {es: Por tu forma de ver la vida, en: Your outlook on life}
+    effects:
+    - {dim: talento, item: filosofia}
 - id: q.mundo.problema
   node: ikigai.mundo
   format: chips

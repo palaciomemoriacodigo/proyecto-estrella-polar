@@ -1,6 +1,14 @@
 # Ideas y ejercicio de Ikigai (D67). BORRADOR pendiente de revisión.
 lens: ikigai
 ideas:
+  # Antes en El Foco: su nodo pasó al Ikigai (D77); el id se mantiene por los pasos guardados.
+  - id: i.erizo.filo
+    node: ikigai.don
+    priority: 60
+    when: { top_shared: { dims: [talento], min: 1, top: 1, bind: x } }
+    effort: minutos
+    title: { es: Preguntar por tu filo }
+    text: { es: "Pregunta a tres personas que te conozcan en qué creen que destacas. Compara lo que dicen con lo que tú ves: «{x}»." }
   - id: i.ikigai.llama
     node: ikigai.llama
     priority: 60

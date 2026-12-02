@@ -76,6 +76,7 @@ export interface VennReadingCfg {
   circles: string[];
   top: number;
   intersections: { id: string; dims: string[]; name: Text; description?: Text }[];
+  circle_names?: Record<string, Text>;
   labels: { center?: Text; intersections?: Text; near?: Text; best?: Text; emptiest: Text };
 }
 

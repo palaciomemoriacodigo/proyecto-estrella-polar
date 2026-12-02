@@ -198,19 +198,31 @@ export function nodeStates(ix: Index, answers: Answers, skipped: Set<string>): R
 
 /**
  * Siguiente nodo del viaje: el primero pendiente siguiendo el camino del mapa, del
- * campamento a la cumbre (D76). Con `lensId` (modo Especialización), el primero de esa rama.
- * Primero se buscan preguntas sin contestar ni saltar; si solo quedan saltadas, se vuelve a ellas.
+ * campamento a la cumbre (D76). Con `lensId` (modo Especialización), el primero de esa rama;
+ * si sus nodos están hechos pero aún le falta alguna dimensión que se pregunta en otra rama
+ * (un puente, como el Talento del Ikigai, que vive en El Foco), el primer nodo del camino que
+ * la alimenta (D77). Primero se buscan preguntas sin contestar ni saltar; si solo quedan
+ * saltadas, se vuelve a ellas.
  */
 export function nextNode(ix: Index, state: Partial<PlayerState>, lensId?: string): string | null {
   const answers = normalizeAnswers(ix, state);
   const skipped = normalizeSkipped(ix, state, answers);
-  const lenses = ix.path.filter((l) => lensId === undefined || l.id === lensId);
+  const own = lensId === undefined ? ix.path : ix.path.filter((l) => l.id === lensId);
+  let missing = new Set<string>();
+  if (lensId !== undefined && own.length) {
+    const dims = lensProgress(own[0], computeEvidence(ix, answers)).dims;
+    missing = new Set(Object.keys(dims).filter((d) => dims[d] < 1 - EPS));
+  }
+  const pending = (n: Node, skipAware: boolean, feeds?: Set<string>) =>
+    n.questions.some(
+      (q) =>
+        !(q in answers) &&
+        (!skipAware || !skipped.has(q)) &&
+        (feeds === undefined || ix.questions.get(q)!.dims.some((d) => feeds.has(d))),
+    );
   for (const skipAware of [true, false]) {
-    for (const lens of lenses) {
-      for (const n of lens.nodes) {
-        if (n.questions.some((q) => !(q in answers) && (!skipAware || !skipped.has(q)))) return n.id;
-      }
-    }
+    for (const lens of own) for (const n of lens.nodes) if (pending(n, skipAware)) return n.id;
+    if (missing.size) for (const lens of ix.path) for (const n of lens.nodes) if (pending(n, skipAware, missing)) return n.id;
   }
   return null;
 }

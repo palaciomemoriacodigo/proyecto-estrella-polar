@@ -198,8 +198,8 @@ Ejemplo en YAML:
 | Rama | Nodos | Preguntas | Formato principal |
 | --- | --- | --- | --- |
 | Rueda | Los cimientos, Los lazos | 8 | Sliders |
-| Ikigai | La llama, El clamor, El oficio | 10 | Chips de dominios |
-| Erizo | El filo, El motor | 7 | Chips de dominios (el «de los mejores» pesa el doble) |
+| Ikigai | La llama, El don, El clamor, El oficio | 14 | Chips de dominios; se completa con sus cuatro nodos (D77) |
+| El Foco | El motor | 3 | Chips de dominios; la pasión y el talento llegan del Ikigai (La llama y El don, con el «de los mejores» pesando el doble) (D77) |
 | Círculo Dorado | El porqué, El cómo | 6 | Ordenar valores (pesa el doble), chips de valores y estilos |
 | PERMA | La chispa, Las raíces, La cima | 14 | Dilemas de 4 niveles y sliders |
 | SDT | El timón, La forja, El lazo | 9 | Sliders y dilemas |

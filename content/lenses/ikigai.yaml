@@ -11,11 +11,13 @@ tagline:
   es: Donde se cruzan lo que amas, lo que sabes hacer, lo que el mundo necesita y por lo que te pagarían.
   en: Where what you love, what you are good at, what the world needs and what you can be paid for meet.
 
+# Las cuatro preguntas de cada círculo viven en sus propios nodos: al encender los cuatro,
+# el Ikigai queda completo sin depender de otras ramas (D77).
 dimensions:
   pasion: { need: 4 }
   talento: { need: 4 }
-  necesidad: { need: 4 }
-  sustento: { need: 4 }
+  necesidad: { need: 3 }
+  sustento: { need: 3 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
 
@@ -23,6 +25,9 @@ nodes:
   - id: ikigai.llama
     name: { es: La llama, en: The flame }
     lore: { es: Lo que te enciende sin que nadie te lo pida., en: What lights you up without anyone asking. }
+  - id: ikigai.don
+    name: { es: El don, en: The gift }
+    lore: { es: "Lo que sabes hacer bien, aunque a ti te parezca normal.", en: "What you do well, even if it feels ordinary to you." }
   - id: ikigai.mundo
     name: { es: El clamor, en: The call }
     lore: { es: Lo que el mundo te pide a gritos., en: What the world is crying out for. }
@@ -33,7 +38,14 @@ nodes:
 reading:
   kind: venn
   scope: global
-  circles: [pasion, talento, necesidad, sustento]
+  # En corro, cada círculo toca a sus dos vecinos: amas–necesita (Misión), necesita–pagarían
+  # (Vocación), pagarían–sabes (Profesión) y sabes–amas (Pasión). El orden importa (D77).
+  circles: [pasion, necesidad, sustento, talento]
+  circle_names:
+    pasion: { es: Lo que amas, en: What you love }
+    necesidad: { es: Lo que el mundo necesita, en: What the world needs }
+    sustento: { es: Por lo que te pagarían, en: What you can be paid for }
+    talento: { es: Lo que sabes hacer bien, en: What you are good at }
   top: 3
   intersections:
     - id: pasion-zona

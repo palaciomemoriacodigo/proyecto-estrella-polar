@@ -10,6 +10,7 @@
   import { indexOf } from '../engine/engine';
   import { t, tx, pct } from '../i18n/i18n';
   import ReadingView from '../ui/ReadingView.svelte';
+  import { dimName, joinList } from '../ui/names';
   import type { Question } from '../engine/types';
 
   let { id }: { id: string } = $props();
@@ -25,7 +26,16 @@
   const region = $derived(regionGroup?.color);
   const ideas = $derived(lens ? shownIdeas().filter((x) => x.lens === lens.id) : []);
   const exercise = $derived(lens ? (content.exercises ?? []).find((e) => e.lens === lens.id) : undefined);
-  const canClimb = $derived(lens ? game.nextFor(lens.id) !== null : false);
+  const nextHere = $derived(lens ? game.nextFor(lens.id) : null);
+  const canClimb = $derived(nextHere !== null);
+  // Puente (D77): los nodos de la rama están hechos, pero le falta algo que se pregunta en otra.
+  const bridge = $derived.by(() => {
+    if (!lens || !p || !nextHere) return null;
+    const node = ix.nodes.get(nextHere);
+    if (!node || node.lens === lens.id) return null;
+    const missing = Object.entries(p.dims).filter(([, r]) => r < 1 - 1e-9).map(([dim]) => dimName(dim).toLowerCase());
+    return { node: tx(node.name), lens: tx(ix.lenses.get(node.lens)!.name), missing: joinList(missing) };
+  });
 
   $effect(() => claimScene(lens?.group));
 
@@ -63,7 +73,10 @@
           </span>
         </div>
         <div class="bar"><span style="width: {p.progress * 100}%"></span></div>
-        {#if canClimb}
+        {#if bridge}
+          <p class="small">{t('lens.bridge', { missing: bridge.missing, lens: bridge.lens, node: bridge.node })}</p>
+          <a class="btn primary" href={href({ name: 'climb', id: lens.id })}>{t('lens.bridge.go', { node: bridge.node })}</a>
+        {:else if canClimb}
           <a class="btn primary" href={href({ name: 'climb', id: lens.id })}>{t('lens.climb')}</a>
         {/if}
       </div>

@@ -17,10 +17,9 @@ dimensions:
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
 
+# El talento y la pasión se preguntan en el Ikigai (El don y La llama), justo antes en el
+# camino; El Foco añade el motor económico y cruza los tres círculos (D77).
 nodes:
-  - id: erizo.filo
-    name: { es: El filo, en: The edge }
-    lore: { es: Aquello en lo que podrías ser de los mejores., en: What you could be among the best at. }
   - id: erizo.motor
     name: { es: El motor, en: The engine }
     lore: { es: Lo que mueve tu economía una y otra vez., en: What drives your economy again and again. }

@@ -122,11 +122,11 @@
 
 {:else if reading.kind === 'venn' && cfg.kind === 'venn'}
   {@const cat = catalogOf(cfg.circles[0])}
-  <Venn {reading} topN={cfg.top} label={t('lens.reading')} lit={cfg.labels.best ? reading.best !== null : reading.center.length > 0} />
+  <Venn {reading} {cfg} {shown} itemLabel={(k) => itemName(cat, k)} label={t('lens.reading')} lit={cfg.labels.best ? reading.best !== null : reading.center.length > 0} />
   <div class="circles">
     {#each reading.circles as c}
       <div class="panel small">
-        <strong>{dimName(c.dim)}</strong>
+        <strong>{cfg.circle_names?.[c.dim] ? tx(cfg.circle_names[c.dim]) : dimName(c.dim)}</strong>
         <div class="muted">{c.top.length ? joinList(c.top.map((x) => itemName(cat, x.item))) : '—'}</div>
       </div>
     {/each}
