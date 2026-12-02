@@ -451,3 +451,20 @@ Al jugar, la pregunta ocurre en un lugar: una **viñeta** de la región (`SceneS
 
 **Calidad.** Cada medalla lleva su nombre, descripción y estado («conseguido»/«por conseguir») en texto para lectores de pantalla. axe en verde en 36 pantallas; prueba sin conexión correcta.
 
+## D44 · Las lecturas como objetos del mundo
+
+**Decisión.** Las lecturas, que son la recompensa de cada rama, dejan de ser diagramas técnicos en un único turquesa. Cada una se dibuja sobre un **tablero** (`ui/Board.svelte`: madera oscura con remaches y la luz del color de la región) y con el **color de la región de su rama** (`--rc`):
+
+- **Radar** (Rueda, SDT, Flow, La vida buena): un timón de madera; cada eje acaba en una cabilla y el área toma el color de la región con contorno de tinta.
+- **Pilares** (Los cinco pilares, Las tres vías del sentido): un templo de piedra con frontón, friso de color, capiteles, basas y estrías; cada columna se llena desde abajo.
+- **Venn** (Ikigai, El Foco): cada círculo es una luz de un color (carmín, ámbar, turquesa, verde, violeta) y donde se cruzan las luces se suman. El centro brilla cuando hay coincidencia.
+- **Anillos** (Círculo Dorado): anillos de tinta que se llenan del color de la región de dentro afuera.
+- **Cuadrante** (Las cuatro zonas, La dicotomía del control): tablero de cuatro casillas con la zona principal en el color de la región y fichas con contorno.
+- **Tabla de vidas** (Tres vidas posibles): celdas con contorno de tinta y la líder en el color de la región.
+
+En la vista cenital, cada coincidencia y cada tensión es una carta con su sello (un puente para lo que coincide, una balanza para lo que tira hacia lados distintos) y cada rama lleva su emblema.
+
+**Por qué.** La lectura es el momento en que el juego devuelve algo al jugador. Si se ve como un informe, el juego se apaga justo ahí. Como objeto ilustrado del mundo, con el color de su región, se siente como un premio sin dejar de leerse con claridad.
+
+**Calidad.** Mismos datos y mismos textos accesibles (cada gráfico conserva su `aria-label`; los detalles siguen en las cartas de texto). Los textos dentro de los dibujos llevan halo de tinta. axe en verde en 36 pantallas; prueba sin conexión correcta.
+

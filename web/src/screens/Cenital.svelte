@@ -10,6 +10,8 @@
   import { dimName, itemName } from '../ui/names';
   import { hasSubstance, promptText, ruleText, summarize } from '../ui/summary';
   import Summit from '../ui/Summit.svelte';
+  import Icon from '../ui/Icon.svelte';
+  import Emblem from '../ui/Emblem.svelte';
   import { renderCard, shareOrDownload } from '../ui/card';
 
   const CARD_ORDER = ['circulo', 'erizo', 'ikigai', 'genio', 'rueda', 'perma', 'sdt', 'flow'];
@@ -123,7 +125,7 @@
   <h2>{t('cenital.coincidences')}</h2>
   {#if d.rules.coincidences.length}
     <ul class="rules">
-      {#each d.rules.coincidences as r}<li class="panel coincidence"><span class="mark" aria-hidden="true">+</span> {ruleText(r)}</li>{/each}
+      {#each d.rules.coincidences as r}<li class="panel coincidence"><span class="seal" aria-hidden="true"><Icon name="puente" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
     </ul>
   {:else}
     <p class="muted small">{t('cenital.no-coincidences')}</p>
@@ -132,7 +134,7 @@
   <h2>{t('cenital.tensions')}</h2>
   {#if d.rules.tensions.length}
     <ul class="rules">
-      {#each d.rules.tensions as r}<li class="panel tension"><span class="mark" aria-hidden="true">≠</span> {ruleText(r)}</li>{/each}
+      {#each d.rules.tensions as r}<li class="panel tension"><span class="seal" aria-hidden="true"><Icon name="balanza" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
     </ul>
     <p class="muted small">{t('cenital.tensions.help')}</p>
   {:else}
@@ -183,6 +185,8 @@
     {#each active as l}
       {@const p = d.progress[l.id]}
       <a class="panel card" href={href({ name: 'lens', id: l.id })}>
+        <Emblem icon={l.icon} color={content.groups.find((g) => g.id === l.group)?.color} glyph={tx(l.name).charAt(0)} state={p.status === 'complete' ? 'done' : 'active'} size={44} />
+        <div class="card-body">
         <div class="spread">
           <strong>{tx(l.name)}</strong>
           <span class="badge" class:lit={lit(p.status)}>
@@ -194,6 +198,7 @@
         {:else}
           <span class="muted small">{t('cenital.lens-pending')}</span>
         {/if}
+        </div>
       </a>
     {/each}
   </div>
@@ -265,21 +270,31 @@
 
 <style>
   .badge.lit .muted { color: #0b3a34; }
-  .mark { font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; margin-right: 4px; }
-  .coincidence .mark { color: var(--estrella); }
-  .tension .mark { color: var(--brasa); }
+  /* Hallazgos: cada uno con su sello (puente: coinciden; balanza: tiran hacia lados distintos). */
+  .seal {
+    display: grid; place-items: center; flex: none;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 3px solid var(--tinta);
+    box-shadow: 0 3px 0 var(--tinta);
+    color: var(--tinta);
+  }
+  .coincidence .seal { background: var(--estrella); }
+  .tension .seal { background: var(--brasa); }
   .head { display: flex; gap: 12px; align-items: center; }
 
   .head h1 { margin: 0; }
   .head .lore { margin: 0.2em 0 0; }
   .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .coincidence { border-color: var(--escarcha); color: var(--pergamino); }
-  .tension { border-color: var(--brasa); }
+  .coincidence, .tension { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; font-size: 1.02rem; color: var(--pergamino); }
+  .coincidence { box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
+  .tension { box-shadow: inset 4px 0 0 var(--brasa), 0 6px 0 var(--tinta); }
   .mirada { display: grid; gap: 4px; border-color: var(--grieta); border-left: 3px solid var(--escarcha); }
   .mirada strong { font-family: var(--f-titulo); }
   .mirada p { margin: 0.2em 0; }
   .cards { display: grid; gap: 10px; }
-  .card { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+  .card { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+  .card-body { display: grid; gap: 6px; min-width: 0; }
+  .card:hover { background: #241b2e; }
   .card strong { font-family: var(--f-titulo); }
   .summary { font-family: var(--f-lore); font-size: 1.05rem; color: var(--pergamino); }
   .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }

@@ -114,27 +114,27 @@
   .wrap { overflow-x: auto; }
   table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; font-size: 0.95rem; }
   thead th:first-child { width: 34%; }
-  .ttl { display: block; font-family: var(--f-lore); font-size: 0.85rem; font-variant: normal; text-transform: none; color: var(--estrella-viva); overflow-wrap: anywhere; }
+  .ttl { display: block; font-family: var(--f-lore); font-size: 0.85rem; font-variant: normal; text-transform: none; color: var(--pergamino); overflow-wrap: anywhere; }
   th { text-align: left; font-weight: 600; vertical-align: top; }
   thead th { text-align: center; font-family: var(--f-titulo); color: var(--pergamino); padding-bottom: 4px; }
   tbody th { padding-right: 8px; overflow-wrap: anywhere; }
   .desc { font-weight: 400; font-size: 0.8rem; }
   td {
     background: var(--niebla);
-    border: 1px solid var(--grieta);
+    border: 2px solid var(--tinta);
     border-radius: 6px;
     padding: 6px 8px;
     text-align: center;
     position: relative;
   }
-  td.lead { border-color: var(--estrella); box-shadow: inset 0 0 0 2px var(--estrella); }
+  td.lead { border-color: var(--rc, var(--estrella)); box-shadow: inset 0 0 0 2px var(--rc, var(--estrella)); }
   .cellbar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); margin-bottom: 4px; overflow: hidden; }
-  .cellbar span { display: block; height: 100%; background: var(--estrella); }
+  .cellbar span { display: block; height: 100%; background: var(--rc, var(--estrella)); }
   .num { font-variant-numeric: tabular-nums; }
-  .star { color: var(--estrella-viva); margin-left: 4px; }
+  .star { color: var(--rc, var(--estrella)); margin-left: 4px; }
   tfoot th, tfoot td { font-weight: 700; }
-  .hero { border-color: var(--estrella); box-shadow: var(--sombra-luz); margin: 10px 0; }
-  .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--estrella-viva); margin: 0.2em 0; }
+  .hero { border-color: var(--rc, var(--estrella)); box-shadow: inset 0 0 0 2px var(--rc, var(--estrella)), 0 6px 0 var(--tinta); margin: 10px 0; }
+  .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--pergamino); margin: 0.2em 0; }
   p.panel { margin: 10px 0; }
   .center { text-align: center; }
 </style>

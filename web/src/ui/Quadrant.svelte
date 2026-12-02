@@ -5,6 +5,7 @@
   import { tx } from '../i18n/i18n';
   import { itemName } from './names';
   import type { QuadrantReading, QuadrantReadingCfg } from '../engine/types';
+  import Board from './Board.svelte';
 
   let { reading, cfg, label }: { reading: QuadrantReading; cfg: QuadrantReadingCfg; label: string } = $props();
 
@@ -31,6 +32,7 @@
   const name = (k: string) => itemName(reading.catalog, k);
 </script>
 
+<Board>
 <svg viewBox="0 0 310 330" class="quad" role="img" aria-label={label}>
   <!-- zonas -->
   <rect x={px(0) - S * PAD} y={T} width={cutX - (px(0) - S * PAD)} height={cutY - T} class="zone" />
@@ -61,15 +63,16 @@
     {/if}
   {/each}
 </svg>
+</Board>
 
 <style>
   .quad { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
-  .zone { fill: var(--niebla); stroke: var(--grieta); stroke-width: 1; }
-  .zone.best { fill: rgba(62, 230, 207, 0.14); stroke: var(--estrella); stroke-width: 2.5; }
-  .zname { font-family: var(--f-titulo); font-size: 10px; fill: var(--ceniza); letter-spacing: 0.03em; }
-  .zname.best { fill: var(--estrella-viva); }
-  .alabel { font-size: 11px; fill: var(--ceniza); }
-  .pt { fill: var(--ceniza); stroke: var(--abismo); stroke-width: 1.2; }
-  .pt.best { fill: var(--estrella); }
-  .count { font-size: 10px; font-weight: 700; fill: #23180a; pointer-events: none; }
+  .zone { fill: #1c1524; stroke: var(--tinta); stroke-width: 2.5; }
+  .zone.best { fill: color-mix(in srgb, var(--rc, var(--estrella)) 24%, #1c1524); stroke: var(--rc, var(--estrella)); stroke-width: 3; }
+  .zname { font-family: var(--f-titulo); font-weight: 700; font-size: 11px; fill: var(--ceniza); paint-order: stroke; stroke: var(--tinta); stroke-width: 3.5px; stroke-linejoin: round; }
+  .zname.best { fill: var(--pergamino); }
+  .alabel { font-size: 11px; font-weight: 600; fill: var(--ceniza); }
+  .pt { fill: #5d5468; stroke: var(--tinta); stroke-width: 2.5; }
+  .pt.best { fill: var(--rc, var(--estrella)); }
+  .count { font-size: 10px; font-weight: 800; fill: var(--tinta); pointer-events: none; }
 </style>

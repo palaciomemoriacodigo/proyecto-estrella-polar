@@ -487,6 +487,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Lugares** (`ui/PlaceStrip.svelte`, D42): mirador (Cenital), biblioteca (Grimorio), bitácora (Diario), piedras del arroyo (Pequeños pasos), campamento (Ajustes) y reloj de arena (Tu evolución).
 - **Medallas** (`ui/Medal.svelte`, D43): vitrina de logros en el Diario, en color o en silueta, y medalla que entra girando en la recompensa.
 - **Iris** (D43): cada pantalla entra con un círculo que se abre.
+- **Lecturas** (D44): sobre un tablero con remaches y el color de su región; timón (radar), templo de piedra (pilares), luces que se suman (Venn), anillos, tablero de cuatro casillas y tabla de vidas. En la vista cenital, hallazgos con sello (puente o balanza) y emblema por rama.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €

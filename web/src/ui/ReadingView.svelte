@@ -57,8 +57,13 @@
     editing = false;
   }
 
+  // Color de la región de la rama: lo usan el tablero y las lecturas (`--rc`).
+  const regionColor = $derived(game.content!.groups.find((g) => g.id === lens.group)?.color ?? '#3ee6cf');
+
   const catalogOf = (dim: string) => game.content!.dimensions.find((d) => d.id === dim)?.catalog ?? 'domains';
 </script>
+
+<div class="reading" style:--rc={regionColor}>
 
 {#if reading.kind === 'radar' && cfg.kind === 'radar'}
   <Radar
@@ -215,6 +220,7 @@
     {/if}
   {/if}
 {/if}
+</div>
 
 <style>
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
@@ -222,9 +228,9 @@
   .grid2 ul { margin: 0; padding-left: 1.1em; }
   .circles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
   .circles .panel, .grid2 .panel.small { padding: 10px 12px; }
-  .hero { border-color: var(--estrella); box-shadow: var(--sombra-luz); margin: 10px 0; }
-  .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--estrella-viva); margin: 0.2em 0; }
-  .sentence { font-family: var(--f-lore); font-size: 1.3rem; line-height: 1.5; color: var(--pergamino); margin: 12px 0; border-color: var(--estrella); }
+  .hero { border-color: var(--rc); box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); margin: 10px 0; }
+  .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--pergamino); margin: 0.2em 0; text-decoration: underline 3px; text-decoration-color: var(--rc); text-underline-offset: 4px; }
+  .sentence { font-family: var(--f-lore); font-size: 1.3rem; line-height: 1.5; color: var(--pergamino); margin: 12px 0; border-color: var(--rc); box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); }
   p.panel { margin: 10px 0; }
   .center { text-align: center; }
 </style>
