@@ -143,6 +143,13 @@
   @keyframes slam { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
   .scene { position: relative; flex: 1; min-height: max(290px, 42vh); width: calc(100% + 32px); max-width: 480px; margin: -6px auto 0; align-self: center; }
   .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* En pantallas anchas la escena se funde con el fondo por los lados en vez de cortarse. */
+  @media (min-width: 560px) {
+    .scene {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+  }
   .cloud { fill: #2f2442; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
   .drift { animation: drift 14s ease-in-out infinite alternate; }
   .drift.slow { animation-duration: 20s; }

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Emblem from '../ui/Emblem.svelte';
+  import Brazier from '../ui/Brazier.svelte';
   import SceneStrip from '../ui/SceneStrip.svelte';
   import { claimScene } from '../lib/scene.svelte';
   import { game } from '../state/game.svelte';
@@ -76,8 +77,9 @@
       <h2>{t('lens.nodes')}</h2>
       {#each lens.nodes as n}
         {@const ns = d.nodes[n.id]}
-        <div class="panel stack">
-          <div class="spread">
+        <div class="panel stack node" class:lit={ns.lit} style:--rc={region}>
+          <div class="node-head">
+            <Brazier color={region} size={34} state={ns.lit ? 'lit' : ns.answered ? 'embers' : 'off'} frac={ns.answered / ns.total} />
             <h3>{tx(n.name)}</h3>
             <span class="badge" class:lit={ns.lit} class:frost={n.bridge}>
               {n.bridge ? t('node.bridge') + ' · ' : ''}{ns.lit ? t('node.lit') : `${ns.answered}/${ns.total}`}
@@ -116,5 +118,8 @@
   .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .qs li { display: grid; gap: 2px; border-top: 1px solid var(--grieta); padding-top: 8px; }
   h3 { margin: 0; }
+  .node-head { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+  .node-head :global(.brazier) { margin: -6px 0 0; }
+  .node.lit { box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); }
   .also { margin: -4px 0 0; color: var(--escarcha); }
 </style>

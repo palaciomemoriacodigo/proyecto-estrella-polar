@@ -642,3 +642,13 @@ A partir de 980 px de ancho, la pantalla del mapa usa hasta 1120 px: el mapa cre
 **Decisión.** En la recompensa de «Nodo encendido», encima del rótulo, un brasero del color de la región prende: la llama crece con un pequeño rebote, el halo se abre y suben unas chispas. Es el mismo motivo que los nodos del mapa (D61), en un componente propio (`ui/Brazier.svelte`), para que lo que pasa en la pregunta y lo que se ve luego en el mapa se reconozcan como lo mismo.
 
 **Calidad.** Decorativo (`aria-hidden`). Sin animaciones (D55), la llama aparece ya encendida y las chispas no se muestran. Además, al imprimir la vista cenital, todos los capítulos (D62) usan la misma maquetación que el visible.
+
+## D64 · Los nodos de cada rama, también braseros
+
+**Decisión.** En la página de cada rama, la cabecera de cada nodo lleva su brasero: apagado si no has respondido nada, con brasas del color de la región según lo respondido, o con su llama si está encendido (y entonces el panel se bordea con ese color). `ui/Brazier.svelte` gana el estado (`off`, `embers`, `lit`) y la fracción de brasas.
+
+**Por qué.** El nodo debe verse igual en el mapa (D61), en la recompensa (D63) y en la rama: un mismo objeto que se va encendiendo.
+
+**Calidad.** Decorativo; la etiqueta de cada nodo sigue diciendo «Encendido» o lo respondido («2/5»).
+
+Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la escena se funde con el fondo por los lados en vez de cortarse en seco; y el bosque en silueta del fondo llega hasta el borde derecho (se acababa al 78 % del ancho y en el ordenador se veía el corte).
