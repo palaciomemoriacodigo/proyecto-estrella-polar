@@ -40,6 +40,7 @@ exercise:
   effort: rato
   title: { es: Del porqué a la agenda }
   intro: { es: "Tu porqué sirve si se nota en lo que haces. Contrasta tu frase con tu semana real." }
+  source: { label: "Cómo los grandes líderes inspiran la acción (Simon Sinek, TED, página en español)", url: "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action?language=es" }
   steps:
     - id: frase
       prompt: { es: "Escribe tu porqué con tus palabras, en una sola frase." }

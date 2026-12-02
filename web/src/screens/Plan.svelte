@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { spanishFirst } from '../lib/links';
   // Tu plan (D67, D68): lo que el juego te propone probar en tu vida. Primero, por dónde
   // empezar; luego lo que tienes en marcha y lo que ya probaste (con «¿cómo te fue?»), lo
   // que proponen tus hallazgos, las ideas región a región con sus ejercicios y las
@@ -45,7 +46,9 @@
       ...ideas.filter((x) => x.source).map((x) => ({ id: x.id, ...x.source! })),
       ...(content.exercises ?? []).filter((e) => e.source && started(e.lens)).map((e) => ({ id: e.id, ...e.source! })),
     ];
-    return all.filter((p) => !seen.has(p.url) && !!seen.add(p.url));
+    // Lo que está en español, primero: es lo que lee casi todo el mundo (D70).
+    const english = (label: string) => (/en inglés/.test(label) ? 1 : 0);
+    return all.filter((p) => !seen.has(p.url) && !!seen.add(p.url)).sort((a, b) => english(a.label) - english(b.label));
   });
   const steps = $derived(game.state!.steps);
   const active = $derived(game.activeSteps.filter(fromIdea));
@@ -195,7 +198,7 @@
             <li class="panel">
               <a class="lens-link" href={href({ name: 'grimoire', id: l.id })}>{tx(l.name)}</a>
               <ul>
-                {#each l.credits.links as link, i}
+                {#each spanishFirst(l.credits.links) as { link, i } (i)}
                   <li><a href={link.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${l.id}:${i}`)}>{link.label}</a></li>
                 {/each}
               </ul>

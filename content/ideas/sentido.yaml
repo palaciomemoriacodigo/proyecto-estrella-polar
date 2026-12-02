@@ -53,6 +53,7 @@ exercise:
   effort: semana
   title: { es: Las tres vías en tu semana }
   intro: { es: "Busca el sentido en tu semana real por sus tres vías: lo que das, lo que vives y cómo afrontas lo que no eliges." }
+  source: { label: "El hombre en busca de sentido (Viktor Frankl; Herder, primeras páginas en PDF)", url: "https://herdereditorial.com/cdn/api/content/file/9788425451096AVpdf.pdf" }
   steps:
     - id: crear
       prompt: { es: "Algo que hiciste o diste esta semana." }

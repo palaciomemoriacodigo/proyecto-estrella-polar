@@ -42,6 +42,7 @@ exercise:
   effort: semana
   title: { es: Tres experimentos de Ikigai }
   intro: { es: "El Ikigai no se descubre pensando: se encuentra probando. Diseña tres experimentos pequeños." }
+  source: { label: "El método Ikigai (Héctor García y Francesc Miralles; Debolsillo, en español)", url: "https://www.penguinrandomhouse.com/books/622714/el-metodo-ikigai-despierta-tu-verdadera-pasion-y-cumple-tus-propositos-vitales--ikigai-the-japanese-secret-to-a-long-and-happy-life-by-francesc-miralles-hector-garcia" }
   steps:
     - id: idea
       prompt: { es: "¿Qué actividad de tu centro (o cerca de él) te gustaría probar a pequeña escala?" }

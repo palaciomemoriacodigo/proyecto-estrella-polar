@@ -8,6 +8,7 @@ ideas:
     effort: minutos
     title: { es: Una acción en 48 horas }
     text: { es: "Te pesa «{x}» y algo depende de ti. Escribe una sola acción concreta que puedas hacer en las próximas 48 horas." }
+    source: { label: "Enquiridión de Epicteto (textos.info, texto en español)", url: "https://www.textos.info/epicteto/enquiridion" }
   - id: i.estoico.soltar
     priority: 75
     requires_lenses: [estoico]
@@ -40,6 +41,7 @@ exercise:
   effort: semana
   title: { es: El ensayo de la mañana }
   intro: { es: "Una práctica de los estoicos en versión breve: prepararte por la mañana y repasar por la noche." }
+  source: { label: "Enquiridión de Epicteto (textos.info, texto en español)", url: "https://www.textos.info/epicteto/enquiridion" }
   steps:
     - id: hoy
       prompt: { es: "Por la mañana: ¿qué te espera hoy que podría torcerse?" }

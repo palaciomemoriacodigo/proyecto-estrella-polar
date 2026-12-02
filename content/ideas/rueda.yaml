@@ -86,7 +86,7 @@ exercise:
   effort: semana
   title: { es: Una semana de equilibrio }
   intro: { es: "Un plan de siete días para un área en sombra. No se trata de arreglarla, sino de darle un poco de luz cada día." }
-  source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés)", url: "https://tinyhabits.com/" }
+  source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés; libro en español: «Hábitos mínimos», Urano)", url: "https://tinyhabits.com/" }
   steps:
     - id: area
       prompt: { es: "¿Qué área quieres cuidar esta semana y por qué esa?" }

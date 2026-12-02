@@ -8,7 +8,7 @@ ideas:
     effort: rato
     title: { es: Una hora más donde brillas }
     text: { es: "«{x}» está donde brillas: te gusta y te sale bien. ¿Qué podrías dejar de hacer, delegar o reducir para dedicarle una hora más a la semana?" }
-    source: { label: "Use Your Strengths (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/use_your_strengths" }
+    source: { label: "Inventario de fortalezas personales (VIA Institute on Character, PDF en español)", url: "https://viacharacter.org/pdf/SSS_Spanish_Final.pdf" }
   - id: i.genio.excelencia
     priority: 70
     requires_lenses: [genio]

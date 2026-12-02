@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { spanishFirst } from '../lib/links';
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Shelf, { type Book } from '../ui/Shelf.svelte';
   import Emblem from '../ui/Emblem.svelte';
@@ -90,7 +91,7 @@
       {#if page.credits.notice}<p class="muted small">{tx(page.credits.notice)}</p>{/if}
       <h2>{t('grimoire.deeper')}</h2>
       <ul>
-        {#each page.credits.links as link, i}
+        {#each spanishFirst(page.credits.links) as { link, i } (i)}
           <li>
             <a href={link.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${page.id}:${i}`)}>{link.label}</a>
           </li>

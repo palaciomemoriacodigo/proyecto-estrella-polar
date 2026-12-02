@@ -707,3 +707,16 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Por qué.** Las ideas son nuestras, pero varias nacen de prácticas con autor: enlazarlas da crédito y permite profundizar a quien quiera. Y el acompañamiento no termina al proponerse algo: lo que se atasca necesita un recordatorio amable, no una alarma.
 
 **Calidad.** Las fuentes son modelos `Link` validados (URL http/https). Enlaces dentro del bocadillo del búho en tinta sobre pergamino para que tengan contraste. axe incluye el mapa con un paso de hace días.
+
+## D70 · Lecturas en español primero
+
+**Contexto.** El dueño del proyecto pidió priorizar lo que está en español, que es lo que usa casi toda la gente. Tras D69, la mayoría de las fuentes de las ideas estaban en inglés.
+
+**Decisión.** Se buscaron y verificaron, una a una, fuentes en español, y se cambiaron o añadieron:
+- **Prácticas de las ideas y ejercicios:** «Tres cosas buenas» (University of Utah Health, en español); «Cuatro grandes estrategias de gratitud» (Greater Good, traducción en DailyGood); el «Inventario de fortalezas personales» del VIA Institute on Character (PDF en español); el Enquiridión de Epicteto y la Ética a Nicómaco de Aristóteles (textos.info, en español); la traducción al español del artículo de Ryan y Deci (2000) en la web de la teoría de la autodeterminación; las primeras páginas de «El hombre en busca de sentido» (Herder); las charlas TED de Csikszentmihalyi y Sinek en su página en español; y «El método Ikigai» (Debolsillo). Quedan en inglés cuatro sin alternativa fiable en español (Jim Collins, Savoring Walk, Best Possible Self y la web de Tiny Habits, cuya etiqueta indica el libro en español, «Hábitos mínimos», de Urano).
+- **Créditos de las ramas:** Flow, Autodeterminación, Las tres vías del sentido, La dicotomía del control, La vida buena, Círculo Dorado e Ikigai suman al menos un enlace en español. Se añaden al final para no mover los índices de las fuentes abiertas (`rama:índice`).
+- **Orden de lectura:** en el Grimorio y en «Tu plan», los enlaces en español se muestran primero (`lib/links.ts`, conserva el índice original); en «Prácticas en las que se apoyan tus ideas», las que están en inglés van al final.
+
+**Por qué.** Una lectura que no se entiende no ayuda. Las fuentes en inglés se mantienen solo cuando no hay una alternativa en español igual de fiable, y lo dicen en su etiqueta.
+
+**Calidad.** Cada enlace se abrió antes de añadirlo. Test de `spanishFirst`.

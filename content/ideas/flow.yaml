@@ -61,7 +61,7 @@ exercise:
   effort: semana
   title: { es: Diario de flujo de una semana }
   intro: { es: "Una semana probando a ajustar una tarea habitual hasta que fluya un poco más." }
-  source: { label: "Flow, the secret to happiness (Mihaly Csikszentmihalyi, TED 2004; en inglés)", url: "https://www.ted.com/talks/mihaly_csikszentmihalyi_flow_the_secret_to_happiness" }
+  source: { label: "Flujo, el secreto de la felicidad (Csikszentmihalyi, TED 2004, página en español)", url: "https://www.ted.com/talks/mihaly_csikszentmihalyi_flow_the_secret_to_happiness?language=es" }
   steps:
     - id: tarea
       prompt: { es: "Elige una tarea que hagas a menudo. ¿Cuál es?" }

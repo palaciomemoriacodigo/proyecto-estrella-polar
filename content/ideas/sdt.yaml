@@ -53,6 +53,7 @@ exercise:
   effort: semana
   title: { es: Tus tres nutrientes }
   intro: { es: "Decidir por ti, sentir que avanzas y estar con otros: mira dónde encuentras cada uno y dónde se te escapa." }
+  source: { label: "La teoría de la autodeterminación (Ryan y Deci, 2000; traducción al español, PDF)", url: "https://www.selfdeterminationtheory.org/SDT/documents/2000_RyanDeci_SpanishAmPsych.pdf" }
   steps:
     - id: autonomia
       prompt: { es: "Una decisión que esta semana tomarás tú, a tu manera." }

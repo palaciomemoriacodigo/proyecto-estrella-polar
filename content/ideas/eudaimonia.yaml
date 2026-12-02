@@ -8,7 +8,7 @@ ideas:
     effort: semana
     title: { es: Un hábito de un minuto }
     text: { es: "Elige una virtud que quieras practicar y conviértela en un gesto de un minuto atado a algo que ya haces (después del café, al salir de casa)." }
-    source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés)", url: "https://tinyhabits.com/" }
+    source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés; libro en español: «Hábitos mínimos», Urano)", url: "https://tinyhabits.com/" }
   - id: i.vida.medida
     node: eudaimonia.caracter
     priority: 70
@@ -16,6 +16,7 @@ ideas:
     effort: minutos
     title: { es: Buscar lo justo }
     text: { es: "Piensa en algo en lo que te pasas o te quedas corto (trabajo, pantallas, compras, descanso). ¿Cómo sería «lo justo» esta semana?" }
+    source: { label: "Ética a Nicómaco de Aristóteles (textos.info, texto en español)", url: "https://www.textos.info/aristoteles/etica-a-nicomaco" }
   - id: i.vida.juicio
     node: eudaimonia.obra
     priority: 70
@@ -68,6 +69,7 @@ exercise:
   effort: semana
   title: { es: Una virtud con medida }
   intro: { es: "Para Aristóteles, cada virtud está en el punto medio entre dos extremos. Elige una y practícala una semana." }
+  source: { label: "Ética a Nicómaco de Aristóteles (textos.info, texto en español)", url: "https://www.textos.info/aristoteles/etica-a-nicomaco" }
   steps:
     - id: virtud
       prompt: { es: "¿Qué virtud quieres practicar? (paciencia, valentía, generosidad, constancia…)" }
