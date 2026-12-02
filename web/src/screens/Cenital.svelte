@@ -25,10 +25,14 @@
       const lensesLit = CARD_ORDER.map((id) => active.find((l) => l.id === id))
         .filter((l): l is NonNullable<typeof l> => !!l && lit(d.progress[l.id].status))
         .filter((l) => (l.id === 'circulo' && game.state!.notes['frase:circulo']) || hasSubstance(l, d.readings[l.id]));
-      const lines = lensesLit.slice(0, 4).map((l) => ({
+      const lines = lensesLit.slice(0, 3).map((l) => ({
         label: tx(l.name),
         text: (l.id === 'circulo' && game.state!.notes['frase:circulo']) || summarize(l, d.readings[l.id]),
+        color: content.groups.find((g) => g.id === l.group)?.color,
       }));
+      const nodes = active.flatMap((l) => l.nodes);
+      const litNodes = nodes.filter((n) => d.nodes[n.id]?.lit).length;
+      const levelIdx = content.progression.levels.findIndex((x) => x.id === d.progression.level) + 1;
       const level = content.progression.levels.find((x) => x.id === d.progression.level);
       const date = new Intl.DateTimeFormat(game.lang === 'en' ? 'en-GB' : 'es-ES', { dateStyle: 'long' }).format(new Date());
       const canvas = await renderCard({
@@ -38,6 +42,13 @@
         heading: t('cenital.coincidences'),
         coincidences: d.rules.coincidences.map(ruleText),
         lines,
+        stats: [
+          { value: String(levelIdx), label: t('card.stat.level') },
+          { value: `${d.progression.achievements.length}/${content.progression.achievements.length}`, label: t('card.stat.medals') },
+          { value: `${litNodes}/${nodes.length}`, label: t('card.stat.cards') },
+          { value: pct(overall), label: t('card.stat.summit') },
+        ],
+        gear: game.gearWorn,
         footer: t('intro.mirror'),
         url: 'palaciomemoriacodigo.github.io/proyecto-estrella-polar',
       });

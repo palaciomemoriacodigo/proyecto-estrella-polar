@@ -84,6 +84,10 @@ strings:
   journal.album: { es: "Álbum de cartas", en: "Card album" }
   journal.album.count: { es: "{n} de {total} cartas", en: "{n} of {total} cards" }
   card.locked: { es: "Carta por descubrir", en: "Card yet to discover" }
+  card.stat.level: { es: "nivel", en: "level" }
+  card.stat.medals: { es: "medallas", en: "medals" }
+  card.stat.cards: { es: "cartas", en: "cards" }
+  card.stat.summit: { es: "cumbre", en: "summit" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

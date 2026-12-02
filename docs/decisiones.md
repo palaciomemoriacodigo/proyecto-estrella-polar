@@ -553,3 +553,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 
 **Calidad.** Imagen estática generada desde la propia portada; las direcciones son absolutas, como piden estos formatos. No hace falta sin conexión, así que no entra en la caché.
 
+## D54 · La tarjeta compartible habla el idioma del juego
+
+**Decisión.** La tarjeta que se descarga o comparte desde la vista cenital (`ui/card.ts`, Canvas en el navegador) se rehace con las mismas formas del juego: arriba, una escena ilustrada al atardecer (la montaña con nieve y bandera, el camino, pinos, cristales, la hoguera y el búho con los accesorios que lleve el jugador) con el rótulo «Estrella Polar» y el nivel y la fecha. Debajo, una fila de logros (nivel, medallas, cartas y porcentaje de cumbre), las coincidencias con su sello de puente y hasta tres lecturas, cada una con el color de su región.
+
+**Por qué.** Lo que el jugador comparte es lo que otros verán del juego; tenía que parecerse a lo que encontrarán al abrirlo.
+
+**Calidad.** Todo se dibuja en el dispositivo y nada sale de él salvo que el jugador decida compartir el PNG. Textos nuevos (etiquetas de la fila de logros) en `ui.yaml`.
+
