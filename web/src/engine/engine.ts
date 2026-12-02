@@ -39,6 +39,7 @@ export class Index {
   readonly active: Lens[];
   readonly nodes: Map<string, Node>;
   readonly nodeOrder: string[];
+  readonly path: Lens[];
 
   constructor(readonly content: Content) {
     this.dims = new Map(content.dimensions.map((d) => [d.id, d]));
@@ -47,6 +48,11 @@ export class Index {
     this.active = content.lenses.filter((l) => l.status === 'active');
     this.nodes = new Map(content.lenses.flatMap((l) => l.nodes.map((n) => [n.id, n] as const)));
     this.nodeOrder = this.active.flatMap((l) => l.nodes.map((n) => n.id));
+    // El camino del mapa, del campamento a la cumbre: regiones y ramas por su `order` (D76).
+    const groupOrder = new Map((content.groups ?? []).map((g) => [g.id, g.order ?? 0]));
+    this.path = [...this.active].sort(
+      (a, b) => (groupOrder.get(a.group ?? '') ?? 0) - (groupOrder.get(b.group ?? '') ?? 0) || (a.order ?? 0) - (b.order ?? 0),
+    );
   }
 }
 
@@ -190,70 +196,23 @@ export function nodeStates(ix: Index, answers: Answers, skipped: Set<string>): R
 
 // --------------------------------------------------------- siguiente nodo
 
+/**
+ * Siguiente nodo del viaje: el primero pendiente siguiendo el camino del mapa, del
+ * campamento a la cumbre (D76). Con `lensId` (modo Especialización), el primero de esa rama.
+ * Primero se buscan preguntas sin contestar ni saltar; si solo quedan saltadas, se vuelve a ellas.
+ */
 export function nextNode(ix: Index, state: Partial<PlayerState>, lensId?: string): string | null {
   const answers = normalizeAnswers(ix, state);
   const skipped = normalizeSkipped(ix, state, answers);
-
-  const gather = (skipAware: boolean): [Node, string[]][] => {
-    const found: [Node, string[]][] = [];
-    for (const lens of ix.active) {
-      if (lensId !== undefined && lens.id !== lensId) continue;
+  const lenses = ix.path.filter((l) => lensId === undefined || l.id === lensId);
+  for (const skipAware of [true, false]) {
+    for (const lens of lenses) {
       for (const n of lens.nodes) {
-        const pending = n.questions.filter((q) => !(q in answers) && (!skipAware || !skipped.has(q)));
-        if (pending.length) {
-          found.push([n, pending]);
-          if (lens.sequential) break;
-        }
+        if (n.questions.some((q) => !(q in answers) && (!skipAware || !skipped.has(q)))) return n.id;
       }
     }
-    return found;
-  };
-
-  let candidates = gather(true);
-  if (!candidates.length) candidates = gather(false);
-  if (!candidates.length) return null;
-  if (lensId !== undefined) return candidates[0][0].id;
-  // Rumbo: si el jugador eligió una constelación, el viaje la recorre primero.
-  const focus = (state.settings as { focus?: unknown } | undefined)?.focus;
-  if (typeof focus === 'string') {
-    const focused = candidates.filter(([n]) => ix.lenses.get(n.lens)?.group === focus);
-    if (focused.length) candidates = focused;
   }
-
-  const evidence = computeEvidence(ix, answers);
-  const base = computeProgress(ix, evidence);
-  const states = nodeStates(ix, answers, skipped);
-  const lit = Object.entries(states)
-    .filter(([, s]) => s.lit)
-    .map(([nid, s]) => [s.lit_at, nid] as const)
-    .sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0));
-  const recent = lit.slice(-2).map(([, nid]) => ix.nodes.get(nid)!.lens);
-  const tiredLens = recent.length === 2 && recent[0] === recent[1] ? recent[0] : null;
-
-  const scored: [number, string][] = [];
-  for (const [node, pending] of candidates) {
-    const ev = { ...evidence };
-    for (const qid of pending) {
-      const q = ix.questions.get(qid)!;
-      for (const d of q.dims) ev[d] = (ev[d] ?? 0) + q.evidence;
-    }
-    let score = 0;
-    for (const lens of ix.active) {
-      const before = base[lens.id];
-      const after = lensProgress(lens, ev);
-      score += after.progress - before.progress;
-      if (!LIT.includes(before.status) && LIT.includes(after.status)) score += 0.5;
-      if (before.status !== 'complete' && after.status === 'complete') score += 1.0;
-    }
-    if (node.lens === tiredLens) score *= 0.5;
-    scored.push([score, node.id]);
-  }
-
-  const best = Math.max(...scored.map(([s]) => s));
-  const tied = scored.filter(([s]) => Math.abs(s - best) <= EPS).map(([, id]) => id);
-  if (tied.length === 1) return tied[0];
-  const pick = Math.floor(mulberry32((state.seed ?? 0) + Object.keys(answers).length) * tied.length);
-  return tied[pick];
+  return null;
 }
 
 // ---------------------------------------------------------------- lecturas

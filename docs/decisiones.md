@@ -781,3 +781,15 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 - Si aún no hay ninguna instantánea, una línea invita a guardar cómo estás hoy en «Tu evolución» para compararlo dentro de unos meses.
 
 **Por qué.** El final del mapa es el principio de lo que importa (D67): probar ideas, dar pasos y volver a mirarse más adelante.
+
+## D76 · El búho va del campamento a la cumbre
+
+**Contexto.** «Continuar el viaje» no seguía el camino del mapa: en cada paso elegía el nodo que más progreso repartía entre ramas (con bonus por cruzar umbrales y penalización por repetir rama). Era una regla de antes del mapa de arriba abajo (D41). Con el mapa, el resultado no tenía sentido: el primer nodo de una partida sin rumbo era Las cuatro zonas (el 18.º de 29, en El Crisol) y, en una partida típica, el búho retrocedía 13 veces y saltaba nodos 17 veces; en los saltos largos aparecía de golpe en otro sitio. Con 40 jugadores al azar, ese orden no ganaba casi nada frente al orden del camino: 2 hallazgos tras 8 nodos en los dos casos, y la mitad de las ramas con lectura en el nodo 13 frente al 12 (todas, en el 26 frente al 29).
+
+**Decisión.** El viaje sigue el camino: regiones por su `order`, ramas por su `order` dentro de la región y nodos en orden (`Index.path` en Python y TS). El siguiente nodo es el primero de ese camino con preguntas sin contestar ni saltar; si solo quedan saltadas, se vuelven a ofrecer. Jugar por tu cuenta una rama más adelante (desde el mapa o desde la rama) no mueve el viaje.
+
+El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el árbol ofrece el atajo «Ir a {constelación}», que abre su primera rama pendiente mientras le quede algo y el búho no esté ya en ella. La presentación lo dice al final («… queda más adelante: en el árbol tienes un atajo»), y los textos de «¿Qué te trae aquí?» y de Ajustes lo explican.
+
+**Qué desaparece.** La puntuación del siguiente nodo, la penalización por variedad y el desempate con mulberry32 en esa función (mulberry32 se sigue usando en otros desempates). Sus dos tests se sustituyen por uno que recorre el juego entero y comprueba que el búho visita los 29 nodos en el orden del camino, que el rumbo no lo cambia y que jugar una rama más adelante no mueve el viaje.
+
+**Estado.** Ningún cambio de formato: el siguiente nodo se deriva. Las partidas guardadas siguen valiendo; el búho pasa a esperar en el primer nodo pendiente del camino.

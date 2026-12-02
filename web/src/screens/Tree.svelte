@@ -9,6 +9,7 @@
   import { calm } from '../lib/motion';
   import WorldMap from '../ui/WorldMap.svelte';
   import { findingIdeas, shownIdeas } from '../ui/ideas';
+  import { indexOf, nextNode } from '../engine/engine';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
@@ -24,6 +25,15 @@
   // Región y rama del siguiente nodo: «estás aquí».
   const nextLens = $derived(d.next ? active.find((l) => l.nodes.some((n) => n.id === d.next)) : undefined);
   const hereGroup = $derived(nextLens ? content.groups.find((g) => g.id === nextLens.group) : undefined);
+
+  // Rumbo (D76): el viaje sigue el camino, pero hay un atajo a la constelación elegida
+  // mientras le quede algo y el búho no esté ya en ella. Lleva a su primera rama pendiente.
+  const focusGroup = $derived(content.groups.find((g) => g.id === game.state!.settings.focus));
+  const shortcut = $derived.by(() => {
+    if (!focusGroup || nextLens?.group === focusGroup.id) return undefined;
+    const ix = indexOf(content);
+    return ix.path.find((l) => l.group === focusGroup.id && nextNode(ix, game.state!, l.id) !== null);
+  });
 
   const ideaCount = $derived(shownIdeas().length + findingIdeas().length);
   // Un paso en marcha desde hace una semana o más: el búho pregunta cómo va (D69).
@@ -92,12 +102,12 @@
       </Say>
     {/if}
 
-    {#if game.state!.settings.focus}
-      {@const g = content.groups.find((x) => x.id === game.state!.settings.focus)}
-      {#if g}
-        <p class="muted small">
-          {t('tree.focus', { group: tx(g.name) })} · <a href={href({ name: 'settings' })}>{t('tree.focus.change')}</a>
-        </p>
+    {#if focusGroup}
+      <p class="muted small">
+        {t('tree.focus', { group: tx(focusGroup.name) })} · <a href={href({ name: 'settings' })}>{t('tree.focus.change')}</a>
+      </p>
+      {#if shortcut}
+        <a class="btn shortcut" style:--c={focusGroup.color} href={href({ name: 'climb', id: shortcut.id })}>{t('tree.focus.go', { group: tx(focusGroup.name) })}</a>
       {/if}
     {/if}
     <div class="row">
@@ -158,6 +168,7 @@
   .cta a { pointer-events: auto; min-width: 220px; }
   .side-cta { display: none; }
   .plan-btn { border-color: var(--ambar); color: var(--ambar); }
+  .shortcut { align-self: flex-start; border-color: var(--c); color: var(--c); }
 
   .journey { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
   .journey p { margin: 0; }

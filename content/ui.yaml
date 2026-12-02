@@ -14,12 +14,13 @@ strings:
   setup.lang: { es: Idioma, en: Language }
   setup.style: { es: Tu forma de jugar, en: Your way of playing }
   setup.focus: { es: "¿Qué te trae aquí?", en: "What brings you here?" }
-  setup.focus.help: { es: "El viaje empezará por esa constelación y luego seguirá por el resto. Puedes cambiarlo cuando quieras.", en: "The journey will start with that constellation and then continue with the rest. You can change it at any time." }
+  setup.focus.help: { es: "El búho recorre el camino entero; tu plan dará prioridad a lo que elijas y en el árbol tendrás un atajo para ir allí. Puedes cambiarlo cuando quieras.", en: "The owl walks the whole path; your plan will put what you choose first and the map will have a shortcut to go there. You can change it anytime." }
   setup.focus.none: { es: Un poco de todo, en: A bit of everything }
-  setup.focus.none.help: { es: "El viaje elige cada paso por ti.", en: "The journey picks each step for you." }
-  settings.focus.help: { es: "El viaje recorre primero la constelación que elijas.", en: "The journey goes through the constellation you choose first." }
+  setup.focus.none.help: { es: "El búho recorre el camino entero, del campamento a la cumbre.", en: "The owl walks the whole path, from camp to summit." }
+  settings.focus.help: { es: "Tu plan da prioridad a la constelación que elijas y el árbol te deja un atajo para ir allí. El viaje sigue el camino del mapa.", en: "Your plan puts the constellation you choose first, and the map gives you a shortcut there. The journey follows the map path." }
   tree.focus: { es: "Rumbo: {group}", en: "Heading: {group}" }
   tree.focus.change: { es: cambiar, en: change }
+  tree.focus.go: { es: "Ir a {group}", en: "Go to {group}" }
   setup.style.help: { es: "Cambia la interfaz, no tus resultados.", en: "It changes the interface, not your results." }
   setup.changeable: { es: Puedes cambiarlo cuando quieras en Ajustes., en: You can change it at any time in Settings. }
   setup.go: { es: Encender la primera luz, en: Light the first light }
@@ -124,6 +125,7 @@ strings:
   guide.tour.road: { es: "Aquí empieza el viaje, en el campamento. El camino recorre {n} regiones hasta la montaña de la cumbre; puedes ir en orden o desviarte hacia la que te llame.", en: "The journey starts here, at the camp. The road crosses {n} regions down to the summit mountain; you can go in order or turn towards whichever calls you." }
   guide.tour.start: { es: "Tu primer paso está aquí. Es pequeño, como deben ser los primeros. ¿Vamos?", en: "Your first step is here. It's small, as first steps should be. Shall we?" }
   guide.tour.focus: { es: "Empezamos en {region}, por lo que has venido a buscar. Tu primer paso está aquí. ¿Vamos?", en: "We start in {region}, because of what you came looking for. Your first step is here. Shall we?" }
+  guide.tour.focus.later: { es: "Tu primer paso está aquí, en el campamento. {region}, lo que has venido a buscar, queda más adelante: en el árbol tienes un atajo para ir cuando quieras. ¿Vamos?", en: "Your first step is here, at the camp. {region}, what you came looking for, is further on: the map has a shortcut to go there whenever you like. Shall we?" }
   map.start: { es: "Campamento", en: "Camp" }
   map.summit: { es: "Cumbre", en: "Summit" }
   map.owl: { es: "Volver al búho", en: "Back to the owl" }

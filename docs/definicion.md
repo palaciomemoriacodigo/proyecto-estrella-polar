@@ -44,7 +44,7 @@ Los dos modos recorren el mismo árbol y escriben en el mismo perfil. Se puede s
 
 | Modo | Cómo se juega | Qué consigue el jugador |
 | --- | --- | --- |
-| Viaje | El juego elige el siguiente nodo: prioriza el que más progreso reparte entre ramas y el que cruza un umbral. | Avanza en todas las herramientas a la vez y llega antes a la vista cenital. |
+| Viaje | El búho sigue el camino del mapa, del campamento a la cumbre, nodo a nodo (D76). | Un recorrido que se entiende de un vistazo; cualquier rama se puede jugar fuera de orden desde el mapa. |
 | Especialización | El jugador elige una rama y la sube entera, nodo a nodo, con la interfaz propia de esa herramienta. | El resultado completo de esa herramienta, más el progreso que regala a otras. |
 
 ## Mecánica central: un banco de preguntas compartido
@@ -118,17 +118,10 @@ E_d es la suma de la `evidence` de las preguntas respondidas que tocan d. El top
 
 **Estados de una rama:** `sealed` (sin preguntas aún), `open`, `provisional` (P ≥ 0,6 y ninguna dimensión por debajo de 0,3) y `complete` (P = 1). Los umbrales viven en el YAML de cada rama.
 
-**Siguiente nodo en el modo Viaje.** Se puntúa cada nodo con preguntas pendientes y se elige el mejor:
+**Siguiente nodo en el modo Viaje (D76).** El búho sigue el camino del mapa, del campamento a la cumbre: regiones por su `order` en `groups.yaml`, ramas por su `order` dentro de la región y nodos en el orden de la rama. El siguiente nodo es el primero de ese camino con preguntas sin contestar ni saltar. Jugar por tu cuenta una rama más adelante no mueve el viaje: el búho sigue esperando donde iba.
 
-1. Ganancia: suma de lo que subiría el progreso de todas las ramas abiertas si se respondiera.
-2. Bonus de +0,5 por cada rama que pasaría a provisional y de +1 por cada rama que se completaría.
-3. Penalización por variedad: si los dos últimos nodos encendidos son de la misma rama, los candidatos de esa rama puntúan la mitad.
-4. Desempate con mulberry32, con semilla guardada en el estado más el número de respuestas, para que sea reproducible.
-
-Antes de puntuar se aplican dos filtros:
-
-- **Rumbo** (`settings.focus`): si el jugador eligió una constelación, solo compiten sus nodos mientras le quede alguno pendiente; después, todos (D28).
-- **Ramas secuenciales** (`sequential: true`, como los Planes Odisea): solo se ofrece su primer nodo pendiente, para que la Vida A vaya antes que la B y la C.
+- **Rumbo** (`settings.focus`): no cambia el orden del viaje. Tu plan da prioridad a esa constelación (D68) y el árbol ofrece el atajo «Ir a…», que lleva a su primera rama pendiente, mientras le quede algo y el búho no esté ya en ella.
+- **Ramas secuenciales** (`sequential: true`, como los Planes Odisea): con el camino en orden ya se cumple que la Vida A va antes que la B y la C.
 
 Si solo quedan preguntas saltadas, se vuelven a ofrecer. En el modo Especialización se sigue el orden de los nodos de la rama.
 

@@ -147,34 +147,13 @@ def test_node_lit_with_skips_but_not_only_skips():
     assert not d["nodes"]["uno.n2"]["lit"]
 
 
-def test_next_node_prefers_threshold_crossing():
-    # Con q4 respondida: uno.n1 da más ganancia bruta (2/3) que terminar dos.n1 (1/2),
-    # pero dos.n1 cruza provisional y completo (+0.5 +1) y gana.
+def test_next_node_follows_lens_and_node_order():
+    # Sin regiones, el camino es el orden de las ramas y de sus nodos (D76).
+    ix = e.Index(C)
+    assert e.next_node(ix, state()) == "uno.n1"
+    # Contestar un nodo más adelante no mueve el viaje: sigue en el primero pendiente.
     s = state({"q4": {"options": ["ens"], "at": "1"}})
-    assert e.next_node(e.Index(C), s) == "dos.n1"
-
-
-def test_next_node_variety_penalty():
-    # Dos candidatos idénticos (uno.n3 y dos.n2); los dos últimos nodos encendidos son de "uno",
-    # así que uno.n3 puntúa la mitad y gana dos.n2.
-    c = copy.deepcopy(C)
-    extra = {"id": "q6", "node": "x", "format": "slider", "min": 0, "max": 10, "evidence": 1.0,
-             "effects": [{"dim": "s.z", "weight": 1.0}], "options": [], "dims": ["s.z"], "text": text("q6")}
-    c["dimensions"].append({"id": "s.z", "kind": "scale", "name": text("Z")})
-    c["questions"] += [dict(extra, id="q6", node="uno.n3"), dict(extra, id="q7", node="dos.n2")]
-    c["lenses"][0]["dimensions"]["s.z"] = {"need": 1}
-    c["lenses"][1]["dimensions"]["s.z"] = {"need": 1}
-    c["lenses"][0]["nodes"].append({"id": "uno.n3", "lens": "uno", "questions": ["q6"], "evidence": {"s.z": 1.0},
-                                    "lenses": ["uno", "dos"], "bridge": True})
-    c["lenses"][1]["nodes"].append({"id": "dos.n2", "lens": "dos", "questions": ["q7"], "evidence": {"s.z": 1.0},
-                                    "lenses": ["uno", "dos"], "bridge": True})
-    answers = {"q1": {"value": 5, "at": "1"}, "q2": {"value": 5, "at": "2"}, "q3": {"options": ["alto"], "at": "3"},
-               "q4": {"options": ["ens"], "at": "0"}, "q5": {"options": ["paz"], "at": "0"}}
-    ix = e.Index(c)
-    assert e.next_node(ix, state(answers)) == "dos.n2"
-    # Si el último nodo encendido es de "dos", ya no hay penalización y gana el primero en orden o el sorteo.
-    answers["q4"]["at"] = answers["q5"]["at"] = "9"
-    assert e.next_node(ix, state(answers)) in {"uno.n3", "dos.n2"}
+    assert e.next_node(ix, s) == "uno.n1"
 
 
 def test_next_node_in_lens_mode_follows_order():
@@ -256,20 +235,33 @@ def test_properties(seed):
         prev = d["progress"]
 
 
-def test_focus_makes_travel_visit_that_constellation_first():
+def test_travel_walks_the_map_from_camp_to_summit():
+    """El búho va del campamento a la cumbre (D76): regiones y ramas por su `order`,
+    nodos en orden; el rumbo no cambia el viaje (solo «Tu plan»)."""
     from estrella.compile import compile_content
     from estrella.load import load
 
     c = compile_content(load())
     ix = e.Index(c)
+    path = [n["id"] for lens in ix.path for n in lens["nodes"]]
+    groups = {g["id"]: g["order"] for g in c["groups"]}
+    assert [groups[lens["group"]] for lens in ix.path] == sorted(groups[lens["group"]] for lens in ix.path)
     base = {"seed": 3, "answers": {}, "skipped": []}
-    free = e.next_node(ix, base)
-    focused = e.next_node(ix, {**base, "settings": {"focus": "encrucijada"}})
-    assert focused == "odisea.a"  # rama secuencial: la Vida A va primero
-    assert ix.lenses[ix.nodes[free]["lens"]]["group"] != "encrucijada"
-    # Una constelación que no existe se ignora.
-    assert e.next_node(ix, {**base, "settings": {"focus": "nada"}}) == free
-    # Cuando la constelación del rumbo está completa, el viaje sigue por el resto.
-    done = {q: {"value": 5, "at": "1"} for q in ix.questions if q.startswith("q.odisea.")}
-    after = e.next_node(ix, {**base, "answers": done, "settings": {"focus": "encrucijada"}})
-    assert after is not None and ix.lenses[ix.nodes[after]["lens"]]["group"] != "encrucijada"
+    assert e.next_node(ix, base) == path[0]
+    assert e.next_node(ix, {**base, "settings": {"focus": "encrucijada"}}) == path[0]
+    # Recorriéndolo entero (con respuestas válidas al azar), nunca vuelve atrás ni se salta un nodo.
+    import random
+
+    from estrella.simulate import _answer
+
+    rng = random.Random(3)
+    answers: dict = {}
+    seen: list[str] = []
+    while (nid := e.next_node(ix, {**base, "answers": answers})) is not None and len(seen) <= len(path):
+        seen.append(nid)
+        for q in ix.nodes[nid]["questions"]:
+            answers[q] = {**_answer(rng, ix.questions[q]), "at": f"{len(answers):04d}"}
+    assert seen == path
+    # Si juegas por tu cuenta una zona más adelante, el viaje sigue esperando donde iba.
+    ahead = {q: {**_answer(rng, ix.questions[q]), "at": "1"} for q in ix.nodes[path[10]]["questions"]}
+    assert e.next_node(ix, {**base, "answers": ahead}) == path[0]

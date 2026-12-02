@@ -36,6 +36,9 @@ ROUTES = [
     ("portada: rumbo y estilo", None, "click:.primary.big"),
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
+    # Con rumbo en una región más abajo: el atajo «Ir a…» (D76).
+    ("árbol con rumbo", fixture_state("with-focus"), "#/"),
+    ("presentación con rumbo", fixture_state("with-focus"), "#/prologo"),
     ("árbol con un paso de hace días", {**HALF, "steps": [{"id": "s1", "text": "Apunta en qué se va el dinero", "created": "2020-01-01T00:00:00Z", "prompt": "i.rueda.dinero"}]}, "#/"),
     ("presentación del viaje", HALF, "#/prologo"),
     ("viaje", HALF, "#/viaje"),

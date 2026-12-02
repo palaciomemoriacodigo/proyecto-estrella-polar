@@ -55,6 +55,9 @@ class Index:
         self.active = [lens for lens in content["lenses"] if lens["status"] == "active"]
         self.nodes = {n["id"]: n for lens in content["lenses"] for n in lens["nodes"]}
         self.node_order = [n["id"] for lens in self.active for n in lens["nodes"]]
+        # El camino del mapa, del campamento a la cumbre: regiones y ramas por su `order` (D76).
+        group_order = {g["id"]: g.get("order", 0) for g in content.get("groups", [])}
+        self.path = sorted(self.active, key=lambda lens: (group_order.get(lens.get("group"), 0), lens.get("order", 0)))
 
 
 # ------------------------------------------------------------- estado y respuestas
@@ -180,67 +183,18 @@ def node_states(ix: Index, answers: dict[str, Json], skipped: set[str]) -> Json:
 
 
 def next_node(ix: Index, state: Json, lens_id: str | None = None) -> str | None:
-    """Siguiente nodo. Con `lens_id` (modo Especialización) se recorre esa rama en orden."""
+    """Siguiente nodo del viaje: el primero pendiente siguiendo el camino del mapa, del
+    campamento a la cumbre (D76). Con `lens_id` (modo Especialización), el primero de esa rama.
+    Primero se buscan preguntas sin contestar ni saltar; si solo quedan saltadas, se vuelve a ellas."""
     answers = normalize_answers(ix, state)
     skipped = normalize_skipped(ix, state, answers)
-
-    def gather(skip_aware: bool) -> list[tuple[Json, list[str]]]:
-        found = []
-        for lens in ix.active:
-            if lens_id is not None and lens["id"] != lens_id:
-                continue
+    lenses = [lens for lens in ix.path if lens_id is None or lens["id"] == lens_id]
+    for skip_aware in (True, False):
+        for lens in lenses:
             for n in lens["nodes"]:
-                pending = [q for q in n["questions"] if q not in answers and (not skip_aware or q not in skipped)]
-                if pending:
-                    found.append((n, pending))
-                    if lens.get("sequential"):
-                        break
-        return found
-
-    candidates = gather(True) or gather(False)
-    if not candidates:
-        return None
-    if lens_id is not None:
-        return candidates[0][0]["id"]
-    # Rumbo: si el jugador eligió una constelación, el viaje la recorre primero.
-    focus = (state.get("settings") or {}).get("focus")
-    if isinstance(focus, str):
-        focused = [c for c in candidates if ix.lenses[c[0]["lens"]].get("group") == focus]
-        if focused:
-            candidates = focused
-
-    evidence = compute_evidence(ix, answers)
-    base = compute_progress(ix, evidence)
-    states = node_states(ix, answers, skipped)
-    lit = sorted((s["lit_at"], nid) for nid, s in states.items() if s["lit"])
-    recent = [ix.nodes[nid]["lens"] for _, nid in lit[-2:]]
-    tired_lens = recent[0] if len(recent) == 2 and recent[0] == recent[1] else None
-
-    scored: list[tuple[float, str]] = []
-    for node, pending in candidates:
-        ev = dict(evidence)
-        for qid in pending:
-            q = ix.questions[qid]
-            for d in q["dims"]:
-                ev[d] = ev.get(d, 0.0) + q["evidence"]
-        score = 0.0
-        for lens in ix.active:
-            before, after = base[lens["id"]], lens_progress(lens, ev)
-            score += after["progress"] - before["progress"]
-            if before["status"] not in LIT_STATUSES and after["status"] in LIT_STATUSES:
-                score += 0.5
-            if before["status"] != "complete" and after["status"] == "complete":
-                score += 1.0
-        if node["lens"] == tired_lens:
-            score *= 0.5
-        scored.append((score, node["id"]))
-
-    best = max(s for s, _ in scored)
-    tied = [nid for s, nid in scored if abs(s - best) <= EPS]
-    if len(tied) == 1:
-        return tied[0]
-    pick = math.floor(mulberry32(int(state.get("seed", 0)) + len(answers)) * len(tied))
-    return tied[pick]
+                if any(q not in answers and (not skip_aware or q not in skipped) for q in n["questions"]):
+                    return n["id"]
+    return None
 
 
 # -------------------------------------------------------------------- lecturas

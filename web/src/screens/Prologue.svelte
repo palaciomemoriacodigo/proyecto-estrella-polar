@@ -26,8 +26,11 @@
     out.push({ y: w.summit.y + 60, text: t('guide.tour.summit') });
     const next = w.stops.find((s) => s.kind === 'node' && s.id === game.derived?.next);
     const focus = game.state?.settings.focus;
-    const start = next && focus && next.group === focus
-      ? t('guide.tour.focus', { region: tx(groupOf(focus)!.name) })
+    // El viaje siempre empieza en el campamento (D76); si el rumbo queda más abajo, se dice dónde está el atajo.
+    const start = next && focus && groupOf(focus)
+      ? next.group === focus
+        ? t('guide.tour.focus', { region: tx(groupOf(focus)!.name) })
+        : t('guide.tour.focus.later', { region: tx(groupOf(focus)!.name) })
       : t('guide.tour.start');
     out.push({ y: next?.y ?? TOP + 60, text: start });
     return out;

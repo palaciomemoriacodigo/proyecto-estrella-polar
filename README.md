@@ -29,8 +29,9 @@ navegador, «Añadir a la pantalla de inicio»). Con **Tu evolución** guardas
 instantáneas y comparas cómo cambia tu perfil con el tiempo. Y con los
 **pequeños pasos** (kaizen) conviertes lo que ves en acciones diminutas que tú
 mismo escribes, con su bitácora.
-Al empezar eliges un rumbo («Tengo que decidir algo», «Busco sentido»…) y el
-viaje recorre primero esa constelación. El contenido es un borrador en revisión; la guía para probarlo con personas está
+Al empezar eliges un rumbo («Tengo que decidir algo», «Busco sentido»…): el
+búho recorre igualmente el camino entero, del campamento a la cumbre, pero tu plan
+da prioridad a esa constelación y el mapa te deja un atajo para ir allí. El contenido es un borrador en revisión; la guía para probarlo con personas está
 en [`docs/pruebas.md`](docs/pruebas.md). El objetivo final son 28 marcos.
 
 ## Cómo funciona
