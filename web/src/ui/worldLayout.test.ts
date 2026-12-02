@@ -86,6 +86,20 @@ describe('layoutWorld', () => {
     }
   });
 
+  it('el clima va dentro de su región y es siempre el mismo', () => {
+    const c = fakeContent(5, 3);
+    const w = layoutWorld(c, () => 'lagos');
+    expect(w.weather.length).toBeGreaterThan(0);
+    expect(layoutWorld(c, () => 'lagos').weather).toEqual(w.weather);
+    for (const p of w.weather) {
+      expect(p.x).toBeGreaterThanOrEqual(0);
+      expect(p.x).toBeLessThanOrEqual(WW);
+      expect(w.bands.some((b) => p.y >= b.y0 && p.y <= b.y1)).toBe(true);
+      expect(p.delay).toBeLessThanOrEqual(0);
+    }
+    expect(layoutWorld(c).weather).toEqual([]);
+  });
+
   it('con 28 ramas solo se alarga', () => {
     const w = layoutWorld(fakeContent(4, 7));
     expect(w.stops.filter((s) => s.kind === 'lens')).toHaveLength(28);

@@ -478,3 +478,11 @@ Cada edificio se alza sobre una explanada del color de su región y cuenta su es
 
 **Calidad.** El enlace de cada rama tiene un área de toque amplia e invisible con foco de teclado visible, y conserva su nombre accesible (nombre y porcentaje). Tests del trazado en verde con el nuevo espaciado; axe en verde en 36 pantallas.
 
+## D46 · Clima y vida en cada región
+
+**Decisión.** Cada región del mapa tiene su ambiente animado: luciérnagas en La Brújula, lluvia fina en El Espejo, brasas que suben en El Crisol, ráfagas de viento con hojas en La Encrucijada y pétalos que caen girando en El Santuario. Las partículas salen de `worldLayout.ts` (`weather`): su número depende del alto de cada región, y su posición, retraso y duración son deterministas, así que el mapa es el mismo en cada visita. Cada partícula repite su movimiento con CSS.
+
+**Por qué.** Un mapa quieto parece una lámina; con un poco de clima, cada región se siente un lugar distinto y vivo, sin añadir texto ni distraer del camino.
+
+**Calidad.** Unas cien partículas en todo el mapa, animadas solo con `transform` y opacidad. Sin eventos y sin anunciarse a lectores de pantalla. Con «reducir movimiento» se quedan quietas. Test: deterministas, dentro de su región y sin bioma no hay clima.
+

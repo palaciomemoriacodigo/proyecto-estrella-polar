@@ -203,6 +203,27 @@
     </g>
     <text x={w.width / 2 - 62} y={TOP - 16} text-anchor="middle" class="place">{t('map.start')}</text>
 
+    <!-- Clima de cada región: luciérnagas, lluvia fina, brasas, viento con hojas y pétalos. -->
+    <g class="weather">
+      {#each w.weather as p}
+        <g transform="translate({p.x} {p.y}) scale({p.size})">
+          <g class="wx {p.biome}" style="--dl: {p.delay}s; --du: {p.dur}s">
+            {#if p.biome === 'bosque'}
+              <circle r="6.5" class="ff-glow" /><circle r="2.4" class="ff-core" />
+            {:else if p.biome === 'lagos'}
+              <path d="M0 0 l -4 14" class="drop" />
+            {:else if p.biome === 'cristales'}
+              <circle r="4.5" class="spark-glow" /><circle r="2.2" class="spark" />
+            {:else if p.biome === 'senales'}
+              <path d="M0 0 q 12 -4 24 0" class="gust" /><ellipse cx="26" cy="2" rx="3.2" ry="1.6" class="leaf" />
+            {:else}
+              <ellipse rx="3.6" ry="2" class="petal" />
+            {/if}
+          </g>
+        </g>
+      {/each}
+    </g>
+
     <!-- Puertas de región: dos postes y un estandarte con su nombre. -->
     {#each w.bands as b}
       {@const g = groupOf(b.id)!}
@@ -362,6 +383,27 @@
   .road { fill: none; stroke: #4a3b4c; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
   .road-dash { fill: none; stroke: rgba(239, 230, 216, 0.4); stroke-width: 2; stroke-dasharray: 5 9; stroke-linecap: round; }
 
+  /* Clima: cada partícula repite su movimiento con su propio retraso y duración. */
+  .weather { pointer-events: none; }
+  .wx { animation-duration: var(--du); animation-delay: var(--dl); animation-iteration-count: infinite; }
+  .wx.bosque { animation-name: wx-float; animation-timing-function: ease-in-out; }
+  .wx.lagos { animation-name: wx-rain; animation-timing-function: linear; }
+  .wx.cristales { animation-name: wx-rise; animation-timing-function: ease-out; }
+  .wx.senales { animation-name: wx-wind; animation-timing-function: ease-in-out; }
+  .wx.flores { animation-name: wx-fall; animation-timing-function: linear; }
+  .ff-glow { fill: #3ee6cf; opacity: 0.3; }
+  .ff-core { fill: #b8fff4; }
+  .drop { stroke: #d6c9ff; stroke-width: 1.7; stroke-linecap: round; opacity: 0.65; }
+  .spark { fill: #ffd49a; }
+  .spark-glow { fill: #ff8a3d; opacity: 0.35; }
+  .gust { fill: none; stroke: rgba(239, 230, 216, 0.45); stroke-width: 2; stroke-linecap: round; }
+  .leaf { fill: #ff8fb3; stroke: var(--tinta); stroke-width: 0.8; }
+  .petal { fill: #ff9ec0; stroke: var(--tinta); stroke-width: 0.7; }
+  @keyframes wx-float { 0%, 100% { transform: translate(0, 0); opacity: 0.15; } 50% { transform: translate(6px, -10px); opacity: 1; } }
+  @keyframes wx-rain { 0% { transform: translate(0, -30px); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-14px, 40px); opacity: 0; } }
+  @keyframes wx-rise { 0% { transform: translate(0, 20px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(5px, -40px); opacity: 0; } }
+  @keyframes wx-wind { 0% { transform: translate(-40px, 0); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(60px, -6px); opacity: 0; } }
+  @keyframes wx-fall { 0% { transform: translate(-10px, -30px) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(18px, 40px) rotate(320deg); opacity: 0; } }
   .gate-post { stroke: #6b4a35; stroke-width: 5; stroke-linecap: round; }
   .gate-cloth { fill: var(--c); stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
   .gate-name { font-family: var(--f-titulo); font-weight: 800; font-size: 15px; fill: var(--tinta); }

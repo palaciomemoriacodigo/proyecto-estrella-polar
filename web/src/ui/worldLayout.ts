@@ -23,6 +23,8 @@ export const TOP = 40; // margen sobre el inicio del camino, para el campamento
 export interface Stop { kind: 'node' | 'lens'; id: string; lens: string; group: string; x: number; y: number; d: number }
 export interface Band { id: string; y0: number; y1: number; gate: { x: number; y: number } }
 export interface Piece { biome: Biome; kind: 'big' | 'small'; variant: 0 | 1; x: number; y: number; scale: number; flip: boolean }
+/** Partícula de ambiente (luciérnaga, gota, brasa, ráfaga, pétalo): posición, retraso y duración. */
+export interface Particle { biome: Biome; x: number; y: number; delay: number; dur: number; size: number }
 export interface WorldLayout {
   width: number;
   height: number;
@@ -34,6 +36,8 @@ export interface WorldLayout {
   stops: Stop[];
   bands: Band[];
   pieces: Piece[];
+  /** Clima de cada región: partículas animadas, siempre en el mismo sitio. */
+  weather: Particle[];
 }
 
 /** X del camino a una distancia `d` desde el campamento. */
@@ -137,6 +141,31 @@ export function layoutWorld(content: Content, biomeOf: (gid: string) => Biome | 
   // Las de atrás (más arriba en la pantalla) se pintan antes.
   pieces.sort((a, b) => a.y - b.y);
 
+  // Clima: cuántas partículas por región depende de su alto (la lluvia, más densa).
+  const DENSITY: Record<Biome, number> = { bosque: 42, lagos: 16, cristales: 36, senales: 52, flores: 30 };
+  const DUR: Record<Biome, [number, number]> = { bosque: [3, 5], lagos: [0.9, 1.4], cristales: [2.6, 4], senales: [3.5, 5.5], flores: [4.5, 7] };
+  const weather: Particle[] = [];
+  for (const b of bands) {
+    const biome = biomeOf(b.id);
+    if (!biome) continue;
+    const top = y(b.d0) + 30;
+    const bottom = y(b.d1) - 10;
+    const n = Math.max(0, Math.round((bottom - top) / DENSITY[biome]));
+    for (let i = 0; i < n; i++) {
+      const key = `${b.id}:wx:${i}`;
+      const [lo, hi] = DUR[biome];
+      const dur = r1(lo + hash(key + ':d') * (hi - lo));
+      weather.push({
+        biome,
+        x: r1(12 + hash(key + ':x') * (WW - 24)),
+        y: r1(top + hash(key + ':y') * (bottom - top)),
+        dur,
+        delay: r1(-hash(key + ':t') * dur),
+        size: r1(0.8 + hash(key + ':s') * 0.5),
+      });
+    }
+  }
+
   return {
     width: WW,
     height: r1(height),
@@ -146,5 +175,6 @@ export function layoutWorld(content: Content, biomeOf: (gid: string) => Biome | 
     stops: stops.map((s) => ({ ...s, y: y(s.d) })),
     bands: bands.map((b) => ({ id: b.id, y0: y(b.d0), y1: y(b.d1), gate: { x: r1(Math.min(WW - 86, Math.max(86, roadX(b.gate)))), y: y(b.gate) } })),
     pieces,
+    weather,
   };
 }

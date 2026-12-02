@@ -489,6 +489,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Iris** (D43): cada pantalla entra con un círculo que se abre.
 - **Lecturas** (D44): sobre un tablero con remaches y el color de su región; timón (radar), templo de piedra (pilares), luces que se suman (Venn), anillos, tablero de cuatro casillas y tabla de vidas. En la vista cenital, hallazgos con sello (puente o balanza) y emblema por rama.
 - **Edificios de las ramas** (`ui/scene/Landmark.svelte`, D45): molino, fuente, faro, pozo, templo, castillo, cascada, fragua, puerta de tres arcos, brasero, pórtico con balanza y cabaña con huerto, sobre una explanada del color de su región; se encienden con el progreso.
+- **Clima** (D46): luciérnagas, lluvia fina, brasas, viento con hojas y pétalos según la región.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €
