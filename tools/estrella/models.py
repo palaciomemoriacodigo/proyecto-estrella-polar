@@ -601,6 +601,8 @@ class Level(Strict):
     id: Id
     xp: int
     name: Text
+    # Accesorio del búho que se gana al llegar a este nivel (solo interfaz).
+    gear: Id | None = None
 
 
 class Achievement(Strict):

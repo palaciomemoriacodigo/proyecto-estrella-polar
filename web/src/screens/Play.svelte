@@ -137,6 +137,12 @@
   const regionGroup = $derived(lens ? content.groups.find((g) => g.id === lens.group) : undefined);
   const regionColor = $derived((lens && content.groups.find((g) => g.id === lens.group)?.color) ?? 'var(--estrella)');
   const levelUp = $derived(after && before && after.progression.level !== before.progression.level);
+  // Accesorio que trae el nivel recién alcanzado (si lo trae).
+  const newGear = $derived.by(() => {
+    if (!levelUp || !after) return '';
+    const g = content.progression.levels.find((l) => l.id === after.progression.level)?.gear;
+    return g === 'farol' ? t('gear.farol') : g === 'gorro' ? t('gear.gorro') : g === 'capa' ? t('gear.capa') : '';
+  });
   const levelNum = $derived(after ? content.progression.levels.findIndex((l) => l.id === after.progression.level) + 1 : 0);
   // Regiones que esta partida ha dejado completas (todas sus ramas activas al 100 %).
   const regionDone = (dd: Derived, gid: string) => {
@@ -308,6 +314,7 @@
         </svg>
         <p class="levelup-word">{t('reward.level.up')}</p>
         <p class="levelup-name">{t('reward.level', { level: levelName(after.progression.level) })}</p>
+        {#if newGear}<p class="gear-new">{t('reward.gear', { gear: newGear })}</p>{/if}
       </div>
     {/if}
     {#each regionsDone as g}
@@ -430,6 +437,7 @@
   .crest-leaf { fill: var(--estrella); stroke: var(--tinta); stroke-width: 2.5; }
   .crest-num { font-family: var(--f-titulo); font-weight: 800; font-size: 46px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 6px; stroke-linejoin: round; }
   .levelup-word { margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: 1.9rem; color: var(--pergamino); text-shadow: 3px 3px 0 var(--carmin), 5px 5px 0 var(--tinta); animation: slam 520ms cubic-bezier(0.2, 1.4, 0.4, 1) 650ms both; }
+  .gear-new { margin: 6px 0 0; padding: 4px 12px; border: 2.5px solid var(--tinta); border-radius: 99px; background: var(--ambar); color: var(--tinta); font-weight: 800; font-size: 0.9rem; box-shadow: 0 3px 0 var(--tinta); animation: slam 520ms cubic-bezier(0.2, 1.4, 0.4, 1) 1100ms both; }
   .levelup-name { margin: 0; font-family: var(--f-lore); font-size: 1.15rem; color: var(--ambar); font-weight: 700; }
   /* Región completada: carta con el color de la región a la izquierda. */
   .region-done { border-left: 10px solid var(--c); animation: rise 420ms ease 900ms both; }

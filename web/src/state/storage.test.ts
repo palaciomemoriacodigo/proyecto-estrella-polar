@@ -65,6 +65,13 @@ describe('estado', () => {
     expect(parseState(base).schemaVersion).toBe(3);
   });
 
+  it('los accesorios del búho son un ajuste opcional y solo guardan textos', () => {
+    const base = newState('es', 'equilibrado', 'v');
+    expect(parseState({ ...base, settings: { ...base.settings, gear: ['farol', 3, 'capa'] } }).settings.gear).toEqual(['farol', 'capa']);
+    expect(parseState({ ...base, settings: { ...base.settings, gear: 'farol' } }).settings).not.toHaveProperty('gear');
+    expect(parseState(base).settings).not.toHaveProperty('gear');
+  });
+
   it('repara campos corruptos sin perder lo válido', () => {
     const s = parseState({
       schemaVersion: 1,

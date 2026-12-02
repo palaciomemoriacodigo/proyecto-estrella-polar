@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Guide from '../ui/Guide.svelte';
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import { game } from '../state/game.svelte';
   import { href, router } from '../lib/router.svelte';
@@ -11,6 +12,14 @@
   let confirmDelete = $state(false);
 
   const s = $derived(game.state!);
+  // Accesorios del búho: uno por nivel que lo trae (D47).
+  const gearLevels = $derived(
+    game.content!.progression.levels.map((l, i) => ({ ...l, n: i + 1 })).filter((l) => l.gear),
+  );
+  const GEAR_NAMES: Record<string, () => string> = {
+    farol: () => t('gear.farol'), gorro: () => t('gear.gorro'), capa: () => t('gear.capa'),
+  };
+  const gearName = (id: string) => (GEAR_NAMES[id] ? GEAR_NAMES[id]() : id);
   const styles: Style[] = ['explorador', 'equilibrado', 'cronista'];
   const styleName = (x: Style) =>
     x === 'explorador' ? t('style.explorador') : x === 'equilibrado' ? t('style.equilibrado') : t('style.cronista');
@@ -59,6 +68,23 @@
   </div>
 
   <p><a href={href({ name: 'prologue' })}>{t('guide.tour.again')}</a></p>
+
+  <h2>{t('settings.gear')}</h2>
+  <div class="owl-dress">
+    <Guide size={92} mood="happy" />
+    <div class="stack">
+      <p class="muted small">{t('settings.gear.help')}</p>
+      <div class="row">
+        {#each gearLevels as lv}
+          {#if game.gearUnlocked.includes(lv.gear!)}
+            <button class="chip" aria-pressed={game.gearWorn.includes(lv.gear!)} onclick={() => game.toggleGear(lv.gear!)}>{gearName(lv.gear!)}</button>
+          {:else}
+            <span class="badge locked">{t('settings.gear.locked', { gear: gearName(lv.gear!), n: lv.n })}</span>
+          {/if}
+        {/each}
+      </div>
+    </div>
+  </div>
 
   <h2>{t('settings.sound')}</h2>
   <p class="muted small">{t('settings.sound.help')}</p>
@@ -111,5 +137,7 @@
 </section>
 
 <style>
+  .owl-dress { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+  .locked { border-style: dashed; padding: 0.45em 0.8em; font-size: 0.8rem; }
   .warn { color: #f0b3a6; }
 </style>

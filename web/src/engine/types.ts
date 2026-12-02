@@ -186,7 +186,7 @@ export interface StepsCfg {
 export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text; icon?: string }
 export interface Progression {
   xp: { answer: number; nuance: number; node_complete: number; branch_complete: number; step: number };
-  levels: { id: string; xp: number; name: Text }[];
+  levels: { id: string; xp: number; name: Text; gear?: string }[];
   achievements: Achievement[];
 }
 
@@ -225,7 +225,8 @@ export interface PlayerState {
   /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
   /** `focus`: constelación elegida como rumbo (el viaje la recorre primero). */
   /** `sound`: efectos de sonido (opcional, apagado si falta; solo interfaz). */
-  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean };
+  /** `gear`: accesorios que lleva el búho (opcional; si falta, todos los ganados). */
+  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean; gear?: string[] };
   seed: number;
   answers: Record<string, Answer>;
   skipped: string[];

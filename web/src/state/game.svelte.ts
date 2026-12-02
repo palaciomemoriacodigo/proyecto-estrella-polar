@@ -48,6 +48,27 @@ class Game {
     else delete s.sound;
   }
 
+  /** Accesorios ganados (por nivel alcanzado), en orden. */
+  get gearUnlocked(): string[] {
+    const lv = this.content?.progression.levels ?? [];
+    const now = this.derived?.progression.level;
+    const upTo = lv.findIndex((l) => l.id === now);
+    return lv.slice(0, upTo + 1).flatMap((l) => (l.gear ? [l.gear] : []));
+  }
+
+  /** Accesorios que lleva el búho: los elegidos en Ajustes o, si no hay elección, todos los ganados. */
+  get gearWorn(): string[] {
+    const got = this.gearUnlocked;
+    const chosen = this.state?.settings.gear;
+    return chosen ? got.filter((g) => chosen.includes(g)) : got;
+  }
+
+  toggleGear(id: string) {
+    const s = this.state!.settings;
+    const worn = this.gearWorn;
+    s.gear = worn.includes(id) ? worn.filter((g) => g !== id) : [...worn, id];
+  }
+
   /** Efecto de sonido, si el jugador lo tiene encendido. */
   sfx(cue: Cue) {
     play(cue, this.state?.settings.sound);

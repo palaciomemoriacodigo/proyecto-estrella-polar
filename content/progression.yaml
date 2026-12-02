@@ -8,9 +8,9 @@ xp:
 
 levels:
   - { id: errante, xp: 0, name: { es: Errante, en: Wanderer } }
-  - { id: buscador, xp: 300, name: { es: Buscador, en: Seeker } }
-  - { id: navegante, xp: 900, name: { es: Navegante, en: Navigator } }
-  - { id: guardian, xp: 2000, name: { es: Guardián de la Estrella, en: Keeper of the Star } }
+  - { id: buscador, xp: 300, gear: farol, name: { es: Buscador, en: Seeker } }
+  - { id: navegante, xp: 900, gear: gorro, name: { es: Navegante, en: Navigator } }
+  - { id: guardian, xp: 2000, gear: capa, name: { es: Guardián de la Estrella, en: Keeper of the Star } }
 
 # Métricas disponibles: nodes_lit, bridge_nodes_lit, notes, lenses_complete,
 # active_lenses_remaining, sources_opened, coincidences, snapshots, steps_done. Comparadores: gte, lte.

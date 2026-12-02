@@ -92,6 +92,7 @@ export function parseState(raw: unknown): PlayerState {
       modifiers: strList(settings.modifiers),
       ...(typeof settings.focus === 'string' && settings.focus ? { focus: settings.focus } : {}),
       ...(settings.sound === true ? { sound: true } : {}),
+      ...(Array.isArray(settings.gear) ? { gear: strList(settings.gear) } : {}),
     },
     seed: typeof s.seed === 'number' && Number.isInteger(s.seed) ? s.seed : randomSeed(),
     answers: Object.fromEntries(

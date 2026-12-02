@@ -486,3 +486,13 @@ Cada edificio se alza sobre una explanada del color de su región y cuenta su es
 
 **Calidad.** Unas cien partículas en todo el mapa, animadas solo con `transform` y opacidad. Sin eventos y sin anunciarse a lectores de pantalla. Con «reducir movimiento» se quedan quietas. Test: deterministas, dentro de su región y sin bioma no hay clima.
 
+## D47 · El búho gana accesorios al subir de nivel
+
+**Decisión.** Cada nivel puede traer un accesorio para el búho (`gear` en los niveles de `progression.yaml`, solo interfaz): Buscador, un farol con su luz; Navegante, un gorro de explorador; Guardián de la Estrella, una capa de viaje con broche. Por defecto el búho lleva todos los que ha ganado, en todas partes (mapa, preguntas, portadas, recompensa). En Ajustes, «Tu búho» muestra una vista previa y deja elegir cuáles lleva; los que faltan aparecen con el nivel que los trae. Al subir de nivel, la recompensa anuncia «Nuevo accesorio para el búho».
+
+La elección se guarda en `settings.gear` (lista de accesorios), un ajuste opcional que las versiones antiguas ignoran: no sube el formato del estado (D28). Si falta, el búho lleva todo lo ganado.
+
+**Por qué.** Un premio que se ve en el compañero del viaje hace visible el progreso en cada pantalla, no solo en un número.
+
+**Calidad.** Test de `parseState` para el ajuste nuevo (solo listas de textos). Los accesorios son decoración: el búho sigue sin anunciarse a lectores de pantalla; los botones de Ajustes son conmutadores con estado. axe en verde en 36 pantallas.
+

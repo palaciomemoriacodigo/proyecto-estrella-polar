@@ -4,8 +4,12 @@
   //   idle  → parpadea y se balancea
   //   happy → ojos sonrientes, alas arriba y un saltito (recompensa)
   //   think → mira hacia arriba (estados vacíos, dudas)
+  //   Accesorios (D47): los que gana al subir de nivel (farol, gorro, capa).
+  //   Por defecto, los que lleva según Ajustes; `gear` permite fijarlos (vista previa).
+  import { game } from '../state/game.svelte';
   type Mood = 'idle' | 'happy' | 'think';
-  let { mood = 'idle', size = 64 }: { mood?: Mood; size?: number } = $props();
+  let { mood = 'idle', size = 64, gear }: { mood?: Mood; size?: number; gear?: string[] } = $props();
+  const worn = $derived(gear ?? game.gearWorn);
 </script>
 
 <svg
@@ -17,6 +21,11 @@
   focusable="false"
 >
   <g class="bob">
+    {#if worn.includes('capa')}
+      <!-- capa de viaje, por detrás del cuerpo -->
+      <path class="cape" d="M24 58 C 6 76, 6 100, 20 110 L 80 110 C 94 100, 94 76, 76 58 Z" />
+      <path class="cape-in" d="M30 66 C 20 82, 20 98, 28 106 L 72 106 C 80 98, 80 82, 70 66 Z" />
+    {/if}
     <!-- patas -->
     <path class="feet" d="M38 100 l-4 8 M42 100 v8 M46 100 l3 8 M58 100 l-3 8 M62 100 v8 M66 100 l4 8" />
     <!-- alas -->
@@ -48,9 +57,24 @@
       </g>
     {/if}
     <path class="beak" d="M45 56 L55 56 L50 65 Z" />
+    {#if worn.includes('gorro')}
+      <!-- gorro de explorador -->
+      <ellipse class="hat ink-s" cx="50" cy="26" rx="29" ry="5.5" />
+      <path class="hat-top ink-s" d="M35 26 C 35 12, 41 5, 50 5 C 59 5, 65 12, 65 26 Z" />
+      <path class="hat-band" d="M35.5 20 H 64.5 V 25 H 35.5 Z" />
+    {/if}
     <!-- bufanda: el mismo carmín que la bandera de la cumbre -->
     <path class="scarf" d="M24 64 Q 50 76 76 64 L 77 72 Q 50 84 23 72 Z" />
     <path class="scarf tail" d="M64 74 L 76 94 L 66 92 L 60 77 Z" />
+    {#if worn.includes('capa')}<circle class="clasp ink-s" cx="34" cy="70" r="3.5" />{/if}
+    {#if worn.includes('farol')}
+      <!-- farol colgando del ala -->
+      <circle class="lamp-halo" cx="92" cy="84" r="13" />
+      <path class="lamp-handle" d="M86 72 Q 92 64 98 72" />
+      <rect class="lamp-cap ink-s" x="86" y="72" width="12" height="4" rx="1" />
+      <rect class="lamp ink-s" x="87" y="76" width="10" height="13" rx="2" />
+      <rect class="lamp-cap ink-s" x="86" y="88" width="12" height="3" rx="1" />
+    {/if}
   </g>
 </svg>
 
@@ -73,6 +97,18 @@
   .beak { fill: var(--ambar); stroke-width: 2.5; }
   .feet { fill: none; stroke: var(--ambar); stroke-width: 3.5; stroke-linecap: round; }
   .scarf { fill: var(--carmin); stroke-width: 3; }
+  .ink-s { stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
+  .cape { fill: #23486b; stroke: var(--tinta); stroke-width: 3.5; stroke-linejoin: round; }
+  .cape-in { fill: #2f5f87; }
+  .clasp { fill: var(--ambar); }
+  .hat { fill: #8a6446; }
+  .hat-top { fill: #a07a52; }
+  .hat-band { fill: var(--carmin); }
+  .lamp { fill: var(--ambar); }
+  .lamp-cap { fill: #5d5468; }
+  .lamp-handle { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; }
+  .lamp-halo { fill: var(--ambar); opacity: 0.25; animation: lamp 2.4s ease-in-out infinite; }
+  @keyframes lamp { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.35; } }
   .smile-eye { fill: none; stroke: var(--tinta); stroke-width: 4.5; stroke-linecap: round; }
 
   .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; }
