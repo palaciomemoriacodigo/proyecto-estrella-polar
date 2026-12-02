@@ -545,3 +545,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 
 **Calidad.** SVG propio; los PNG (192, 512, adaptable 512 y Apple 180) se generan desde él. Sigue en la lista del modo sin conexión.
 
+## D53 · Vista previa al compartir el enlace
+
+**Decisión.** Al pegar el enlace del juego en un chat o una red social sale una tarjeta con imagen, título y descripción (metaetiquetas Open Graph y Twitter en `index.html`). La imagen (`public/og.png`, 1200×630) es la escena de portada al atardecer: la montaña con la bandera, el camino entre las regiones, el campamento y el búho, con el rótulo «Estrella Polar» y la frase «Un juego para mirar tu vida desde varios marcos de propósito».
+
+**Por qué.** La mayoría de la gente llegará por un enlace compartido; sin vista previa, el enlace parece sospechoso o vacío.
+
+**Calidad.** Imagen estática generada desde la propia portada; las direcciones son absolutas, como piden estos formatos. No hace falta sin conexión, así que no entra en la caché.
+
