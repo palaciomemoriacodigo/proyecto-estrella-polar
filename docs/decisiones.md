@@ -760,3 +760,13 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 - `estrella simulate` informa también de las ideas para tu vida (D67): cuántas recibe cada jugador al terminar y en qué porcentaje salta cada una, con aviso de las que nunca saltan. Hoy saltan todas.
 
 **Por qué.** La recompensa celebra, pero no debe frenar: quien quiere seguir jugando lo hace con un toque, y quien quiere leer la idea o los logros tiene todo a la vista.
+
+## D74 · Recordatorio de un pequeño paso en el calendario
+
+**Contexto.** Un paso pequeño se olvida fácil, y el juego no puede avisar: no hay servidor ni notificaciones (coste 0 €, datos solo en el navegador). La única ayuda para volver era el aviso del árbol para los pasos con más de una semana, y solo se ve si se abre el juego.
+
+**Decisión.** Cada paso en marcha, en «Pequeños pasos», tiene un plegable «Recordármelo en el calendario» con tres botones: mañana, en 3 días o en una semana. Cada uno descarga un fichero `.ics` (RFC 5545) generado en el navegador (`lib/ics.ts`): un evento de 15 minutos a las 19:00 en hora local («flotante»), con aviso al empezar, el texto del paso como título y un enlace a `#/pasos`. Un texto bajo los botones dice qué pasa: se descarga un archivo y no se envía nada a ningún sitio.
+
+**Por qué.** El calendario de la propia persona es el único recordatorio que funciona sin backend y sin pedir permisos. El texto del paso sale del navegador solo dentro de un fichero que descarga quien juega, igual que la exportación de la partida.
+
+**Calidad.** Tests del escape de texto, del plegado de líneas a 75 octetos sin partir caracteres UTF-8, de las líneas CRLF y del cálculo de la fecha al cambiar de mes. El fichero descargado se comprobó con la librería `icalendar` de Python. La prueba de accesibilidad del CI abre el plegable.

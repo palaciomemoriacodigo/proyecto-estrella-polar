@@ -13,6 +13,7 @@
   import { fly } from 'svelte/transition';
   import { calm } from '../lib/motion';
   import { hash } from '../ui/worldLayout';
+  import { buildIcs, downloadIcs, inDays } from '../lib/ics';
 
   // Cada nota se clava un poco torcida, siempre igual para el mismo paso.
   const tilt = (id: string) => ((hash(id) - 0.5) * 3.2).toFixed(2);
@@ -41,6 +42,25 @@
       else free = '';
     }
   }
+  // Recordatorio en el calendario (D74): un .ics que se descarga; no sale nada de aquí.
+  const WHEN = [
+    { days: 1, key: 'steps.remind.tomorrow' },
+    { days: 3, key: 'steps.remind.3' },
+    { days: 7, key: 'steps.remind.7' },
+  ];
+  function remind(s: { id: string; text: string }, days: number) {
+    const start = inDays(days);
+    const ymd = `${start.getFullYear()}${String(start.getMonth() + 1).padStart(2, '0')}${String(start.getDate()).padStart(2, '0')}`;
+    const ics = buildIcs({
+      uid: `${s.id}-${ymd}@estrella-polar`,
+      summary: t('steps.remind.summary', { step: s.text }),
+      description: t('steps.remind.description'),
+      url: `${location.origin}${location.pathname}#/pasos`,
+      start,
+    });
+    downloadIcs(ics, `estrella-polar-paso-${ymd}.ics`);
+    status = t('steps.remind.done');
+  }
   function complete(id: string) {
     game.completeStep(id);
     status = t('steps.done.status');
@@ -66,6 +86,15 @@
             <button class="primary" onclick={() => complete(s.id)}>{t('steps.complete')}</button>
             <button class="ghost" onclick={() => game.dropStep(s.id)}>{t('steps.drop')}</button>
           </div>
+          <details class="remind">
+            <summary>{t('steps.remind')}</summary>
+            <div class="row">
+              {#each WHEN as w}
+                <button class="small-btn" onclick={() => remind(s, w.days)}>{t(w.key)}</button>
+              {/each}
+            </div>
+            <p class="small muted-ink">{t('steps.remind.help')}</p>
+          </details>
         </li>
       {/each}
     </ul>
@@ -151,6 +180,13 @@
   }
   .note .ghost { color: var(--tinta); box-shadow: inset 0 0 0 2px rgb(10 7 13 / 0.45); }
   .note .ghost:hover { background: rgb(10 7 13 / 0.06); }
+  /* Recordatorio: plegado bajo los botones, en tinta sobre el papel. */
+  .remind { margin-top: 10px; }
+  .remind summary { cursor: pointer; font-weight: 600; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; }
+  .remind .row { margin-top: 6px; flex-wrap: wrap; }
+  .remind .small-btn { min-height: 44px; padding: 0.3em 0.9em; color: var(--tinta); background: transparent; border: 2px solid rgb(10 7 13 / 0.6); box-shadow: none; }
+  .remind .small-btn:hover { background: rgb(10 7 13 / 0.06); }
+  .muted-ink { color: #4a3d52; margin: 8px 0 0; }
   .question { font-family: var(--f-lore); font-size: 1.1rem; color: var(--pergamino); }
   textarea { min-height: 60px; }
   .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }

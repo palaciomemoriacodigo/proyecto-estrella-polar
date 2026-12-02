@@ -329,6 +329,14 @@ strings:
   steps.complete: { es: Hecho, en: Done }
   steps.drop: { es: Dejarlo, en: Let it go }
   steps.drop.help: { es: "Dejar un paso no es fallar: si no encaja, quítalo y prueba uno aún más pequeño.", en: "Letting a step go isn't failing: if it doesn't fit, drop it and try an even smaller one." }
+  steps.remind: { es: Recordármelo en el calendario, en: Remind me in my calendar }
+  steps.remind.tomorrow: { es: Mañana, en: Tomorrow }
+  steps.remind.3: { es: En 3 días, en: In 3 days }
+  steps.remind.7: { es: En una semana, en: In a week }
+  steps.remind.help: { es: "Se descarga un archivo de calendario (.ics) con aviso a las 19:00; ábrelo para añadirlo. No se envía nada a ningún sitio.", en: "A calendar file (.ics) with a 7 pm alert is downloaded; open it to add it. Nothing is sent anywhere." }
+  steps.remind.summary: { es: "Estrella Polar · {step}", en: "Pole Star · {step}" }
+  steps.remind.description: { es: "Tu pequeño paso. ¿Cómo va? Si ya lo hiciste, márcalo como hecho en Estrella Polar; si no encaja, déjalo y prueba uno aún más pequeño.", en: "Your small step. How is it going? If you did it, mark it done in Pole Star; if it doesn't fit, let it go and try an even smaller one." }
+  steps.remind.done: { es: "Recordatorio descargado. Ábrelo para añadirlo a tu calendario.", en: "Reminder downloaded. Open it to add it to your calendar." }
   steps.none: { es: "Aún no tienes ningún paso en marcha.", en: "You don't have any step in progress yet." }
   steps.questions: { es: Preguntas pequeñas, en: Small questions }
   steps.full: { es: "Con {n} pasos a la vez basta. Cumple o deja uno antes de añadir otro.", en: "{n} steps at a time is enough. Finish or drop one before adding another." }

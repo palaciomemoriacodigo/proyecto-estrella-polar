@@ -49,6 +49,7 @@ ROUTES = [
     ("evolución con pasos", {**fixture_state("with-steps"), "snapshots": [{"id": "s0", "at": "2026-01-01T00:00:00Z", "answers": {}}]}, "#/evolucion"),
     ("pequeños pasos", fixture_state("with-steps"), "#/pasos"),
     ("pequeños pasos vacíos", HALF, "#/pasos"),
+    ("pequeños pasos con recordatorio", fixture_state("with-steps"), "#/pasos click:details.remind summary"),
     ("grimorio kaizen", FULL, "#/grimorio/kaizen"),
     ("grimorio", FULL, "#/grimorio"),
     ("grimorio ikigai", FULL, "#/grimorio/ikigai"),
@@ -105,13 +106,14 @@ async def main() -> int:
                 await page.evaluate("localStorage.clear()")
             else:
                 await page.evaluate("s => localStorage.setItem('estrella-polar:v1', JSON.stringify(s))", state)
-            click = route.startswith("click:")
-            answer = route.startswith("answer:")
-            await page.goto(BASE + ("" if click else route.removeprefix("answer:")))
+            # «#/ruta click:selector»: se abre la ruta y se pulsa algo (la ruta puede faltar).
+            path, _, click = route.partition("click:")
+            answer = path.startswith("answer:")
+            await page.goto(BASE + path.strip().removeprefix("answer:"))
             await page.reload()
             await page.wait_for_timeout(600)
             if click:  # pantallas a las que se llega pulsando, no por ruta
-                await page.click(route[len("click:"):])
+                await page.click(click)
                 await page.wait_for_timeout(300)
             if answer:  # se contesta con el teclado hasta llegar a la recompensa
                 for _ in range(15):
