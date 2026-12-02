@@ -652,3 +652,9 @@ A partir de 980 px de ancho, la pantalla del mapa usa hasta 1120 px: el mapa cre
 **Calidad.** Decorativo; la etiqueta de cada nodo sigue diciendo «Encendido» o lo respondido («2/5»).
 
 Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la escena se funde con el fondo por los lados en vez de cortarse en seco; y el bosque en silueta del fondo llega hasta el borde derecho (se acababa al 78 % del ancho y en el ordenador se veía el corte).
+
+## D65 · El brasero junta brasas mientras respondes
+
+**Decisión.** En la pregunta, junto a los puntos de avance del nodo, está su brasero: a cada respuesta junta más brasas del color de la región, y al completar el nodo la recompensa lo enciende (D63). Los puntos respondidos y el actual también toman el color de la región.
+
+**Por qué.** Cierra el ciclo del motivo: brasas mientras juegas, llama al terminar, fuego en el mapa.

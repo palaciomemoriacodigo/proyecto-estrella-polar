@@ -219,6 +219,8 @@
           aria-valuenow={step + 1}
           aria-label={t('play.step', { n: step + 1, total: queue.length })}
         >
+          <!-- El brasero del nodo junta brasas a cada respuesta (D65). -->
+          <Brazier color={regionColor} size={34} state="embers" frac={step / queue.length} />
           {#each queue as _, i}<span class:done={i < step} class:now={i === step}></span>{/each}
         </div>
       {/if}
@@ -404,9 +406,10 @@
   .speech .q { margin: 0; color: var(--tinta); text-shadow: none; }
   /* Progreso del nodo: pasos del camino. */
   .dots { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 4px 0; }
-  .dots span { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--pergamino); background: var(--tinta); }
-  .dots span.done { background: var(--estrella); border-color: var(--tinta); }
-  .dots span.now { border-color: var(--estrella); box-shadow: 0 0 0 3px rgba(62, 230, 207, 0.3); }
+  .dots :global(.brazier) { margin: -8px 4px 0 0; }
+  .dots > span { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--pergamino); background: var(--tinta); }
+  .dots > span.done { background: var(--region, var(--estrella)); border-color: var(--tinta); }
+  .dots > span.now { border-color: var(--region, var(--estrella)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--region, var(--estrella)) 35%, transparent); }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .center { text-align: center; justify-items: center; }
   .reward .actions { justify-content: center; }
