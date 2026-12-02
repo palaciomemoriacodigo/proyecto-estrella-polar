@@ -468,3 +468,13 @@ En la vista cenital, cada coincidencia y cada tensión es una carta con su sello
 
 **Calidad.** Mismos datos y mismos textos accesibles (cada gráfico conserva su `aria-label`; los detalles siguen en las cartas de texto). Los textos dentro de los dibujos llevan halo de tinta. axe en verde en 36 pantallas; prueba sin conexión correcta.
 
+## D45 · Cada rama es un edificio del mapa
+
+**Decisión.** En el mapa, cada rama deja de ser un círculo con icono y pasa a ser un edificio propio (`ui/scene/Landmark.svelte`), elegido por el `icon` de la rama: molino (Rueda, con aspas que giran), fuente (Ikigai), faro con haz de luz (El Foco), pozo (Círculo Dorado), templo (Los cinco pilares), castillo de tres torres (Autodeterminación), cascada (Flow), fragua con humo (Las cuatro zonas), puerta de tres arcos (Tres vidas posibles), brasero (Las tres vías del sentido), pórtico con balanza (La dicotomía del control) y cabaña con huerto (La vida buena). Una rama futura sin edificio propio es una torre.
+
+Cada edificio se alza sobre una explanada del color de su región y cuenta su estado: sin empezar, apagado; en marcha, con las ventanas encendidas del color de la región y su animación (aspas, agua, humo, llama, haz); completa, con aura y banderín; sellada, en gris. Para dar sitio a los edificios, el camino deja algo más de aire antes y después de cada rama.
+
+**Por qué.** En un mapa de juego los destinos son lugares, no marcas. Un edificio por rama hace que cada una se reconozca de un vistazo y que completarla se vea en el mundo.
+
+**Calidad.** El enlace de cada rama tiene un área de toque amplia e invisible con foco de teclado visible, y conserva su nombre accesible (nombre y porcentaje). Tests del trazado en verde con el nuevo espaciado; axe en verde en 36 pantallas.
+

@@ -7,10 +7,10 @@
   import { t, tx, pct } from '../i18n/i18n';
   import { layoutWorld, roadX, TOP } from './worldLayout';
   import { trail } from '../lib/trail';
-  import { ICONS, hasIcon } from './icons';
   import { cloud } from './scene/shapes';
   import Piece, { BIG, SMALL } from './scene/Piece.svelte';
   import Guide from './Guide.svelte';
+  import Landmark from './scene/Landmark.svelte';
 
   // En la presentación (tour) el mapa no se mueve solo: lo guía la pantalla.
   let { tour = false }: { tour?: boolean } = $props();
@@ -33,12 +33,6 @@
       : { x: w.summit.side > 0 ? w.summit.x + 16 : w.summit.x - 56, y: w.summit.y - 46 },
   );
 
-  function arc(fraction: number, cx: number, cy: number, r: number): string {
-    if (fraction <= 0) return '';
-    if (fraction >= 1) fraction = 0.9999;
-    const a = 2 * Math.PI * fraction - Math.PI / 2;
-    return `M ${cx} ${cy - r} A ${r} ${r} 0 ${fraction > 0.5 ? 1 : 0} 1 ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}`;
-  }
   /** Borde superior ondulado de una región: el cambio de terreno. */
   function bandPath(y0: number, y1: number, seed: number): string {
     const pts: string[] = [];
@@ -258,16 +252,12 @@
       {@const done = lp.status === 'complete'}
       {@const right = s.x < w.width / 2}
       <a href={href(sealed ? { name: 'grimoire', id: s.id } : { name: 'lens', id: s.id })} aria-label="{tx(lens.name)} · {sealed ? t('lens.sealed') : pct(lp.progress)}">
-        <g class="lens" class:sealed class:done style:--c={c}>
-          <circle cx={s.x} cy={s.y + 4} r="27" class="lens-shadow" />
-          <circle cx={s.x} cy={s.y} r="26" class="lens-body" />
-          {#if !sealed && lp.progress > 0 && !done}<path d={arc(lp.progress, s.x, s.y, 26)} class="lens-arc" />{/if}
+        <g class="lens">
+          <circle cx={s.x} cy={s.y - 4} r="32" class="hit" />
+          <Landmark kind={lens.icon} x={s.x} y={s.y} color={c} state={sealed ? 'sealed' : done ? 'done' : lp.progress > 0 ? 'progress' : 'idle'} />
         </g>
       </a>
       <g class="lens-label" class:sealed class:done aria-hidden="true">
-        {#if hasIcon(lens.icon)}
-          <g transform="translate({s.x - 13} {s.y - 13}) scale(1.08)"><path d={ICONS[lens.icon!]} class="lens-icon" /></g>
-        {/if}
         <text x={right ? s.x + 34 : s.x - 34} y={s.y - 2} text-anchor={right ? 'start' : 'end'} class="lens-name">{tx(lens.name)}</text>
         <text x={right ? s.x + 34 : s.x - 34} y={s.y + 14} text-anchor={right ? 'start' : 'end'} class="lens-pct" style:--c={c}>{sealed ? t('lens.sealed') : pct(lp.progress)}</text>
       </g>
@@ -385,15 +375,7 @@
   @keyframes beacon { from { transform: scale(0.7); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
   .node.next .node-body { stroke-width: 3.5; }
 
-  .lens-shadow { fill: var(--tinta); }
-  .lens-body { fill: var(--tinta); stroke: var(--c); stroke-width: 4; }
-  .lens-arc { fill: none; stroke: var(--c); stroke-width: 8; stroke-linecap: round; opacity: 0.6; }
-  .lens.done .lens-body { fill: var(--c); stroke: var(--tinta); }
-  .lens.sealed .lens-body { stroke: var(--grieta); stroke-dasharray: 4 4; }
   .lens-label { pointer-events: none; }
-  .lens-icon { fill: none; stroke: var(--pergamino); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .lens-label.done .lens-icon { stroke: var(--tinta); stroke-width: 2.3; }
-  .lens-label.sealed .lens-icon { stroke: var(--grieta); }
   .lens-name { font-family: var(--f-titulo); font-weight: 700; font-size: 14px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 5px; stroke-linejoin: round; }
   .lens-pct { font-size: 11.5px; font-weight: 700; fill: var(--c); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--tinta); stroke-width: 4px; stroke-linejoin: round; }
 
@@ -433,5 +415,8 @@
   }
   a { cursor: pointer; }
   a:focus-visible { outline: none; }
-  a:focus-visible .node-body, a:focus-visible .lens-body { stroke: #fff; stroke-width: 4.5; }
+  a:focus-visible .node-body { stroke: #fff; stroke-width: 4.5; }
+  /* Área de toque del edificio: invisible salvo con el foco del teclado. */
+  .hit { fill: transparent; stroke: none; }
+  a:focus-visible .hit { stroke: #fff; stroke-width: 3; stroke-dasharray: 5 4; }
 </style>
