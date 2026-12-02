@@ -7,6 +7,7 @@
   import { t, tx, pct } from '../i18n/i18n';
   import { hash, layoutWorld, roadX, TOP } from './worldLayout';
   import { trail } from '../lib/trail';
+  import { daytime } from '../lib/daytime.svelte';
   import { cloud } from './scene/shapes';
   import Piece, { BIG, SMALL } from './scene/Piece.svelte';
   import Guide from './Guide.svelte';
@@ -257,6 +258,9 @@
       {/if}
     {/each}
 
+    <!-- Luz del momento del día sobre todo el paisaje (los nodos y edificios, encima). -->
+    <rect x="0" y="0" width={w.width} height={w.height} class="light {daytime.phase}" />
+
     <!-- Puertas de región: dos postes y un estandarte con su nombre. -->
     {#each w.bands as b}
       {@const g = groupOf(b.id)!}
@@ -416,6 +420,12 @@
   .road { fill: none; stroke: #4a3b4c; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
   .road-dash { fill: none; stroke: rgba(239, 230, 216, 0.4); stroke-width: 2; stroke-dasharray: 5 9; stroke-linecap: round; }
 
+  /* Luz del momento: noche azulada, amanecer rosado, atardecer anaranjado, día algo más claro. */
+  .light { pointer-events: none; transition: opacity 2s ease; }
+  .light.noche { fill: #10104a; opacity: 0.42; mix-blend-mode: multiply; }
+  .light.amanecer { fill: #ff9ec0; opacity: 0.3; mix-blend-mode: soft-light; }
+  .light.atardecer { fill: #ff6a3d; opacity: 0.34; mix-blend-mode: soft-light; }
+  .light.dia { fill: #fff3d6; opacity: 0.2; mix-blend-mode: soft-light; }
   /* Niebla: bancos que derivan despacio; la opacidad la da el avance de la región. */
   .fog { pointer-events: none; transition: opacity 1.2s ease; }
   .puff { fill: #4a4064; opacity: 0.55; animation: fogdrift 18s ease-in-out infinite alternate; }

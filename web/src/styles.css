@@ -27,7 +27,14 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--abismo); }
+html { background: var(--cielo); }
+
+/* Luz del momento del día (D50): el fondo sigue oscuro para que el texto mande;
+   cambian el tono del cielo y el color de sus luces. */
+:root { --cielo: #120d18; --luz1: rgba(169, 139, 255, 0.2); --luz2: rgba(62, 230, 207, 0.13); --luz3: rgba(255, 77, 109, 0.12); }
+html[data-momento='dia'] { --cielo: #131a2a; --luz1: rgba(143, 184, 255, 0.22); --luz2: rgba(62, 230, 207, 0.16); --luz3: rgba(255, 212, 154, 0.1); }
+html[data-momento='amanecer'] { --cielo: #1a1222; --luz1: rgba(255, 158, 192, 0.2); --luz2: rgba(255, 178, 63, 0.12); --luz3: rgba(255, 138, 61, 0.16); }
+html[data-momento='atardecer'] { --cielo: #1b0f1c; --luz1: rgba(255, 106, 61, 0.2); --luz2: rgba(255, 77, 141, 0.16); --luz3: rgba(255, 178, 63, 0.14); }
 html, body {
   margin: 0;
   min-height: 100%;

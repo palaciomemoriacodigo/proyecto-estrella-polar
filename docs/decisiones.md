@@ -515,3 +515,17 @@ La elección se guarda en `settings.gear` (lista de accesorios), un ajuste opcio
 
 **Calidad.** Solo se deriva del progreso que ya existe: sin datos nuevos en la partida. Bancos de niebla deterministas que derivan despacio; con «reducir movimiento» se quedan quietos. axe en verde en 36 pantallas.
 
+## D50 · El juego sigue la hora del jugador
+
+**Decisión.** La luz del juego cambia con la hora local del jugador (`lib/daytime.svelte.ts`): de 6 a 9 amanece, de 9 a 18 es de día, de 18 a 21 atardece y el resto es de noche. Se comprueba cada cinco minutos y se marca en `<html data-momento>`.
+
+- **Fondo:** el tono del cielo y el color de sus luces (rosado al amanecer, azulado de día, anaranjado al atardecer, violeta de noche). Siempre oscuro, para que el texto mande.
+- **Astro** (`ui/Sky.svelte`), en la portada y en las viñetas: luna con cráteres de noche, sol de día y un sol grande y bajo, medio escondido tras las colinas, al amanecer y al atardecer.
+- **Mapa:** una luz sobre todo el paisaje (azul de noche, rosa al amanecer, naranja al atardecer, algo más clara de día). Nodos y edificios quedan por encima, así que de noche sus ventanas destacan más.
+
+Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la dirección.
+
+**Por qué.** Volver al juego a otra hora y encontrar otra luz hace que el mundo parezca vivo, sin cambiar nada de lo que se puede hacer.
+
+**Calidad.** Solo cambia la apariencia, nunca el contenido ni las reglas. Sin datos nuevos y sin red. Test de `phaseAt` (las 24 horas). axe en verde en 36 pantallas.
+

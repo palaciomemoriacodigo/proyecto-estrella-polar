@@ -42,14 +42,14 @@
 </div>
 
 <style>
-  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--abismo); }
+  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--cielo); transition: background 2s ease; }
   .glow {
     position: absolute;
     inset: -10%;
     background:
-      radial-gradient(38% 30% at 18% 20%, rgba(169, 139, 255, 0.2), transparent 70%),
-      radial-gradient(34% 26% at 85% 30%, rgba(62, 230, 207, 0.13), transparent 70%),
-      radial-gradient(45% 30% at 55% 85%, rgba(255, 77, 109, 0.12), transparent 70%);
+      radial-gradient(38% 30% at 18% 20%, var(--luz1), transparent 70%),
+      radial-gradient(34% 26% at 85% 30%, var(--luz2), transparent 70%),
+      radial-gradient(45% 30% at 55% 85%, var(--luz3), transparent 70%);
   }
   .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34vh; min-height: 180px; }
   .far { fill: #1d1528; }

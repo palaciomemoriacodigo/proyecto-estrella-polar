@@ -5,6 +5,7 @@
   import type { Group } from '../engine/types';
   import Piece, { BIG, SMALL } from './scene/Piece.svelte';
   import Guide from './Guide.svelte';
+  import Sky from './Sky.svelte';
   import { hash } from './worldLayout';
 
   type Mood = 'idle' | 'happy' | 'think';
@@ -30,7 +31,7 @@
       </linearGradient>
     </defs>
     <rect width="360" height={height} fill="url(#{uid}-sky)" />
-    <circle cx={60 + h('moon') * 240} cy="26" r="11" class="moon" />
+    <Sky cx={60 + h('moon') * 240} cy={26} r={11} low={height - 70} />
     <path class="far" d="M0 {height - 40} L 40 {height - 68} L 86 {height - 48} L 140 {height - 86} L 196 {height - 52} L 250 {height - 76} L 306 {height - 46} L 360 {height - 70} V {height} H 0 Z" />
     {#if biome}
       <g class="dim"><Piece {biome} kind={BIG[biome][1 - big]} x={168} y={height - 22} scale={0.66 * k} flip={h('f1') < 0.5} /></g>
@@ -59,7 +60,6 @@
   .strip.bare svg { max-height: none; }
   /* Sin marco: para meterla dentro de otra pieza (las cartas de nodo). */
   .strip.bare { border: none; border-radius: 0; box-shadow: none; }
-  .moon { fill: var(--pergamino); opacity: 0.85; }
   .far { fill: color-mix(in srgb, var(--c) 16%, #120d18); stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
   .dim { filter: brightness(0.6) saturate(0.8); }
   .ground { fill: color-mix(in srgb, var(--c) 18%, #0d0912); stroke: var(--tinta); stroke-width: 3; }

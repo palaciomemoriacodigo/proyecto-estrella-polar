@@ -1,6 +1,7 @@
 <script lang="ts">
   import { game } from './state/game.svelte';
   import { router, href } from './lib/router.svelte';
+  import { startClock } from './lib/daytime.svelte';
   import { t, tx } from './i18n/i18n';
   import Welcome from './screens/Welcome.svelte';
   import Tree from './screens/Tree.svelte';
@@ -18,6 +19,8 @@
   import { cubicOut } from 'svelte/easing';
 
   game.load(`${import.meta.env.BASE_URL}content.json`);
+  // La luz del juego sigue la hora del jugador (D50).
+  $effect(() => startClock());
 
   // Guardar en cada cambio del estado.
   $effect(() => {

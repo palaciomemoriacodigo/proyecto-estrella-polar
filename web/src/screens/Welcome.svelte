@@ -6,6 +6,7 @@
   import Guide from '../ui/Guide.svelte';
   import Piece from '../ui/scene/Piece.svelte';
   import { cloud } from '../ui/scene/shapes';
+  import Sky from '../ui/Sky.svelte';
   import Say from '../ui/Say.svelte';
 
   let step = $state<'intro' | 'setup'>('intro');
@@ -49,7 +50,7 @@
           </linearGradient>
         </defs>
         <rect width="360" height="380" fill="url(#ts-glow)" />
-        <circle cx="66" cy="66" r="14" class="moon" />
+        <Sky cx={66} cy={66} r={14} low={118} />
         <path class="cloud drift" d={cloud(306, 86, 74)} />
         <path class="cloud drift slow" d={cloud(54, 130, 58)} />
         <!-- sierra lejana y la montaña de la cumbre -->
@@ -142,7 +143,6 @@
   @keyframes slam { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
   .scene { position: relative; flex: 1; min-height: max(290px, 42vh); width: calc(100% + 32px); max-width: 480px; margin: -6px auto 0; align-self: center; }
   .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .moon { fill: var(--pergamino); opacity: 0.9; }
   .cloud { fill: #2f2442; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
   .drift { animation: drift 14s ease-in-out infinite alternate; }
   .drift.slow { animation-duration: 20s; }
