@@ -207,6 +207,10 @@ strings:
   evolution.same: { es: Sin cambios en, en: No change in }
   evolution.then: { es: Entonces, en: Then }
   evolution.now: { es: Ahora, en: Now }
+  evolution.today: { es: Hoy, en: Today }
+  evolution.map: { es: El mapa entonces y hoy, en: The map then and today }
+  evolution.lit: { es: "{from} → {to} de {total}", en: "{from} → {to} of {total}" }
+  evolution.map.help: { es: "Nodos encendidos en cada región. La parte rayada ya brillaba entonces; la lisa se ha encendido después.", en: "Lit nodes in each region. The striped part was already lit then; the solid part lit up later." }
 
   # Diario
   journal.achievements: { es: Logros, en: Achievements }

@@ -587,3 +587,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 **Por qué.** El HUD está en todas las pantallas. Ver al propio búho, con lo que ha ganado, recuerda que es tu personaje; y la cifra del siguiente nivel da una meta concreta.
 
 **Calidad.** El enlace conserva su nombre accesible («Nivel n · Árbol»); retrato, número y barra son decorativos. Dentro del retrato el búho no se balancea, para que el HUD no se mueva constantemente.
+
+## D58 · «Tu evolución» se ve como un viaje
+
+**Decisión.** Las instantáneas se muestran como una línea del tiempo: arriba, «Hoy» con el búho; debajo, cada instantánea como una piedra del camino, de la más reciente a la más antigua (ordenadas por fecha, no por orden de guardado). La seleccionada se ilumina. La comparación empieza con «El mapa entonces y hoy»: por región, cuántos nodos había encendidos entonces (parte rayada) y cuántos hay hoy (parte lisa, del color de la región). En «Lo que más se ha movido», un tramo de color une el punto de entonces con el de ahora. Los mensajes vacíos («aún no tienes instantáneas», «nada se ha movido») los dice el búho.
+
+**Por qué.** La pantalla era una lista de datos. Con la línea del tiempo y el mapa por regiones se entiende de un vistazo cuánto has recorrido desde la última vez, que es justo lo que se viene a ver.
+
+**Calidad.** Todo sale de `derive` con las respuestas de la instantánea, como antes; no hay datos nuevos. Las barras son decorativas y el texto da las cifras («3 → 7 de 7»). Textos nuevos en `ui.yaml` (`evolution.today`, `evolution.map`, `evolution.lit`, `evolution.map.help`), pendientes de revisión.
