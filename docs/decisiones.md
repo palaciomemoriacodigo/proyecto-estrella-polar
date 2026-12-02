@@ -561,3 +561,13 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 
 **Calidad.** Todo se dibuja en el dispositivo y nada sale de él salvo que el jugador decida compartir el PNG. Textos nuevos (etiquetas de la fila de logros) en `ui.yaml`.
 
+## D55 · El jugador elige el movimiento
+
+**Contexto.** En el ordenador del dueño del proyecto no se veía el clima ni ninguna animación, y en el móvil sí. La causa: el ajuste del sistema «reducir movimiento» (en Windows, desactivar «Efectos de animación», el modo de mejor rendimiento o una política de empresa). El juego lo respetaba sin dar opción.
+
+**Decisión.** En Ajustes, «Movimiento» ofrece tres opciones: «Como el sistema» (por defecto), «Con animaciones» y «Sin animaciones». Si el sistema pide reducir el movimiento y no se ha elegido nada, Ajustes lo avisa y dice cómo activarlas. La elección se guarda en `settings.motion` ('on' u 'off'), un ajuste opcional que no sube el formato del estado (D28), y se refleja en `<html data-motion>`. La regla global de CSS y las animaciones hechas en código (iris, caminata del búho, contador de XP, desplazamientos de la presentación y el fondo) consultan `lib/motion.ts`, que da prioridad a la elección del jugador y, sin ella, sigue al sistema.
+
+**Por qué.** Respetar el ajuste del sistema es lo correcto por defecto, porque a algunas personas el movimiento les marea, pero quien quiere ver las animaciones no debería tener que tocar su sistema.
+
+**Calidad.** Tests de `calmFor` y de `parseState` para el ajuste nuevo. Comprobado en escritorio con «reducir movimiento»: «Con animaciones» anima las 102 partículas del clima; «Sin animaciones» las para todas.
+

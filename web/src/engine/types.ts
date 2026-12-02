@@ -226,7 +226,7 @@ export interface PlayerState {
   /** `focus`: constelación elegida como rumbo (el viaje la recorre primero). */
   /** `sound`: efectos de sonido (opcional, apagado si falta; solo interfaz). */
   /** `gear`: accesorios que lleva el búho (opcional; si falta, todos los ganados). */
-  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean; gear?: string[] };
+  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean; gear?: string[]; motion?: 'on' | 'off' };
   seed: number;
   answers: Record<string, Answer>;
   skipped: string[];

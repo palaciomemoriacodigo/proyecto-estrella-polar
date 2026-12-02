@@ -72,6 +72,13 @@ describe('estado', () => {
     expect(parseState(base).settings).not.toHaveProperty('gear');
   });
 
+  it('el movimiento es un ajuste opcional: solo on u off', () => {
+    const base = newState('es', 'equilibrado', 'v');
+    expect(parseState({ ...base, settings: { ...base.settings, motion: 'on' } }).settings.motion).toBe('on');
+    expect(parseState({ ...base, settings: { ...base.settings, motion: 'quizá' } }).settings).not.toHaveProperty('motion');
+    expect(parseState(base).settings).not.toHaveProperty('motion');
+  });
+
   it('repara campos corruptos sin perder lo válido', () => {
     const s = parseState({
       schemaVersion: 1,

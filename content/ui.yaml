@@ -88,6 +88,12 @@ strings:
   card.stat.medals: { es: "medallas", en: "medals" }
   card.stat.cards: { es: "cartas", en: "cards" }
   card.stat.summit: { es: "cumbre", en: "summit" }
+  settings.motion: { es: "Movimiento", en: "Motion" }
+  settings.motion.help: { es: "El clima del mapa, el búho que camina y las transiciones son animaciones. Por defecto se sigue el ajuste de tu sistema para reducir el movimiento.", en: "The map weather, the walking owl and the transitions are animations. By default your system setting to reduce motion is followed." }
+  settings.motion.system: { es: "Tu sistema pide reducir el movimiento, así que ahora mismo no se ven las animaciones. Puedes activarlas aquí.", en: "Your system asks to reduce motion, so animations are off right now. You can turn them on here." }
+  settings.motion.auto: { es: "Como el sistema", en: "Like the system" }
+  settings.motion.on: { es: "Con animaciones", en: "With animations" }
+  settings.motion.off: { es: "Sin animaciones", en: "Without animations" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calm } from '../lib/motion';
   // Fondo del juego. Sin región: tinta con manchas de color y montañas al pie.
   // Con región (al jugar o abrir una rama): su color y su horizonte, que se hunde
   // un poco al bajar por la página. El paisaje detallado va en la viñeta (SceneStrip).
@@ -11,7 +12,7 @@
 
   let sy = $state(0);
   $effect(() => {
-    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (calm()) return;
     const on = () => (sy = window.scrollY);
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);

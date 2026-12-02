@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calm } from './lib/motion';
   import { game } from './state/game.svelte';
   import { router, href } from './lib/router.svelte';
   import { startClock } from './lib/daytime.svelte';
@@ -22,6 +23,12 @@
   game.load(`${import.meta.env.BASE_URL}content.json`);
   // La luz del juego sigue la hora del jugador (D50).
   $effect(() => startClock());
+  // Movimiento elegido por el jugador (D55): <html data-motion="on|off">; sin elección, el sistema.
+  $effect(() => {
+    const m = game.state?.settings.motion;
+    if (m) document.documentElement.dataset.motion = m;
+    else delete document.documentElement.dataset.motion;
+  });
 
   // Guardar en cada cambio del estado.
   $effect(() => {
@@ -67,9 +74,9 @@
   // El iris se mide en píxeles y se centra en lo que se ve, aunque la pantalla sea
   // muy alta (el mapa) o se desplace al montarse (el mapa se coloca en el búho).
   function iris(node: HTMLElement) {
-    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = calm();
     return {
-      duration: calm ? 0 : 520,
+      duration: still ? 0 : 520,
       easing: cubicOut,
       tick: (k: number) => {
         if (k >= 1) {

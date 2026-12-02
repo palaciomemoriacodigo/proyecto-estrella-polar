@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calm } from '../lib/motion';
   // Mapa del mundo ilustrado: se sube desde el valle hasta la cumbre por un camino
   // que atraviesa las regiones. Cada nodo y cada rama son enlaces; el resto es paisaje.
   import { onMount } from 'svelte';
@@ -95,8 +96,8 @@
     return () => io.disconnect();
   });
   function toOwl() {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    owl?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    const still = calm();
+    owl?.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
   }
 
   onMount(() => {
@@ -105,7 +106,7 @@
     trail.from = undefined;
     const a = from ? w.stops.find((s) => s.kind === 'node' && s.id === from) : undefined;
     const b = next;
-    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = calm();
     if (a && d.nodes[a.id]?.lit) fresh = a.id; // el nodo recién encendido estalla
     const announce = () => {
       if (a && b && a.group !== b.group) {
@@ -114,7 +115,7 @@
         setTimeout(() => (arrival = null), 4600);
       }
     };
-    if (!a || !b || a.id === b.id || calm || Math.abs(b.d - a.d) > 760) {
+    if (!a || !b || a.id === b.id || still || Math.abs(b.d - a.d) > 760) {
       owl?.scrollIntoView({ block: 'center' });
       landed = !!(a && b && a.id !== b.id);
       announce();

@@ -221,9 +221,11 @@ textarea {
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 420ms ease both; }
 
+/* Movimiento (D55): se sigue el ajuste del sistema salvo que el jugador elija en Ajustes. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html:not([data-motion='on']) *, html:not([data-motion='on']) *::before, html:not([data-motion='on']) *::after { animation: none !important; transition: none !important; }
 }
+html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after { animation: none !important; transition: none !important; }
 
 /* Impresión: la vista cenital en papel claro y sin navegación. */
 @media print {

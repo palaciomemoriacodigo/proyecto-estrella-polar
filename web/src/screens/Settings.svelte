@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { systemReduces } from '../lib/motion';
   import Guide from '../ui/Guide.svelte';
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import { game } from '../state/game.svelte';
@@ -86,6 +87,15 @@
     </div>
   </div>
 
+  <h2>{t('settings.motion')}</h2>
+  <p class="muted small">{t('settings.motion.help')}</p>
+  {#if systemReduces() && !s.settings.motion}<p class="small motion-note">{t('settings.motion.system')}</p>{/if}
+  <div class="row">
+    <button class="chip" aria-pressed={!s.settings.motion} onclick={() => game.setMotion()}>{t('settings.motion.auto')}</button>
+    <button class="chip" aria-pressed={s.settings.motion === 'on'} onclick={() => game.setMotion('on')}>{t('settings.motion.on')}</button>
+    <button class="chip" aria-pressed={s.settings.motion === 'off'} onclick={() => game.setMotion('off')}>{t('settings.motion.off')}</button>
+  </div>
+
   <h2>{t('settings.sound')}</h2>
   <p class="muted small">{t('settings.sound.help')}</p>
   <div class="row">
@@ -137,6 +147,7 @@
 </section>
 
 <style>
+  .motion-note { color: var(--ambar); font-weight: 600; }
   .owl-dress { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
   .locked { border-style: dashed; padding: 0.45em 0.8em; font-size: 0.8rem; }
   .warn { color: #f0b3a6; }

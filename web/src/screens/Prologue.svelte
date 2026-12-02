@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calm } from '../lib/motion';
   // Presentación del viaje: el búho recorre el mapa contigo como se lee y se juega,
   // de arriba abajo: del campamento, región por región, hasta la cumbre; y vuelve a tu
   // primer nodo. Se avanza a mano (nada pasa solo) y se puede saltar.
@@ -45,8 +46,8 @@
     const scale = r.width / w.width;
     const free = innerHeight - (caption?.offsetHeight ?? 0);
     const top = window.scrollY + r.top + step.y * scale - free / 2;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: Math.max(0, top), behavior: calm || instant ? 'auto' : 'smooth' });
+    const still = calm();
+    window.scrollTo({ top: Math.max(0, top), behavior: still || instant ? 'auto' : 'smooth' });
   }
 
   async function go(k: number) {

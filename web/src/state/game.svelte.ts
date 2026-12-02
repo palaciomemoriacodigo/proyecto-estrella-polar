@@ -69,6 +69,13 @@ class Game {
     s.gear = worn.includes(id) ? worn.filter((g) => g !== id) : [...worn, id];
   }
 
+  /** Movimiento: 'on', 'off' o, sin argumento, seguir al sistema (D55). */
+  setMotion(m?: 'on' | 'off') {
+    const s = this.state!.settings;
+    if (m) s.motion = m;
+    else delete s.motion;
+  }
+
   /** Efecto de sonido, si el jugador lo tiene encendido. */
   sfx(cue: Cue) {
     play(cue, this.state?.settings.sound);

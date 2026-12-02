@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calm } from '../lib/motion';
   import { ICONS, hasIcon } from '../ui/icons';
   // Recorre un nodo pregunta a pregunta y termina con la recompensa.
   // mode: viaje (el juego elige), rama (Especialización) o una sola pregunta (cambiar respuesta).
@@ -186,12 +187,12 @@
   $effect(() => claimScene(lens?.group));
 
   // La experiencia ganada sube como un contador de juego (sin animar si se pide menos movimiento).
-  const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const xpShown = new Tween(0, { duration: calm ? 0 : 900, easing: cubicOut });
+  const still = calm();
+  const xpShown = new Tween(0, { duration: still ? 0 : 900, easing: cubicOut });
   $effect(() => {
     if (finished) {
       xpShown.set(0, { duration: 0 });
-      xpShown.set(gained, { delay: calm ? 0 : 250 });
+      xpShown.set(gained, { delay: still ? 0 : 250 });
     }
   });
 
