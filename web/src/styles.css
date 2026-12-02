@@ -48,6 +48,8 @@ html, body {
 body { min-height: 100vh; background: transparent; }
 
 #app { max-width: 640px; margin: 0 auto; padding: 12px 16px 48px; }
+/* El mapa aprovecha las pantallas anchas: el cuaderno de ruta va a su lado (D60). */
+@media (min-width: 980px) { #app:has(main.wide) { max-width: 1120px; } }
 
 /* Títulos con carácter: trazo de hueso y sombra dura de color, como un cartel de juego. */
 h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }

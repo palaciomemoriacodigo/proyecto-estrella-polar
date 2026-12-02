@@ -131,7 +131,7 @@
     </nav>
   </header>
 
-  <main>
+  <main class:wide={router.route.name === 'tree'}>
     <!-- Cada pantalla entra con un iris que se abre, como entre escenas de un juego. -->
     {#key screenKey}
     <div class="screen" in:iris>

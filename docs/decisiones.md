@@ -603,3 +603,18 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 **Por qué.** Kaizen es subir de peldaño en peldaño; la pantalla ahora lo dibuja. Las notas en papel distinguen lo que está pendiente de todo lo demás, que son paneles oscuros.
 
 **Calidad.** Texto de tinta sobre pergamino (contraste alto) y botones adaptados al fondo claro. Peldaños y búho son decorativos; cada entrada de la bitácora conserva su texto y su fecha.
+
+## D60 · El mapa con su cuaderno de ruta
+
+**Contexto.** En el ordenador, el mapa era una columna de 460 px en medio de la pantalla, con más de la mitad vacía, y la lista de ramas quedaba debajo, a mucho desplazamiento.
+
+**Decisión.** La pantalla del mapa tiene un «cuaderno de ruta»:
+- **Tu viaje:** una montaña que se llena con el porcentaje hacia la cumbre y los nodos encendidos.
+- **Estás aquí:** el búho dice en qué región y rama está el siguiente nodo, con la frase de la región, y el botón «Continuar el viaje».
+- **Regiones:** cada una con sus nodos encendidos, un botón para verla en el mapa (desplaza hasta su puerta) y sus ramas; la rama del siguiente nodo va marcada.
+
+A partir de 980 px de ancho, la pantalla del mapa usa hasta 1120 px: el mapa crece a 540 px a la izquierda y el cuaderno queda fijo a la derecha, con su propio desplazamiento; el botón «Volver al búho» se queda sobre el mapa. En el móvil, el cuaderno va debajo del mapa y el botón de continuar sigue flotando abajo durante toda la pantalla (antes se quedaba arriba al pasar el mapa).
+
+**Por qué.** El dueño del proyecto juega también en el ordenador. Un juego de escritorio usa el ancho con paneles laterales, no deja márgenes vacíos.
+
+**Calidad.** El cuaderno es un `aside` con nombre accesible; el botón de cada región tiene su etiqueta («Ver La Brújula en el mapa»). Textos nuevos en `ui.yaml` (`tree.journey`, `tree.lit`, `tree.here`, `tree.locate`), pendientes de revisión.

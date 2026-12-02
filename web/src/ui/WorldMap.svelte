@@ -267,7 +267,7 @@
       {@const g = groupOf(b.id)!}
       {@const gx = b.gate.x}
       {@const gy = b.gate.y}
-      <g class="gate" style:--c={color(b.id)}>
+      <g class="gate" id="map-{b.id}" style:--c={color(b.id)}>
         <path class="gate-post" d="M {gx - 70} {gy + 14} V {gy - 34} M {gx + 70} {gy + 14} V {gy - 34}" />
         <path class="gate-cloth" d="M {gx - 76} {gy - 40} H {gx + 76} L {gx + 68} {gy - 26} L {gx + 76} {gy - 12} H {gx - 76} L {gx - 68} {gy - 26} Z" />
         <text x={gx} y={gy - 20.5} text-anchor="middle" class="gate-name">{tx(g.name)}</text>
@@ -389,6 +389,10 @@
     animation: rise 300ms ease both;
   }
   .to-owl:hover:not(:disabled) { background: #fff7ea; }
+  /* Con el cuaderno de ruta al lado (D60), el botón se queda sobre el mapa. */
+  @media (min-width: 980px) {
+    :global(main.wide) .to-owl { right: calc(50vw + 28px); bottom: 28px; }
+  }
   .to-owl-arrow {
     position: absolute;
     top: -6px;

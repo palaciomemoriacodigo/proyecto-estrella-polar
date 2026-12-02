@@ -43,6 +43,10 @@ strings:
   tree.aria: { es: "Mapa del viaje: del campamento, arriba, a la cumbre, abajo", en: "Journey map: from the camp at the top to the summit at the bottom" }
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
+  tree.journey: { es: Tu viaje, en: Your journey }
+  tree.lit: { es: "{n} de {total} nodos encendidos", en: "{n} of {total} nodes lit" }
+  tree.here: { es: "Estás en {region}, en la rama {branch}.", en: "You are in {region}, on the {branch} branch." }
+  tree.locate: { es: "Ver {region} en el mapa", en: "Show {region} on the map" }
   guide.hello: { es: "¿Subimos juntos?", en: "Shall we climb together?" }
   settings.sound: { es: Sonido, en: Sound }
   settings.sound.help: { es: "Efectos cortos al responder, encender nodos y subir de nivel. Apagados salvo que los enciendas.", en: "Short effects when answering, lighting nodes and levelling up. Off unless you turn them on." }
