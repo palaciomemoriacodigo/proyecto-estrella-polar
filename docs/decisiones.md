@@ -529,3 +529,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 
 **Calidad.** Solo cambia la apariencia, nunca el contenido ni las reglas. Sin datos nuevos y sin red. Test de `phaseAt` (las 24 horas). axe en verde en 36 pantallas.
 
+## D51 · Pantalla de carga con el búho
+
+**Decisión.** Mientras llega el contenido, en lugar de unos puntos suspensivos, el búho camina con su farol sobre un camino que avanza (`ui/Loading.svelte`). Si la carga falla, el búho se queda quieto y pensativo junto al mensaje de error. No lleva texto visible porque los textos aún no se han cargado; para lectores de pantalla se anuncia «Cargando el viaje… / Loading the journey…», en los dos idiomas, igual que el mensaje de error, que ya era bilingüe por la misma razón.
+
+**Por qué.** El primer instante de una visita también es parte del juego; una pantalla vacía parece un fallo.
+
+**Calidad.** Con «reducir movimiento» el búho no se mueve. axe en verde en 36 pantallas.
+

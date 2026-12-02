@@ -14,6 +14,7 @@
   import Evolution from './screens/Evolution.svelte';
   import Steps from './screens/Steps.svelte';
   import Prologue from './screens/Prologue.svelte';
+  import Loading from './ui/Loading.svelte';
   import Backdrop from './ui/Backdrop.svelte';
   import Icon from './ui/Icon.svelte';
   import { cubicOut } from 'svelte/easing';
@@ -94,9 +95,9 @@
 <Backdrop />
 
 {#if game.error}
-  <p class="panel" role="alert">No se pudo cargar el contenido / Content failed to load: {game.error}</p>
+  <Loading failed><p class="panel" role="alert">No se pudo cargar el contenido / Content failed to load: {game.error}</p></Loading>
 {:else if !game.content}
-  <p class="muted loading" aria-busy="true">…</p>
+  <Loading />
 {:else if !game.state}
   <main><Welcome /></main>
 {:else}
@@ -222,5 +223,4 @@
   footer { margin-top: 48px; text-align: center; border-top: 2px dashed var(--grieta); padding-top: 12px; }
   footer p { margin: 4px 0; }
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ambar); color: #241400; z-index: 10; }
-  .loading { text-align: center; font-size: 2rem; margin-top: 30vh; animation: pulse 1.5s infinite; }
 </style>

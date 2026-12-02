@@ -492,6 +492,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Clima** (D46): luciérnagas, lluvia fina, brasas, viento con hojas y pétalos según la región.
 - **Niebla** (D49): cubre las regiones sin explorar y se disipa con su avance; el suelo de cada región gana color al avanzar.
 - **Día y noche** (D50): la luz del fondo, el astro y el tinte del mapa siguen la hora local (amanecer, día, atardecer, noche).
+- **Carga** (D51): el búho camina con su farol mientras llega el contenido.
 - **Accesorios del búho** (D47): farol (Buscador), gorro de explorador (Navegante) y capa de viaje (Guardián de la Estrella); se eligen en Ajustes.
 - **Cartas de nodo** (`ui/NodeCard.svelte`, D48): se revelan girando al encender un nodo y se coleccionan en el álbum del Diario.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
