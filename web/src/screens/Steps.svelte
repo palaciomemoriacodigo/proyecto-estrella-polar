@@ -1,17 +1,27 @@
 <script lang="ts">
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
+  import Guide from '../ui/Guide.svelte';
   // Pequeños pasos (Kaizen): de lo que ves a una acción diminuta.
   // Las preguntas pequeñas nacen de tus lecturas; el paso lo escribes tú.
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx } from '../i18n/i18n';
   import { promptText } from '../ui/summary';
+  import { fly } from 'svelte/transition';
+  import { calm } from '../lib/motion';
+  import { hash } from '../ui/worldLayout';
+
+  // Cada nota se clava un poco torcida, siempre igual para el mismo paso.
+  const tilt = (id: string) => ((hash(id) - 0.5) * 3.2).toFixed(2);
+  const away = (node: Element) => fly(node, { y: -40, duration: calm() ? 0 : 320 });
 
   const cfg = $derived(game.content!.steps);
   const d = $derived(game.derived!);
   const active = $derived(game.activeSteps);
-  const done = $derived([...game.state!.steps].filter((x) => x.done).reverse());
+  const done = $derived(
+    game.state!.steps.filter((x) => x.done).sort((a, b) => (a.done! < b.done! ? 1 : a.done! > b.done! ? -1 : 0)),
+  );
   const full = $derived(active.length >= cfg.max_active);
   // Las preguntas que ya tienen un paso en marcha no se repiten.
   const prompts = $derived(d.prompts.filter((p) => !active.some((s) => s.prompt === p.id)).slice(0, 3));
@@ -44,11 +54,12 @@
 
   <h2>{t('steps.active')} <span class="muted small">({active.length}/{cfg.max_active})</span></h2>
   {#if active.length}
-    <ul class="list">
+    <ul class="list notes">
       {#each active as s (s.id)}
-        <li class="panel step">
+        <li class="note" style:--tilt="{tilt(s.id)}deg" out:away>
+          <span class="pin" aria-hidden="true"></span>
           <p class="text">{s.text}</p>
-          <p class="muted small">{t('steps.since', { date: date(s.created) })}</p>
+          <p class="since small">{t('steps.since', { date: date(s.created) })}</p>
           <div class="row">
             <button class="primary" onclick={() => complete(s.id)}>{t('steps.complete')}</button>
             <button class="ghost" onclick={() => game.dropStep(s.id)}>{t('steps.drop')}</button>
@@ -93,11 +104,16 @@
 
   {#if done.length}
     <h2>{t('steps.log')} <span class="muted small">({done.length})</span></h2>
-    <ul class="log">
-      {#each done as s (s.id)}
-        <li><span class="tick" aria-hidden="true">✓</span> {s.text} <span class="muted small">· {date(s.done!)}</span></li>
+    <!-- La bitácora es una escalera: el paso más reciente arriba, junto al búho. -->
+    <ol class="log">
+      <li class="top" aria-hidden="true"><Guide size={40} mood="happy" /></li>
+      {#each done as s, i (s.id)}
+        <li style:--i={Math.min(i, 6)}>
+          <span class="stair" aria-hidden="true"></span>
+          <span class="entry"><span class="sr">✓</span>{s.text} <span class="muted small">· {date(s.done!)}</span></span>
+        </li>
       {/each}
-    </ul>
+    </ol>
   {/if}
 
   <p class="muted small">{t('steps.private')}</p>
@@ -107,10 +123,39 @@
   .byline { font-family: var(--f-titulo); color: var(--estrella); margin: 0; }
   .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .list .panel > button, .panel.stack > button { align-self: flex-start; }
-  .step .text { font-family: var(--f-lore); font-size: 1.15rem; margin: 0; }
-  .step p { margin: 0 0 6px; }
+  /* Pasos en marcha: notas de papel clavadas. */
+  .notes { gap: 18px; padding-top: 6px; }
+  .note {
+    position: relative;
+    padding: 18px 16px 14px;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 27px, rgb(10 7 13 / 0.08) 27px 28px),
+      var(--pergamino);
+    color: var(--tinta);
+    border: 3px solid var(--tinta);
+    border-radius: 4px 4px 14px 4px;
+    box-shadow: 0 6px 0 var(--tinta);
+    transform: rotate(var(--tilt));
+  }
+  .note .text { font-family: var(--f-lore); font-size: 1.2rem; line-height: 1.35; margin: 0 0 4px; }
+  .note .since { margin: 0 0 10px; color: #4a3d52; }
+  .pin {
+    position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff8fa3, var(--carmin) 60%); border: 2.5px solid var(--tinta);
+  }
+  .note .ghost { color: var(--tinta); box-shadow: inset 0 0 0 2px rgb(10 7 13 / 0.45); }
+  .note .ghost:hover { background: rgb(10 7 13 / 0.06); }
   .question { font-family: var(--f-lore); font-size: 1.1rem; color: var(--pergamino); }
   textarea { min-height: 60px; }
-  .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-  .tick { color: var(--estrella); font-weight: 700; }
+  .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .log li { display: flex; align-items: center; gap: 10px; }
+  .log .top { width: 64px; justify-content: flex-end; margin-bottom: -6px; }
+  /* Una escalera vista de lado: el peldaño más reciente, arriba y más corto, bajo el búho. */
+  .stair {
+    flex: none; width: calc(28px + var(--i) * 6px); height: 22px; margin-left: calc(36px - var(--i) * 6px);
+    background: linear-gradient(to bottom, #8ee05a 0 6px, #4d8a3a 6px);
+    border: 2.5px solid var(--tinta); border-radius: 4px; box-shadow: 0 3px 0 var(--tinta);
+  }
+  .entry { min-width: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>

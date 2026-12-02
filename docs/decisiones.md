@@ -595,3 +595,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 **Por qué.** La pantalla era una lista de datos. Con la línea del tiempo y el mapa por regiones se entiende de un vistazo cuánto has recorrido desde la última vez, que es justo lo que se viene a ver.
 
 **Calidad.** Todo sale de `derive` con las respuestas de la instantánea, como antes; no hay datos nuevos. Las barras son decorativas y el texto da las cifras («3 → 7 de 7»). Textos nuevos en `ui.yaml` (`evolution.today`, `evolution.map`, `evolution.lit`, `evolution.map.help`), pendientes de revisión.
+
+## D59 · Pequeños pasos: notas clavadas y una escalera
+
+**Decisión.** Los pasos en marcha son notas de papel clavadas con una chincheta, cada una un poco torcida (siempre igual para el mismo paso, sale de un hash de su id). Al marcar «Hecho» o «Dejarlo», la nota sale volando hacia arriba (sin movimiento si el jugador lo ha desactivado, D55). La bitácora de pasos cumplidos es una escalera vista de lado: el paso más reciente arriba, en el peldaño más corto, con el búho contento encima; los anteriores bajan en peldaños cada vez más largos. La bitácora se ordena por la fecha en que se cumplió cada paso, no por el orden en que se escribió.
+
+**Por qué.** Kaizen es subir de peldaño en peldaño; la pantalla ahora lo dibuja. Las notas en papel distinguen lo que está pendiente de todo lo demás, que son paneles oscuros.
+
+**Calidad.** Texto de tinta sobre pergamino (contraste alto) y botones adaptados al fondo claro. Peldaños y búho son decorativos; cada entrada de la bitácora conserva su texto y su fecha.
