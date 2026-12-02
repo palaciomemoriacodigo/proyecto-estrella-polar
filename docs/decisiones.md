@@ -507,3 +507,11 @@ La elección se guarda en `settings.gear` (lista de accesorios), un ajuste opcio
 
 **Calidad.** Sin datos nuevos en la partida: las cartas salen de los nodos encendidos. El giro usa `backface-visibility`; con «reducir movimiento» la carta aparece ya del derecho. axe en verde en 36 pantallas; prueba sin conexión correcta.
 
+## D49 · Niebla de lo inexplorado
+
+**Decisión.** Cada región del mapa está cubierta por una niebla que se disipa con su avance (media del progreso de sus ramas activas): espesa sin empezar, ya ida a partir de algo menos de la mitad. Donde espera el búho, la niebla nunca es espesa, como si su farol abriera camino. Los nodos, los edificios y los estandartes quedan siempre por encima, así que el camino se lee igual. Además, el suelo de cada región gana color con el avance.
+
+**Por qué.** Ver cómo el mundo se aclara y se colorea a medida que juegas es la recompensa más directa que puede dar un mapa: lo hecho se nota sin leer ni un número.
+
+**Calidad.** Solo se deriva del progreso que ya existe: sin datos nuevos en la partida. Bancos de niebla deterministas que derivan despacio; con «reducir movimiento» se quedan quietos. axe en verde en 36 pantallas.
+

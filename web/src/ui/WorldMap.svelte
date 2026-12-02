@@ -5,7 +5,7 @@
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { t, tx, pct } from '../i18n/i18n';
-  import { layoutWorld, roadX, TOP } from './worldLayout';
+  import { hash, layoutWorld, roadX, TOP } from './worldLayout';
   import { trail } from '../lib/trail';
   import { cloud } from './scene/shapes';
   import Piece, { BIG, SMALL } from './scene/Piece.svelte';
@@ -48,6 +48,17 @@
     for (let x = 0; x <= w.width; x += 12) pts.push(`${x} ${(y0 + 26 - Math.abs(Math.sin(x / 46 + seed)) * 24).toFixed(1)}`);
     return `M 0 ${y0 + 60} L ${pts.join(' L ')} L ${w.width} ${y0 + 60} Z`;
   }
+
+  // Avance de cada región (media de sus ramas activas, 0–1): da color a la región
+  // y disipa su niebla. Donde espera el búho, la niebla nunca es espesa (D49).
+  const regionProgress = (gid: string) => {
+    const ls = active.filter((l) => l.group === gid);
+    return ls.length ? ls.reduce((k, l) => k + d.progress[l.id].progress, 0) / ls.length : 0;
+  };
+  const fogOf = (gid: string) => {
+    const f = Math.max(0, Math.min(1, 1 - regionProgress(gid) * 2.2)) * 0.9;
+    return next && next.group === gid ? Math.min(f, 0.32) : f;
+  };
 
   const regionComplete = (gid: string) => {
     const ls = active.filter((l) => l.group === gid);
@@ -139,10 +150,16 @@
     </filter>
     {#each w.bands as b}
       <linearGradient id="band-{b.id}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" style="stop-color: color-mix(in srgb, {color(b.id)} 22%, #120d18)" />
-        <stop offset="1" style="stop-color: color-mix(in srgb, {color(b.id)} 7%, #120d18)" />
+        <stop offset="0" style="stop-color: color-mix(in srgb, {color(b.id)} {Math.round(12 + 16 * regionProgress(b.id))}%, #120d18)" />
+        <stop offset="1" style="stop-color: color-mix(in srgb, {color(b.id)} {Math.round(4 + 7 * regionProgress(b.id))}%, #120d18)" />
       </linearGradient>
     {/each}
+    <linearGradient id="fog-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3150" stop-opacity="0" />
+      <stop offset="0.12" stop-color="#3a3150" stop-opacity="0.72" />
+      <stop offset="0.88" stop-color="#3a3150" stop-opacity="0.72" />
+      <stop offset="1" stop-color="#3a3150" stop-opacity="0" />
+    </linearGradient>
     <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2a1f3d" />
       <stop offset="1" stop-color="#16101f" />
@@ -223,6 +240,22 @@
         </g>
       {/each}
     </g>
+
+    <!-- Niebla de lo inexplorado: cubre el paisaje de cada región y se disipa al avanzar.
+         Los nodos y los edificios quedan siempre por encima. -->
+    {#each w.bands as b, i}
+      {@const f = fogOf(b.id)}
+      {#if f > 0.02}
+        <g class="fog" style:opacity={f}>
+          <rect x="0" y={b.y0 + 10} width={w.width} height={b.y1 - b.y0 - 10} fill="url(#fog-v)" />
+          {#each Array(Math.max(3, Math.round((b.y1 - b.y0) / 120))) as _, k}
+            {@const fx = 20 + hash(`${b.id}:fog:${k}`) * (w.width - 40)}
+            {@const fy = b.y0 + 40 + hash(`${b.id}:fogy:${k}`) * (b.y1 - b.y0 - 60)}
+            <path class="puff" d={cloud(fx, fy, 120 + hash(`${b.id}:fogw:${k}`) * 90)} style="animation-delay: {-k * 3.1 - i}s" />
+          {/each}
+        </g>
+      {/if}
+    {/each}
 
     <!-- Puertas de región: dos postes y un estandarte con su nombre. -->
     {#each w.bands as b}
@@ -383,6 +416,10 @@
   .road { fill: none; stroke: #4a3b4c; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
   .road-dash { fill: none; stroke: rgba(239, 230, 216, 0.4); stroke-width: 2; stroke-dasharray: 5 9; stroke-linecap: round; }
 
+  /* Niebla: bancos que derivan despacio; la opacidad la da el avance de la región. */
+  .fog { pointer-events: none; transition: opacity 1.2s ease; }
+  .puff { fill: #4a4064; opacity: 0.55; animation: fogdrift 18s ease-in-out infinite alternate; }
+  @keyframes fogdrift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
   /* Clima: cada partícula repite su movimiento con su propio retraso y duración. */
   .weather { pointer-events: none; }
   .wx { animation-duration: var(--du); animation-delay: var(--dl); animation-iteration-count: infinite; }

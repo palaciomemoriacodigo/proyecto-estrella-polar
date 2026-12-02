@@ -490,6 +490,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Lecturas** (D44): sobre un tablero con remaches y el color de su región; timón (radar), templo de piedra (pilares), luces que se suman (Venn), anillos, tablero de cuatro casillas y tabla de vidas. En la vista cenital, hallazgos con sello (puente o balanza) y emblema por rama.
 - **Edificios de las ramas** (`ui/scene/Landmark.svelte`, D45): molino, fuente, faro, pozo, templo, castillo, cascada, fragua, puerta de tres arcos, brasero, pórtico con balanza y cabaña con huerto, sobre una explanada del color de su región; se encienden con el progreso.
 - **Clima** (D46): luciérnagas, lluvia fina, brasas, viento con hojas y pétalos según la región.
+- **Niebla** (D49): cubre las regiones sin explorar y se disipa con su avance; el suelo de cada región gana color al avanzar.
 - **Accesorios del búho** (D47): farol (Buscador), gorro de explorador (Navegante) y capa de viaje (Guardián de la Estrella); se eligen en Ajustes.
 - **Cartas de nodo** (`ui/NodeCard.svelte`, D48): se revelan girando al encender un nodo y se coleccionan en el álbum del Diario.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
