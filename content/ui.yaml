@@ -81,6 +81,9 @@ strings:
   settings.gear.help: { es: "Al subir de nivel, el búho gana accesorios. Elige cuáles lleva.", en: "Your owl earns accessories as you level up. Choose which ones it wears." }
   settings.gear.locked: { es: "{gear} · nivel {n}", en: "{gear} · level {n}" }
   reward.gear: { es: "Nuevo accesorio para el búho: {gear}", en: "New accessory for your owl: {gear}" }
+  journal.album: { es: "Álbum de cartas", en: "Card album" }
+  journal.album.count: { es: "{n} de {total} cartas", en: "{n} of {total} cards" }
+  card.locked: { es: "Carta por descubrir", en: "Card yet to discover" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }

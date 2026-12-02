@@ -10,6 +10,7 @@
   import QuestionInput from '../ui/QuestionInput.svelte';
   import Say from '../ui/Say.svelte';
   import SceneStrip from '../ui/SceneStrip.svelte';
+  import NodeCard from '../ui/NodeCard.svelte';
   import Medal, { medalColor } from '../ui/Medal.svelte';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
@@ -135,6 +136,7 @@
   );
   const nodeLit = $derived(after && node ? after.nodes[node.id]?.lit : false);
   const regionGroup = $derived(lens ? content.groups.find((g) => g.id === lens.group) : undefined);
+  const showCard = $derived(!!(nodeLit && node && lens && regionGroup));
   const regionColor = $derived((lens && content.groups.find((g) => g.id === lens.group)?.color) ?? 'var(--estrella)');
   const levelUp = $derived(after && before && after.progression.level !== before.progression.level);
   // Accesorio que trae el nivel recién alcanzado (si lo trae).
@@ -254,7 +256,18 @@
     </section>
   {/if}
 {:else}
-  <section class="stack reward center">
+  <section class="stack reward center" style:--rg={regionColor}>
+    {#if showCard}
+      <!-- Nodo encendido: rótulo y su carta, que se revela girando (D48). -->
+      <h1 class="banner">
+        <span class="banner-word">{t('reward.banner')}</span>
+        <span class="sr-only">{tx(node!.name)}</span>
+      </h1>
+      <div class="card-reveal">
+        <div class="card-glow" aria-hidden="true"></div>
+        <NodeCard node={node!} lens={lens!} group={regionGroup!} flip />
+      </div>
+    {:else}
     <div class="burst" aria-hidden="true">
       <svg viewBox="0 0 160 160">
         <!-- Estallido de tinta del color de la región, detrás del emblema. -->
@@ -295,6 +308,7 @@
       <h1>{t('reward.progress')}</h1>
     {/if}
     {#if node?.lore}<p class="lore">{tx(node.lore)}</p>{/if}
+    {/if}
     {#if owlLine}
       <div class="owl-says"><Say mood={nodeLit ? 'happy' : 'idle'} size={54}><p>{owlLine}</p></Say></div>
     {/if}
@@ -394,6 +408,8 @@
   .center { text-align: center; justify-items: center; }
   .reward .actions { justify-content: center; }
   .burst { position: relative; }
+  .card-reveal { position: relative; width: min(230px, 66vw); margin: 4px auto 6px; }
+  .card-glow { position: absolute; inset: -18px; border-radius: 30px; background: radial-gradient(closest-side, color-mix(in srgb, var(--rg) 45%, transparent), transparent); animation: rise 600ms ease 900ms both; }
   .burst > svg { width: 160px; height: 160px; overflow: visible; }
   .owl-says { width: 100%; text-align: left; animation: rise 420ms ease 500ms both; }
   .owl-says p { font-family: var(--f-lore); font-weight: 700; font-size: 1.1rem; line-height: 1.3; }

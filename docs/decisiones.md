@@ -496,3 +496,14 @@ La elección se guarda en `settings.gear` (lista de accesorios), un ajuste opcio
 
 **Calidad.** Test de `parseState` para el ajuste nuevo (solo listas de textos). Los accesorios son decoración: el búho sigue sin anunciarse a lectores de pantalla; los botones de Ajustes son conmutadores con estado. axe en verde en 36 pantallas.
 
+## D48 · Cartas de nodo y álbum
+
+**Decisión.** Cada nodo tiene su carta (`ui/NodeCard.svelte`): una viñeta de su región compuesta a partir del id del nodo (siempre la misma), la rama con su icono, el nombre del nodo y su frase, con el borde del color de la región. Por detrás, un dorso de rayas con un sello de interrogación.
+
+- **Recompensa:** al encender un nodo, bajo el rótulo «Nodo encendido», su carta aparece por el dorso y se revela girando. Sustituye al estallido de tinta, que se queda para los avances sin nodo encendido.
+- **Álbum** en el Diario: todas las cartas por región, en el orden del camino, con «n de 29 cartas». Las no encendidas se ven por el dorso (con «Carta por descubrir» para lectores de pantalla).
+
+**Por qué.** Encender un nodo merece algo que se guarde y se pueda volver a mirar. Una colección con huecos invita a completarla sin presionar, y repasa lo jugado con las frases de cada nodo.
+
+**Calidad.** Sin datos nuevos en la partida: las cartas salen de los nodos encendidos. El giro usa `backface-visibility`; con «reducir movimiento» la carta aparece ya del derecho. axe en verde en 36 pantallas; prueba sin conexión correcta.
+

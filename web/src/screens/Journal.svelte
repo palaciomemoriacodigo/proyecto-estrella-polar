@@ -1,5 +1,6 @@
 <script lang="ts">
   import Medal, { medalColor } from '../ui/Medal.svelte';
+  import NodeCard from '../ui/NodeCard.svelte';
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
   import { game } from '../state/game.svelte';
@@ -18,6 +19,21 @@
       .filter(([k, text]) => k.startsWith('frase:') && text.trim())
       .map(([k, text]) => ({ lens: content.lenses.find((l) => l.id === k.slice(6)), text })),
   );
+  // Álbum de cartas: los nodos de cada región en el orden del camino (D48).
+  const album = $derived(
+    [...content.groups]
+      .sort((a, b) => a.order - b.order)
+      .map((g) => ({
+        group: g,
+        cards: content.lenses
+          .filter((l) => l.group === g.id && l.status === 'active')
+          .sort((a, b) => a.order - b.order)
+          .flatMap((l) => l.nodes.map((n) => ({ node: n, lens: l, lit: !!d.nodes[n.id]?.lit }))),
+      }))
+      .filter((x) => x.cards.length),
+  );
+  const cardsLit = $derived(album.reduce((k, x) => k + x.cards.filter((c) => c.lit).length, 0));
+  const cardsTotal = $derived(album.reduce((k, x) => k + x.cards.length, 0));
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, text]) => ix.questions.has(q) && text.trim()),
   );
@@ -59,6 +75,20 @@
     {/each}
   </ul>
 
+  <h2>{t('journal.album')}</h2>
+  <p class="muted small">{t('journal.album.count', { n: cardsLit, total: cardsTotal })}</p>
+  {#each album as reg}
+    <h3 class="album-region" style:--c={reg.group.color ?? 'var(--estrella)'}>{tx(reg.group.name)}</h3>
+    <ul class="album">
+      {#each reg.cards as c (c.node.id)}
+        <li>
+          <NodeCard node={c.node} lens={c.lens} group={reg.group} revealed={c.lit} compact />
+          {#if !c.lit}<span class="sr-only">{t('card.locked')}</span>{/if}
+        </li>
+      {/each}
+    </ul>
+  {/each}
+
   {#if phrases.length}
     <h2>{t('journal.phrases')}</h2>
     {#each phrases as ph}
@@ -84,6 +114,9 @@
 </section>
 
 <style>
+  .album-region { display: flex; align-items: center; gap: 8px; margin: 1em 0 0.5em; }
+  .album-region::before { content: ''; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: var(--c); border: 2px solid var(--tinta); }
+  .album { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; }
   .lvl { font-family: var(--f-titulo); color: var(--estrella); font-size: 1.2rem; }
   .vitrina { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 10px; }
   .vitrina li { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }

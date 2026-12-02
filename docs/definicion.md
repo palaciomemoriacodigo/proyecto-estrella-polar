@@ -491,6 +491,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Edificios de las ramas** (`ui/scene/Landmark.svelte`, D45): molino, fuente, faro, pozo, templo, castillo, cascada, fragua, puerta de tres arcos, brasero, pórtico con balanza y cabaña con huerto, sobre una explanada del color de su región; se encienden con el progreso.
 - **Clima** (D46): luciérnagas, lluvia fina, brasas, viento con hojas y pétalos según la región.
 - **Accesorios del búho** (D47): farol (Buscador), gorro de explorador (Navegante) y capa de viaje (Guardián de la Estrella); se eligen en Ajustes.
+- **Cartas de nodo** (`ui/NodeCard.svelte`, D48): se revelan girando al encender un nodo y se coleccionan en el álbum del Diario.
 - **Iconos** (`ui/icons.ts`): trazos propios en rejilla de 24 px, uno por rama (`icon` en su YAML), la cumbre y las secciones.
 
 ## Arquitectura técnica y coste: 0 €
