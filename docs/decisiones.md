@@ -636,3 +636,9 @@ A partir de 980 px de ancho, la pantalla del mapa usa hasta 1120 px: el mapa cre
 **Por qué.** Lo primero que se quiere ver son los hallazgos; el resto se consulta. Por capítulos se llega a cada parte sin desplazarse por todo.
 
 **Calidad.** Patrón ARIA de pestañas: `tablist`, `tab` con `aria-selected` y `aria-controls`, `tabpanel` con `aria-labelledby`, tabulación a la pestaña activa y flechas, Inicio y Fin para moverse. Textos nuevos en `ui.yaml` (`cenital.tab.*`), pendientes de revisión.
+
+## D63 · El brasero prende al encender un nodo
+
+**Decisión.** En la recompensa de «Nodo encendido», encima del rótulo, un brasero del color de la región prende: la llama crece con un pequeño rebote, el halo se abre y suben unas chispas. Es el mismo motivo que los nodos del mapa (D61), en un componente propio (`ui/Brazier.svelte`), para que lo que pasa en la pregunta y lo que se ve luego en el mapa se reconozcan como lo mismo.
+
+**Calidad.** Decorativo (`aria-hidden`). Sin animaciones (D55), la llama aparece ya encendida y las chispas no se muestran. Además, al imprimir la vista cenital, todos los capítulos (D62) usan la misma maquetación que el visible.

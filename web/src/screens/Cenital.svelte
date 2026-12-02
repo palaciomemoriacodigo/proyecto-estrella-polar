@@ -357,7 +357,7 @@
   }
   .tabpanel[hidden] { display: none; }
   .tabpanel > :global(h2:first-child) { margin-top: 0.6em; }
-  @media print { .tabpanel[hidden] { display: flex !important; } }
+  @media print { .tabpanel[hidden] { display: grid !important; } }
   /* Hallazgos: cada uno con su sello (puente: coinciden; balanza: tiran hacia lados distintos). */
   .seal {
     display: grid; place-items: center; flex: none;

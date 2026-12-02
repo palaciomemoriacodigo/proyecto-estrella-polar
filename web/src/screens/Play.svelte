@@ -10,6 +10,7 @@
   import { t, tx, pct } from '../i18n/i18n';
   import QuestionInput from '../ui/QuestionInput.svelte';
   import Say from '../ui/Say.svelte';
+  import Brazier from '../ui/Brazier.svelte';
   import SceneStrip from '../ui/SceneStrip.svelte';
   import NodeCard from '../ui/NodeCard.svelte';
   import Medal, { medalColor } from '../ui/Medal.svelte';
@@ -259,7 +260,8 @@
 {:else}
   <section class="stack reward center" style:--rg={regionColor}>
     {#if showCard}
-      <!-- Nodo encendido: rótulo y su carta, que se revela girando (D48). -->
+      <!-- Nodo encendido: el brasero prende, rótulo y su carta, que se revela girando (D48, D63). -->
+      <Brazier color={regionColor} size={58} ignite />
       <h1 class="banner">
         <span class="banner-word">{t('reward.banner')}</span>
         <span class="sr-only">{tx(node!.name)}</span>
