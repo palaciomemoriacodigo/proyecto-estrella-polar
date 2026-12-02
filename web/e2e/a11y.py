@@ -39,6 +39,8 @@ ROUTES = [
     ("árbol con un paso de hace días", {**HALF, "steps": [{"id": "s1", "text": "Apunta en qué se va el dinero", "created": "2020-01-01T00:00:00Z", "prompt": "i.rueda.dinero"}]}, "#/"),
     ("presentación del viaje", HALF, "#/prologo"),
     ("viaje", HALF, "#/viaje"),
+    # Se responde hasta encender el nodo: la pantalla de recompensa con su idea y sus logros.
+    ("recompensa", {**fixture_state("first-node-lit"), "seenAchievements": []}, "answer:#/viaje"),
     *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico", "eudaimonia"]],
     ("cenital", FULL, "#/cenital"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
@@ -104,12 +106,25 @@ async def main() -> int:
             else:
                 await page.evaluate("s => localStorage.setItem('estrella-polar:v1', JSON.stringify(s))", state)
             click = route.startswith("click:")
-            await page.goto(BASE + ("" if click else route))
+            answer = route.startswith("answer:")
+            await page.goto(BASE + ("" if click else route.removeprefix("answer:")))
             await page.reload()
             await page.wait_for_timeout(600)
             if click:  # pantallas a las que se llega pulsando, no por ruta
                 await page.click(route[len("click:"):])
                 await page.wait_for_timeout(300)
+            if answer:  # se contesta con el teclado hasta llegar a la recompensa
+                for _ in range(15):
+                    if await page.query_selector(".reward"):
+                        break
+                    for key in ("4", "1", "Enter"):
+                        await page.keyboard.press(key)
+                        await page.wait_for_timeout(80)
+                    await page.wait_for_timeout(350)
+                await page.wait_for_timeout(2600)
+                if not await page.query_selector(".reward"):
+                    failures += 1
+                    print(f"MAL {name}: no se llegó a la recompensa")
             await page.add_script_tag(path=str(AXE))
             violations = await page.evaluate(JS, TAGS)
             status = "ok " if not violations else "MAL"

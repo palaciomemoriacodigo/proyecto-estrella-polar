@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.13 · 300 jugadores al azar en modo Viaje · 104 preguntas · 29 nodos.
+Contenido v2026.12.53 · 300 jugadores al azar en modo Viaje · 104 preguntas · 29 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 
@@ -99,4 +99,94 @@ Un elemento con muchas más opciones que el resto ganará más a menudo sin que 
 | `ubuntu.red-fuerte` | 6 % |
 | `ubuntu.red-floja` | 11 % |
 | `ubuntu.sostener` | 100 % |
+
+## 6. Ideas para tu vida
+
+Con la partida completa. Las ideas sin condición (`when`) son el respaldo de su nodo: la web solo las enseña si ninguna idea concreta de ese nodo salta.
+
+Ideas por jugador: mediana 63, mínimo 54, máximo 71.
+
+| Idea | Rama | Condición | Salta en |
+| --- | --- | --- | --- |
+| `i.circulo.porque` | circulo | sí | 100 % |
+| `i.circulo.como` | circulo | sí | 100 % |
+| `i.circulo.que` | circulo | sí | 100 % |
+| `i.circulo.frase` | circulo | respaldo | 100 % |
+| `i.circulo.manera` | circulo | respaldo | 100 % |
+| `i.erizo.filo` | erizo | sí | 80 % |
+| `i.erizo.motor` | erizo | sí | 77 % |
+| `i.erizo.foco` | erizo | sí | 98 % |
+| `i.estoico.accion` | estoico | sí | 90 % |
+| `i.estoico.soltar` | estoico | sí | 96 % |
+| `i.estoico.calma` | estoico | sí | 97 % |
+| `i.estoico.peso` | estoico | respaldo | 100 % |
+| `i.estoico.mano` | estoico | respaldo | 100 % |
+| `i.vida.habito` | eudaimonia | sí | 52 % |
+| `i.vida.medida` | eudaimonia | sí | 56 % |
+| `i.vida.juicio` | eudaimonia | sí | 56 % |
+| `i.vida.oficio` | eudaimonia | sí | 43 % |
+| `i.vida.amistad` | eudaimonia | sí | 58 % |
+| `i.vida.flojo` | eudaimonia | sí | 100 % |
+| `i.vida.caracter` | eudaimonia | respaldo | 100 % |
+| `i.vida.obra` | eudaimonia | respaldo | 100 % |
+| `i.vida.amigos` | eudaimonia | respaldo | 100 % |
+| `i.flow.reto` | flow | sí | 51 % |
+| `i.flow.metas` | flow | sí | 51 % |
+| `i.flow.feedback` | flow | sí | 53 % |
+| `i.flow.foco` | flow | sí | 60 % |
+| `i.flow.control` | flow | sí | 50 % |
+| `i.flow.mejor` | flow | sí | 100 % |
+| `i.flow.cauce` | flow | respaldo | 100 % |
+| `i.flow.corriente` | flow | respaldo | 100 % |
+| `i.genio.genio` | genio | sí | 86 % |
+| `i.genio.excelencia` | genio | sí | 88 % |
+| `i.genio.cultivar` | genio | sí | 95 % |
+| `i.genio.zonas` | genio | respaldo | 100 % |
+| `i.ikigai.llama` | ikigai | sí | 85 % |
+| `i.ikigai.mundo` | ikigai | sí | 65 % |
+| `i.ikigai.oficio` | ikigai | sí | 77 % |
+| `i.ikigai.centro` | ikigai | sí | 6 % |
+| `i.ikigai.cerca` | ikigai | sí | 50 % |
+| `i.odisea.mejor` | odisea | sí | 100 % |
+| `i.odisea.agrado` | odisea | sí | 100 % |
+| `i.odisea.a.confianza` | odisea | sí | 39 % |
+| `i.odisea.b.confianza` | odisea | sí | 45 % |
+| `i.odisea.c.confianza` | odisea | sí | 47 % |
+| `i.odisea.a` | odisea | respaldo | 100 % |
+| `i.odisea.b` | odisea | respaldo | 100 % |
+| `i.odisea.c` | odisea | respaldo | 100 % |
+| `i.perma.p` | perma | sí | 54 % |
+| `i.perma.e` | perma | sí | 50 % |
+| `i.perma.r` | perma | sí | 52 % |
+| `i.perma.m` | perma | sí | 51 % |
+| `i.perma.a` | perma | sí | 49 % |
+| `i.perma.fuerte` | perma | sí | 100 % |
+| `i.perma.chispa` | perma | respaldo | 100 % |
+| `i.perma.raices` | perma | respaldo | 100 % |
+| `i.perma.cima` | perma | respaldo | 100 % |
+| `i.rueda.salud` | rueda | sí | 57 % |
+| `i.rueda.dinero` | rueda | sí | 58 % |
+| `i.rueda.carrera` | rueda | sí | 51 % |
+| `i.rueda.crecimiento` | rueda | sí | 60 % |
+| `i.rueda.familia` | rueda | sí | 59 % |
+| `i.rueda.pareja` | rueda | sí | 56 % |
+| `i.rueda.amistad` | rueda | sí | 41 % |
+| `i.rueda.ocio` | rueda | sí | 59 % |
+| `i.rueda.puente` | rueda | sí | 100 % |
+| `i.rueda.cimientos` | rueda | respaldo | 100 % |
+| `i.rueda.lazos` | rueda | respaldo | 100 % |
+| `i.sdt.autonomia` | sdt | sí | 50 % |
+| `i.sdt.competencia` | sdt | sí | 54 % |
+| `i.sdt.vinculo` | sdt | sí | 48 % |
+| `i.sdt.flojo` | sdt | sí | 100 % |
+| `i.sdt.timon` | sdt | respaldo | 100 % |
+| `i.sdt.forja` | sdt | respaldo | 100 % |
+| `i.sdt.lazo` | sdt | respaldo | 100 % |
+| `i.sentido.crear` | sentido | sí | 49 % |
+| `i.sentido.vivir` | sentido | sí | 60 % |
+| `i.sentido.actitud` | sentido | sí | 53 % |
+| `i.sentido.abierta` | sentido | sí | 100 % |
+| `i.sentido.obra` | sentido | respaldo | 100 % |
+| `i.sentido.encuentro` | sentido | respaldo | 100 % |
+| `i.sentido.postura` | sentido | respaldo | 100 % |
 

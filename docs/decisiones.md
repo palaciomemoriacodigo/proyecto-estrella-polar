@@ -746,3 +746,17 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 - La prueba de accesibilidad del CI (`web/e2e/a11y.py`) comprueba además, en cada una de sus pantallas, que ningún texto se sale por un lado a 320 px. Como el HTML ya no deja hacer scroll lateral, el fallo se busca elemento a elemento (la decoración en SVG o `aria-hidden` puede sangrar a propósito).
 
 **Por qué.** Muchos móviles Android miden 360 px de ancho; un texto cortado o un scroll lateral hacen que el juego parezca roto justo en la primera impresión.
+
+## D73 · Recompensa más corta, seguir siempre a mano
+
+**Contexto.** Al encender el primer nodo, la pantalla de recompensa medía casi dos pantallas y media en un móvil: una tarjeta por cada rama que avanzaba (el primer nodo mueve cuatro), los logros y, al final, «Siguiente nodo». El botón que sostiene el ritmo del juego quedaba muy abajo.
+
+**Decisión.**
+- Las ramas que avanzan van en un solo panel, una fila por rama (nombre, «0 % → 25 %» y su barra).
+- En el móvil, «Siguiente nodo» y «Ver la rama» quedan fijos al pie de la pantalla mientras se lee la recompensa; «Árbol» sigue debajo, en su sitio.
+- «Una idea para tu vida» pasa a ser un `h2`: la tarjeta de la idea usa `h3` y faltaba el nivel intermedio (lo marcaba axe).
+- La prueba de accesibilidad del CI suma la pantalla de recompensa: contesta con el teclado hasta encender un nodo y falla si no llega.
+- Los títulos de las preguntas ya no se parten con guion (D72 lo había aplicado a todos los `h1`); solo el nombre de la rama, y solo en palabras de 12 letras o más.
+- `estrella simulate` informa también de las ideas para tu vida (D67): cuántas recibe cada jugador al terminar y en qué porcentaje salta cada una, con aviso de las que nunca saltan. Hoy saltan todas.
+
+**Por qué.** La recompensa celebra, pero no debe frenar: quien quiere seguir jugando lo hace con un toque, y quien quiere leer la idea o los logros tiene todo a la vista.

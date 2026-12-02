@@ -163,4 +163,22 @@ def run(content: dict, players: int = 300) -> str:
             for r in mod["reflections"]:
                 w(f"| `{r['id']}` | {shown[r['id']] * 100 / players:.0f} % |")
         w("")
+
+    # 6. Ideas para tu vida (D67): qué propuestas recibe cada jugador al terminar.
+    if content.get("ideas"):
+        w("## 6. Ideas para tu vida\n")
+        w("Con la partida completa. Las ideas sin condición (`when`) son el respaldo de su nodo: "
+          "la web solo las enseña si ninguna idea concreta de ese nodo salta.\n")
+        got = Counter(x["id"] for f in finals for x in f["ideas"])
+        per = sorted(len(f["ideas"]) for f in finals)
+        w(f"Ideas por jugador: mediana {per[len(per) // 2]}, mínimo {per[0]}, máximo {per[-1]}.\n")
+        w("| Idea | Rama | Condición | Salta en |")
+        w("| --- | --- | --- | --- |")
+        for idea in content["ideas"]:
+            cond = "sí" if idea.get("when") else "respaldo"
+            w(f"| `{idea['id']}` | {idea['lens']} | {cond} | {got[idea['id']] * 100 / players:.0f} % |")
+        never = [i["id"] for i in content["ideas"] if got[i["id"]] == 0]
+        if never:
+            w(f"\n⚠ Nunca saltan con jugadores al azar: {', '.join(never)}. Revisa su condición.")
+        w("")
     return "\n".join(lines)

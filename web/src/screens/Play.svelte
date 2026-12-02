@@ -328,7 +328,7 @@
     {#if rewardIdea}
       <!-- Lo que el nodo te propone para tu vida (D67). -->
       <div class="reward-idea">
-        <p class="reward-idea-title">{t('reward.idea')}</p>
+        <h2 class="reward-idea-title">{t('reward.idea')}</h2>
         <IdeaCard shown={rewardIdea} />
       </div>
     {/if}
@@ -358,13 +358,19 @@
         {#if g.description}<span class="muted small">{tx(g.description)}</span>{/if}
       </div>
     {/each}
-    {#each advanced as a}
-      <div class="panel adv">
-        <div class="spread"><strong>{tx(a.lens.name)}</strong><span>{pct(a.from)} → {pct(a.to)}</span></div>
-        <div class="bar"><span class="fill" style="--from: {a.from * 100}%; --to: {a.to * 100}%"></span></div>
-        {#if a.status === 'complete'}<span class="small ok">{t('reward.branch-complete')}</span>{/if}
-      </div>
-    {/each}
+    {#if advanced.length}
+      <!-- Todas las ramas que avanzan en un solo panel: una fila por rama. -->
+      <ul class="panel adv-list">
+        {#each advanced as a}
+          <li class="adv">
+            <strong>{tx(a.lens.name)}</strong>
+            <span class="adv-pct">{pct(a.from)} → {pct(a.to)}</span>
+            <div class="bar"><span class="fill" style="--from: {a.from * 100}%; --to: {a.to * 100}%"></span></div>
+            {#if a.status === 'complete'}<span class="small ok">{t('reward.branch-complete')}</span>{/if}
+          </li>
+        {/each}
+      </ul>
+    {/if}
     {#each unlocked as id}
       <div class="panel ach medal-won">
         <div class="medal-spin"><Medal icon={achievement(id).icon} color={medalColor(content.progression.achievements.findIndex((x) => x.id === id))} got size={58} /></div>
@@ -382,13 +388,14 @@
         <button class="primary" onclick={begin}>{t('reward.next')}</button>
       {/if}
       {#if lens}<a class="btn" href={href({ name: 'lens', id: lens.id })}>{t('reward.see-branch')}</a>{/if}
-      <a class="btn ghost" href={href({ name: 'tree' })}>{t('nav.tree')}</a>
     </div>
+    <a class="btn ghost" href={href({ name: 'tree' })}>{t('nav.tree')}</a>
   </section>
 {/if}
 
 <style>
   .reward-idea { display: grid; gap: 8px; text-align: left; width: 100%; }
+  .reward-idea-title::after { display: none; }
   .reward-idea-title { margin: 6px 0 0; text-align: center; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; color: var(--ambar); }
   .q {
     font-family: var(--f-titulo);
@@ -462,7 +469,19 @@
   }
   .banner-node { font-family: var(--f-lore); font-weight: 700; font-size: 1.35rem; color: var(--estrella); }
   @keyframes slam { from { transform: scale(1.8); opacity: 0; } to { transform: none; opacity: 1; } }
-  .adv, .ach, .region-done { width: 100%; display: grid; gap: 6px; text-align: left; }
+  .ach, .region-done { width: 100%; display: grid; gap: 6px; text-align: left; }
+  .adv-list { width: 100%; box-sizing: border-box; list-style: none; margin: 0; display: grid; gap: 12px; text-align: left; }
+  .adv { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
+  .adv .bar, .adv .ok { grid-column: 1 / -1; }
+  .adv-pct { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ceniza); }
+  /* En el móvil los botones de seguir quedan siempre a mano al pie de la pantalla. */
+  @media (max-width: 640px) {
+    .reward .actions {
+      position: sticky; bottom: 0; z-index: 2; width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, var(--cielo) 18px); box-sizing: border-box;
+      flex-wrap: nowrap;
+    }
+  }
   /* Medalla ganada: entra girando como una moneda. */
   .medal-won { grid-template-columns: auto 1fr; align-items: center; gap: 14px; animation: rise 420ms ease 700ms both; }
   .ach-text { display: grid; gap: 4px; }

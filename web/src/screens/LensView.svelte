@@ -135,6 +135,8 @@
   .title-row { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; }
   .title-row > :global(svg) { grid-row: span 2; }
   .title-row h1, .title-row p { margin: 0; grid-column: 2; }
+  /* Nombres largos («Autodeterminación») se parten con guion en móviles estrechos; solo palabras muy largas. */
+  .title-row h1 { hyphens: auto; -webkit-hyphenate-limit-before: 5; hyphenate-limit-chars: 12 5 5; }
   /* Con viñeta, el emblema se monta sobre su borde, como un avatar sobre una portada. */
   .title-row.over { grid-template-rows: 50px auto auto; margin-top: -42px; padding-left: 12px; align-items: end; }
   .title-row.over > :global(svg) { grid-row: 1 / span 3; align-self: start; filter: drop-shadow(0 4px 0 var(--tinta)); }

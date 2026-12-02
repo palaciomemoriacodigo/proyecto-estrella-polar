@@ -58,7 +58,6 @@ h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; letter-spacing: 0.0
 h1 {
   font-size: clamp(1.8rem, 1.1rem + 3.6vw, 2.3rem);
   overflow-wrap: break-word;
-  hyphens: auto;
   margin: 0.15em 0;
   color: var(--pergamino);
   text-shadow: 3px 3px 0 var(--carmin), 5px 5px 0 var(--tinta);
