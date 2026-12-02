@@ -230,6 +230,9 @@ strings:
   journal.empty: { es: Aún no has matizado ninguna respuesta., en: You haven't added nuance to any answer yet. }
   journal.edit: { es: Editar, en: Edit }
   journal.next-level: { es: "Te faltan {xp} XP para {level}", en: "{xp} XP to {level}" }
+  journal.reward.next: { es: "Al llegar a {level}, tu búho gana: {gear}", en: "When you reach {level}, your owl earns: {gear}" }
+  journal.stat.branches: { es: ramas completas, en: branches complete }
+  journal.stat.steps: { es: pasos cumplidos, en: steps done }
 
   # Ajustes
   settings.data: { es: Tus datos, en: Your data }

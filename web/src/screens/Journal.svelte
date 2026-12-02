@@ -3,6 +3,7 @@
   import NodeCard from '../ui/NodeCard.svelte';
   import PlaceStrip from '../ui/PlaceStrip.svelte';
   import Say from '../ui/Say.svelte';
+  import Guide from '../ui/Guide.svelte';
   import { game } from '../state/game.svelte';
   import { href } from '../lib/router.svelte';
   import { indexOf } from '../engine/engine';
@@ -37,6 +38,10 @@
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, text]) => ix.questions.has(q) && text.trim()),
   );
+  const levelIdx = $derived(content.progression.levels.findIndex((l) => l.id === prog.level) + 1);
+  const activeLenses = $derived(content.lenses.filter((l) => l.status === 'active'));
+  const branchesDone = $derived(activeLenses.filter((l) => d.progress[l.id].status === 'complete').length);
+  const stepsDone = $derived(game.state!.steps.filter((x) => x.done).length);
 </script>
 
 <section class="stack rise">
@@ -44,15 +49,32 @@
   <PlaceStrip place="bitacora" />
   <h1>{t('nav.journal')}</h1>
 
-  <div class="panel stack">
-    <div class="spread">
-      <strong class="lvl">{tx(level.name)}</strong>
-      <span>{prog.xp} XP</span>
+  <!-- Ficha del viajero: el búho con lo que ha ganado, el nivel y lo que viene (D66). -->
+  <div class="panel sheet">
+    <div class="portrait" aria-hidden="true">
+      <span class="frame"><Guide size={78} /></span>
+      <span class="lvl-num">{levelIdx}</span>
     </div>
-    {#if next}
-      <div class="bar"><span style="width: {((prog.xp - level.xp) / (next.xp - level.xp)) * 100}%"></span></div>
-      <span class="muted small">{t('journal.next-level', { level: tx(next.name), xp: next.xp - prog.xp })}</span>
+    <div class="who">
+      <strong class="lvl">{tx(level.name)}</strong>
+      <span class="small muted">{t('hud.level', { n: levelIdx })} · {prog.xp} XP</span>
+      {#if next}
+        <span class="xp" aria-hidden="true"><span style:width="{((prog.xp - level.xp) / (next.xp - level.xp)) * 100}%"></span></span>
+        <span class="muted small">{t('journal.next-level', { level: tx(next.name), xp: next.xp - prog.xp })}</span>
+      {/if}
+    </div>
+    {#if next?.gear}
+      <div class="next-gear">
+        <span class="ghost-owl" aria-hidden="true"><Guide size={40} gear={[...game.gearWorn, next.gear]} /></span>
+        <span class="small">{t('journal.reward.next', { level: tx(next.name), gear: t(`gear.${next.gear}`) })}</span>
+      </div>
     {/if}
+    <dl class="stats">
+      <div><dt>{t('card.stat.medals')}</dt><dd>{prog.achievements.length}/{content.progression.achievements.length}</dd></div>
+      <div><dt>{t('card.stat.cards')}</dt><dd>{cardsLit}/{cardsTotal}</dd></div>
+      <div><dt>{t('journal.stat.branches')}</dt><dd>{branchesDone}/{activeLenses.length}</dd></div>
+      <div><dt>{t('journal.stat.steps')}</dt><dd>{stepsDone}</dd></div>
+    </dl>
   </div>
 
   <div class="row">
@@ -114,6 +136,35 @@
 </section>
 
 <style>
+  .sheet { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; }
+  .portrait { position: relative; width: 92px; height: 92px; }
+  .frame {
+    position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+    border: 3px solid var(--tinta); background: radial-gradient(circle at 50% 38%, #3a2c48, #1d1526 72%);
+    box-shadow: inset 0 0 0 3px var(--carmin), 0 5px 0 var(--tinta);
+  }
+  .frame :global(svg) { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); }
+  .frame :global(.bob) { animation: none; }
+  .lvl-num {
+    position: absolute; right: -4px; bottom: -2px; min-width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 99px; background: var(--carmin); border: 2.5px solid var(--tinta); color: #1a060c;
+    font-family: var(--f-titulo); font-weight: 800;
+  }
+  .who { display: grid; gap: 4px; min-width: 0; }
+  .who .lvl { font-size: 1.35rem; line-height: 1.1; }
+  .xp { position: relative; display: block; height: 12px; border-radius: 99px; background: var(--tinta); border: 2px solid var(--tinta); overflow: hidden; }
+  .xp > span { display: block; height: 100%; border-radius: 99px; background: var(--ambar); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+  .xp::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), rgba(10, 7, 13, 0.55) calc(25% - 2px) 25%); }
+  .next-gear {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+    border: 2px dashed var(--grieta); border-radius: 12px;
+  }
+  .ghost-owl { flex: none; opacity: 0.75; filter: saturate(0.6); }
+  .ghost-owl :global(.bob) { animation: none; }
+  .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 0; }
+  .stats div { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 10px; background: var(--piedra); border: 2px solid var(--tinta); }
+  .stats dt { order: 2; font-size: 0.72rem; color: var(--ceniza); text-align: center; }
+  .stats dd { order: 1; margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
   .album-region { display: flex; align-items: center; gap: 8px; margin: 1em 0 0.5em; }
   .album-region::before { content: ''; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: var(--c); border: 2px solid var(--tinta); }
   .album { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; }

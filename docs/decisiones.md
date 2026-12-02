@@ -658,3 +658,11 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Decisión.** En la pregunta, junto a los puntos de avance del nodo, está su brasero: a cada respuesta junta más brasas del color de la región, y al completar el nodo la recompensa lo enciende (D63). Los puntos respondidos y el actual también toman el color de la región.
 
 **Por qué.** Cierra el ciclo del motivo: brasas mientras juegas, llama al terminar, fuego en el mapa.
+
+## D66 · El Diario abre con la ficha del viajero
+
+**Decisión.** El panel de nivel del Diario pasa a ser una ficha de personaje: el retrato del búho con sus accesorios y el número de nivel, el nombre del nivel, la experiencia con la barra por cuartos y lo que falta para el siguiente. Si el siguiente nivel trae un accesorio, un recuadro discontinuo enseña al búho con él puesto y dice qué gana («Al llegar a Buscador, tu búho gana: Farol»). Debajo, cuatro cifras: medallas, cartas, ramas completas y pasos cumplidos.
+
+**Por qué.** El Diario es donde se mira lo conseguido; una ficha lo resume de un vistazo y deja a la vista la próxima recompensa, que es lo que anima a seguir.
+
+**Calidad.** El retrato y la vista previa son decorativos; el texto da nivel, experiencia y recompensa. Las cifras son una lista de definiciones (`dl`). Textos nuevos en `ui.yaml` (`journal.reward.next`, `journal.stat.branches`, `journal.stat.steps`), pendientes de revisión.
