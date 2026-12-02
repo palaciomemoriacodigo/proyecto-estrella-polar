@@ -1,0 +1,53 @@
+# Ideas y ejercicio de Círculo Dorado (D67). BORRADOR pendiente de revisión.
+lens: circulo
+ideas:
+  - id: i.circulo.porque
+    priority: 80
+    requires_lenses: [circulo]
+    when: { has: { field: circulo.parts.porque, bind: x } }
+    effort: rato
+    title: { es: Tu porqué en el calendario }
+    text: { es: "Valoras «{x}». Mira tu agenda de la semana pasada: ¿cuántos ratos fueron a algo relacionado? Pon una cita la semana que viene que lo alimente." }
+  - id: i.circulo.como
+    priority: 60
+    requires_lenses: [circulo]
+    when: { has: { field: circulo.parts.como, bind: x } }
+    effort: minutos
+    title: { es: A tu manera }
+    text: { es: "Tu forma natural de hacer las cosas es «{x}». En tu próxima tarea, pregúntate cómo la harías si pudieras hacerla del todo a tu manera, y prueba un detalle." }
+  - id: i.circulo.que
+    priority: 70
+    requires_lenses: [circulo]
+    when: { has: { field: circulo.parts.que, bind: x } }
+    effort: rato
+    title: { es: Aportar una vez }
+    text: { es: "Quieres aportar en «{x}». Busca una necesidad concreta de alguien cercano relacionada con eso y ofrécete a ayudar una vez." }
+  - id: i.circulo.frase
+    node: circulo.porque
+    priority: 10
+    effort: minutos
+    title: { es: Tu porqué en voz alta }
+    text: { es: "Completa en voz alta: «Hago lo que hago porque…». Si te cuesta, piensa en un momento del que estés orgulloso y en qué te importaba de él." }
+  - id: i.circulo.manera
+    node: circulo.como
+    priority: 10
+    effort: minutos
+    title: { es: Cuando te salió bien }
+    text: { es: "Recuerda la última vez que algo te salió especialmente bien y apunta cómo lo hiciste: con más gente o por tu cuenta, con prisa o con calma, con plan o improvisando." }
+
+exercise:
+  id: e.circulo
+  effort: rato
+  title: { es: Del porqué a la agenda }
+  intro: { es: "Tu porqué sirve si se nota en lo que haces. Contrasta tu frase con tu semana real." }
+  steps:
+    - id: frase
+      prompt: { es: "Escribe tu porqué con tus palabras, en una sola frase." }
+      hint: { es: "Puedes partir de la frase de tu Círculo Dorado." }
+    - id: encaja
+      prompt: { es: "¿Qué hiciste la semana pasada que encaje con esa frase?" }
+    - id: choca
+      prompt: { es: "¿Qué hiciste que no encaje, o que vaya en contra?" }
+    - id: cambio
+      prompt: { es: "Un cambio concreto para la semana que viene." }
+  outro: { es: "No hace falta que toda la semana encaje: basta con que cada semana encaje un poco más." }

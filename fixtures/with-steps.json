@@ -51,6 +51,368 @@
       "vida.medida": 2.0,
       "vida.oficio": 2.0
     },
+    "ideas": [
+      {
+        "id": "i.erizo.foco",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "tecnologia"
+          }
+        }
+      },
+      {
+        "id": "i.estoico.accion",
+        "vars": {
+          "x": {
+            "catalog": "inquietudes",
+            "item": "trabajo"
+          }
+        }
+      },
+      {
+        "id": "i.odisea.mejor",
+        "vars": {
+          "x": {
+            "lens": "odisea",
+            "option": "a"
+          }
+        }
+      },
+      {
+        "id": "i.circulo.porque",
+        "vars": {
+          "x": {
+            "catalog": "values",
+            "item": "excelencia"
+          }
+        }
+      },
+      {
+        "id": "i.genio.genio",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "tecnologia"
+          }
+        }
+      },
+      {
+        "id": "i.estoico.soltar",
+        "vars": {
+          "x": {
+            "catalog": "inquietudes",
+            "item": "opinion"
+          }
+        }
+      },
+      {
+        "id": "i.rueda.puente",
+        "vars": {
+          "flojo": {
+            "dim": "area.salud"
+          },
+          "fuerte": {
+            "dim": "area.amistad"
+          }
+        }
+      },
+      {
+        "id": "i.circulo.que",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "cuidar"
+          }
+        }
+      },
+      {
+        "id": "i.flow.foco",
+        "vars": {}
+      },
+      {
+        "id": "i.flow.reto",
+        "vars": {}
+      },
+      {
+        "id": "i.genio.cultivar",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "cuidar"
+          }
+        }
+      },
+      {
+        "id": "i.genio.excelencia",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "comunicar"
+          }
+        }
+      },
+      {
+        "id": "i.perma.a",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.m",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.dinero",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.ocio",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.pareja",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.salud",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.autonomia",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.amistad",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.habito",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.medida",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.agrado",
+        "vars": {
+          "x": {
+            "lens": "odisea",
+            "option": "a"
+          }
+        }
+      },
+      {
+        "id": "i.circulo.como",
+        "vars": {
+          "x": {
+            "catalog": "styles",
+            "item": "calma"
+          }
+        }
+      },
+      {
+        "id": "i.erizo.filo",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "comunicar"
+          }
+        }
+      },
+      {
+        "id": "i.erizo.motor",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "emprender"
+          }
+        }
+      },
+      {
+        "id": "i.ikigai.cerca",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "tecnologia"
+          }
+        }
+      },
+      {
+        "id": "i.ikigai.llama",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "cuidar"
+          }
+        }
+      },
+      {
+        "id": "i.ikigai.oficio",
+        "vars": {
+          "x": {
+            "catalog": "domains",
+            "item": "emprender"
+          }
+        }
+      },
+      {
+        "id": "i.odisea.a.confianza",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.b.confianza",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.c.confianza",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.flojo",
+        "vars": {
+          "x": {
+            "dim": "sdt.autonomia"
+          }
+        }
+      },
+      {
+        "id": "i.vida.flojo",
+        "vars": {
+          "x": {
+            "dim": "vida.amistad"
+          }
+        }
+      },
+      {
+        "id": "i.estoico.calma",
+        "vars": {
+          "x": {
+            "catalog": "inquietudes",
+            "item": "altura"
+          }
+        }
+      },
+      {
+        "id": "i.flow.mejor",
+        "vars": {
+          "x": {
+            "dim": "flow.feedback"
+          }
+        }
+      },
+      {
+        "id": "i.perma.fuerte",
+        "vars": {
+          "x": {
+            "dim": "perma.r"
+          }
+        }
+      },
+      {
+        "id": "i.sentido.abierta",
+        "vars": {
+          "x": {
+            "dim": "sentido.crear"
+          }
+        }
+      },
+      {
+        "id": "i.circulo.frase",
+        "vars": {}
+      },
+      {
+        "id": "i.circulo.manera",
+        "vars": {}
+      },
+      {
+        "id": "i.estoico.mano",
+        "vars": {}
+      },
+      {
+        "id": "i.estoico.peso",
+        "vars": {}
+      },
+      {
+        "id": "i.flow.cauce",
+        "vars": {}
+      },
+      {
+        "id": "i.flow.corriente",
+        "vars": {}
+      },
+      {
+        "id": "i.genio.zonas",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.a",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.b",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.c",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.chispa",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.cima",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.raices",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.cimientos",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.lazos",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.forja",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.lazo",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.timon",
+        "vars": {}
+      },
+      {
+        "id": "i.sentido.encuentro",
+        "vars": {}
+      },
+      {
+        "id": "i.sentido.obra",
+        "vars": {}
+      },
+      {
+        "id": "i.sentido.postura",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.amigos",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.caracter",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.obra",
+        "vars": {}
+      }
+    ],
     "modifiers": {
       "lagom": [
         {

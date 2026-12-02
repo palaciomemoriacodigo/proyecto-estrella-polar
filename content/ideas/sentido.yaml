@@ -1,0 +1,65 @@
+# Ideas y ejercicio de Las tres vías del sentido (D67). BORRADOR pendiente de revisión.
+lens: sentido
+ideas:
+  - id: i.sentido.crear
+    node: sentido.obra
+    priority: 70
+    when: { score: sentido.crear, lte: 50 }
+    effort: rato
+    title: { es: Hacer algo para alguien }
+    text: { es: "Haz o arregla algo para otra persona esta semana: una comida, una carta, una reparación. Fíjate en cómo te sientes al dárselo." }
+  - id: i.sentido.vivir
+    node: sentido.encuentro
+    priority: 70
+    when: { score: sentido.vivir, lte: 50 }
+    effort: rato
+    title: { es: Dejarte sorprender }
+    text: { es: "Reserva un rato para algo que te conmueva sin buscarle utilidad: música en directo, un museo, un paisaje, una conversación larga." }
+  - id: i.sentido.actitud
+    node: sentido.postura
+    priority: 70
+    when: { score: sentido.actitud, lte: 50 }
+    effort: minutos
+    title: { es: Elegir la postura }
+    text: { es: "Piensa en algo difícil que no puedes cambiar. Escribe cómo te gustaría haberlo llevado dentro de un año y elige un gesto de hoy que vaya en esa dirección." }
+  - id: i.sentido.abierta
+    priority: 40
+    requires_lenses: [sentido]
+    when: { has: { field: sentido.strongest, bind: x } }
+    effort: minutos
+    title: { es: Tu vía más abierta }
+    text: { es: "Tu vía más abierta es «{x}». En una semana difícil, es la puerta por la que volver: ¿qué gesto de esa vía tienes siempre a mano?" }
+  - id: i.sentido.obra
+    node: sentido.obra
+    priority: 10
+    effort: minutos
+    title: { es: Lo que dejas hecho }
+    text: { es: "Al final del día, apunta una cosa que dejaste hecha y que a alguien le sirve, aunque sea pequeña." }
+  - id: i.sentido.encuentro
+    node: sentido.encuentro
+    priority: 10
+    effort: minutos
+    title: { es: Mirar con calma }
+    text: { es: "Una vez al día esta semana, para un minuto a mirar algo con calma: el cielo, una cara conocida, una canción entera." }
+  - id: i.sentido.postura
+    node: sentido.postura
+    priority: 10
+    effort: minutos
+    title: { es: Una frase para los días torcidos }
+    text: { es: "Escribe una frase corta que te gustaría recordar cuando algo se tuerza, y déjala donde la veas." }
+
+exercise:
+  id: e.sentido
+  effort: semana
+  title: { es: Las tres vías en tu semana }
+  intro: { es: "Busca el sentido en tu semana real por sus tres vías: lo que das, lo que vives y cómo afrontas lo que no eliges." }
+  steps:
+    - id: crear
+      prompt: { es: "Algo que hiciste o diste esta semana." }
+    - id: vivir
+      prompt: { es: "Algo o alguien que te conmovió." }
+    - id: actitud
+      prompt: { es: "Algo difícil que llevaste a tu manera." }
+    - id: abrir
+      prompt: { es: "¿Qué vía quieres abrir más la semana que viene, y con qué gesto?" }
+  outro: { es: "El sentido rara vez llega de golpe: se reconoce mirando atrás. Este ejercicio es para mirar." }

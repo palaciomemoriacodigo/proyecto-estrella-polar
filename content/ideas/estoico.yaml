@@ -1,0 +1,52 @@
+# Ideas y ejercicio de La dicotomía del control (D67). BORRADOR pendiente de revisión.
+lens: estoico
+ideas:
+  - id: i.estoico.accion
+    priority: 85
+    requires_lenses: [estoico]
+    when: { has: { field: estoico.quadrant.accion, bind: x } }
+    effort: minutos
+    title: { es: Una acción en 48 horas }
+    text: { es: "Te pesa «{x}» y algo depende de ti. Escribe una sola acción concreta que puedas hacer en las próximas 48 horas." }
+  - id: i.estoico.soltar
+    priority: 75
+    requires_lenses: [estoico]
+    when: { has: { field: estoico.quadrant.soltar, bind: x } }
+    effort: minutos
+    title: { es: Nombrarlo y volver }
+    text: { es: "«{x}» te pesa, pero no está en tu mano. Cuando aparezca, prueba a nombrarlo («esto no depende de mí») y volver a lo que sí puedes hacer hoy." }
+  - id: i.estoico.calma
+    priority: 50
+    requires_lenses: [estoico]
+    when: { has: { field: estoico.quadrant.calma, bind: x } }
+    effort: minutos
+    title: { es: Lo que ya llevas bien }
+    text: { es: "«{x}» está en tu mano y no te quita la calma. ¿Qué haces ahí que podrías aplicar a lo que sí te pesa?" }
+  - id: i.estoico.peso
+    node: estoico.peso
+    priority: 10
+    effort: minutos
+    title: { es: Sacarlo de la cabeza }
+    text: { es: "Escribe en un papel lo que te ocupa esta semana. Verlo fuera ayuda a separar lo que puedes mover de lo que no." }
+  - id: i.estoico.mano
+    node: estoico.mano
+    priority: 10
+    effort: minutos
+    title: { es: Una sola cosa hoy }
+    text: { es: "De todo lo que te ocupa, elige una sola cosa que puedas mover hoy y hazla antes de abrir el correo o las redes." }
+
+exercise:
+  id: e.estoico
+  effort: semana
+  title: { es: El ensayo de la mañana }
+  intro: { es: "Una práctica de los estoicos en versión breve: prepararte por la mañana y repasar por la noche." }
+  steps:
+    - id: hoy
+      prompt: { es: "Por la mañana: ¿qué te espera hoy que podría torcerse?" }
+    - id: mano
+      prompt: { es: "¿Qué parte de eso depende de ti?" }
+    - id: soltar
+      prompt: { es: "¿Qué parte no, y cómo te gustaría tomártela?" }
+    - id: noche
+      prompt: { es: "Por la noche: ¿cómo respondiste? ¿Qué harías igual y qué cambiarías?" }
+  outro: { es: "Repetido unos días, el ensayo ayuda a reaccionar con más calma a lo que no depende de ti." }

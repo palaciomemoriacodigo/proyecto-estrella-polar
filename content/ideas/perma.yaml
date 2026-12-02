@@ -1,0 +1,82 @@
+# Ideas y ejercicio de Los cinco pilares (D67). BORRADOR pendiente de revisión.
+lens: perma
+ideas:
+  - id: i.perma.p
+    node: perma.chispa
+    priority: 70
+    when: { score: perma.p, lte: 50 }
+    effort: semana
+    title: { es: Tres cosas que fueron bien }
+    text: { es: "Durante una semana, antes de dormir, apunta tres cosas que hayan ido bien ese día, por pequeñas que sean, y qué papel tuviste tú en ellas." }
+  - id: i.perma.e
+    node: perma.chispa
+    priority: 70
+    when: { score: perma.e, lte: 50 }
+    effort: rato
+    title: { es: Volver a lo que te absorbía }
+    text: { es: "Piensa en una actividad que antes te hacía perder la noción del tiempo y reserva una hora esta semana para volver a ella, sin exigirte hacerlo bien." }
+  - id: i.perma.r
+    node: perma.raices
+    priority: 70
+    when: { score: perma.r, lte: 50 }
+    effort: minutos
+    title: { es: Un agradecimiento concreto }
+    text: { es: "Escribe a alguien que te haya ayudado alguna vez y cuéntale qué hizo y qué cambió para ti. Cuanto más concreto, mejor." }
+  - id: i.perma.m
+    node: perma.cima
+    priority: 70
+    when: { score: perma.m, lte: 50 }
+    effort: rato
+    title: { es: Seguir el hilo de lo que haces }
+    text: { es: "Elige una tarea que hagas a menudo y sigue el hilo: ¿a quién le llega y qué le cambia? Si puedes, pregúntaselo a esa persona." }
+  - id: i.perma.a
+    node: perma.cima
+    priority: 70
+    when: { score: perma.a, lte: 50 }
+    effort: semana
+    title: { es: Una meta que se pueda tachar }
+    text: { es: "Ponte una meta pequeña y visible para esta semana. Al terminarla, para un momento a notarlo antes de pasar a la siguiente." }
+  - id: i.perma.fuerte
+    priority: 40
+    requires_lenses: [perma]
+    when: { has: { field: perma.strongest, bind: x } }
+    effort: minutos
+    title: { es: Tu pilar de apoyo }
+    text: { es: "Tu pilar más firme es «{x}». Cuando una semana se tuerza, ¿qué gesto de ese pilar te ayuda a recolocarte? Apúntalo para tenerlo a mano." }
+  - id: i.perma.chispa
+    node: perma.chispa
+    priority: 10
+    effort: minutos
+    title: { es: Un placer pequeño a la vista }
+    text: { es: "Apunta tres placeres pequeños que tengas a mano (una canción, un sitio, una comida) y deja uno preparado para mañana." }
+  - id: i.perma.raices
+    node: perma.raices
+    priority: 10
+    effort: minutos
+    title: { es: Preguntar de verdad }
+    text: { es: "En tu próxima conversación, haz una pregunta más de las que harías y escucha la respuesta sin preparar la tuya." }
+  - id: i.perma.cima
+    node: perma.cima
+    priority: 10
+    effort: minutos
+    title: { es: Lo que ya has logrado }
+    text: { es: "Escribe tres cosas que hayas conseguido este año, aunque nadie las haya visto. Léelas antes de proponerte la siguiente." }
+
+exercise:
+  id: e.perma
+  effort: semana
+  title: { es: Inventario de tus pilares }
+  intro: { es: "Una semana para mirar tus cinco pilares en tu día a día, no en un cuestionario." }
+  steps:
+    - id: bien
+      prompt: { es: "Tres cosas que hoy fueron bien y qué papel tuviste en ellas." }
+    - id: absorbe
+      prompt: { es: "Una actividad de esta semana en la que se te pasó el tiempo volando." }
+    - id: gracias
+      prompt: { es: "Una persona a la que te gustaría dar las gracias, y por qué." }
+      hint: { es: "Si te animas, díselo." }
+    - id: importa
+      prompt: { es: "Algo que hiciste esta semana y que importó a alguien." }
+    - id: meta
+      prompt: { es: "Algo pequeño que quieres lograr antes de que acabe el mes." }
+  outro: { es: "Vuelve a este inventario dentro de unas semanas: verás qué pilares aparecen solos y cuáles hay que ir a buscar." }

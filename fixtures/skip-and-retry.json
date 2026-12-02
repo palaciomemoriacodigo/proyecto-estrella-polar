@@ -9,6 +9,116 @@
       "area.ocio": 1.0,
       "area.salud": 1.0
     },
+    "ideas": [
+      {
+        "id": "i.rueda.carrera",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.ocio",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.salud",
+        "vars": {}
+      },
+      {
+        "id": "i.circulo.frase",
+        "vars": {}
+      },
+      {
+        "id": "i.circulo.manera",
+        "vars": {}
+      },
+      {
+        "id": "i.estoico.mano",
+        "vars": {}
+      },
+      {
+        "id": "i.estoico.peso",
+        "vars": {}
+      },
+      {
+        "id": "i.flow.cauce",
+        "vars": {}
+      },
+      {
+        "id": "i.flow.corriente",
+        "vars": {}
+      },
+      {
+        "id": "i.genio.zonas",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.a",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.b",
+        "vars": {}
+      },
+      {
+        "id": "i.odisea.c",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.chispa",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.cima",
+        "vars": {}
+      },
+      {
+        "id": "i.perma.raices",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.cimientos",
+        "vars": {}
+      },
+      {
+        "id": "i.rueda.lazos",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.forja",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.lazo",
+        "vars": {}
+      },
+      {
+        "id": "i.sdt.timon",
+        "vars": {}
+      },
+      {
+        "id": "i.sentido.encuentro",
+        "vars": {}
+      },
+      {
+        "id": "i.sentido.obra",
+        "vars": {}
+      },
+      {
+        "id": "i.sentido.postura",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.amigos",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.caracter",
+        "vars": {}
+      },
+      {
+        "id": "i.vida.obra",
+        "vars": {}
+      }
+    ],
     "modifiers": {
       "lagom": [],
       "oubaitori": [

@@ -1,0 +1,42 @@
+# Ideas y ejercicio de El Foco (D67). BORRADOR pendiente de revisión.
+lens: erizo
+ideas:
+  - id: i.erizo.filo
+    node: erizo.filo
+    priority: 60
+    when: { top_shared: { dims: [talento], min: 1, top: 1, bind: x } }
+    effort: minutos
+    title: { es: Preguntar por tu filo }
+    text: { es: "Pregunta a tres personas que te conozcan en qué creen que destacas. Compara lo que dicen con lo que tú ves: «{x}»." }
+  - id: i.erizo.motor
+    node: erizo.motor
+    priority: 60
+    when: { top_shared: { dims: [sustento], min: 1, top: 1, bind: x } }
+    effort: rato
+    title: { es: Probar si lo valoran }
+    text: { es: "Crees que la gente valoraría «{x}». ¿Podrías ofrecerlo una vez, a pequeña escala, para comprobarlo?" }
+  - id: i.erizo.foco
+    priority: 85
+    requires_lenses: [erizo]
+    when: { has: { field: erizo.best, bind: x } }
+    effort: semana
+    title: { es: Decir que no para decir que sí }
+    text: { es: "Tu foco apunta a «{x}». Haz una lista de lo que te quita tiempo y no va hacia ahí, y elige una cosa a la que decir que no este mes." }
+
+exercise:
+  id: e.erizo
+  effort: rato
+  title: { es: Tu foco en una frase }
+  intro: { es: "Tres preguntas para acotar dónde poner tu energía y una frase para recordarlo." }
+  steps:
+    - id: mejor
+      prompt: { es: "¿En qué podrías llegar a ser de lo mejor de tu entorno, con tiempo y práctica?" }
+    - id: motor
+      prompt: { es: "¿Qué te mueve tanto que lo harías aunque nadie lo viera?" }
+    - id: sustento
+      prompt: { es: "¿Por qué de todo eso te pagarían o te pagarían mejor?" }
+    - id: frase
+      prompt: { es: "Escribe tu foco: «Quiero dedicar más tiempo a… porque…»." }
+    - id: renuncia
+      prompt: { es: "¿A qué vas a decir que no para hacerle sitio?" }
+  outro: { es: "Una frase clara ayuda a decidir rápido cuando llegan propuestas que no encajan." }

@@ -8,6 +8,7 @@
   import { t, tx, pct } from '../i18n/i18n';
   import { calm } from '../lib/motion';
   import WorldMap from '../ui/WorldMap.svelte';
+  import { shownIdeas } from '../ui/ideas';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
@@ -23,6 +24,8 @@
   // Región y rama del siguiente nodo: «estás aquí».
   const nextLens = $derived(d.next ? active.find((l) => l.nodes.some((n) => n.id === d.next)) : undefined);
   const hereGroup = $derived(nextLens ? content.groups.find((g) => g.id === nextLens.group) : undefined);
+
+  const ideaCount = $derived(shownIdeas().length);
 
   function goTo(gid: string) {
     document.getElementById(`map-${gid}`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
@@ -73,6 +76,7 @@
       {/if}
     {/if}
     <div class="row">
+      {#if ideaCount}<a class="btn plan-btn" href={href({ name: 'plan' })}>{t('tree.plan', { n: ideaCount })}</a>{/if}
       <a class="btn ghost" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
       {#if game.activeSteps.length}
         <a class="btn ghost" href={href({ name: 'steps' })}>{t('steps.tree', { n: game.activeSteps.length })}</a>
@@ -126,6 +130,7 @@
   .cta { position: sticky; bottom: 14px; z-index: 5; display: flex; justify-content: center; pointer-events: none; }
   .cta a { pointer-events: auto; min-width: 220px; }
   .side-cta { display: none; }
+  .plan-btn { border-color: var(--ambar); color: var(--ambar); }
 
   .journey { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
   .journey p { margin: 0; }

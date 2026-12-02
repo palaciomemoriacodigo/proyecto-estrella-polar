@@ -666,3 +666,19 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Por qué.** El Diario es donde se mira lo conseguido; una ficha lo resume de un vistazo y deja a la vista la próxima recompensa, que es lo que anima a seguir.
 
 **Calidad.** El retrato y la vista previa son decorativos; el texto da nivel, experiencia y recompensa. Las cifras son una lista de definiciones (`dl`). Textos nuevos en `ui.yaml` (`journal.reward.next`, `journal.stat.branches`, `journal.stat.steps`), pendientes de revisión.
+
+## D67 · Ideas para tu vida, ejercicios guiados y «Tu plan»
+
+**Contexto.** El dueño del proyecto pidió que, además de la gamificación, el juego ayude de verdad a la gente con su vida a medida que responde: proponer qué hacer, por región. Hasta ahora el juego describía (lenguaje de espejo) y solo invitaba a escribir un pequeño paso propio. Eligió: ideas para probar, ejercicios guiados y lecturas para profundizar; en cada rama, en una síntesis por región, en una pantalla «Tu plan» y al encender cada nodo; tono de invitación; las 12 ramas a la vez, en borrador.
+
+**Decisión.**
+- **Contenido nuevo** en `content/ideas/<rama>.yaml` (un fichero por rama, así que una rama nueva trae sus ideas sin tocar código): 81 ideas y 12 ejercicios guiados de 4–5 pasos, más una frase `propose` por región en `groups.yaml`.
+- **Motor:** `evaluate_ideas` (Python y TS) devuelve las ideas que se cumplen, por prioridad, con las variables ligadas; reutiliza las condiciones de las reglas. `has` admite `item` (el campo contiene ese elemento) y `bind` pasa a ser opcional; `top_shared` acepta una sola afinidad con `min: 1` (su elemento más alto). Los fixtures incluyen ahora `ideas`.
+- **Qué se enseña:** las ideas de un nodo solo cuando has respondido algo de ese nodo; la genérica de un nodo, solo si no hay otra más concreta.
+- **Interfaz:** tarjeta de idea con rama, esfuerzo y «Me lo propongo» (crea un pequeño paso con la idea como origen y luego muestra «En marcha» o «Hecho»); «Una idea para tu vida» en la recompensa; «Ideas para probar» y el ejercicio en cada rama; pantalla «Tu plan» con los pasos en marcha, las regiones (frase, tres ideas y «ver más», ejercicios empezados) y lecturas para profundizar; pantalla de ejercicio guiado con pasos numerados guardados en las notas (`ej:<ejercicio>:<paso>`, sin cambiar el formato del estado) e imprimible. «Plan» entra en la barra superior y el cuaderno del mapa enlaza a «Tu plan · n ideas».
+
+**Por qué.** Mirar ayuda, pero lo que cambia algo es probar. Las ideas convierten cada lectura en algo concreto y pequeño que hacer, con la misma regla del juego: nada se decide por el jugador, que elige qué se propone.
+
+**Límites.** Invitaciones, nunca «deberías»; nada de salud mental, diagnósticos ni cifras de dinero; ideas cotidianas (pasear, escribir a alguien, ordenar la agenda). Las lecturas para profundizar son, por ahora, los enlaces ya verificados de cada crédito; añadir otras exige verificarlas antes.
+
+**Calidad.** Validación: rama y nodo existentes, condiciones con el lenguaje de las reglas, variables ligadas y `item` dentro de los ejes de la lectura. Test de prioridad, de `has` con `item` y de ramas requeridas; paridad Python↔TS con los 19 fixtures; axe en 40 pantallas (Tu plan con y sin ideas, con pasos y el ejercicio). Todo el contenido nuevo (ideas, ejercicios, frases de región y textos de interfaz) es un borrador para revisar.

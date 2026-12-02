@@ -11,6 +11,8 @@
   import QuestionInput from '../ui/QuestionInput.svelte';
   import Say from '../ui/Say.svelte';
   import Brazier from '../ui/Brazier.svelte';
+  import IdeaCard from '../ui/IdeaCard.svelte';
+  import { shownIdeas } from '../ui/ideas';
   import SceneStrip from '../ui/SceneStrip.svelte';
   import NodeCard from '../ui/NodeCard.svelte';
   import Medal, { medalColor } from '../ui/Medal.svelte';
@@ -149,6 +151,12 @@
   });
   const levelNum = $derived(after ? content.progression.levels.findIndex((l) => l.id === after.progression.level) + 1 : 0);
   // Regiones que esta partida ha dejado completas (todas sus ramas activas al 100 %).
+  // Al encender un nodo, la idea mejor ligada a él (o a su rama).
+  const rewardIdea = $derived.by(() => {
+    if (!finished || !nodeLit || !node) return undefined;
+    const all = shownIdeas();
+    return all.find((x) => x.idea.node === node!.id) ?? all.find((x) => x.idea.lens === node!.lens);
+  });
   const regionDone = (dd: Derived, gid: string) => {
     const ls = ix.active.filter((l) => l.group === gid);
     return ls.length > 0 && ls.every((l) => dd.progress[l.id].status === 'complete');
@@ -317,6 +325,13 @@
     {#if owlLine}
       <div class="owl-says"><Say mood={nodeLit ? 'happy' : 'idle'} size={54}><p>{owlLine}</p></Say></div>
     {/if}
+    {#if rewardIdea}
+      <!-- Lo que el nodo te propone para tu vida (D67). -->
+      <div class="reward-idea">
+        <p class="reward-idea-title">{t('reward.idea')}</p>
+        <IdeaCard shown={rewardIdea} />
+      </div>
+    {/if}
     <p class="xp">+{Math.round(xpShown.current)} XP</p>
     {#if levelUp && after}
       <!-- Subida de nivel: blasón carmín con el número nuevo, que entra de golpe. -->
@@ -373,6 +388,8 @@
 {/if}
 
 <style>
+  .reward-idea { display: grid; gap: 8px; text-align: left; width: 100%; }
+  .reward-idea-title { margin: 6px 0 0; text-align: center; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; color: var(--ambar); }
   .q {
     font-family: var(--f-titulo);
     font-weight: 700;

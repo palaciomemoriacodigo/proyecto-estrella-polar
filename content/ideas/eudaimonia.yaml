@@ -1,0 +1,81 @@
+# Ideas y ejercicio de La vida buena (D67). BORRADOR pendiente de revisión.
+lens: eudaimonia
+ideas:
+  - id: i.vida.habito
+    node: eudaimonia.caracter
+    priority: 70
+    when: { score: vida.habito, lte: 50 }
+    effort: semana
+    title: { es: Un hábito de un minuto }
+    text: { es: "Elige una virtud que quieras practicar y conviértela en un gesto de un minuto atado a algo que ya haces (después del café, al salir de casa)." }
+  - id: i.vida.medida
+    node: eudaimonia.caracter
+    priority: 70
+    when: { score: vida.medida, lte: 50 }
+    effort: minutos
+    title: { es: Buscar lo justo }
+    text: { es: "Piensa en algo en lo que te pasas o te quedas corto (trabajo, pantallas, compras, descanso). ¿Cómo sería «lo justo» esta semana?" }
+  - id: i.vida.juicio
+    node: eudaimonia.obra
+    priority: 70
+    when: { score: vida.juicio, lte: 50 }
+    effort: minutos
+    title: { es: Pensar antes de decidir }
+    text: { es: "Ante tu próxima decisión, escribe dos opciones y qué haría una persona a la que admiras. Después decide tú." }
+  - id: i.vida.oficio
+    node: eudaimonia.obra
+    priority: 70
+    when: { score: vida.oficio, lte: 50 }
+    effort: rato
+    title: { es: Hacer una cosa muy bien }
+    text: { es: "Elige una tarea cotidiana y hazla una vez con todo el cuidado posible, como si fuera tu oficio. Observa la diferencia." }
+  - id: i.vida.amistad
+    node: eudaimonia.amigos
+    priority: 70
+    when: { score: vida.amistad, lte: 50 }
+    effort: rato
+    title: { es: Una amistad que cuidar }
+    text: { es: "Piensa en una amistad que te hace mejor persona y propón un plan para veros este mes." }
+  - id: i.vida.flojo
+    priority: 60
+    requires_lenses: [eudaimonia]
+    when: { has: { field: eudaimonia.lowest, bind: x } }
+    effort: semana
+    title: { es: Practicar lo que menos practicas }
+    text: { es: "Lo que menos cultivas ahora es «{x}». Elige un gesto diario pequeño para practicarlo esta semana; la virtud, decía Aristóteles, se hace con la práctica." }
+  - id: i.vida.caracter
+    node: eudaimonia.caracter
+    priority: 10
+    effort: minutos
+    title: { es: La persona que quieres ser }
+    text: { es: "Escribe tres palabras que te gustaría que alguien usara para describirte dentro de diez años. ¿Qué haría hoy esa persona?" }
+  - id: i.vida.obra
+    node: eudaimonia.obra
+    priority: 10
+    effort: minutos
+    title: { es: El trabajo bien hecho }
+    text: { es: "Recuerda algo que hiciste muy bien y apunta qué lo hizo posible: el tiempo, la atención, las personas. ¿Puedes repetir una de esas cosas?" }
+  - id: i.vida.amigos
+    node: eudaimonia.amigos
+    priority: 10
+    effort: minutos
+    title: { es: Decir lo que aprecias }
+    text: { es: "Dile a una amistad algo concreto que aprecies de ella. Se dice poco y se recuerda mucho." }
+
+exercise:
+  id: e.eudaimonia
+  effort: semana
+  title: { es: Una virtud con medida }
+  intro: { es: "Para Aristóteles, cada virtud está en el punto medio entre dos extremos. Elige una y practícala una semana." }
+  steps:
+    - id: virtud
+      prompt: { es: "¿Qué virtud quieres practicar? (paciencia, valentía, generosidad, constancia…)" }
+    - id: extremos
+      prompt: { es: "¿Cuándo te pasas y cuándo te quedas corto con ella?" }
+    - id: gesto
+      prompt: { es: "Un gesto diario para practicar el punto medio." }
+    - id: modelo
+      prompt: { es: "¿Quién practica bien esa virtud y qué puedes aprender de cómo lo hace?" }
+    - id: semana
+      prompt: { es: "Al final de la semana: ¿qué notaste?" }
+  outro: { es: "Lo que se practica a diario acaba siendo carácter." }

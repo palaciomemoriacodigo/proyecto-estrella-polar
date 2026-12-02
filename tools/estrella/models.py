@@ -89,6 +89,8 @@ class Group(Strict):
     biome: Literal["bosque", "lagos", "cristales", "senales", "flores"] | None = None
     # Lo que dice el búho al llegar a la región y en la presentación del viaje (borrador).
     guide: Text | None = None
+    # Síntesis de «Tu plan»: qué propone la región a quien la recorre (borrador, D67).
+    propose: Text | None = None
 
 
 class GroupsFile(Strict):
@@ -411,10 +413,11 @@ class Leaf(Strict):
 
 
 class TopShared(Strict):
-    """Un elemento está en el top de al menos `min` de estas afinidades. Liga la variable `bind`."""
+    """Un elemento está en el top de al menos `min` de estas afinidades. Liga la variable `bind`.
+    Con una sola afinidad y `min: 1`, liga su elemento más alto (ideas, D67)."""
 
-    dims: Annotated[list[Id], Field(min_length=2)]
-    min: Annotated[int, Field(ge=2)]
+    dims: Annotated[list[Id], Field(min_length=1)]
+    min: Annotated[int, Field(ge=1)]
     top: Annotated[int, Field(ge=1)] = 3
     bind: Id
 
@@ -461,10 +464,12 @@ class Spread(Strict):
 
 
 class Has(Strict):
-    """La lectura «rama.campo» tiene al menos un elemento; liga el primero."""
+    """La lectura «rama.campo» tiene al menos un elemento (o contiene `item`); liga el
+    primero (o `item`) si hay `bind`."""
 
     field: Annotated[str, Field(pattern=r"^[a-z0-9_-]+\.[a-z0-9_.-]+$")]
-    bind: Id
+    item: Id | None = None
+    bind: Id | None = None
 
 
 class SpreadCond(Strict):
@@ -574,6 +579,51 @@ class Steps(Strict):
     credits: Credits
     max_active: Annotated[int, Field(ge=1, le=10)] = 3
     prompts: list[StepPrompt]
+
+
+# ------------------------------------------------------------ ideas y ejercicios (D67)
+
+Effort = Literal["minutos", "rato", "semana"]
+
+
+class Idea(Strict):
+    """Una invitación concreta para probar en tu vida. Como una reflexión de mirada: se
+    muestra si se cumple su condición (o siempre, si no tiene). `node` la liga al nodo
+    que, al encenderse, la ofrece en la recompensa."""
+
+    id: Id
+    priority: int = 50
+    node: Id | None = None
+    requires_lenses: list[Id] = []
+    when: Condition | None = None
+    effort: Effort
+    title: Text
+    text: Text
+
+
+class ExerciseStep(Strict):
+    id: Id
+    prompt: Text
+    hint: Text | None = None
+
+
+class Exercise(Strict):
+    """Ejercicio guiado de una rama: pasos con espacio para escribir (se guarda en notas)."""
+
+    id: Id
+    effort: Effort
+    title: Text
+    intro: Text
+    steps: Annotated[list[ExerciseStep], Field(min_length=2)]
+    outro: Text | None = None
+
+
+class IdeasFile(Strict):
+    """content/ideas/<rama>.yaml: las ideas y el ejercicio guiado de una rama."""
+
+    lens: Id
+    ideas: Annotated[list[Idea], Field(min_length=1)]
+    exercise: Exercise | None = None
 
 
 # ---------------------------------------------------------------------- progresión

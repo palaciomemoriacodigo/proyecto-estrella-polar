@@ -367,6 +367,15 @@ Las tradiciones culturales del plan de 28 marcos no son ramas con preguntas: son
 
 Pendientes del plan: Sisu, Ubuntu, Hygge, Sumak kawsay y Pura vida, cada una con su crédito verificado antes de añadirla.
 
+## Ideas para tu vida y Tu plan (D67)
+
+Además de reflejar, el juego **propone**: cada rama tiene ideas concretas para probar en la vida y un ejercicio guiado, en `content/ideas/<rama>.yaml`. Son invitaciones («Podrías probar…»), nunca diagnósticos ni recetas, y el jugador decide cuáles se propone.
+
+- **Idea:** título, texto, esfuerzo (`minutos`, `rato` o `semana`), prioridad y, opcionalmente, el nodo al que pertenece, las ramas que necesita con lectura y una condición con el mismo lenguaje que las reglas. Puede usar variables (`{x}`) ligadas por la condición. Las de escala saltan en cuanto se responde la pregunta (p. ej. «Amistad» con 5 o menos); las de lectura, cuando la rama tiene lectura (p. ej. el centro del Ikigai); y cada nodo tiene una genérica que solo se muestra si no hay otra mejor.
+- **Ejercicio guiado:** pasos en orden con espacio para escribir; lo escrito se guarda en las notas de la partida (`ej:<ejercicio>:<paso>`), sin cambiar el formato del estado.
+- **Dónde aparecen:** en la recompensa al encender un nodo («Una idea para tu vida»), en la página de cada rama («Ideas para probar» y su ejercicio) y en **Tu plan** (`#/plan`), que las reúne por región con la frase `propose` de cada región, los ejercicios empezados y las lecturas para profundizar (los enlaces del crédito de cada rama).
+- **Me lo propongo:** convierte la idea en un pequeño paso en marcha (Kaizen, máximo 3), con la idea como origen.
+
 ## Catálogo de reglas
 
 Cada regla es una condición declarativa sobre el perfil y las lecturas, más un texto con huecos. Solo se evalúa si todas sus ramas tienen al menos resultado provisional, y se muestran como mucho 3 coincidencias y 3 tensiones, por prioridad. Los textos describen, nunca prescriben.
@@ -437,6 +446,8 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
 | Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, pequeños pasos cumplidos desde entonces, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
 | Pequeños pasos | `#/pasos` | Preguntas pequeñas nacidas de tus lecturas, hasta 3 pasos en marcha («Hecho» o «Dejarlo», sin culpa) y bitácora de pasos cumplidos (D26) |
+| Tu plan | `#/plan` | Ideas para probar por región, pasos en marcha que salen de ellas, ejercicios guiados y lecturas para profundizar (D67) |
+| Ejercicio guiado | `#/ejercicio/<id>` | Pasos numerados con espacio para escribir, guardados en la partida; imprimible (D67) |
 | Ajustes | `#/ajustes` | Rumbo, estilo, exportar, importar, idioma y borrar todo (con confirmación) |
 | Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
 
@@ -649,7 +660,8 @@ proyecto-estrella-polar/
 4. **v0.4 — Juego y estética (hecha, miradas en revisión):** miradas del mundo Lagom, Oubaitori y Wabi-sabi sobre la vista cenital (D17), frase del Círculo Dorado editable y guardada en el diario, radios de la Rueda arrastrables, chispas al encender un nodo y español primero (D16). Quedan para más adelante el sonido opcional y más miradas.
 5. **v1.0 — Lanzamiento (en curso):**
    - Hecho: accesibilidad AA verificada y automatizada en el CI (D20); funcionamiento sin conexión e instalable como app (D19); «Tu evolución» con instantáneas (D18); tarjeta resumen (D22); Flow y Las cuatro zonas con la lectura `quadrant` (D21); Tres vidas posibles con la lectura `scoreboard` y el árbol plegado en constelaciones (D24–D25); los pequeños pasos de Kaizen (D26); las tres vías del sentido de Frankl (D27); el rumbo al empezar con ramas secuenciales (D28); la dicotomía del control de Epicteto (D29); tensiones del Ikigai menos ruidosas y pasos en «Tu evolución» (D30); la mirada Ubuntu y la guía de pruebas, `docs/pruebas.md` (D31); nombres propios donde el original es una marca (D32), y la vida buena de Aristóteles (D33).
-   - Falta: pruebas con personas reales (guía en `docs/pruebas.md`) y revisión de textos y créditos en español.
+   - Hecho también: ideas para tu vida, ejercicios guiados y «Tu plan» en las 12 ramas (D67, contenido en borrador).
+   - Falta: pruebas con personas reales (guía en `docs/pruebas.md`) y revisión de textos y créditos en español, incluidas las ideas y los ejercicios.
 
 **Después: hasta 28 marcos**, agrupados en constelaciones. Las atribuciones de esta lista se escribieron sin consultar fuentes y se verificarán al abrir cada rama.
 
@@ -681,6 +693,8 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 - [x] Guía de pruebas con personas (`docs/pruebas.md`) y mirada Ubuntu (D31)
 - [x] Revisión de marcas: nombres propios para las ramas cuyo nombre original es una marca (D32)
 - [x] La vida buena (Aristóteles), tercera rama de El Santuario (D33)
+- [x] Ideas para tu vida, ejercicios guiados y «Tu plan» (D67)
+- [ ] Revisar las ideas y los ejercicios (borrador) y verificar lecturas para profundizar más allá de los créditos
 - [ ] Pruebas con 5–10 personas reales y ajuste de textos según lo que digan
 - [ ] Revisar el banco de preguntas, los textos de las lecturas y las reglas (borrador)
 - [ ] Equilibrar la exposición de dominios según `docs/calibracion.md`

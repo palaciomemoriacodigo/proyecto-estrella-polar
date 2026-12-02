@@ -1,0 +1,75 @@
+# Ideas y ejercicio de Flow (D67). BORRADOR pendiente de revisión.
+lens: flow
+ideas:
+  - id: i.flow.reto
+    node: flow.cauce
+    priority: 70
+    when: { score: flow.reto, lte: 50 }
+    effort: minutos
+    title: { es: Ajustar el reto }
+    text: { es: "Si una tarea te aburre, súbele un poco la dificultad (menos tiempo, un estándar más alto); si te desborda, pártela en un trozo más pequeño. El flujo aparece cuando el reto encaja con lo que sabes hacer." }
+  - id: i.flow.metas
+    node: flow.cauce
+    priority: 70
+    when: { score: flow.metas, lte: 50 }
+    effort: minutos
+    title: { es: Una meta por sesión }
+    text: { es: "Antes de empezar una tarea, escribe en una línea qué quieres tener hecho al terminar. Solo eso, y solo para esa sesión." }
+  - id: i.flow.feedback
+    node: flow.cauce
+    priority: 70
+    when: { score: flow.feedback, lte: 50 }
+    effort: minutos
+    title: { es: Ver cómo vas }
+    text: { es: "Busca una forma de ver tu avance mientras trabajas: una lista que tachar, un contador o alguien que te dé su opinión pronto en vez de al final." }
+  - id: i.flow.foco
+    node: flow.corriente
+    priority: 70
+    when: { score: flow.foco, lte: 50 }
+    effort: rato
+    title: { es: Una hora sin interrupciones }
+    text: { es: "Prueba una hora con el móvil en otra habitación y las notificaciones apagadas, con una sola tarea delante. Fíjate en cuánto tardas en meterte de lleno." }
+  - id: i.flow.control
+    node: flow.corriente
+    priority: 70
+    when: { score: flow.control, lte: 50 }
+    effort: minutos
+    title: { es: Empezar por lo que controlas }
+    text: { es: "En una tarea que te tensa, apunta qué parte depende de ti (cómo empiezas, qué preparas, a quién preguntas) y empieza por ahí." }
+  - id: i.flow.mejor
+    priority: 40
+    requires_lenses: [flow]
+    when: { has: { field: flow.highest, bind: x } }
+    effort: minutos
+    title: { es: Copiar tus buenos días }
+    text: { es: "Lo que mejor tienes ahora es «{x}». Piensa en un día en que trabajaste a gusto: ¿qué tenía? Intenta repetir una de esas condiciones mañana." }
+  - id: i.flow.cauce
+    node: flow.cauce
+    priority: 10
+    effort: minutos
+    title: { es: "La tarea siguiente, clara" }
+    text: { es: "Al terminar hoy, deja escrita la primera acción de mañana. Empezar sabiendo qué hacer es medio camino hacia el flujo." }
+  - id: i.flow.corriente
+    node: flow.corriente
+    priority: 10
+    effort: minutos
+    title: { es: Un ritual de entrada }
+    text: { es: "Inventa un gesto corto para empezar a concentrarte (un café, una canción, ordenar la mesa) y úsalo siempre antes de la misma tarea." }
+
+exercise:
+  id: e.flow
+  effort: semana
+  title: { es: Diario de flujo de una semana }
+  intro: { es: "Una semana probando a ajustar una tarea habitual hasta que fluya un poco más." }
+  steps:
+    - id: tarea
+      prompt: { es: "Elige una tarea que hagas a menudo. ¿Cuál es?" }
+    - id: reto
+      prompt: { es: "¿Te aburre o te desborda? Escribe cómo la harías un poco más difícil o un poco más fácil." }
+    - id: meta
+      prompt: { es: "Escribe una meta clara para la próxima sesión con esa tarea." }
+    - id: distraccion
+      prompt: { es: "¿Qué distracción concreta vas a quitar de en medio?" }
+    - id: nota
+      prompt: { es: "Después de la sesión: ¿en qué momento te metiste de lleno, si llegó a pasar?" }
+  outro: { es: "El flujo no se fuerza, se prepara. Repite el ajuste que mejor te haya funcionado." }

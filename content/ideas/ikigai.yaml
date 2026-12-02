@@ -1,0 +1,57 @@
+# Ideas y ejercicio de Ikigai (D67). BORRADOR pendiente de revisión.
+lens: ikigai
+ideas:
+  - id: i.ikigai.llama
+    node: ikigai.llama
+    priority: 60
+    when: { top_shared: { dims: [pasion], min: 1, top: 1, bind: x } }
+    effort: minutos
+    title: { es: Diez minutos de lo que te enciende }
+    text: { es: "Lo que más te enciende es «{x}». ¿Cuál sería su versión de diez minutos para hacer esta semana?" }
+  - id: i.ikigai.mundo
+    node: ikigai.mundo
+    priority: 60
+    when: { top_shared: { dims: [necesidad], min: 1, top: 1, bind: x } }
+    effort: rato
+    title: { es: Escuchar lo que se necesita }
+    text: { es: "Te importa «{x}». Busca quién trabaja ya en ello cerca de ti (una asociación, un proyecto, una empresa) y pregunta qué les hace falta." }
+  - id: i.ikigai.oficio
+    node: ikigai.oficio
+    priority: 60
+    when: { top_shared: { dims: [sustento], min: 1, top: 1, bind: x } }
+    effort: rato
+    title: { es: Tres maneras de vivir de ello }
+    text: { es: "Investiga tres formas distintas en que la gente se gana la vida con «{x}» y apunta cuál te atrae más y por qué." }
+  - id: i.ikigai.centro
+    priority: 85
+    requires_lenses: [ikigai]
+    when: { has: { field: ikigai.center, bind: x } }
+    effort: semana
+    title: { es: Un prototipo de tu centro }
+    text: { es: "«{x}» aparece en el centro de tu Ikigai. Diseña una prueba de una semana: hacerlo, ofrecérselo a alguien y ver qué pasa. Pequeña, barata y con fecha de fin." }
+  - id: i.ikigai.cerca
+    priority: 60
+    requires_lenses: [ikigai]
+    when: { has: { field: ikigai.near, bind: x } }
+    effort: minutos
+    title: { es: Lo que casi encaja }
+    text: { es: "«{x}» se queda cerca del centro. ¿Qué círculo le falta? Pregúntate qué tendría que pasar para que también lo cumpliera." }
+
+exercise:
+  id: e.ikigai
+  effort: semana
+  title: { es: Tres experimentos de Ikigai }
+  intro: { es: "El Ikigai no se descubre pensando: se encuentra probando. Diseña tres experimentos pequeños." }
+  steps:
+    - id: idea
+      prompt: { es: "¿Qué actividad de tu centro (o cerca de él) te gustaría probar a pequeña escala?" }
+    - id: persona
+      prompt: { es: "¿Quién hace ya algo parecido y podría contarte cómo es?" }
+    - id: prueba
+      prompt: { es: "¿Qué harías en una tarde para probarlo de verdad?" }
+      hint: { es: "Algo que puedas hacer este mes, sin dejar nada ni gastar mucho." }
+    - id: senal
+      prompt: { es: "¿Cómo sabrás si te ha gustado? Escribe qué notarías." }
+    - id: despues
+      prompt: { es: "Después de probarlo: ¿qué aprendiste y qué probarías ahora?" }
+  outro: { es: "Cada experimento, salga como salga, afina tu mapa. Repite con la siguiente idea." }

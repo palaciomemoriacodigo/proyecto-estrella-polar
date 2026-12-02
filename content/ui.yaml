@@ -43,6 +43,35 @@ strings:
   tree.aria: { es: "Mapa del viaje: del campamento, arriba, a la cumbre, abajo", en: "Journey map: from the camp at the top to the summit at the bottom" }
   tree.continue: { es: Continuar el viaje, en: Continue the journey }
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
+  nav.plan: { es: Plan, en: Plan }
+  plan.title: { es: Tu plan, en: Your plan }
+  plan.intro: { es: "Lo que tus respuestas te proponen probar en tu vida, región a región. Son invitaciones: tú eliges cuáles te propones y se convierten en pequeños pasos.", en: "What your answers suggest you try in your life, region by region. They are invitations: you choose which ones to take on and they become small steps." }
+  plan.empty: { es: "Responde algunas preguntas y aquí irán apareciendo ideas para probar en tu vida.", en: "Answer a few questions and ideas to try in your life will start appearing here." }
+  plan.active: { es: En marcha, en: Under way }
+  plan.active.none: { es: "Aún no te has propuesto ninguna idea. Elige una que te apetezca y pulsa «Me lo propongo».", en: "You haven't taken on any idea yet. Pick one you like and press «I'll try it»." }
+  plan.more: { es: "Ver {n} ideas más", en: "See {n} more ideas" }
+  plan.less: { es: Ver menos, en: See less }
+  plan.exercises: { es: Ejercicios guiados, en: Guided exercises }
+  plan.deeper: { es: Para profundizar, en: Go deeper }
+  plan.deeper.help: { es: "Las obras de las que nace cada rama que te propone algo. También están en el Grimorio.", en: "The works behind each branch that suggests something to you. They are also in the Grimoire." }
+  plan.mirror: { es: "Son ideas para probar, no consejos profesionales: tú decides cuáles encajan contigo.", en: "These are ideas to try, not professional advice: you decide which ones fit you." }
+  idea.take: { es: Me lo propongo, en: "I'll try it" }
+  idea.taken: { es: En marcha, en: Under way }
+  idea.done: { es: Hecho, en: Done }
+  effort.minutos: { es: Unos minutos, en: A few minutes }
+  effort.rato: { es: Un rato, en: A while }
+  effort.semana: { es: Una semana, en: A week }
+  lens.ideas: { es: Ideas para probar, en: Ideas to try }
+  lens.ideas.pending: { es: "Responde los nodos de esta rama y aquí aparecerán ideas para tu vida.", en: "Answer this branch's nodes and ideas for your life will appear here." }
+  lens.ideas.all: { es: "Ver todas tus ideas en tu plan", en: "See all your ideas in your plan" }
+  lens.exercise: { es: Ejercicio guiado, en: Guided exercise }
+  exercise.start: { es: Empezar el ejercicio, en: Start the exercise }
+  exercise.progress: { es: "{n} de {total} pasos escritos", en: "{n} of {total} steps written" }
+  exercise.done: { es: "Ejercicio completo.", en: "Exercise complete." }
+  exercise.private: { es: "Lo que escribes se guarda solo en este navegador, con tu partida.", en: "What you write is saved only in this browser, with your game." }
+  exercise.missing: { es: "Este ejercicio no existe.", en: "This exercise does not exist." }
+  reward.idea: { es: Una idea para tu vida, en: An idea for your life }
+  tree.plan: { es: "Tu plan · {n} ideas", en: "Your plan · {n} ideas" }
   tree.journey: { es: Tu viaje, en: Your journey }
   tree.lit: { es: "{n} de {total} nodos encendidos", en: "{n} of {total} nodes lit" }
   tree.here: { es: "Estás en {region}, en la rama {branch}.", en: "You are in {region}, on the {branch} branch." }

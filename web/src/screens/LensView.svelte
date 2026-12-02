@@ -1,6 +1,8 @@
 <script lang="ts">
   import Emblem from '../ui/Emblem.svelte';
   import Brazier from '../ui/Brazier.svelte';
+  import IdeaCard from '../ui/IdeaCard.svelte';
+  import { exerciseDone, shownIdeas } from '../ui/ideas';
   import SceneStrip from '../ui/SceneStrip.svelte';
   import { claimScene } from '../lib/scene.svelte';
   import { game } from '../state/game.svelte';
@@ -21,6 +23,8 @@
   const shown = $derived(p?.status === 'provisional' || p?.status === 'complete');
   const regionGroup = $derived(lens ? content.groups.find((g) => g.id === lens.group) : undefined);
   const region = $derived(regionGroup?.color);
+  const ideas = $derived(lens ? shownIdeas().filter((x) => x.idea.lens === lens.id) : []);
+  const exercise = $derived(lens ? (content.exercises ?? []).find((e) => e.lens === lens.id) : undefined);
   const canClimb = $derived(lens ? game.nextFor(lens.id) !== null : false);
 
   $effect(() => claimScene(lens?.group));
@@ -36,7 +40,7 @@
 {#if !lens || !p}
   <p>{t('lens.missing')} <a href={href({ name: 'tree' })}>{t('nav.tree')}</a></p>
 {:else}
-  <section class="stack rise">
+  <section class="stack rise" style:--rc={region}>
     <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
     <header class="lens-head">
       {#if regionGroup?.biome}<SceneStrip group={regionGroup} seed={lens.id} height={112} />{/if}
@@ -72,6 +76,28 @@
         {:else}
           <p class="muted small">{t('lens.reading.pending')}</p>
         {/if}
+      {/if}
+
+      <!-- Ideas para probar y ejercicio guiado de esta rama (D67). -->
+      {#if ideas.length || exercise}
+        <h2>{t('lens.ideas')}</h2>
+        {#if ideas.length}
+          <div class="ideas">
+            {#each ideas.slice(0, 3) as shown (shown.idea.id)}<IdeaCard {shown} showLens={false} />{/each}
+          </div>
+        {:else}
+          <p class="muted small">{t('lens.ideas.pending')}</p>
+        {/if}
+        {#if exercise}
+          {@const n = exerciseDone(exercise)}
+          <a class="exercise" href={href({ name: 'exercise', id: exercise.id })}>
+            <span class="small ex-kicker">{t('lens.exercise')} · {t(`effort.${exercise.effort}`)}</span>
+            <strong>{tx(exercise.title)}</strong>
+            <span class="muted small">{tx(exercise.intro)}</span>
+            <span class="small ex-go">{n ? t('exercise.progress', { n, total: exercise.steps.length }) : t('exercise.start')} →</span>
+          </a>
+        {/if}
+        <a class="small" href={href({ name: 'plan' })}>{t('lens.ideas.all')}</a>
       {/if}
 
       <h2>{t('lens.nodes')}</h2>
@@ -118,6 +144,15 @@
   .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .qs li { display: grid; gap: 2px; border-top: 1px solid var(--grieta); padding-top: 8px; }
   h3 { margin: 0; }
+  .ideas { display: grid; gap: 12px; }
+  .exercise {
+    display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; text-decoration: none; color: inherit;
+    background: var(--piedra); border: 2px dashed color-mix(in srgb, var(--rc, var(--estrella)) 60%, var(--grieta));
+  }
+  .exercise:hover { background: #2f2340; }
+  .exercise strong { font-family: var(--f-titulo); font-size: 1.15rem; }
+  .ex-kicker { color: var(--rc, var(--estrella)); font-weight: 700; }
+  .ex-go { color: var(--estrella-viva); }
   .node-head { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
   .node-head :global(.brazier) { margin: -6px 0 0; }
   .node.lit { box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); }

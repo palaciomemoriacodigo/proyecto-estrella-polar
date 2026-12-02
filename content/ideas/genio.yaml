@@ -1,0 +1,46 @@
+# Ideas y ejercicio de Las cuatro zonas (D67). BORRADOR pendiente de revisión.
+lens: genio
+ideas:
+  - id: i.genio.genio
+    priority: 80
+    requires_lenses: [genio]
+    when: { has: { field: genio.quadrant.genio, bind: x } }
+    effort: rato
+    title: { es: Una hora más donde brillas }
+    text: { es: "«{x}» está donde brillas: te gusta y te sale bien. ¿Qué podrías dejar de hacer, delegar o reducir para dedicarle una hora más a la semana?" }
+  - id: i.genio.excelencia
+    priority: 70
+    requires_lenses: [genio]
+    when: { has: { field: genio.quadrant.excelencia, bind: x } }
+    effort: minutos
+    title: { es: Lo que haces bien sin ganas }
+    text: { es: "Se te da bien «{x}», pero no te enciende. ¿Podrías hacerlo de otra manera, enseñarlo a alguien o cambiarlo poco a poco por algo que te guste más?" }
+  - id: i.genio.cultivar
+    priority: 70
+    requires_lenses: [genio]
+    when: { has: { field: genio.quadrant.cultivar, bind: x } }
+    effort: rato
+    title: { es: Una clase de prueba }
+    text: { es: "Te atrae «{x}» aunque aún no destaca. Busca una forma sencilla de practicarlo con alguien que sepa más: una clase suelta, un tutorial, un grupo de principiantes." }
+  - id: i.genio.zonas
+    node: genio.zonas
+    priority: 10
+    effort: minutos
+    title: { es: Dos listas en un papel }
+    text: { es: "Haz dos listas: lo que te sale bien y lo que te gusta hacer. Rodea lo que aparece en las dos: ahí está tu zona." }
+
+exercise:
+  id: e.genio
+  effort: rato
+  title: { es: El mapa de tu semana }
+  intro: { es: "Reparte tu semana real entre las cuatro zonas y decide qué mover." }
+  steps:
+    - id: brillas
+      prompt: { es: "Actividades de tu semana que te gustan y te salen bien." }
+    - id: sin-ganas
+      prompt: { es: "Actividades que te salen bien pero no te encienden." }
+    - id: soltar
+      prompt: { es: "¿Cuál de ellas podrías delegar, reducir o hacer de otra forma?" }
+    - id: hora
+      prompt: { es: "¿En qué día y a qué hora pondrás una hora para tu zona?" }
+  outro: { es: "Mover una sola hora a la semana ya cambia cómo se siente el trabajo." }

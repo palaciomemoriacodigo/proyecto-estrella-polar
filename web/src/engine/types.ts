@@ -11,7 +11,7 @@ export interface Catalog { id: string; name: Text; items: CatalogItem[] }
 export type DimKind = 'scale' | 'affinity' | 'selection';
 export interface Dimension { id: string; kind: DimKind; name: Text; description?: Text; catalog?: string }
 
-export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text; color?: string; biome?: Biome; guide?: Text }
+export interface Group { id: string; order: number; name: Text; description?: Text; glyph?: string; invite?: Text; color?: string; biome?: Biome; guide?: Text; propose?: Text }
 export type Biome = 'bosque' | 'lagos' | 'cristales' | 'senales' | 'flores';
 
 export interface ScaleEffect { dim: string; weight: number; value?: number }
@@ -145,7 +145,7 @@ export type Condition =
   | { status: { lens: string; any_of: LensStatus[] } }
   | { agree: { a: string; b: string; bind?: string } }
   | { spread: { dims: string[]; gte?: number; lte?: number; bind_high?: string; bind_low?: string } }
-  | { has: { field: string; bind: string } }
+  | { has: { field: string; item?: string; bind?: string } }
   | { score: string; lte?: number; lt?: number; gte?: number; gt?: number };
 
 /** Variable ligada por una regla: un elemento de catálogo o una dimensión. */
@@ -183,6 +183,29 @@ export interface StepsCfg {
   prompts: { id: string; source: string; text: Text }[];
 }
 
+/** Idea para probar (D67): invitación concreta ligada a una rama y, a veces, a un nodo. */
+export type Effort = 'minutos' | 'rato' | 'semana';
+export interface Idea {
+  id: string;
+  lens: string;
+  priority?: number;
+  node?: string;
+  requires_lenses?: string[];
+  when?: Condition;
+  effort: Effort;
+  title: Text;
+  text: Text;
+}
+export interface Exercise {
+  id: string;
+  lens: string;
+  effort: Effort;
+  title: Text;
+  intro: Text;
+  steps: { id: string; prompt: Text; hint?: Text }[];
+  outro?: Text;
+}
+
 export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text; icon?: string }
 export interface Progression {
   xp: { answer: number; nuance: number; node_complete: number; branch_complete: number; step: number };
@@ -202,6 +225,8 @@ export interface Content {
   rules: Rule[];
   modifiers: Modifier[];
   steps: StepsCfg;
+  ideas?: Idea[];
+  exercises?: Exercise[];
   progression: Progression;
   ui: Record<string, Text>;
 }
@@ -324,5 +349,6 @@ export interface Derived {
   modifiers: Record<string, FiredRule[]>;
   progression: ProgressionResult;
   prompts: FiredRule[];
+  ideas: FiredRule[];
   next: string | null;
 }

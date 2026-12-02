@@ -24,7 +24,7 @@ def question_dims(q: m.Question) -> list[str]:
 def _count_missing_en(c: Content) -> int:
     """Cuenta los textos sin versión inglesa en todo el contenido."""
     n = 0
-    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.progression, c.ui]
+    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.ideas, c.progression, c.ui]
     while stack:
         x = stack.pop()
         if isinstance(x, m.Text):
@@ -139,8 +139,8 @@ def _reading_ref_errors(where: str, ref: str, lenses: dict[str, m.Lens]) -> list
     return []
 
 
-def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
-    where = f"regla {r.id}"
+def _check_rule(r: m.Rule | m.Reflection | m.Idea, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
+    where = f"{'idea' if isinstance(r, m.Idea) else 'regla'} {r.id}"
     errors: list[str] = []
     for lid in r.requires_lenses:
         if lid not in lenses:
@@ -190,16 +190,25 @@ def _check_rule(r: m.Rule | m.Reflection, lenses: dict[str, m.Lens], dims: dict[
             bound.update(b for b in (cond.spread.bind_high, cond.spread.bind_low) if b)
         elif isinstance(cond, m.HasCond):
             reading_ref(cond.has.field)
-            bound.add(cond.has.bind)
+            if cond.has.bind:
+                bound.add(cond.has.bind)
+            lid = cond.has.field.split(".", 1)[0]
+            lens = lenses.get(lid)
+            if cond.has.item and lens and lens.reading and lens.reading.kind in ("radar", "pillars"):
+                axes = lens.reading.axes if lens.reading.kind == "radar" else lens.reading.pillars
+                if cond.has.item not in axes:
+                    errors.append(f"{where}: {cond.has.item} no es un eje de la lectura de {lid}")
         elif isinstance(cond, m.AgreeCond):
             reading_ref(cond.agree.a)
             reading_ref(cond.agree.b)
             if cond.agree.bind:
                 bound.add(cond.agree.bind)
-    for lang in ("es", "en"):
-        for var in VAR.findall(getattr(r.text, lang) or ""):
-            if var not in bound:
-                errors.append(f"{where}: el texto ({lang}) usa {{{var}}}, que ninguna condición liga")
+    texts = [r.text] + ([r.title] if isinstance(r, m.Idea) else [])
+    for txt in texts:
+        for lang in ("es", "en"):
+            for var in VAR.findall(getattr(txt, lang) or ""):
+                if var not in bound:
+                    errors.append(f"{where}: el texto ({lang}) usa {{{var}}}, que ninguna condición liga")
     return errors
 
 
@@ -324,6 +333,23 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
             txt = getattr(p.text, lang)
             if txt is not None and set(VAR.findall(txt)) - {"x"}:
                 errors.append(f"paso {p.id}: solo admite la variable {{x}}")
+
+    # Ideas y ejercicios (D67)
+    errors += _dupes("fichero de ideas", [f.lens for f in c.ideas])
+    errors += _dupes("idea", [i.id for f in c.ideas for i in f.ideas])
+    errors += _dupes("ejercicio", [f.exercise.id for f in c.ideas if f.exercise])
+    for f in c.ideas:
+        lens = lenses.get(f.lens)
+        if lens is None:
+            errors.append(f"ideas: rama inexistente {f.lens}")
+            continue
+        node_ids = {n.id for n in lens.nodes}
+        for i in f.ideas:
+            if i.node is not None and i.node not in node_ids:
+                errors.append(f"idea {i.id}: el nodo {i.node} no es de la rama {f.lens}")
+            errors += _check_rule(i, lenses, dims)
+        if f.exercise:
+            errors += _dupes(f"paso del ejercicio {f.exercise.id}", [st.id for st in f.exercise.steps])
 
     # Progresión
     xs = [lv.xp for lv in c.progression.levels]

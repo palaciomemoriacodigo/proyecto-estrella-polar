@@ -1,0 +1,74 @@
+# Ideas y ejercicio de Tres vidas posibles (D67). BORRADOR pendiente de revisión.
+lens: odisea
+ideas:
+  - id: i.odisea.mejor
+    priority: 85
+    requires_lenses: [odisea]
+    when: { has: { field: odisea.best, bind: x } }
+    effort: rato
+    title: { es: Lo que nadie cuenta }
+    text: { es: "«{x}» es la vida que mejor puntúa. Antes de decidir nada, busca a dos personas que vivan algo parecido y pregúntales qué es lo que nadie cuenta." }
+  - id: i.odisea.agrado
+    priority: 65
+    requires_lenses: [odisea]
+    when: { has: { field: odisea.leaders.agrado, bind: x } }
+    effort: minutos
+    title: { es: Traerte un trozo }
+    text: { es: "La vida que más te gusta es «{x}». ¿Qué parte pequeña de ella podrías traerte a tu vida actual, sin cambiar nada más?" }
+  - id: i.odisea.a.confianza
+    node: odisea.a
+    priority: 60
+    when: { score: odisea.a.confianza, lte: 40 }
+    effort: rato
+    title: { es: Un dato que te falta }
+    text: { es: "Dudas de que la senda conocida salga bien. ¿Qué dato, conversación o experiencia pequeña te ayudaría a saberlo?" }
+  - id: i.odisea.b.confianza
+    node: odisea.b
+    priority: 60
+    when: { score: odisea.b.confianza, lte: 40 }
+    effort: rato
+    title: { es: Explorar sin saltar }
+    text: { es: "La senda cerrada te parece incierta. Busca una forma de explorarla sin dejar nada: un curso corto, un fin de semana, un encargo pequeño." }
+  - id: i.odisea.c.confianza
+    node: odisea.c
+    priority: 60
+    when: { score: odisea.c.confianza, lte: 40 }
+    effort: rato
+    title: { es: Una experiencia de un día }
+    text: { es: "La senda libre te parece lejana. Busca una experiencia de un solo día que se le parezca y vívela como una prueba, no como un compromiso." }
+  - id: i.odisea.a
+    node: odisea.a
+    priority: 10
+    effort: minutos
+    title: { es: "La misma senda, más tuya" }
+    text: { es: "Imagina que sigues por donde vas, pero con un cambio que la haga más tuya. ¿Cuál sería ese cambio y qué primer paso tiene?" }
+  - id: i.odisea.b
+    node: odisea.b
+    priority: 10
+    effort: minutos
+    title: { es: Un plan B de verdad }
+    text: { es: "Si tu camino actual se cerrara mañana, ¿qué harías? Escribe la primera idea y una forma de explorarla este mes." }
+  - id: i.odisea.c
+    node: odisea.c
+    priority: 10
+    effort: minutos
+    title: { es: Si nada pesara }
+    text: { es: "Si el dinero y la opinión ajena no contaran, ¿qué vida probarías? Apunta qué te atrae de ella: quizá cabe en tu vida de hoy." }
+
+exercise:
+  id: e.odisea
+  effort: rato
+  title: { es: Tres vidas en una página }
+  intro: { es: "Dibuja tus tres vidas posibles en pocas líneas y elige qué probar primero." }
+  steps:
+    - id: a
+      prompt: { es: "Vida A, la senda conocida: un título de pocas palabras y cómo sería un día normal." }
+    - id: b
+      prompt: { es: "Vida B, si la senda actual se cerrara: título y un día normal." }
+    - id: c
+      prompt: { es: "Vida C, si nada pesara: título y un día normal." }
+    - id: preguntas
+      prompt: { es: "Para cada vida, la pregunta que más te gustaría responder." }
+    - id: prototipo
+      prompt: { es: "Una conversación o experiencia pequeña para probar la vida que más te atrae, y cuándo la harás." }
+  outro: { es: "No hace falta elegir hoy. Las pruebas pequeñas hacen que la decisión, cuando llegue, sea más fácil." }

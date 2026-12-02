@@ -223,3 +223,23 @@ def test_top_missing_also_in_requires_presence_elsewhere():
     assert not ok
     ok, binds = e._cond({"top_missing": {**base, "top": 2, "also_in": ["t"]}}, ix, profile, {}, {})
     assert ok and binds["x"]["item"] == "b"
+
+
+def test_ideas_fire_by_priority_with_has_item_and_lens_gating():
+    c = {**CONTENT, "ideas": [
+        {"id": "i.siempre", "lens": "pil", "priority": 10, "effort": "minutos", "title": text("a"), "text": text("a")},
+        {"id": "i.bajo", "lens": "pil", "priority": 70, "effort": "minutos", "when": {"score": "x.1", "lte": 40},
+         "title": text("b"), "text": text("b")},
+        {"id": "i.flojo", "lens": "pil", "priority": 80, "effort": "rato", "requires_lenses": ["pil"],
+         "when": {"has": {"field": "pil.weakest", "item": "x.1", "bind": "x"}}, "title": text("{x}"), "text": text("{x}")},
+        {"id": "i.otro", "lens": "pil", "priority": 90, "effort": "rato", "requires_lenses": ["pil"],
+         "when": {"has": {"field": "pil.weakest", "item": "x.2"}}, "title": text("c"), "text": text("c")},
+    ]}
+    # Una sola respuesta baja: salta la idea de escala, pero no las que piden la lectura.
+    few = e.derive(c, {"seed": 1, "answers": {"q1": {"value": 3, "at": "1"}}})
+    assert [i["id"] for i in few["ideas"]] == ["i.bajo", "i.siempre"]
+    full = {f"q{i}": {"value": v, "at": "1"} for i, v in [(1, 3), (2, 9), (3, 6)]}
+    d = e.derive(c, {"seed": 1, "answers": full})
+    # «has» con item: solo si ese elemento está en el campo; liga el propio item.
+    assert d["ideas"][0] == {"id": "i.flojo", "vars": {"x": {"dim": "x.1"}}}
+    assert "i.otro" not in [i["id"] for i in d["ideas"]]

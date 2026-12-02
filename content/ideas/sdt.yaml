@@ -1,0 +1,65 @@
+# Ideas y ejercicio de Autodeterminación (D67). BORRADOR pendiente de revisión.
+lens: sdt
+ideas:
+  - id: i.sdt.autonomia
+    node: sdt.timon
+    priority: 70
+    when: { score: sdt.autonomia, lte: 50 }
+    effort: minutos
+    title: { es: Un margen para decidir }
+    text: { es: "Busca en tu semana algo que haces «porque toca» y mira si hay un margen pequeño para decidir tú cómo, cuándo o en qué orden hacerlo." }
+  - id: i.sdt.competencia
+    node: sdt.forja
+    priority: 70
+    when: { score: sdt.competencia, lte: 50 }
+    effort: semana
+    title: { es: Diez minutos de práctica }
+    text: { es: "Elige una habilidad que quieras mejorar y practícala diez minutos al día durante una semana. Al final, apunta algo que ya te salga mejor." }
+  - id: i.sdt.vinculo
+    node: sdt.lazo
+    priority: 70
+    when: { score: sdt.vinculo, lte: 50 }
+    effort: rato
+    title: { es: Un sitio al que volver }
+    text: { es: "Busca un grupo, taller, club o voluntariado que se reúna con regularidad en torno a algo que te guste y ve una vez, solo a mirar." }
+  - id: i.sdt.flojo
+    priority: 60
+    requires_lenses: [sdt]
+    when: { has: { field: sdt.lowest, bind: x } }
+    effort: minutos
+    title: { es: Lo que más echas en falta }
+    text: { es: "De tus tres nutrientes, el que menos tienes ahora es «{x}». ¿Qué persona o situación de tu semana te lo da un poco? Busca más de eso." }
+  - id: i.sdt.timon
+    node: sdt.timon
+    priority: 10
+    effort: minutos
+    title: { es: Tu porqué de hoy }
+    text: { es: "Antes de una tarea que no te apetece, escribe en una línea para qué la haces tú, no para qué la quieren otros." }
+  - id: i.sdt.forja
+    node: sdt.forja
+    priority: 10
+    effort: minutos
+    title: { es: Pedir una opinión pronto }
+    text: { es: "Enseña algo que estés haciendo a medio hacer y pide una sola sugerencia. Aprender pronto cuesta menos que corregir tarde." }
+  - id: i.sdt.lazo
+    node: sdt.lazo
+    priority: 10
+    effort: minutos
+    title: { es: Responder con calma }
+    text: { es: "Esta semana, contesta un mensaje importante con calma y con una pregunta de vuelta, en lugar de con prisa." }
+
+exercise:
+  id: e.sdt
+  effort: semana
+  title: { es: Tus tres nutrientes }
+  intro: { es: "Decidir por ti, sentir que avanzas y estar con otros: mira dónde encuentras cada uno y dónde se te escapa." }
+  steps:
+    - id: autonomia
+      prompt: { es: "Una decisión que esta semana tomarás tú, a tu manera." }
+    - id: competencia
+      prompt: { es: "Algo que quieres hacer un poco mejor y cómo lo practicarás." }
+    - id: vinculo
+      prompt: { es: "Una persona con la que quieres pasar un rato de verdad, y cuándo." }
+    - id: ladron
+      prompt: { es: "¿Qué te quita alguno de los tres? ¿Hay algo que puedas cambiar ahí, aunque sea poco?" }
+  outro: { es: "Cuando falta uno de los tres, se nota en el día a día antes de saber explicarlo. Este ejercicio sirve para verlo a tiempo." }

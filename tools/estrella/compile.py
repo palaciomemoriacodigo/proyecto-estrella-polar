@@ -69,6 +69,9 @@ def compile_content(c: Content) -> dict:
         "rules": [_dump(r) for r in c.rules],
         "modifiers": [_dump(x) for x in sorted(c.modifiers, key=lambda x: (x.order, x.id))],
         "steps": _dump(c.steps),
+        # Ideas y ejercicios de todas las ramas, cada uno con su rama (D67).
+        "ideas": [{**_dump(i), "lens": f.lens} for f in sorted(c.ideas, key=lambda f: f.lens) for i in f.ideas],
+        "exercises": [{**_dump(f.exercise), "lens": f.lens} for f in sorted(c.ideas, key=lambda f: f.lens) if f.exercise],
         "progression": _dump(c.progression),
         "ui": {k: _dump(v) for k, v in sorted(c.ui.strings.items())},
     }

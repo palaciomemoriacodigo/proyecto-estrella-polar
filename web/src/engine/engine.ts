@@ -3,7 +3,7 @@
 // que ambos den exactamente lo mismo. Si tocas uno, toca el otro.
 
 import type {
-  Answer, Condition, Content, Derived, FiredRule, Lens, LensProgress, LensStatus, Node, NodeState,
+  Answer, Condition, Content, Derived, FiredRule, Idea, Lens, LensProgress, LensStatus, Node, NodeState,
   PillarsReading, PillarsReadingCfg, PlayerState, QuadrantReading, QuadrantReadingCfg, Profile, ProgressionResult, Question,
   RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, ScoreboardReading, ScoreboardReadingCfg, SentenceReading, SentenceReadingCfg,
   Step, VennReading, VennReadingCfg,
@@ -565,9 +565,9 @@ function cond(c: Condition, ctx: Ctx): Result {
   }
   if ('has' in c) {
     const [items, ref] = readingField(ctx.ix, ctx.readings, c.has.field);
-    if (!items.length) return [false, {}];
-    const v: RuleVar = ref.dim ? { dim: items[0] } : { catalog: ref.catalog!, item: items[0] };
-    return [true, { [c.has.bind]: v }];
+    const item = c.has.item;
+    if (!items.length || (item !== undefined && !items.includes(item))) return [false, {}];
+    return [true, c.has.bind ? { [c.has.bind]: toVar(ref, item ?? items[0]) } : {}];
   }
   if ('agree' in c) {
     const [a, ref] = readingField(ctx.ix, ctx.readings, c.agree.a);
@@ -618,6 +618,21 @@ export function evaluateModifiers(
     out[mod.id] = fired.map(([r, vars]) => ({ id: r.id, vars })).slice(0, limit);
   }
   return out;
+}
+
+/** Ideas para probar que se cumplen ahora, de todas las ramas, por prioridad (D67). */
+export function evaluateIdeas(
+  ix: Index, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>,
+): FiredRule[] {
+  const ctx: Ctx = { ix, profile, progress, readings };
+  const fired: [Idea, Record<string, RuleVar>][] = [];
+  for (const idea of ix.content.ideas ?? []) {
+    if (!(idea.requires_lenses ?? []).every((l) => LIT.includes(progress[l].status))) continue;
+    const [ok, binds] = idea.when === undefined ? [true, {}] as Result : cond(idea.when, ctx);
+    if (ok) fired.push([idea, binds]);
+  }
+  fired.sort((a, b) => (b[0].priority ?? 50) - (a[0].priority ?? 50) || cmpStr(a[0].id, b[0].id));
+  return fired.map(([i, vars]) => ({ id: i.id, vars }));
 }
 
 // -------------------------------------------------------------- progresión
@@ -708,6 +723,7 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
     modifiers: evaluateModifiers(ix, profile, progress, readings),
     progression: computeProgression(ix, state, answers, nodes, progress, rules),
     prompts: evaluatePrompts(ix, readings),
+    ideas: evaluateIdeas(ix, profile, progress, readings),
     next: nextNode(ix, state),
   };
 }

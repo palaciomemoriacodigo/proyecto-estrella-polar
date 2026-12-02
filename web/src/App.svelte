@@ -14,6 +14,8 @@
   import Cenital from './screens/Cenital.svelte';
   import Evolution from './screens/Evolution.svelte';
   import Steps from './screens/Steps.svelte';
+  import Plan from './screens/Plan.svelte';
+  import Exercise from './screens/Exercise.svelte';
   import Prologue from './screens/Prologue.svelte';
   import Guide from './ui/Guide.svelte';
   import Loading from './ui/Loading.svelte';
@@ -94,6 +96,7 @@
   }
 
   const NAV = [
+    { route: 'plan', icon: 'paso', key: 'nav.plan' },
     { route: 'cenital', icon: 'cenital', key: 'nav.cenital' },
     { route: 'grimoire', icon: 'grimorio', key: 'nav.grimoire' },
     { route: 'journal', icon: 'diario', key: 'nav.journal' },
@@ -118,7 +121,7 @@
       <div class="lvl">
         <span class="lvl-name">{tx(level.name)}</span>
         <span class="xp-bar" aria-hidden="true"><span style:width="{Math.round(levelPct * 100)}%"></span></span>
-        <span class="xp small">{game.derived.progression.xp}{game.derived.progression.next_level_xp ? ` / ${game.derived.progression.next_level_xp}` : ''} XP</span>
+        <span class="xp small">{game.derived.progression.xp}{#if game.derived.progression.next_level_xp}<span class="xp-next"> / {game.derived.progression.next_level_xp}</span>{/if} XP</span>
       </div>
     {/if}
     <nav>
@@ -153,6 +156,10 @@
       <Evolution />
     {:else if router.route.name === 'steps'}
       <Steps />
+    {:else if router.route.name === 'plan'}
+      <Plan />
+    {:else if router.route.name === 'exercise'}
+      <Exercise id={router.route.id} />
     {:else if router.route.name === 'prologue'}
       <Prologue />
     {:else if router.route.name === 'settings'}
@@ -238,7 +245,7 @@
   .xp-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--ambar); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4); }
   /* Marcas cada cuarto: se ve cuánto falta de un vistazo. */
   .xp-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), rgba(10, 7, 13, 0.55) calc(25% - 2px) 25%); }
-  .xp { color: var(--ceniza); font-variant-numeric: tabular-nums; }
+  .xp { color: var(--ceniza); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   nav { display: flex; gap: 2px; }
   nav a {
     display: grid;
@@ -255,6 +262,7 @@
   nav a.on { background: var(--piedra); box-shadow: inset 0 -3px 0 var(--estrella); }
   /* En móviles estrechos el texto queda solo para lectores de pantalla. */
   @media (max-width: 400px) {
+    .xp-next { display: none; }
     nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     nav a { padding: 10px 6px; }
   }

@@ -567,9 +567,10 @@ def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) 
     if "has" in cond:
         cfg = cond["has"]
         items, ref = _reading_field(ix, readings, cfg["field"])
-        if not items:
+        item = cfg.get("item")
+        if not items or (item is not None and item not in items):
             return False, {}
-        return True, {cfg["bind"]: _var(ref, items[0])}
+        return True, ({cfg["bind"]: _var(ref, item if item is not None else items[0])} if cfg.get("bind") else {})
     if "agree" in cond:
         cfg = cond["agree"]
         a, ref = _reading_field(ix, readings, cfg["a"])
@@ -620,6 +621,19 @@ def evaluate_modifiers(ix: Index, profile: Json, progress: Json, readings: Json,
         fired.sort(key=lambda x: (-x[0]["priority"], x[0]["id"]))
         out[mod["id"]] = [{"id": r["id"], "vars": b} for r, b in fired][:limit]
     return out
+
+
+def evaluate_ideas(ix: Index, profile: Json, progress: Json, readings: Json) -> list[Json]:
+    """Ideas para probar que se cumplen ahora, de todas las ramas, por prioridad (D67)."""
+    fired = []
+    for idea in ix.content.get("ideas", []):
+        if not all(progress[lid]["status"] in LIT_STATUSES for lid in idea.get("requires_lenses", [])):
+            continue
+        ok, binds = (True, {}) if idea.get("when") is None else _cond(idea["when"], ix, profile, progress, readings)
+        if ok:
+            fired.append((idea, binds))
+    fired.sort(key=lambda x: (-x[0].get("priority", 50), x[0]["id"]))
+    return [{"id": i["id"], "vars": b} for i, b in fired]
 
 
 # ------------------------------------------------------------------ progresión
@@ -713,5 +727,6 @@ def derive(content: Json, state: Json) -> Json:
         "modifiers": evaluate_modifiers(ix, profile, progress, readings),
         "progression": compute_progression(ix, state, answers, nodes, progress, rules),
         "prompts": evaluate_prompts(ix, readings),
+        "ideas": evaluate_ideas(ix, profile, progress, readings),
         "next": next_node(ix, state),
     }

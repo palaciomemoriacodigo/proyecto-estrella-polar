@@ -1,0 +1,100 @@
+# Ideas para probar y ejercicio guiado de la Rueda del equilibrio (D67).
+# BORRADOR pendiente de revisión. Invitaciones, nunca recetas ni diagnósticos.
+# Las ideas de área saltan en cuanto respondes esa área con 5 o menos (de 10).
+lens: rueda
+ideas:
+  - id: i.rueda.salud
+    node: rueda.cimientos
+    priority: 70
+    when: { score: area.salud, lte: 50 }
+    effort: semana
+    title: { es: Diez minutos de paseo }
+    text: { es: "Durante una semana, sal a caminar diez minutos al día sin más objetivo que fijarte en cómo vuelves. Si un día no puedes, retómalo al siguiente sin compensar." }
+  - id: i.rueda.dinero
+    node: rueda.cimientos
+    priority: 70
+    when: { score: area.dinero, lte: 50 }
+    effort: semana
+    title: { es: Una semana mirando a dónde va }
+    text: { es: "Apunta durante una semana en qué se va el dinero, sin juzgarte ni cambiar nada. Al final, marca un gasto que te dio poco y otro que te dio mucho." }
+  - id: i.rueda.carrera
+    node: rueda.cimientos
+    priority: 70
+    when: { score: area.carrera, lte: 50 }
+    effort: rato
+    title: { es: Una conversación sobre otro trabajo }
+    text: { es: "Piensa en alguien cuyo trabajo te despierte curiosidad y pídele veinte minutos para preguntarle cómo es su día a día: qué le gusta, qué le cuesta y cómo llegó ahí." }
+  - id: i.rueda.crecimiento
+    node: rueda.cimientos
+    priority: 70
+    when: { score: area.crecimiento, lte: 50 }
+    effort: minutos
+    title: { es: Quince minutos de algo nuevo }
+    text: { es: "Elige algo que te apetezca aprender y dedícale quince minutos esta semana: un vídeo, un capítulo, una primera prueba. Solo para ver si te engancha." }
+  - id: i.rueda.familia
+    node: rueda.lazos
+    priority: 70
+    when: { score: area.familia, lte: 50 }
+    effort: minutos
+    title: { es: Un mensaje sin motivo }
+    text: { es: "Escribe a alguien de tu familia sin pedir ni resolver nada: un recuerdo, una foto, un «me he acordado de ti»." }
+  - id: i.rueda.pareja
+    node: rueda.lazos
+    priority: 70
+    when: { score: area.pareja, lte: 50 }
+    effort: rato
+    title: { es: Un rato sin pantallas }
+    text: { es: "Si tienes pareja, propón un rato juntos con los móviles lejos y hazle una pregunta que nunca le hayas hecho. Si no la tienes y te gustaría, piensa en un sitio donde coincidir con gente que comparta tus aficiones." }
+  - id: i.rueda.amistad
+    node: rueda.lazos
+    priority: 70
+    when: { score: area.amistad, lte: 50 }
+    effort: minutos
+    title: { es: Un plan con día y hora }
+    text: { es: "En lugar de «a ver si quedamos», propón a una amistad un día y una hora concretos para algo sencillo: un café, un paseo, una llamada." }
+  - id: i.rueda.ocio
+    node: rueda.lazos
+    priority: 70
+    when: { score: area.ocio, lte: 50 }
+    effort: rato
+    title: { es: Una cita contigo }
+    text: { es: "Reserva en tu agenda un rato a la semana para algo que hagas solo porque te gusta, y trátalo como una cita que no se cancela." }
+  - id: i.rueda.puente
+    priority: 75
+    requires_lenses: [rueda]
+    when: { spread: { dims: [area.salud, area.dinero, area.carrera, area.crecimiento, area.familia, area.pareja, area.amistad, area.ocio], gte: 40, bind_high: fuerte, bind_low: flojo } }
+    effort: rato
+    title: { es: De lo que brilla a lo que espera }
+    text: { es: "Tu área de «{fuerte}» va bien y la de «{flojo}» espera. ¿Hay algo que te funcione en la primera (un horario, una persona, una costumbre) que podrías llevar a la segunda?" }
+  - id: i.rueda.cimientos
+    node: rueda.cimientos
+    priority: 10
+    effort: minutos
+    title: { es: Solo un punto más }
+    text: { es: "Elige el área de los cimientos que menos te convence y pregúntate qué haría falta para subirla un solo punto, no cinco. Apunta una cosa." }
+  - id: i.rueda.lazos
+    node: rueda.lazos
+    priority: 10
+    effort: minutos
+    title: { es: El mapa de tus lazos }
+    text: { es: "Escribe los nombres de cinco personas importantes para ti y, junto a cada una, cuándo hablasteis de verdad por última vez." }
+
+exercise:
+  id: e.rueda
+  effort: semana
+  title: { es: Una semana de equilibrio }
+  intro: { es: "Un plan de siete días para un área en sombra. No se trata de arreglarla, sino de darle un poco de luz cada día." }
+  steps:
+    - id: area
+      prompt: { es: "¿Qué área quieres cuidar esta semana y por qué esa?" }
+      hint: { es: "Mira tu Rueda: suele ayudar empezar por la que más te pesa, no por la más baja." }
+    - id: punto
+      prompt: { es: "Si esa área subiera un solo punto, ¿qué notarías distinto en tu día a día?" }
+    - id: gesto
+      prompt: { es: "Escribe un gesto pequeño que puedas repetir cada día de esta semana." }
+      hint: { es: "Que quepa en cinco minutos y que no dependa del ánimo." }
+    - id: obstaculo
+      prompt: { es: "¿Qué podría impedírtelo y qué harás si pasa?" }
+    - id: balance
+      prompt: { es: "Al acabar la semana: ¿qué cambió, aunque sea poco?" }
+  outro: { es: "Cuando quieras, vuelve a responder esa área en tu Rueda y mira si se ha movido." }
