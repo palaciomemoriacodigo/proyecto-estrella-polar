@@ -172,6 +172,11 @@ strings:
   cenital.tensions.help: { es: "Una tensión no es un fallo: es un lugar donde dos miradas tiran en direcciones distintas.", en: "A tension is not a flaw: it is a place where two perspectives pull in different directions." }
   cenital.no-tensions: { es: "Ninguna tensión a la vista.", en: "No tensions in sight." }
   cenital.lenses: { es: Cada rama, en: Each branch }
+  cenital.tab.finds: { es: Hallazgos, en: Findings }
+  cenital.tab.lenses: { es: Ramas, en: Branches }
+  cenital.tab.profile: { es: Perfil, en: Profile }
+  cenital.tab.world: { es: Miradas, en: Views }
+  cenital.tab.notes: { es: Matices, en: Nuances }
   cenital.lens-pending: { es: "Aún sin lectura.", en: "No reading yet." }
   cenital.profile: { es: Tu perfil común, en: Your shared profile }
   cenital.domains: { es: "Dominios que más se repiten", en: "Domains that recur most" }

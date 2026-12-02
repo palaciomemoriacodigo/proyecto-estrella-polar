@@ -626,3 +626,13 @@ A partir de 980 px de ancho, la pantalla del mapa usa hasta 1120 px: el mapa cre
 **Por qué.** El juego habla de «encender» nodos y el mapa lo dibujaba con círculos y una marca de verificación. Una llama se entiende sin leer nada, y el camino lleno de fuegos de colores enseña de un vistazo lo recorrido.
 
 **Calidad.** El estado no depende solo del color: apagado, con brasas y con llama tienen formas distintas, y el enlace de cada nodo sigue diciendo su nombre y su avance. La llama oscila con la regla de movimiento (D55). Además, en la pregunta, la miga ya no repite el nombre cuando la rama y el nodo se llaman igual («Las cuatro zonas · Las cuatro zonas»).
+
+## D62 · La vista cenital, por capítulos
+
+**Contexto.** La vista cenital había crecido hasta ocupar más de siete pantallas de móvil seguidas: hallazgos, pasos, miradas, ramas, perfil y matices uno tras otro.
+
+**Decisión.** Debajo de la cabecera y el avance, cinco pestañas al estilo de un menú de juego: «Hallazgos» (coincidencias, tensiones y el próximo pequeño paso), «Ramas», «Perfil», «Miradas» y «Matices». Cada pestaña lleva su icono y, si procede, una cifra (hallazgos, ramas con lectura, miradas activas, matices). En el móvil, icono encima y nombre debajo, las cinco a la vista; desde 560 px, en una línea. Las acciones (tu evolución, tarjeta, PDF, exportar) siguen abajo, fuera de las pestañas. Al imprimir salen todos los capítulos.
+
+**Por qué.** Lo primero que se quiere ver son los hallazgos; el resto se consulta. Por capítulos se llega a cada parte sin desplazarse por todo.
+
+**Calidad.** Patrón ARIA de pestañas: `tablist`, `tab` con `aria-selected` y `aria-controls`, `tabpanel` con `aria-labelledby`, tabulación a la pestaña activa y flechas, Inicio y Fin para moverse. Textos nuevos en `ui.yaml` (`cenital.tab.*`), pendientes de revisión.

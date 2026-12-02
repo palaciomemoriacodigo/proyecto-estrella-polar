@@ -107,6 +107,24 @@
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, x]) => ix.questions.has(q) && x.trim()).slice(-3),
   );
+  type Tab = 'finds' | 'lenses' | 'profile' | 'world' | 'notes';
+  let tab = $state<Tab>('finds');
+  const TABS = $derived<{ id: Tab; key: string; icon: string; count?: number }[]>([
+    { id: 'finds', key: 'cenital.tab.finds', icon: 'puente', count: d.rules.coincidences.length + d.rules.tensions.length },
+    { id: 'lenses', key: 'cenital.tab.lenses', icon: 'brote', count: withReading.length },
+    { id: 'profile', key: 'cenital.tab.profile', icon: 'cenital' },
+    { id: 'world', key: 'cenital.tab.world', icon: 'sendas', count: activeMods.length },
+    { id: 'notes', key: 'cenital.tab.notes', icon: 'diario', count: notes.length },
+  ]);
+  // Teclado de pestañas: flechas, Inicio y Fin (patrón ARIA).
+  function keyTab(e: KeyboardEvent, i: number) {
+    const n = TABS.length;
+    const to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    tab = TABS[to].id;
+    document.getElementById(`tab-${TABS[to].id}`)?.focus();
+  }
 </script>
 
 <section class="stack rise cenital">
@@ -132,141 +150,171 @@
     {/if}
   </div>
 
-  <!-- Coincidencias y tensiones -->
-  <h2>{t('cenital.coincidences')}</h2>
-  {#if d.rules.coincidences.length}
-    <ul class="rules">
-      {#each d.rules.coincidences as r}<li class="panel coincidence"><span class="seal" aria-hidden="true"><Icon name="puente" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
-    </ul>
-  {:else}
-    <p class="muted small">{t('cenital.no-coincidences')}</p>
-  {/if}
-
-  <h2>{t('cenital.tensions')}</h2>
-  {#if d.rules.tensions.length}
-    <ul class="rules">
-      {#each d.rules.tensions as r}<li class="panel tension"><span class="seal" aria-hidden="true"><Icon name="balanza" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
-    </ul>
-    <p class="muted small">{t('cenital.tensions.help')}</p>
-  {:else}
-    <p class="muted small">{t('cenital.no-tensions')}</p>
-  {/if}
-
-  <!-- Pequeños pasos: de lo que ves a lo que haces -->
-  <h2>{t('steps.cenital.title')}</h2>
-  {#if game.activeSteps.length}
-    <ul class="rules">
-      {#each game.activeSteps as s (s.id)}<li class="panel">→ {s.text}</li>{/each}
-    </ul>
-  {:else if d.prompts.length}
-    <p class="panel lore">{promptText(d.prompts[0])}</p>
-  {:else}
-    <p class="muted small">{t('steps.no-questions')}</p>
-  {/if}
-  <a class="btn no-print" href={href({ name: 'steps' })}>{game.activeSteps.length ? t('steps.go') : t('steps.start')}</a>
-
-  <!-- Miradas del mundo -->
-  <h2>{t('cenital.modifiers')}</h2>
-  <p class="muted small">{t('cenital.modifiers.help')}</p>
-  <div class="row no-print" role="group" aria-label={t('cenital.modifiers')}>
-    {#each content.modifiers as mod}
-      <button class="chip" aria-pressed={activeMods.includes(mod.id)} onclick={() => game.toggleModifier(mod.id)}>
-        {tx(mod.name)}
+  <!-- Capítulos: la vista cenital se lee por partes (D62). Al imprimir salen todas. -->
+  <div class="tabs no-print" role="tablist" aria-label={t('nav.cenital')}>
+    {#each TABS as tb, i (tb.id)}
+      <button
+        role="tab"
+        id="tab-{tb.id}"
+        aria-controls="panel-{tb.id}"
+        aria-selected={tab === tb.id}
+        tabindex={tab === tb.id ? 0 : -1}
+        class="tab"
+        onclick={() => (tab = tb.id)}
+        onkeydown={(e) => keyTab(e, i)}
+      >
+        <Icon name={tb.icon} size={20} />
+        <span class="tab-label">{t(tb.key)}</span>
+        {#if tb.count}<span class="tab-count">{tb.count}</span>{/if}
       </button>
     {/each}
   </div>
-  {#each content.modifiers.filter((m) => activeMods.includes(m.id)) as mod}
-    <div class="panel mirada">
-      <div class="spread">
-        <strong>{tx(mod.name)}</strong>
-        <a class="small no-print" href={href({ name: 'grimoire', id: mod.id })}>{tx(mod.byline)}</a>
-      </div>
-      <p class="lore">{tx(mod.tagline)}</p>
-      {#each d.modifiers[mod.id] ?? [] as r}
-        <p>{ruleText(r)}</p>
-      {:else}
-        <p class="muted small">{t('cenital.modifiers.quiet')}</p>
-      {/each}
-    </div>
-  {/each}
 
-  <!-- Cada rama -->
-  <h2>{t('cenital.lenses')}</h2>
-  <div class="cards">
-    {#each active as l}
-      {@const p = d.progress[l.id]}
-      <a class="panel card" href={href({ name: 'lens', id: l.id })}>
-        <Emblem icon={l.icon} color={content.groups.find((g) => g.id === l.group)?.color} glyph={tx(l.name).charAt(0)} state={p.status === 'complete' ? 'done' : 'active'} size={44} />
-        <div class="card-body">
-        <div class="spread">
-          <strong>{tx(l.name)}</strong>
-          <span class="badge" class:lit={lit(p.status)}>
-            {p.status === 'complete' ? t('status.complete') : p.status === 'provisional' ? t('status.provisional') : pct(p.progress)}
-          </span>
-        </div>
-        {#if lit(p.status)}
-          <span class="summary">{summarize(l, d.readings[l.id])}</span>
-        {:else}
-          <span class="muted small">{t('cenital.lens-pending')}</span>
-        {/if}
-        </div>
-      </a>
-    {/each}
+  <div class="tabpanel stack" role="tabpanel" id="panel-finds" aria-labelledby="tab-finds" hidden={tab !== 'finds'}>
+      <!-- Coincidencias y tensiones -->
+      <h2>{t('cenital.coincidences')}</h2>
+      {#if d.rules.coincidences.length}
+        <ul class="rules">
+          {#each d.rules.coincidences as r}<li class="panel coincidence"><span class="seal" aria-hidden="true"><Icon name="puente" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
+        </ul>
+      {:else}
+        <p class="muted small">{t('cenital.no-coincidences')}</p>
+      {/if}
+
+      <h2>{t('cenital.tensions')}</h2>
+      {#if d.rules.tensions.length}
+        <ul class="rules">
+          {#each d.rules.tensions as r}<li class="panel tension"><span class="seal" aria-hidden="true"><Icon name="balanza" size={22} /></span><span>{ruleText(r)}</span></li>{/each}
+        </ul>
+        <p class="muted small">{t('cenital.tensions.help')}</p>
+      {:else}
+        <p class="muted small">{t('cenital.no-tensions')}</p>
+      {/if}
+
+      <!-- Pequeños pasos: de lo que ves a lo que haces -->
+      <h2>{t('steps.cenital.title')}</h2>
+      {#if game.activeSteps.length}
+        <ul class="rules">
+          {#each game.activeSteps as s (s.id)}<li class="panel">→ {s.text}</li>{/each}
+        </ul>
+      {:else if d.prompts.length}
+        <p class="panel lore">{promptText(d.prompts[0])}</p>
+      {:else}
+        <p class="muted small">{t('steps.no-questions')}</p>
+      {/if}
+      <a class="btn no-print" href={href({ name: 'steps' })}>{game.activeSteps.length ? t('steps.go') : t('steps.start')}</a>
   </div>
 
-  <!-- Perfil común -->
-  <h2>{t('cenital.profile')}</h2>
-  {#if domains.length}
-    <h3>{t('cenital.domains')}</h3>
-    <ul class="chips">
-      {#each domains as dom}
-        <li class="badge lit">
-          {itemName('domains', dom.id)}
-          {#if dom.where.length}<span class="muted"> · {dom.where.map(dimName).join(', ')}</span>{/if}
-        </li>
-      {/each}
-    </ul>
-  {/if}
-  {#if topSel('valores', 3).length || topSel('estilo', 2).length}
-    <div class="grid2">
-      {#if topSel('valores', 3).length}
-        <div class="panel"><h3>{dimName('valores')}</h3><p>{topSel('valores', 3).map((k) => itemName('values', k)).join(' · ')}</p></div>
+  <div class="tabpanel stack" role="tabpanel" id="panel-lenses" aria-labelledby="tab-lenses" hidden={tab !== 'lenses'}>
+      <!-- Cada rama -->
+      <h2>{t('cenital.lenses')}</h2>
+      <div class="cards">
+        {#each active as l}
+          {@const p = d.progress[l.id]}
+          <a class="panel card" href={href({ name: 'lens', id: l.id })}>
+            <Emblem icon={l.icon} color={content.groups.find((g) => g.id === l.group)?.color} glyph={tx(l.name).charAt(0)} state={p.status === 'complete' ? 'done' : 'active'} size={44} />
+            <div class="card-body">
+            <div class="spread">
+              <strong>{tx(l.name)}</strong>
+              <span class="badge" class:lit={lit(p.status)}>
+                {p.status === 'complete' ? t('status.complete') : p.status === 'provisional' ? t('status.provisional') : pct(p.progress)}
+              </span>
+            </div>
+            {#if lit(p.status)}
+              <span class="summary">{summarize(l, d.readings[l.id])}</span>
+            {:else}
+              <span class="muted small">{t('cenital.lens-pending')}</span>
+            {/if}
+            </div>
+          </a>
+        {/each}
+      </div>
+  </div>
+
+  <div class="tabpanel stack" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden={tab !== 'profile'}>
+      <!-- Perfil común -->
+      <h2>{t('cenital.profile')}</h2>
+      {#if domains.length}
+        <h3>{t('cenital.domains')}</h3>
+        <ul class="chips">
+          {#each domains as dom}
+            <li class="badge lit">
+              {itemName('domains', dom.id)}
+              {#if dom.where.length}<span class="muted"> · {dom.where.map(dimName).join(', ')}</span>{/if}
+            </li>
+          {/each}
+        </ul>
       {/if}
-      {#if topSel('estilo', 2).length}
-        <div class="panel"><h3>{dimName('estilo')}</h3><p>{topSel('estilo', 2).map((k) => itemName('styles', k)).join(' · ')}</p></div>
+      {#if topSel('valores', 3).length || topSel('estilo', 2).length}
+        <div class="grid2">
+          {#if topSel('valores', 3).length}
+            <div class="panel"><h3>{dimName('valores')}</h3><p>{topSel('valores', 3).map((k) => itemName('values', k)).join(' · ')}</p></div>
+          {/if}
+          {#if topSel('estilo', 2).length}
+            <div class="panel"><h3>{dimName('estilo')}</h3><p>{topSel('estilo', 2).map((k) => itemName('styles', k)).join(' · ')}</p></div>
+          {/if}
+        </div>
       {/if}
-    </div>
-  {/if}
-  {#each shownScales as g}
-    <div class="panel scales">
-      <h3>{tx(g.lens.name)}</h3>
-      {#each g.dims as dim}
-        {@const v = d.profile.scales[dim]}
-        <div class="scale">
-          <span class="small">{dimName(dim)}</span>
-          <div class="bar" role="img" aria-label="{dimName(dim)}: {Math.round(v / 10)} / 10"><span style="width: {v}%"></span></div>
-          <span class="small num">{(v / 10).toFixed(1).replace(/\.0$/, '')}</span>
+      {#each shownScales as g}
+        <div class="panel scales">
+          <h3>{tx(g.lens.name)}</h3>
+          {#each g.dims as dim}
+            {@const v = d.profile.scales[dim]}
+            <div class="scale">
+              <span class="small">{dimName(dim)}</span>
+              <div class="bar" role="img" aria-label="{dimName(dim)}: {Math.round(v / 10)} / 10"><span style="width: {v}%"></span></div>
+              <span class="small num">{(v / 10).toFixed(1).replace(/\.0$/, '')}</span>
+            </div>
+          {/each}
         </div>
       {/each}
-    </div>
-  {/each}
-  {#if !domains.length && !shownScales.length}
-    <Say mood="think" size={52}><p>{t('cenital.profile.empty')}</p></Say>
-  {/if}
+      {#if !domains.length && !shownScales.length}
+        <Say mood="think" size={52}><p>{t('cenital.profile.empty')}</p></Say>
+      {/if}
+  </div>
 
-  <!-- Diario -->
-  <h2>{t('journal.notes')}</h2>
-  {#if notes.length}
-    {#each notes as [qid, text]}
-      <blockquote class="panel note">
-        <span class="muted small">{tx(ix.questions.get(qid)!.text)}</span>
-        <p class="lore">{text}</p>
-      </blockquote>
-    {/each}
-    <a class="small no-print" href={href({ name: 'journal' })}>{t('cenital.all-notes')}</a>
-  {:else}
-    <p class="muted small">{t('journal.empty')}</p>
-  {/if}
+  <div class="tabpanel stack" role="tabpanel" id="panel-world" aria-labelledby="tab-world" hidden={tab !== 'world'}>
+      <!-- Miradas del mundo -->
+      <h2>{t('cenital.modifiers')}</h2>
+      <p class="muted small">{t('cenital.modifiers.help')}</p>
+      <div class="row no-print" role="group" aria-label={t('cenital.modifiers')}>
+        {#each content.modifiers as mod}
+          <button class="chip" aria-pressed={activeMods.includes(mod.id)} onclick={() => game.toggleModifier(mod.id)}>
+            {tx(mod.name)}
+          </button>
+        {/each}
+      </div>
+      {#each content.modifiers.filter((m) => activeMods.includes(m.id)) as mod}
+        <div class="panel mirada">
+          <div class="spread">
+            <strong>{tx(mod.name)}</strong>
+            <a class="small no-print" href={href({ name: 'grimoire', id: mod.id })}>{tx(mod.byline)}</a>
+          </div>
+          <p class="lore">{tx(mod.tagline)}</p>
+          {#each d.modifiers[mod.id] ?? [] as r}
+            <p>{ruleText(r)}</p>
+          {:else}
+            <p class="muted small">{t('cenital.modifiers.quiet')}</p>
+          {/each}
+        </div>
+      {/each}
+  </div>
+
+  <div class="tabpanel stack" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden={tab !== 'notes'}>
+      <!-- Diario -->
+      <h2>{t('journal.notes')}</h2>
+      {#if notes.length}
+        {#each notes as [qid, text]}
+          <blockquote class="panel note">
+            <span class="muted small">{tx(ix.questions.get(qid)!.text)}</span>
+            <p class="lore">{text}</p>
+          </blockquote>
+        {/each}
+        <a class="small no-print" href={href({ name: 'journal' })}>{t('cenital.all-notes')}</a>
+      {:else}
+        <p class="muted small">{t('journal.empty')}</p>
+      {/if}
+  </div>
 
   <div class="row no-print">
     <a class="btn" href={href({ name: 'evolution' })}>{t('evolution.title')}</a>
@@ -281,6 +329,35 @@
 
 <style>
   .badge.lit .muted { color: #0b3a34; }
+  /* Pestañas como las de un menú de juego: la activa se une al contenido. */
+  .tabs {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 10px 0 0;
+    border-bottom: 3px solid var(--tinta);
+  }
+  .tab {
+    position: relative; display: grid; justify-items: center; gap: 3px; min-height: 58px; padding: 8px 2px 6px;
+    border: 2px solid var(--tinta); border-bottom: none; border-radius: 12px 12px 0 0;
+    background: var(--piedra); color: var(--ceniza); box-shadow: none; font-weight: 600; font-size: 0.78rem;
+  }
+  .tab:hover { color: var(--pergamino); }
+  .tab[aria-selected='true'] {
+    background: var(--niebla); color: var(--estrella-viva);
+    box-shadow: inset 0 3px 0 var(--estrella); transform: translateY(1px);
+  }
+  .tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab-count {
+    position: absolute; top: 4px; right: calc(50% - 26px);
+    min-width: 19px; height: 19px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px;
+    background: var(--tinta); color: var(--pergamino); font-size: 0.7rem; font-variant-numeric: tabular-nums;
+  }
+  .tab[aria-selected='true'] .tab-count { background: var(--estrella); color: var(--tinta); }
+  @media (min-width: 560px) {
+    .tab { display: flex; justify-content: center; gap: 6px; min-height: 48px; font-size: 0.9rem; }
+    .tab-count { position: static; }
+  }
+  .tabpanel[hidden] { display: none; }
+  .tabpanel > :global(h2:first-child) { margin-top: 0.6em; }
+  @media print { .tabpanel[hidden] { display: flex !important; } }
   /* Hallazgos: cada uno con su sello (puente: coinciden; balanza: tiran hacia lados distintos). */
   .seal {
     display: grid; place-items: center; flex: none;
