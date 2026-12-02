@@ -176,9 +176,6 @@
     <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width={w.width} height={w.height}>
       <rect x="0" y="0" width={w.width} height={w.height} fill="url(#fade-x)" />
     </mask>
-    {#each w.stops.filter((s) => s.kind === 'node') as s}
-      <clipPath id="clip-{s.id.replace(/\./g, '-')}"><circle cx={s.x} cy={s.y} r={R - 1.5} /></clipPath>
-    {/each}
   </defs>
 
   <g aria-hidden="true">
@@ -297,11 +294,20 @@
             {/each}
           {/if}
           {#if node.bridge}<circle cx={s.x} cy={s.y} r={R + 5} class="bridge-ring" />{/if}
-          <circle cx={s.x} cy={s.y} r={R} class="node-body" />
+          <!-- Cada nodo es un brasero de piedra: apagado, con brasas según lo respondido, o encendido con la llama de su región. -->
+          <circle cx={s.x} cy={s.y} r={R + 5} class="hit" />
+          {#if ns.lit}<circle cx={s.x} cy={s.y - 8} r="17" class="node-glow" />{/if}
+          <ellipse cx={s.x} cy={s.y + 10} rx="12" ry="3.6" class="node-shadow" />
+          <path d="M {s.x - 6.5} {s.y + 10} L {s.x - 4.5} {s.y + 3} H {s.x + 4.5} L {s.x + 6.5} {s.y + 10} Z" class="node-foot" />
+          <path d="M {s.x - 11.5} {s.y - 3} Q {s.x - 10} {s.y + 5.5} {s.x} {s.y + 5.5} Q {s.x + 10} {s.y + 5.5} {s.x + 11.5} {s.y - 3} Z" class="node-body" />
+          <ellipse cx={s.x} cy={s.y - 3} rx="11.5" ry="3.8" class="node-mouth" />
           {#if !ns.lit && frac > 0}
-            <rect x={s.x - R} y={s.y + R - 2 * R * frac} width={2 * R} height={2 * R * frac} class="node-level" clip-path="url(#clip-{s.id.replace(/\./g, '-')})" />
+            <ellipse cx={s.x} cy={s.y - 3} rx={4 + 6.5 * frac} ry={1.4 + 1.9 * frac} class="node-ember" />
           {/if}
-          {#if ns.lit}<path d="M {s.x - 5} {s.y + 0.5} l 3.4 3.4 l 6.6 -7" class="tick" />{/if}
+          {#if ns.lit}
+            <path d="M {s.x} {s.y - 24} C {s.x + 8} {s.y - 15}, {s.x + 8} {s.y - 6}, {s.x} {s.y - 4} C {s.x - 8} {s.y - 6}, {s.x - 8} {s.y - 15}, {s.x} {s.y - 24} Z" class="flame-out" />
+            <path d="M {s.x} {s.y - 15} C {s.x + 3.5} {s.y - 10}, {s.x + 3.5} {s.y - 6}, {s.x} {s.y - 5} C {s.x - 3.5} {s.y - 6}, {s.x - 3.5} {s.y - 10}, {s.x} {s.y - 15} Z" class="flame-in" />
+          {/if}
         </g>
       </a>
     {:else}
@@ -460,14 +466,23 @@
   .gate-cloth { fill: var(--c); stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
   .gate-name { font-family: var(--f-titulo); font-weight: 800; font-size: 15px; fill: var(--tinta); }
 
-  .node-body { fill: var(--tinta); stroke: var(--pergamino); stroke-width: 2.5; }
-  .node-level { fill: var(--c); opacity: 0.7; }
-  .node.lit .node-body { fill: var(--c); stroke: var(--tinta); }
-  .tick { fill: none; stroke: var(--tinta); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .node .hit { fill: transparent; }
+  .node-shadow { fill: rgb(10 7 13 / 0.45); }
+  .node-foot { fill: #4b3d52; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; }
+  .node-body { fill: #7a6a80; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; }
+  .node-mouth { fill: #1a1320; stroke: var(--tinta); stroke-width: 2.2; }
+  .node-ember { fill: var(--c); opacity: 0.85; animation: ember 2.4s ease-in-out infinite; }
+  @keyframes ember { 50% { opacity: 0.5; } }
+  .node.lit .node-body { fill: color-mix(in oklab, var(--c) 45%, #7a6a80); }
+  .node.lit .node-mouth { fill: color-mix(in oklab, var(--c) 60%, #1a1320); }
+  .node-glow { fill: var(--c); opacity: 0.22; }
+  .flame-out { fill: var(--c); stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 100%; animation: nodeflame 1.3s ease-in-out infinite alternate; }
+  .flame-in { fill: var(--pergamino); opacity: 0.9; pointer-events: none; transform-box: fill-box; transform-origin: 50% 100%; animation: nodeflame 1.3s ease-in-out infinite alternate-reverse; }
+  @keyframes nodeflame { from { transform: scale(1, 1); } to { transform: scale(0.9, 1.1); } }
   .bridge-ring { fill: none; stroke: var(--escarcha); stroke-width: 2; stroke-dasharray: 3 3; }
   .beacon { fill: none; stroke: var(--pergamino); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: beacon 1.6s ease-out infinite; }
   @keyframes beacon { from { transform: scale(0.7); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
-  .node.next .node-body { stroke-width: 3.5; }
+  .node.next .node-mouth { stroke: var(--pergamino); stroke-width: 2.6; }
 
   .lens-label { pointer-events: none; }
   .lens-name { font-family: var(--f-titulo); font-weight: 700; font-size: 14px; fill: var(--pergamino); paint-order: stroke; stroke: var(--tinta); stroke-width: 5px; stroke-linejoin: round; }
@@ -509,7 +524,7 @@
   }
   a { cursor: pointer; }
   a:focus-visible { outline: none; }
-  a:focus-visible .node-body { stroke: #fff; stroke-width: 4.5; }
+  a:focus-visible .node-body, a:focus-visible .node-mouth { stroke: #fff; stroke-width: 3.5; }
   /* Área de toque del edificio: invisible salvo con el foco del teclado. */
   .hit { fill: transparent; stroke: none; }
   a:focus-visible .hit { stroke: #fff; stroke-width: 3; stroke-dasharray: 5 4; }

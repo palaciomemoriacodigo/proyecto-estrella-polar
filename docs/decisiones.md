@@ -618,3 +618,11 @@ A partir de 980 px de ancho, la pantalla del mapa usa hasta 1120 px: el mapa cre
 **Por qué.** El dueño del proyecto juega también en el ordenador. Un juego de escritorio usa el ancho con paneles laterales, no deja márgenes vacíos.
 
 **Calidad.** El cuaderno es un `aside` con nombre accesible; el botón de cada región tiene su etiqueta («Ver La Brújula en el mapa»). Textos nuevos en `ui.yaml` (`tree.journey`, `tree.lit`, `tree.here`, `tree.locate`), pendientes de revisión.
+
+## D61 · Los nodos son braseros
+
+**Decisión.** En el mapa, cada nodo deja de ser un círculo y pasa a ser un brasero de piedra. Apagado, la boca está oscura; a medida que respondes sus preguntas aparecen brasas del color de la región, más grandes cuanto más avanzas; al encenderlo arde una llama de ese color, con un halo. El siguiente nodo tiene la boca bordeada en claro y conserva el pulso. El área táctil es un círculo invisible algo mayor que el dibujo.
+
+**Por qué.** El juego habla de «encender» nodos y el mapa lo dibujaba con círculos y una marca de verificación. Una llama se entiende sin leer nada, y el camino lleno de fuegos de colores enseña de un vistazo lo recorrido.
+
+**Calidad.** El estado no depende solo del color: apagado, con brasas y con llama tienen formas distintas, y el enlace de cada nodo sigue diciendo su nombre y su avance. La llama oscila con la regla de movimiento (D55). Además, en la pregunta, la miga ya no repite el nombre cuando la rama y el nodo se llaman igual («Las cuatro zonas · Las cuatro zonas»).

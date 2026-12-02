@@ -207,7 +207,7 @@
     <section class="stack rise" style:--region={regionColor}>
       <div class="spread small">
         <a href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
-        {#if lens}<span class="muted">{tx(lens.name)}{node ? ` · ${tx(node.name)}` : ''}</span>{/if}
+        {#if lens}<span class="muted">{tx(lens.name)}{node && tx(node.name) !== tx(lens.name) ? ` · ${tx(node.name)}` : ''}</span>{/if}
       </div>
       {#if queue.length > 1}
         <div
