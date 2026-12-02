@@ -38,6 +38,15 @@
   const reading = $derived(
     content.lenses.filter((l) => ideas.some((x) => x.lens === l.id) && l.credits.links.length),
   );
+  // Prácticas y lecturas verificadas en las que se apoyan tus ideas y ejercicios (sin repetir).
+  const practices = $derived.by(() => {
+    const seen = new Set<string>();
+    const all = [
+      ...ideas.filter((x) => x.source).map((x) => ({ id: x.id, ...x.source! })),
+      ...(content.exercises ?? []).filter((e) => e.source && started(e.lens)).map((e) => ({ id: e.id, ...e.source! })),
+    ];
+    return all.filter((p) => !seen.has(p.url) && !!seen.add(p.url));
+  });
   const steps = $derived(game.state!.steps);
   const active = $derived(game.activeSteps.filter(fromIdea));
   // Lo probado: pasos cumplidos que nacieron de una idea, del más reciente al más antiguo.
@@ -81,7 +90,10 @@
       {:else}
         <p class="muted small">{t('plan.active.none')}</p>
       {/if}
-      <a class="small" href={href({ name: 'steps' })}>{t('steps.go')}</a>
+      <div class="row">
+        <a class="small" href={href({ name: 'steps' })}>{t('steps.go')}</a>
+        <button class="ghost small-btn no-print" onclick={() => print()}>{t('plan.print')}</button>
+      </div>
     </section>
 
     {#if tried.length}
@@ -164,9 +176,19 @@
       </details>
     {/each}
 
-    {#if reading.length}
+    {#if reading.length || practices.length}
       <details class="deeper-box">
-        <summary><Icon name="grimorio" size={20} /> <span>{t('plan.deeper')}</span> <span class="r-count small">{t('plan.deeper.count', { n: reading.length })}</span></summary>
+        <summary><Icon name="grimorio" size={20} /> <span>{t('plan.deeper')}</span> <span class="r-count small">{t('plan.deeper.count', { n: reading.length + practices.length })}</span></summary>
+        {#if practices.length}
+          <h3 class="ex-title">{t('plan.practices')}</h3>
+          <p class="muted small">{t('plan.practices.help')}</p>
+          <ul class="practices">
+            {#each practices as p (p.url)}
+              <li><a href={p.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${p.id}:src`)}>{p.label}</a></li>
+            {/each}
+          </ul>
+          <h3 class="ex-title">{t('plan.works')}</h3>
+        {/if}
         <p class="muted small">{t('plan.deeper.help')}</p>
         <ul class="deeper">
           {#each reading as l (l.id)}
@@ -188,6 +210,7 @@
 
 <style>
   .now, .tried { display: grid; gap: 8px; }
+  .small-btn { min-height: 44px; padding: 0.3em 0.9em; }
   .h-small { margin: 0; font-size: 1.15rem; }
   .h-small::after { display: none; }
   .active { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
@@ -224,6 +247,12 @@
   .deeper-box[open] { padding-bottom: 14px; }
   .deeper-box summary { display: flex; align-items: center; gap: 8px; min-height: 56px; cursor: pointer; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; }
   .deeper { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .practices { margin: 0 0 6px; padding-left: 1.2em; display: grid; gap: 4px; }
   .deeper ul { margin: 6px 0 0; padding-left: 1.2em; }
   .lens-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-titulo); font-weight: 700; }
+  /* Al imprimir, el plan es una hoja: sin botones ni desplegables. */
+  @media print {
+    .more { display: none !important; }
+    :global(.idea .take), :global(.outcome .opts) { display: none !important; }
+  }
 </style>

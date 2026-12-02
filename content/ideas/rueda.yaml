@@ -10,6 +10,7 @@ ideas:
     effort: semana
     title: { es: Diez minutos de paseo }
     text: { es: "Durante una semana, sal a caminar diez minutos al día sin más objetivo que fijarte en cómo vuelves. Si un día no puedes, retómalo al siguiente sin compensar." }
+    source: { label: "Savoring Walk (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/savoring_walk" }
   - id: i.rueda.dinero
     node: rueda.cimientos
     priority: 70
@@ -17,6 +18,7 @@ ideas:
     effort: semana
     title: { es: Una semana mirando a dónde va }
     text: { es: "Apunta durante una semana en qué se va el dinero, sin juzgarte ni cambiar nada. Al final, marca un gasto que te dio poco y otro que te dio mucho." }
+    source: { label: "Aprendemos a planificar nuestras finanzas personales (Banco de España, PDF)", url: "https://clientebancario.bde.es/f/webcb/RCL/ActualidadEducacionFinanciera/Iniciativas/Gestiondelasfinanzaspersonales.pdf" }
   - id: i.rueda.carrera
     node: rueda.cimientos
     priority: 70
@@ -84,6 +86,7 @@ exercise:
   effort: semana
   title: { es: Una semana de equilibrio }
   intro: { es: "Un plan de siete días para un área en sombra. No se trata de arreglarla, sino de darle un poco de luz cada día." }
+  source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés)", url: "https://tinyhabits.com/" }
   steps:
     - id: area
       prompt: { es: "¿Qué área quieres cuidar esta semana y por qué esa?" }

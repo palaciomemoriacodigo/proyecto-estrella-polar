@@ -18,6 +18,8 @@ export interface Shown {
   text: string;
   /** Hallazgos: coincidencia o tensión (da el color y la etiqueta). */
   kind?: 'coincidence' | 'tension';
+  /** Práctica o lectura verificada en la que se apoya (D69). */
+  source?: { label: string; url: string };
 }
 
 const fill = (txt: Text, vars: Record<string, RuleVar>) =>
@@ -47,6 +49,7 @@ export function shownIdeas(): Shown[] {
       effort: idea.effort,
       title: fill(idea.title, vars),
       text: fill(idea.text, vars),
+      source: idea.source,
     }));
 }
 

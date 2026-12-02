@@ -22,12 +22,14 @@ ideas:
     effort: semana
     title: { es: Decir que no para decir que sí }
     text: { es: "Tu foco apunta a «{x}». Haz una lista de lo que te quita tiempo y no va hacia ahí, y elige una cosa a la que decir que no este mes." }
+    source: { label: "Best New Year's Resolution? A «Stop Doing» List (Jim Collins; en inglés)", url: "https://jimcollins.com/article_topics/articles/best-new-years.html" }
 
 exercise:
   id: e.erizo
   effort: rato
   title: { es: Tu foco en una frase }
   intro: { es: "Tres preguntas para acotar dónde poner tu energía y una frase para recordarlo." }
+  source: { label: "Best New Year's Resolution? A «Stop Doing» List (Jim Collins; en inglés)", url: "https://jimcollins.com/article_topics/articles/best-new-years.html" }
   steps:
     - id: mejor
       prompt: { es: "¿En qué podrías llegar a ser de lo mejor de tu entorno, con tiempo y práctica?" }

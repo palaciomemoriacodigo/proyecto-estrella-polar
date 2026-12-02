@@ -8,6 +8,7 @@ ideas:
     effort: semana
     title: { es: Tres cosas que fueron bien }
     text: { es: "Durante una semana, antes de dormir, apunta tres cosas que hayan ido bien ese día, por pequeñas que sean, y qué papel tuviste tú en ellas." }
+    source: { label: "Three Good Things (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/three-good-things" }
   - id: i.perma.e
     node: perma.chispa
     priority: 70
@@ -22,6 +23,7 @@ ideas:
     effort: minutos
     title: { es: Un agradecimiento concreto }
     text: { es: "Escribe a alguien que te haya ayudado alguna vez y cuéntale qué hizo y qué cambió para ti. Cuanto más concreto, mejor." }
+    source: { label: "Gratitude Letter (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/gratitude_letter" }
   - id: i.perma.m
     node: perma.cima
     priority: 70
@@ -43,6 +45,7 @@ ideas:
     effort: minutos
     title: { es: Tu pilar de apoyo }
     text: { es: "Tu pilar más firme es «{x}». Cuando una semana se tuerza, ¿qué gesto de ese pilar te ayuda a recolocarte? Apúntalo para tenerlo a mano." }
+    source: { label: "Use Your Strengths (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/use_your_strengths" }
   - id: i.perma.chispa
     node: perma.chispa
     priority: 10
@@ -67,6 +70,7 @@ exercise:
   effort: semana
   title: { es: Inventario de tus pilares }
   intro: { es: "Una semana para mirar tus cinco pilares en tu día a día, no en un cuestionario." }
+  source: { label: "Three Good Things (Greater Good in Action, UC Berkeley; en inglés)", url: "https://ggia.berkeley.edu/practice/three-good-things" }
   steps:
     - id: bien
       prompt: { es: "Tres cosas que hoy fueron bien y qué papel tuviste en ellas." }

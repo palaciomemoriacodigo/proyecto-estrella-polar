@@ -36,6 +36,7 @@ ROUTES = [
     ("portada: rumbo y estilo", None, "click:.primary.big"),
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
+    ("árbol con un paso de hace días", {**HALF, "steps": [{"id": "s1", "text": "Apunta en qué se va el dinero", "created": "2020-01-01T00:00:00Z", "prompt": "i.rueda.dinero"}]}, "#/"),
     ("presentación del viaje", HALF, "#/prologo"),
     ("viaje", HALF, "#/viaje"),
     *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico", "eudaimonia"]],

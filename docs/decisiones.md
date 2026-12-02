@@ -696,3 +696,14 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Por qué.** Muchas ideas sin orden paralizan; tres con su porqué invitan a empezar. Y la ayuda sirve de verdad si se ajusta a lo que le pasa a cada persona al probar: lo que funciona se amplía, lo que no se cambia.
 
 **Calidad.** La validación comprueba que las variables de `propose` estén ligadas por la condición de la regla; tests de que cada rama activa trae ideas y ejercicio y de las variables sueltas. axe en 42 pantallas, más la vista cenital con las propuestas desplegadas. Textos nuevos (propuestas de las reglas y `plan.*`, `outcome.*`, `cenital.try`), pendientes de revisión.
+
+## D69 · Prácticas con fuente, el búho pregunta por los pasos atascados y el plan se imprime
+
+**Decisión.**
+- **Fuentes verificadas.** Una idea o un ejercicio puede llevar `source` (etiqueta y enlace) cuando se apoya en una práctica publicada. Se añadieron nueve, comprobadas una a una antes de enlazarlas: cinco prácticas de Greater Good in Action (UC Berkeley: Three Good Things, Gratitude Letter, Use Your Strengths, Savoring Walk y Best Possible Self), el artículo de Jim Collins sobre la lista de «dejar de hacer», la web oficial de Tiny Habits (BJ Fogg), la charla TED de Csikszentmihalyi sobre el flujo y la guía «Aprendemos a planificar nuestras finanzas personales» del Banco de España. Se ven como «Para saber más» en la tarjeta de la idea y en el ejercicio, y reunidas en «Tu plan › Para profundizar › Prácticas en las que se apoyan tus ideas», junto a las obras de cada rama. Las que están en inglés lo dicen en la etiqueta. Abrirlas cuenta como fuente abierta.
+- **Pasos atascados.** Si un pequeño paso lleva siete días o más en marcha, el búho lo menciona en el cuaderno del mapa («Llevas 12 días con…») e invita a hacerlo más pequeño o dejarlo sin culpa.
+- **Imprimir mi plan.** «Tu plan» tiene un botón para imprimirlo o guardarlo en PDF, sin los botones de acción.
+
+**Por qué.** Las ideas son nuestras, pero varias nacen de prácticas con autor: enlazarlas da crédito y permite profundizar a quien quiera. Y el acompañamiento no termina al proponerse algo: lo que se atasca necesita un recordatorio amable, no una alarma.
+
+**Calidad.** Las fuentes son modelos `Link` validados (URL http/https). Enlaces dentro del bocadillo del búho en tinta sobre pergamino para que tengan contraste. axe incluye el mapa con un paso de hace días.

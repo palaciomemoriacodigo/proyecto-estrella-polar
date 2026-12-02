@@ -377,6 +377,7 @@ Además de reflejar, el juego **propone**: cada rama tiene ideas concretas para 
 - **Me lo propongo:** convierte la idea en un pequeño paso en marcha (Kaizen, máximo 3), con la idea como origen.
 - **Hallazgos que proponen (D68):** cada regla puede llevar `propose`, una invitación a partir de esa coincidencia o tensión, visible en la vista cenital y en «Tu plan».
 - **Por dónde empezar (D68):** «Tu plan» abre con como mucho tres propuestas con su porqué (una tensión, tu rumbo y algo de unos minutos).
+- **Fuentes (D69):** las ideas y ejercicios que se apoyan en una práctica publicada la enlazan («Para saber más»), verificada antes de añadirla.
 - **¿Cómo te fue? (D68):** al cumplir un paso nacido de una idea, «Me sirvió / A medias / No encajó» lleva a repetirlo más grande, más pequeño o a otra idea de la misma rama.
 
 ## Catálogo de reglas

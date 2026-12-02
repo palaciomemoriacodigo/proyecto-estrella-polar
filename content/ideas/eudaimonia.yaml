@@ -8,6 +8,7 @@ ideas:
     effort: semana
     title: { es: Un hábito de un minuto }
     text: { es: "Elige una virtud que quieras practicar y conviértela en un gesto de un minuto atado a algo que ya haces (después del café, al salir de casa)." }
+    source: { label: "Tiny Habits (BJ Fogg, web oficial; en inglés)", url: "https://tinyhabits.com/" }
   - id: i.vida.medida
     node: eudaimonia.caracter
     priority: 70

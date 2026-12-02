@@ -26,6 +26,16 @@
   const hereGroup = $derived(nextLens ? content.groups.find((g) => g.id === nextLens.group) : undefined);
 
   const ideaCount = $derived(shownIdeas().length + findingIdeas().length);
+  // Un paso en marcha desde hace una semana o más: el búho pregunta cómo va (D69).
+  const stale = $derived.by(() => {
+    const now = Date.now();
+    const old = game.activeSteps
+      .map((s) => ({ s, days: Math.floor((now - Date.parse(s.created)) / 86400000) }))
+      .filter((x) => Number.isFinite(x.days) && x.days >= 7)
+      .sort((a, b) => b.days - a.days);
+    return old[0];
+  });
+  const short = (txt: string) => (txt.length > 70 ? `${txt.slice(0, 68).trimEnd()}…` : txt);
 
   function goTo(gid: string) {
     document.getElementById(`map-${gid}`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
@@ -65,6 +75,13 @@
       <a class="btn primary side-cta" href={href({ name: 'travel' })}>{t('tree.continue')}</a>
     {:else if !d.next}
       <Say mood="happy" size={48}><p>{t('tree.all-lit')}</p></Say>
+    {/if}
+
+    {#if stale}
+      <Say mood="think" size={44}>
+        <p>{t('plan.checkin', { step: short(stale.s.text), n: stale.days })}</p>
+        <a class="small" href={href({ name: 'steps' })}>{t('steps.go')}</a>
+      </Say>
     {/if}
 
     {#if game.state!.settings.focus}

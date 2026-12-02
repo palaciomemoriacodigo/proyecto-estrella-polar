@@ -121,7 +121,7 @@
       <div class="lvl">
         <span class="lvl-name">{tx(level.name)}</span>
         <span class="xp-bar" aria-hidden="true"><span style:width="{Math.round(levelPct * 100)}%"></span></span>
-        <span class="xp small">{game.derived.progression.xp}{#if game.derived.progression.next_level_xp}<span class="xp-next"> / {game.derived.progression.next_level_xp}</span>{/if} XP</span>
+        <span class="xp small">{game.derived.progression.xp}{#if game.derived.progression.next_level_xp}<span class="xp-next">{` / ${game.derived.progression.next_level_xp}`}</span>{/if} XP</span>
       </div>
     {/if}
     <nav>

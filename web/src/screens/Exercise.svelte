@@ -37,6 +37,9 @@
       </div>
     </header>
     <p class="lore">{tx(ex.intro)}</p>
+    {#if ex.source}
+      <p class="small no-print">{t('idea.source')}: <a href={ex.source.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${ex.id}:src`)}>{ex.source.label}</a></p>
+    {/if}
     <p class="muted small">{t('exercise.progress', { n: done, total: ex.steps.length })}</p>
 
     <!-- Los pasos sí son una secuencia: van numerados. -->

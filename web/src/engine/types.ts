@@ -197,6 +197,8 @@ export interface Idea {
   effort: Effort;
   title: Text;
   text: Text;
+  /** Práctica o lectura verificada en la que se apoya (D69). */
+  source?: { label: string; url: string };
 }
 export interface Exercise {
   id: string;
@@ -206,6 +208,7 @@ export interface Exercise {
   intro: Text;
   steps: { id: string; prompt: Text; hint?: Text }[];
   outro?: Text;
+  source?: { label: string; url: string };
 }
 
 export interface Achievement { id: string; when: Record<string, { gte?: number; lte?: number }>; name: Text; description: Text; icon?: string }

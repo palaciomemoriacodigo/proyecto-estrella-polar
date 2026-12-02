@@ -34,6 +34,11 @@
   </div>
   <h3>{shown.title}</h3>
   <p class="text">{shown.text}</p>
+  {#if shown.source}
+    <a class="src small" href={shown.source.url} target="_blank" rel="noopener noreferrer" onclick={() => game.openSource(`${shown.id}:src`)}>
+      {t('idea.source')}: {shown.source.label}
+    </a>
+  {/if}
   <div class="act">
     {#if step?.done}
       <span class="badge lit">✓ {t('idea.done')}</span>
@@ -64,6 +69,7 @@
   .effort { display: inline-flex; align-items: center; gap: 4px; }
   h3 { margin: 0; font-size: 1.15rem; }
   .text { margin: 0; font-family: var(--f-lore); font-size: 1.06rem; line-height: 1.45; color: var(--pergamino); }
+  .src { justify-self: start; color: var(--escarcha); }
   .act { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 4px; }
   .take { min-height: 44px; }
   a.badge { text-decoration: none; }

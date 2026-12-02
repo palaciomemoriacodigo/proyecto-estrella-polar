@@ -14,6 +14,8 @@
 </div>
 
 <style>
+  /* Enlaces dentro del bocadillo: tinta sobre pergamino, para que se lean. */
+  .bubble :global(a) { color: #3a2a7a; font-weight: 600; }
   .say { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px; }
   .bubble {
     position: relative;

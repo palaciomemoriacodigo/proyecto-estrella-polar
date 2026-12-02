@@ -45,6 +45,8 @@ strings:
   tree.cenital: { es: Ver la vista cenital, en: See the overview }
   nav.plan: { es: Plan, en: Plan }
   plan.title: { es: Tu plan, en: Your plan }
+  plan.checkin: { es: "Llevas {n} días con «{step}». ¿Cómo va? Si se ha atascado, hazlo más pequeño o déjalo sin culpa.", en: "You've had «{step}» going for {n} days. How is it going? If it's stuck, make it smaller or let it go, guilt-free." }
+  plan.print: { es: Imprimir mi plan, en: Print my plan }
   plan.start: { es: Por dónde empezar, en: Where to start }
   plan.start.help: { es: "Tres propuestas elegidas entre todas, cada una con su porqué. Si no te encajan, más abajo tienes el resto.", en: "Three suggestions picked from all of them, each with its reason. If they don't fit, the rest are below." }
   plan.why.tension: { es: "Porque es una tensión de tu vista cenital", en: "Because it's a tension in your overview" }
@@ -80,6 +82,10 @@ strings:
   plan.less: { es: Ver menos, en: See less }
   plan.exercises: { es: Ejercicios guiados, en: Guided exercises }
   plan.deeper: { es: Para profundizar, en: Go deeper }
+  plan.practices: { es: Prácticas en las que se apoyan tus ideas, en: Practices behind your ideas }
+  plan.practices.help: { es: "Algunas ideas y ejercicios se inspiran en prácticas publicadas. Aquí tienes el original para saber más.", en: "Some ideas and exercises draw on published practices. Here are the originals if you want to know more." }
+  plan.works: { es: Las obras de cada rama, en: The works behind each branch }
+  idea.source: { es: Para saber más, en: Learn more }
   plan.deeper.count: { es: "{n} obras", en: "{n} works" }
   plan.deeper.help: { es: "Las obras de las que nace cada rama que te propone algo. También están en el Grimorio.", en: "The works behind each branch that suggests something to you. They are also in the Grimoire." }
   plan.mirror: { es: "Son ideas para probar, no consejos profesionales: tú decides cuáles encajan contigo.", en: "These are ideas to try, not professional advice: you decide which ones fit you." }

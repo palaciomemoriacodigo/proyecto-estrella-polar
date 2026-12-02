@@ -609,6 +609,8 @@ class Idea(Strict):
     effort: Effort
     title: Text
     text: Text
+    # Práctica o lectura verificada en la que se apoya la idea (D69): crédito y «saber más».
+    source: Link | None = None
 
 
 class ExerciseStep(Strict):
@@ -626,6 +628,7 @@ class Exercise(Strict):
     intro: Text
     steps: Annotated[list[ExerciseStep], Field(min_length=2)]
     outro: Text | None = None
+    source: Link | None = None
 
 
 class IdeasFile(Strict):
