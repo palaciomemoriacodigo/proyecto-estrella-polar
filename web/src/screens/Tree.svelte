@@ -74,7 +74,15 @@
       </Say>
       <a class="btn primary side-cta" href={href({ name: 'travel' })}>{t('tree.continue')}</a>
     {:else if !d.next}
-      <Say mood="happy" size={48}><p>{t('tree.all-lit')}</p></Say>
+      <!-- Fin del viaje (D75): el mapa está entero; lo siguiente es caminarlo. -->
+      <Say mood="happy" size={48}>
+        <p>{t('tree.all-lit')}</p>
+        <p class="guide-line">{t('tree.done.next')}</p>
+      </Say>
+      {#if ideaCount}<a class="btn primary side-cta" href={href({ name: 'plan' })}>{t('tree.done.plan')}</a>{/if}
+      {#if !game.state!.snapshots.length}
+        <p class="small muted">{t('tree.done.snapshot')} <a href={href({ name: 'evolution' })}>{t('evolution.title')}</a></p>
+      {/if}
     {/if}
 
     {#if stale}
@@ -93,7 +101,7 @@
       {/if}
     {/if}
     <div class="row">
-      {#if ideaCount}<a class="btn plan-btn" href={href({ name: 'plan' })}>{t('tree.plan', { n: ideaCount })}</a>{/if}
+      {#if ideaCount && d.next}<a class="btn plan-btn" href={href({ name: 'plan' })}>{t('tree.plan', { n: ideaCount })}</a>{/if}
       <a class="btn ghost" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
       {#if game.activeSteps.length}
         <a class="btn ghost" href={href({ name: 'steps' })}>{t('steps.tree', { n: game.activeSteps.length })}</a>
@@ -137,6 +145,8 @@
   </aside>
   {#if d.next}
     <div class="cta"><a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a></div>
+  {:else if ideaCount}
+    <div class="cta"><a class="btn primary" href={href({ name: 'plan' })}>{t('tree.done.plan')}</a></div>
   {/if}
 </section>
 

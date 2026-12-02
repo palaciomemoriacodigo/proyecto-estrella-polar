@@ -770,3 +770,14 @@ Con esta entrega, dos arreglos de pantalla ancha: en la pantalla de título, la 
 **Por qué.** El calendario de la propia persona es el único recordatorio que funciona sin backend y sin pedir permisos. El texto del paso sale del navegador solo dentro de un fichero que descarga quien juega, igual que la exportación de la partida.
 
 **Calidad.** Tests del escape de texto, del plegado de líneas a 75 octetos sin partir caracteres UTF-8, de las líneas CRLF y del cálculo de la fecha al cambiar de mes. El fichero descargado se comprobó con la librería `icalendar` de Python. La prueba de accesibilidad del CI abre el plegable.
+
+## D75 · Al llegar a la cumbre, el plan pasa a primer plano
+
+**Contexto.** Con los 29 nodos encendidos, el árbol se quedaba sin botón principal: desaparecía «Continuar el viaje» y lo que quedaba era «Tu plan · 59 ideas» como botón secundario, entre otros iguales. Justo cuando el juego tiene más que ofrecer para la vida de quien juega, no decía qué hacer.
+
+**Decisión.**
+- El búho añade: «Ya conoces el mapa entero. Ahora toca caminarlo: tu plan reúne lo que tus respuestas te proponen probar, empezando por tres».
+- «Abrir tu plan» pasa a ser el botón principal, en el mismo sitio que tenía «Continuar el viaje» (fijo al pie en el móvil, en el panel lateral en escritorio).
+- Si aún no hay ninguna instantánea, una línea invita a guardar cómo estás hoy en «Tu evolución» para compararlo dentro de unos meses.
+
+**Por qué.** El final del mapa es el principio de lo que importa (D67): probar ideas, dar pasos y volver a mirarse más adelante.

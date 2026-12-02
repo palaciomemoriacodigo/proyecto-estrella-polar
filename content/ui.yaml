@@ -162,6 +162,9 @@ strings:
   settings.motion.on: { es: "Con animaciones", en: "With animations" }
   settings.motion.off: { es: "Sin animaciones", en: "Without animations" }
   tree.all-lit: { es: Has encendido todo lo que hay por ahora. Pronto se abrirán nuevas ramas., en: You have lit everything there is for now. New branches will open soon. }
+  tree.done.next: { es: "Ya conoces el mapa entero. Ahora toca caminarlo: tu plan reúne lo que tus respuestas te proponen probar, empezando por tres.", en: "You know the whole map now. Time to walk it: your plan gathers what your answers suggest trying, starting with three." }
+  tree.done.plan: { es: Abrir tu plan, en: Open your plan }
+  tree.done.snapshot: { es: "Guarda cómo estás hoy para compararlo dentro de unos meses:", en: "Save how you are today to compare in a few months:" }
   status.open: { es: En camino, en: Under way }
   status.provisional: { es: Lectura provisional, en: Provisional reading }
   status.complete: { es: Completa, en: Complete }
