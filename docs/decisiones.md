@@ -537,3 +537,11 @@ Para probar un momento concreto: `?momento=amanecer|dia|atardecer|noche` en la d
 
 **Calidad.** Con «reducir movimiento» el búho no se mueve. axe en verde en 36 pantallas.
 
+## D52 · El icono es el búho
+
+**Decisión.** El icono de la aplicación (pestaña del navegador, pantalla de inicio al instalarla y su versión adaptable) era todavía la estrella dorada del principio, justo lo que se decidió quitar en D35. Ahora es la cabeza del búho guía (penachos, ojos turquesa, pico ámbar) sobre el fondo del juego con una luz turquesa detrás. Se lee incluso a 32 px. La versión adaptable deja el margen de seguridad. El color de la barra del sistema y el fondo del manifiesto pasan al del juego (`#120d18`).
+
+**Por qué.** El icono es lo primero que se ve fuera de la página y debe hablar el mismo idioma que el juego.
+
+**Calidad.** SVG propio; los PNG (192, 512, adaptable 512 y Apple 180) se generan desde él. Sigue en la lista del modo sin conexión.
+

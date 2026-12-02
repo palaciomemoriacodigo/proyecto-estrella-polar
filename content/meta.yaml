@@ -1,5 +1,5 @@
 # Versión del contenido. Súbela al cambiar preguntas, pesos o reglas.
 # Formato: AAAA.MM.N
-version: "2026.12.32"
+version: "2026.12.33"
 default_lang: es
 langs: [es, en]
