@@ -88,8 +88,8 @@ def scenarios(content: dict) -> dict[str, dict]:
                 "basura",
             ],
         ),
-        # Rumbo elegido: el viaje recorre primero La Encrucijada; una constelación
-        # inexistente no cambia nada.
+        # Rumbo elegido (La Encrucijada): no cambia el viaje (D76), solo «Tu plan» y el
+        # atajo del árbol; una constelación inexistente no cambia nada.
         "with-focus": _state(
             settings={"lang": "es", "style": "equilibrado", "focus": "encrucijada"},
             answers=half,

@@ -123,7 +123,7 @@ E_d es la suma de la `evidence` de las preguntas respondidas que tocan d. El top
 - **Rumbo** (`settings.focus`): no cambia el orden del viaje. Tu plan da prioridad a esa constelación (D68) y el árbol ofrece el atajo «Ir a…», que lleva a su primera rama pendiente, mientras le quede algo y el búho no esté ya en ella.
 - **Ramas secuenciales** (`sequential: true`, como los Planes Odisea): con el camino en orden ya se cumple que la Vida A va antes que la B y la C.
 
-Si solo quedan preguntas saltadas, se vuelven a ofrecer. En el modo Especialización se sigue el orden de los nodos de la rama.
+Si solo quedan preguntas saltadas, se vuelven a ofrecer. En el modo Especialización se sigue el orden de los nodos de la rama; si están hechos y a la rama aún le falta una dimensión que se pregunta en otra, se pasa al primer nodo del camino que la alimenta, y la rama lo explica con el botón «Ir a…» (D77).
 
 **Saltar.** Cada pregunta tiene «Saltar». Una pregunta saltada no puntúa, cuenta para encender su nodo y el juego puede volver a ofrecerla.
 
@@ -296,13 +296,16 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 
 ### Ikigai · `venn`
 
-- **Dimensiones:** `pasion`, `talento`, `necesidad`, `sustento`, con `need` = 4 por dimensión.
+- **Nodos:** La llama (lo que amas), El don (lo que sabes hacer bien), El clamor (lo que el mundo necesita) y El oficio (por lo que te pagarían). Con los cuatro, la rama queda completa sin depender de otras (D77).
+- **Dimensiones:** `pasion` y `talento` con `need` = 4; `necesidad` y `sustento` con `need` = 3.
 - **Lectura:** dominios que aparecen en el top de las 4 dimensiones (centro) y las 4 intersecciones del diagrama de Zuzunaga: pasión, misión, vocación y profesión. Si un dominio está en 3 de 4, se dice qué círculo falta.
+- **Dibujo:** los círculos van en corro (amas, necesita, pagarían, sabes) para que cada intersección con nombre sea entre vecinos; cada uno lleva su nombre (`circle_names`) y lo que más pesa en él, los cruces que comparten algo llevan ✦ y el centro muestra lo que está en los cuatro (D77).
 - **Nota del Grimorio:** se presenta como el diagrama occidental, no como «tu ikigai» en sentido japonés.
 
 ### Erizo · `venn`
 
-- **Dimensiones:** `pasion`, `talento` (con peso extra en «podrías ser de los mejores») y `sustento`, con `need` = 4.
+- **Nodos:** solo El motor (sustento). La pasión y el talento llegan por puentes desde el Ikigai (La llama y El don, donde «podrías ser de los mejores» pesa el doble), justo antes en el camino (D77).
+- **Dimensiones:** `pasion`, `talento` y `sustento`, con `need` = 4.
 - **Lectura:** el dominio con mayor afinidad mínima en los 3 círculos, presentado como tu «concepto erizo». Si ninguno pasa el corte, qué círculo está más vacío.
 
 ### PERMA · `pillars`

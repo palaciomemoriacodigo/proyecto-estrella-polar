@@ -28,7 +28,9 @@ Funciona sin conexión y se puede instalar en el móvil como una app (en el
 navegador, «Añadir a la pantalla de inicio»). Con **Tu evolución** guardas
 instantáneas y comparas cómo cambia tu perfil con el tiempo. Y con los
 **pequeños pasos** (kaizen) conviertes lo que ves en acciones diminutas que tú
-mismo escribes, con su bitácora.
+mismo escribes, con su bitácora y, si quieres, un recordatorio en tu calendario.
+Cada rama trae **ideas para probar** y un **ejercicio guiado** según lo que has
+respondido, y **Tu plan** las reúne por región, con lecturas para profundizar.
 Al empezar eliges un rumbo («Tengo que decidir algo», «Busco sentido»…): el
 búho recorre igualmente el camino entero, del campamento a la cumbre, pero tu plan
 da prioridad a esa constelación y el mapa te deja un atajo para ir allí. El contenido es un borrador en revisión; la guía para probarlo con personas está

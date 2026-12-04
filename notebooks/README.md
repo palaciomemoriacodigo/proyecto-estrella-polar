@@ -14,6 +14,6 @@ derive(content, {"seed": 1, "answers": {...}})
 
 Arranca con `cd tools && uv run --with jupyter jupyter lab ../notebooks`.
 
-Previsto para la v0.2: simular miles de jugadores con respuestas aleatorias para
-detectar ramas que nunca se completan, reglas que nunca saltan o dominios que
-siempre ganan.
+La simulación de jugadores al azar (ramas que nunca se completan, reglas o ideas
+que nunca saltan, dominios que siempre ganan) ya vive en `uv run estrella simulate`,
+que escribe `docs/calibracion.md`.

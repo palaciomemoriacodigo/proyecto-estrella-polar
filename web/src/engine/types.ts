@@ -254,7 +254,7 @@ export interface PlayerState {
   contentVersion: string;
   createdAt: string;
   /** `modifiers`: miradas del mundo activadas (solo UI; no cambian los cálculos). */
-  /** `focus`: constelación elegida como rumbo (el viaje la recorre primero). */
+  /** `focus`: constelación elegida como rumbo (prioridad en «Tu plan» y atajo en el árbol; no cambia el viaje, D76). */
   /** `sound`: efectos de sonido (opcional, apagado si falta; solo interfaz). */
   /** `gear`: accesorios que lleva el búho (opcional; si falta, todos los ganados). */
   settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean; gear?: string[]; motion?: 'on' | 'off' };
