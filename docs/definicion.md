@@ -1,8 +1,8 @@
 # Estrella Polar — Documento de definición
 
-1 de diciembre de 2026 · Alberto Ortiz Becerril
+1 de diciembre de 2026, actualizado el 4 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D32) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D77) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -635,9 +635,9 @@ proyecto-estrella-polar/
 
 - **Python:** tests del motor con contenido sintético calculado a mano, tests de propiedades (el progreso nunca baja ni supera el 100 % y el resultado es determinista) y tests de validación.
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
-- **Simulación** en notebook (v0.2): miles de jugadores aleatorios para detectar ramas que no se completan, reglas que no saltan o dominios que siempre ganan.
+- **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
-- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 22 pantallas y estados; el CI falla con cualquier violación.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 47 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
 - **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 
@@ -678,7 +678,7 @@ Los modificadores culturales no son ramas con preguntas: actúan sobre la vista 
 
 - [x] Conectar el repo, montar la v0.1 y el despliegue en Pages
 - [x] Frontend (Svelte), licencias (MIT + CC BY 4.0), nombre en inglés de la Rueda, `estilo`, orden de valores, Rueda/PERMA (D2–D10)
-- [ ] Activar GitHub Pages con «GitHub Actions» como fuente (lo hace el dueño del repo)
+- [x] Activar GitHub Pages con «GitHub Actions» como fuente (la web está publicada)
 - [x] Banco v0.2 de las 6 ramas, lecturas y simulación (D11–D13)
 - [x] Vista cenital y reglas v0.3 (D14–D15)
 - [x] Miradas del mundo, frase editable, Rueda arrastrable y español primero (D16–D17)
