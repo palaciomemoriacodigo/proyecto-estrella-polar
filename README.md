@@ -74,8 +74,11 @@ npm run build
 Cada rama da crédito a sus autores en el Grimorio, con enlaces para profundizar.
 Estrella Polar no está afiliado a ninguno de ellos (ver [NOTICE.md](NOTICE.md)).
 
-- Código: [MIT](LICENSE)
-- Contenido propio (preguntas, textos, reglas, documentación): [CC BY 4.0](LICENSE-CONTENT.md)
-- Fuentes Grenze e Inter: SIL Open Font License 1.1
+- Código (`tools/`, `web/`, `.github/` y ficheros de build): [MIT](LICENSE)
+- Contenido propio (preguntas, textos, reglas y documentación de `content/` y `docs/`): [CC BY 4.0](LICENSE-CONTENT.md)
+- Material de terceros (fuentes Grenze e Inter, bajo SIL Open Font License 1.1, y nombres y marcas de los marcos): ver [NOTICE.md](NOTICE.md)
+
+La licencia MIT cubre solo el código; el contenido escrito tiene su propia
+licencia y el material de terceros conserva la suya.
 
 Documentación: [definición del proyecto](docs/definicion.md) · [decisiones](docs/decisiones.md) · [contribuir](CONTRIBUTING.md)

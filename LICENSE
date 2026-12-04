@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope: this MIT license covers the source code (tools/, web/, .github/ and
-build files). The project's own written content in content/ and docs/ is
-licensed separately under CC BY 4.0; see LICENSE-CONTENT.md. Third-party
-material (fonts, names and trademarks) is listed in NOTICE.md.
