@@ -13,6 +13,8 @@
   import Brazier from '../ui/Brazier.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
   import { shownIdeas } from '../ui/ideas';
+  import ReadingView from '../ui/ReadingView.svelte';
+  import { summarize } from '../ui/summary';
   import SceneStrip from '../ui/SceneStrip.svelte';
   import NodeCard from '../ui/NodeCard.svelte';
   import Medal, { medalColor } from '../ui/Medal.svelte';
@@ -135,6 +137,16 @@
           .filter((x) => x.to > x.from + 1e-9)
       : [],
   );
+  // Una rama está terminada cuando está completa y todos sus nodos están encendidos: las
+  // que se nutren de otra (Las cuatro zonas, del Ikigai) no se celebran antes de llegar a ellas.
+  const finishedLens = (dd: Derived, l: { id: string; nodes: Node[] }) =>
+    dd.progress[l.id].status === 'complete' && l.nodes.every((n) => dd.nodes[n.id]?.lit);
+  // Ramas que esta partida deja terminadas: su lectura se enseña aquí mismo (D80).
+  const completedNow = $derived(
+    after && before
+      ? ix.path.filter((l) => finishedLens(after!, l) && !finishedLens(before!, l) && l.reading && after!.readings[l.id]).slice(0, 2)
+      : [],
+  );
   const unlocked = $derived(
     after && before ? after.progression.achievements.filter((a) => !before!.progression.achievements.includes(a)) : [],
   );
@@ -159,7 +171,7 @@
   });
   const regionDone = (dd: Derived, gid: string) => {
     const ls = ix.active.filter((l) => l.group === gid);
-    return ls.length > 0 && ls.every((l) => dd.progress[l.id].status === 'complete');
+    return ls.length > 0 && ls.every((l) => finishedLens(dd, l));
   };
   const regionsDone = $derived(
     after && before ? content.groups.filter((g) => regionDone(after!, g.id) && !regionDone(before!, g.id)) : [],
@@ -170,8 +182,7 @@
   const owlLine = $derived.by(() => {
     if (!after || !before) return '';
     if (regionsDone.length) return t('guide.region', { region: tx(regionsDone[0].name) });
-    const branch = advanced.find((a) => a.status === 'complete' && before!.progress[a.lens.id].status !== 'complete');
-    if (branch) return t('guide.branch', { lens: tx(branch.lens.name) });
+    if (completedNow.length) return t('guide.branch', { lens: tx(completedNow[0].name) });
     if (levelUp) return t('guide.level', { level: levelName(after.progression.level) });
     if (nodeLit) return after.next ? NODE_LINES[Math.floor(hash(node?.id ?? '') * NODE_LINES.length)] : t('guide.all');
     return t('guide.progress');
@@ -325,6 +336,16 @@
     {#if owlLine}
       <div class="owl-says"><Say mood={nodeLit ? 'happy' : 'idle'} size={54}><p>{owlLine}</p></Say></div>
     {/if}
+    {#each completedNow as c}
+      <!-- La rama queda completa: su lectura, dibujada con lo que has contestado (D80). -->
+      <div class="panel reveal" style:--c={content.groups.find((g) => g.id === c.group)?.color ?? 'var(--estrella)'}>
+        <span class="badge lit">{t('reward.branch-complete')}</span>
+        <h2 class="reveal-title">{t('reward.reading', { lens: tx(c.name) })}</h2>
+        <ReadingView lens={c} reading={after!.readings[c.id]} shown compact />
+        {#if c.reading!.kind !== 'sentence'}<p class="reveal-line">{summarize(c, after!.readings[c.id])}</p>{/if}
+        <a href={href({ name: 'lens', id: c.id })}>{t('reward.reading.more')}</a>
+      </div>
+    {/each}
     {#if rewardIdea}
       <!-- Lo que el nodo te propone para tu vida (D67). -->
       <div class="reward-idea">
@@ -470,6 +491,11 @@
   .banner-node { font-family: var(--f-lore); font-weight: 700; font-size: 1.35rem; color: var(--estrella); }
   @keyframes slam { from { transform: scale(1.8); opacity: 0; } to { transform: none; opacity: 1; } }
   .ach, .region-done { width: 100%; display: grid; gap: 6px; text-align: left; }
+  .reveal { width: 100%; box-sizing: border-box; display: grid; gap: 8px; justify-items: center; text-align: center; border-color: var(--c); box-shadow: inset 0 0 0 2px var(--c), 0 6px 0 var(--tinta); animation: rise 420ms ease 600ms both; }
+  .reveal :global(.reading) { width: 100%; }
+  .reveal-title { margin: 0; font-size: 1.35rem; }
+  .reveal-title::after { display: none; }
+  .reveal-line { margin: 0; font-family: var(--f-lore); font-size: 1.12rem; color: var(--pergamino); }
   .adv-list { width: 100%; box-sizing: border-box; list-style: none; margin: 0; display: grid; gap: 12px; text-align: left; }
   .adv { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
   .adv .bar, .adv .ok { grid-column: 1 / -1; }

@@ -12,7 +12,10 @@
   import { sentenceText } from './summary';
   import { game } from '../state/game.svelte';
 
-  let { lens, reading, shown }: { lens: Lens; reading: Reading; shown: boolean } = $props();
+  // `compact`: solo el dibujo de la lectura, sin sus paneles de detalle ni edición
+  // (para la recompensa al completar una rama, D80).
+  let { lens, reading, shown, compact = false }: { lens: Lens; reading: Reading; shown: boolean; compact?: boolean } = $props();
+  const detail = $derived(shown && !compact);
 
   const cfg = $derived(lens.reading!);
   const names = $derived(Object.fromEntries(game.content!.dimensions.map((d) => [d.id, d.name])) as Record<string, Text>);
@@ -36,7 +39,7 @@
     }
     return map;
   });
-  const editable = $derived(cfg.kind === 'radar' && cfg.axes.every((a) => a in sliderFor));
+  const editable = $derived(!compact && cfg.kind === 'radar' && cfg.axes.every((a) => a in sliderFor));
   function setAxis(dim: string, value: number) {
     const qid = sliderFor[dim];
     const q = game.content!.questions.find((x) => x.id === qid)!;
@@ -75,7 +78,7 @@
     onset={editable ? setAxis : undefined}
   />
   {#if editable}<p class="muted small center">{t('radar.drag')}</p>{/if}
-  {#if shown}
+  {#if detail}
     <div class="grid2">
       <div class="panel">
         <h3>{tx(cfg.labels.highest)}</h3>
@@ -106,7 +109,7 @@
     weakest={shown ? reading.weakest : null}
     label={t('lens.reading')}
   />
-  {#if shown}
+  {#if detail}
     <div class="grid2">
       {#if reading.strongest}
         <div class="panel"><h3>{tx(cfg.labels.strongest)}</h3><p>{dimName(reading.strongest)}</p></div>
@@ -123,6 +126,7 @@
 {:else if reading.kind === 'venn' && cfg.kind === 'venn'}
   {@const cat = catalogOf(cfg.circles[0])}
   <Venn {reading} {cfg} {shown} itemLabel={(k) => itemName(cat, k)} label={t('lens.reading')} lit={cfg.labels.best ? reading.best !== null : reading.center.length > 0} />
+{#if !compact}
   <div class="circles">
     {#each reading.circles as c}
       <div class="panel small">
@@ -131,7 +135,8 @@
       </div>
     {/each}
   </div>
-  {#if shown}
+  {/if}
+  {#if detail}
     {#if cfg.labels.best}
       <div class="panel hero">
         <h3>{tx(cfg.labels.best)}</h3>
@@ -179,7 +184,7 @@
 
 {:else if reading.kind === 'quadrant' && cfg.kind === 'quadrant'}
   <Quadrant {reading} {cfg} label={t('lens.reading')} />
-  {#if shown}
+  {#if detail}
     <div class="grid2">
       {#each cfg.quadrants as q}
         {@const items = reading.zones[q.id] ?? []}
@@ -193,12 +198,13 @@
   {/if}
 
 {:else if reading.kind === 'scoreboard' && cfg.kind === 'scoreboard'}
-  <Scoreboard {lens} {reading} {cfg} {shown} />
+  <Scoreboard {lens} {reading} {cfg} {shown} {compact} />
 
 {:else if reading.kind === 'sentence' && cfg.kind === 'sentence'}
   {@const filled = cfg.parts.map((p) => (reading.parts[p.id]?.items.length ?? 0) > 0)}
   <Rings names={cfg.parts.map((p) => tx(p.name))} {filled} label={t('lens.reading')} />
-  {#if shown}
+  {#if compact && shown}<blockquote class="panel sentence">{game.state!.notes[phraseKey] || sentenceText(reading, cfg)}</blockquote>{/if}
+  {#if detail}
     {@const generated = sentenceText(reading, cfg)}
     {@const own = game.state!.notes[phraseKey]}
     {#if editing}

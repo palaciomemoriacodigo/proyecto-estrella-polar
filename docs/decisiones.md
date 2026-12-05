@@ -817,3 +817,15 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 **Contexto.** En el móvil, la cabecera llevaba a la vez el retrato, el nivel, la experiencia y seis iconos. A 360–414 px el nombre del nivel se cortaba («Guardián de la…») y, hasta 380 px, los iconos tenían que bajar a una segunda fila (D72). Además, arriba quedan lejos del pulgar.
 
 **Decisión.** Hasta 640 px, la navegación es una barra de pestañas fija al pie: Árbol (el mapa, como primera pestaña), Plan, Cenital, Grimorio, Diario y Ajustes, cada una con icono y nombre. Arriba quedan el retrato, el nombre del nivel entero y la experiencia. En escritorio no cambia nada. Lo que se fija al pie (el botón principal del árbol, los botones de la recompensa, el aviso de logro y «Volver al búho») se apoya ahora encima de la barra con `--tabbar`, su alto, y la página deja ese hueco al final. La cabecera pierde el desenfoque de fondo en el móvil, porque un `backdrop-filter` haría que la barra fija se colocara respecto a la cabecera y no a la pantalla.
+
+## D80 · Al terminar una rama, su lectura aparece en la recompensa
+
+**Contexto.** Al encender el último nodo de una rama, la recompensa solo decía «Rama completa» en letra pequeña y el búho invitaba a «echarle un vistazo»: el resultado (el Ikigai dibujado, la Rueda, la frase del Círculo Dorado…) quedaba a un toque de distancia, y quien pulsaba «Siguiente nodo» no lo veía nunca. Es el momento de mayor recompensa del juego y no enseñaba nada.
+
+**Decisión.**
+- Cuando un nodo deja terminada una rama, la recompensa muestra un panel «Tu lectura de {rama}» con el dibujo de la lectura hecho con las respuestas (`ReadingView` con `compact`: sin paneles de detalle ni edición), una línea de resumen y el enlace «Verla con todo detalle». Vale para los seis tipos de lectura.
+- **Terminada** = completa *y* con todos sus nodos encendidos. Las cuatro zonas ya está al 100 % cuando se acaba el Ikigai (comparten pasión y talento), y antes el búho la daba por completada, y a El Crisol por recorrido, sin haber pasado por ella. Ahora la rama y su región se celebran al encender su propio nodo.
+- El búho dice «Has completado {rama}. Aquí tienes su lectura, hecha con lo que has contestado».
+- La prueba de accesibilidad del CI suma esta pantalla: contesta el último nodo de la Rueda y falla si la lectura no aparece.
+
+**Pendiente de decidir.** En el mapa y en la página de la rama, Las cuatro zonas sigue marcando 100 % «Completa» antes de jugar su nodo, porque el estado sale solo de la evidencia. Cambiarlo es tocar el motor (que «completa» exija los nodos propios).

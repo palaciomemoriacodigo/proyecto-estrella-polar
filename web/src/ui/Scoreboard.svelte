@@ -8,7 +8,8 @@
   import { joinList } from './names';
   import type { Lens, ScoreboardReading, ScoreboardReadingCfg } from '../engine/types';
 
-  let { lens, reading, cfg, shown }: { lens: Lens; reading: ScoreboardReading; cfg: ScoreboardReadingCfg; shown: boolean } =
+  // `compact`: solo la tabla, sin los títulos editables ni los paneles (recompensa, D80).
+  let { lens, reading, cfg, shown, compact = false }: { lens: Lens; reading: ScoreboardReading; cfg: ScoreboardReadingCfg; shown: boolean; compact?: boolean } =
     $props();
 
   const ten = (v: number | null) => (v === null ? '—' : (Math.round(v) / 10).toLocaleString('es-ES', { maximumFractionDigits: 1 }));
@@ -32,6 +33,7 @@
   }
 </script>
 
+{#if !compact}
 <div class="titles">
   {#each cfg.options as o}
     <label class="panel small">
@@ -46,6 +48,7 @@
     </label>
   {/each}
 </div>
+{/if}
 
 <div class="wrap">
   <table>
@@ -89,7 +92,7 @@
 </div>
 <p class="muted small center">{t('scoreboard.scale')}</p>
 
-{#if shown}
+{#if shown && !compact}
   {#if best.length && best.length < cfg.options.length}
     <div class="panel hero">
       <h3>{cfg.labels.best ? tx(cfg.labels.best) : t('scoreboard.best')}</h3>

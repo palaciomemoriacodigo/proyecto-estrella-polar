@@ -31,6 +31,9 @@ def fixture_state(name: str) -> dict:
 
 FULL = fixture_state("rules-cover-1")
 HALF = fixture_state("all-lenses-half")
+# A la Rueda le falta su último nodo: al contestarlo, la recompensa enseña la lectura completa (D80).
+RUEDA_LAST = ("q.rueda.familia", "q.rueda.pareja", "q.rueda.amistad", "q.rueda.ocio")
+ALMOST = {**FULL, "answers": {k: v for k, v in FULL["answers"].items() if k not in RUEDA_LAST}}
 ROUTES = [
     ("portada", None, ""),
     ("portada: rumbo y estilo", None, "click:.primary.big"),
@@ -44,6 +47,7 @@ ROUTES = [
     ("viaje", HALF, "#/viaje"),
     # Se responde hasta encender el nodo: la pantalla de recompensa con su idea y sus logros.
     ("recompensa", {**fixture_state("first-node-lit"), "seenAchievements": []}, "answer:#/viaje"),
+    ("recompensa con la lectura de la rama", ALMOST, "answer:#/rama/rueda/subir expect:.reveal"),
     *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico", "eudaimonia"]],
     ("cenital", FULL, "#/cenital"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),
@@ -111,6 +115,7 @@ async def main() -> int:
                 await page.evaluate("s => localStorage.setItem('estrella-polar:v1', JSON.stringify(s))", state)
             # «#/ruta click:selector»: se abre la ruta y se pulsa algo (la ruta puede faltar).
             path, _, click = route.partition("click:")
+            path, _, expect = path.partition("expect:")  # algo que debe verse al llegar
             answer = path.startswith("answer:")
             await page.goto(BASE + path.strip().removeprefix("answer:"))
             await page.reload()
@@ -130,6 +135,9 @@ async def main() -> int:
                 if not await page.query_selector(".reward"):
                     failures += 1
                     print(f"MAL {name}: no se llegó a la recompensa")
+            if expect and not await page.query_selector(expect.strip()):
+                failures += 1
+                print(f"MAL {name}: falta {expect.strip()}")
             await page.add_script_tag(path=str(AXE))
             violations = await page.evaluate(JS, TAGS)
             status = "ok " if not violations else "MAL"

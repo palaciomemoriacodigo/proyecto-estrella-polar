@@ -138,7 +138,7 @@ strings:
   guide.node.2: { es: "Bien hecho. El camino se ve un poco más claro.", en: "Well done. The road looks a little clearer." }
   guide.node.3: { es: "Un paso más. Sin prisa, pero sin pausa.", en: "One more step. No rush, no pause." }
   guide.progress: { es: "Cada respuesta cuenta, aunque el nodo siga a medias.", en: "Every answer counts, even if the node is still half done." }
-  guide.branch: { es: "Has completado {lens}. Su lectura ya está entera: échale un vistazo.", en: "You completed {lens}. Its reading is now whole: take a look." }
+  guide.branch: { es: "Has completado {lens}. Aquí tienes su lectura, hecha con lo que has contestado.", en: "You completed {lens}. Here is its reading, made from your answers." }
   guide.region: { es: "{region}, recorrida de punta a punta. Mira atrás: ese camino ya es tuyo.", en: "{region}, travelled end to end. Look back: that road is yours now." }
   guide.level: { es: "Ahora eres {level}. Se nota el camino andado.", en: "You are now {level}. The road travelled shows." }
   guide.all: { es: "Has encendido todo lo que hay. Desde aquí arriba se ve lejos.", en: "You have lit everything there is. You can see far from up here." }
@@ -192,6 +192,8 @@ strings:
   reward.progress: { es: Tu estrella avanza, en: Your star moves on }
   reward.level: { es: "Nuevo nivel: {level}", en: "New level: {level}" }
   reward.branch-complete: { es: Rama completa, en: Branch complete }
+  reward.reading: { es: "Tu lectura de {lens}", en: "Your reading of {lens}" }
+  reward.reading.more: { es: Verla con todo detalle, en: See it in full detail }
   reward.achievement: { es: Logro, en: Achievement }
   reward.next: { es: Siguiente nodo, en: Next node }
   reward.see-branch: { es: Ver la rama, en: See the branch }
