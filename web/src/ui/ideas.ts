@@ -135,6 +135,11 @@ export function startHere(): { shown: Shown; why: string }[] {
   return out.slice(0, 3);
 }
 
+/** Un paso que nació de un plan «si aparece…, entonces…» (D92): `f:<profundización>:<opción>`. */
+export const fromPlan = (s: Step) => !!s.prompt && s.prompt.startsWith('f:');
+/** La profundización de la que salió ese plan (para volver a ella y elegir otro). */
+export const planOf = (s: Step) => (fromPlan(s) ? s.prompt!.split(':')[1] : undefined);
+
 // ------------------------------------------------- cómo te fue (D68)
 
 export type Outcome = 'bien' | 'medias' | 'no';

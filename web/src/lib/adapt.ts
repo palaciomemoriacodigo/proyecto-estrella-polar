@@ -196,3 +196,16 @@ export function deepHint(content: Content, state: PlayerState): boolean {
   const follow = new Set(content.questions.filter((q) => q.follow).map((q) => q.id));
   return state.skipped.filter((q) => follow.has(q)).length >= 2;
 }
+
+/**
+ * Los planes que le han servido (D92): opciones de un «si aparece…, entonces…» guardadas como
+ * paso (`f:<profundización>:<opción>`), cumplidas y valoradas con «me sirvió». Lo más reciente antes.
+ */
+export function plansWorked(state: PlayerState): string[] {
+  const out: string[] = [];
+  for (const s of [...state.steps].reverse()) {
+    const [tag, , option] = (s.prompt ?? '').split(':');
+    if (tag === 'f' && option && s.done && state.notes[`paso:${s.id}`] === 'bien' && !out.includes(option)) out.push(option);
+  }
+  return out;
+}

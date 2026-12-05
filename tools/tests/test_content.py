@@ -215,10 +215,19 @@ def test_a_followup_can_hang_from_another_one():
     # Una respuesta guardada a una encadenada no cuenta si su madre ya no la justifica.
     d = e.derive(content, {"answers": {**base, "f.importa.salud": v(3), "f.confia.salud": v(2)}})
     assert "confia.salud" not in d["profile"]["scales"]
-    # El tope: dos en la primera tanda y, después, hasta tres en total por nodo.
-    two = e.derive(content, {"answers": {**_rueda(salud=2, dinero=1), "f.importa.salud": v(9), "f.importa.dinero": v(9)}})
-    assert len(e.pending_followups(ix, two["followups"], "rueda.cimientos", asked=2)) == 1
-    assert e.pending_followups(ix, two["followups"], "rueda.cimientos", asked=3) == []
+    # Tras la primera tanda solo sigue el hilo de lo preguntado, de una en una y lo más hondo antes (D92).
+    low = _rueda(salud=2, dinero=1)
+    first = ["f.importa.dinero", "f.importa.salud"]
+    two = {**low, "f.importa.salud": v(9), "f.importa.dinero": v(9)}
+    nxt = lambda answers, asked: e.pending_followups(ix, e.derive(content, {"answers": answers})["followups"], "rueda.cimientos", asked)  # noqa: E731
+    assert sorted(nxt(low, [])) == first
+    assert nxt(two, first) == ["f.confia.dinero"]  # una sola, la que nace de la respuesta más extrema
+    three = {**two, "f.confia.dinero": v(2)}
+    assert nxt(three, [*first, "f.confia.dinero"]) == ["f.freno.dinero"]  # el hilo abierto va antes que la otra confianza
+    four = {**three, "f.freno.dinero": {"options": ["momento"], "at": "3"}}
+    assert nxt(four, [*first, "f.confia.dinero", "f.freno.dinero"]) == ["f.plan.dinero"]
+    assert nxt(four, [*first, "f.confia.dinero", "f.freno.dinero", "f.plan.dinero"]) == []  # tope de cinco por nodo
+    assert nxt(two, ["f.contraste.cimientos"]) == []  # lo que no cuelga de lo preguntado espera en la rama
     gap = next(g for g in e.derive(content, {"answers": {**base, "f.importa.salud": v(9), "f.confia.salud": v(2)}})["gaps"])
     assert (gap["state"], gap["confidence"]) == ("priority", 20.0)
 

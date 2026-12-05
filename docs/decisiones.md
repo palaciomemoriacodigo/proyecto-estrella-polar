@@ -995,3 +995,18 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 **Carga.** 73 profundizaciones de dieciséis tipos. Mediana de 10 preguntas de más con un perfil moderado y de 16 con respuestas al azar: ha subido con cada vuelta y hay que mirarlo en las pruebas con personas.
 
 **Pendiente de revisión.** Las 16 profundizaciones nuevas, el catálogo `planes`, los textos `follow.step.*`, `follow.closing`, `adapt.deep*`, y los umbrales (55 puntos de discrepancia, 4 de coherencia y de práctica, 7 de huella, dos saltos para la oferta).
+
+## D92 · El hilo llega al plan en el viaje, y el plan se revisa
+
+**Contexto.** Con el tope de D90 (dos y luego hasta tres), tras la primera tanda se abría otro hilo en vez de seguir el que estaba abierto: en la simulación, el freno se preguntaba a 0,1 jugadores de media y el plan a ninguno. Lo más útil de la cadena esperaba en la rama. Y un plan guardado como paso no volvía a mirarse.
+
+**Decisión.**
+- **El hilo primero.** Tras la primera tanda (dos), el viaje solo sigue lo que cuelga de lo ya preguntado, de una en una y lo más hondo antes, hasta cinco por nodo (`max_total: 5`). `pending_followups` recibe la lista de lo preguntado en vez de un número (Python y TS, con el mismo test en los dos). Lo demás espera en la rama, como antes.
+- **¿Cómo fue el plan?** El paso que sale de un plan guarda su origen (`f:<profundización>:<opción>`, en `prompt`, sin tocar el formato del estado). Al cumplirlo se pregunta cómo fue: si sirvió, repetirlo; si no, «no encajó el plan, no tú» y un enlace para elegir otro «entonces».
+- **Lo que te ha servido.** `plansWorked` (en `adapt.ts`, con test) recuerda los planes cumplidos y valorados con «me sirvió». Se enseña bajo la siguiente pregunta de plan y en Ajustes; respeta `settings.adapt: false`.
+
+**Efecto medido.** La carga apenas cambia (mediana de 17 al azar, antes 16; 10 con perfil moderado, igual), pero ahora el freno y el plan se preguntan en el viaje a 0,4 jugadores de media cada uno: mismas preguntas de más, hilos cerrados.
+
+**Base.** Seguir el progreso de una meta ayuda a alcanzarla (Harkin et al., 2016, en `docs/profundizacion.md`).
+
+**Pendiente de revisión.** Los textos `outcome.plan.*`, `follow.worked` y `adapt.seen.plan`, y el tope de cinco.

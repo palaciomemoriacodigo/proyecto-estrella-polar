@@ -35,8 +35,9 @@ importance:
     area.amistad: confia.amistad
     area.ocio: confia.ocio
 
-# Tope total por nodo, contando las encadenadas (las que nacen de otra profundización).
-max_total: 3
+# Tope total por nodo. Tras la primera tanda solo sigue el hilo de lo ya preguntado, de una en
+# una y primero lo más hondo (D92): dos de entrada y hasta tres más para llegar al plan.
+max_total: 5
 
 # Red de cuidado (D90): si vienen bajas a la vez `min` de estas señales, el juego recuerda,
 # sin diagnosticar, que hablarlo con alguien ayuda más que un mapa.

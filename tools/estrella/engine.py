@@ -778,15 +778,43 @@ def describe_followups(
     return out
 
 
-def pending_followups(ix: Index, followups: list[Json], node_id: str, asked: int = 0) -> list[str]:
+def _follow_depth(ix: Index, qid: str) -> int:
+    """Eslabones desde el banco: 0 para una pregunta de base, 1 para la primera profundización…"""
+    f = ix.questions.get(qid, {}).get("follow")
+    return 0 if not f else 1 + max(_follow_depth(ix, p) for p in f["after"])
+
+
+def _descends(ix: Index, qid: str, asked: set[str]) -> bool:
+    """¿Cuelga esta profundización, directa o indirectamente, de alguna de las ya preguntadas?"""
+    stack = list(ix.questions[qid]["follow"]["after"])
+    while stack:
+        p = stack.pop()
+        if p in asked:
+            return True
+        f = ix.questions.get(p, {}).get("follow")
+        if f:
+            stack += f["after"]
+    return False
+
+
+def pending_followups(ix: Index, followups: list[Json], node_id: str, asked: list[str] | tuple[str, ...] = ()) -> list[str]:
     """Las que se preguntan al acabar un nodo: sin responder ni saltar.
 
-    La primera tanda, hasta `max_per_node`. Después de responderlas pueden tocar otras que
-    cuelgan de ellas (D90): `asked` es cuántas van ya en este nodo y el tope pasa a `max_total`.
+    La primera tanda, hasta `max_per_node`. Después solo sigue el hilo de lo que se acaba de
+    preguntar (D92): de una en una, primero la más honda, hasta `max_total` en el nodo. Así un
+    hilo llega al plan antes de que se abran otros; lo demás espera en la rama.
     """
     cfg = ix.content.get("followups") or {}
-    limit = cfg.get("max_per_node", 2) if asked == 0 else max(0, cfg.get("max_total", 3) - asked)
-    return [f["id"] for f in followups if f["node"] == node_id and not f["answered"] and not f["skipped"]][:limit]
+    waiting = [f["id"] for f in followups if f["node"] == node_id and not f["answered"] and not f["skipped"]]
+    if not asked:
+        return waiting[: cfg.get("max_per_node", 2)]
+    if len(asked) >= cfg.get("max_total", 3):
+        return []
+    mine = [q for q in waiting if _descends(ix, q, set(asked))]
+    if not mine:
+        return []
+    deepest = max(_follow_depth(ix, q) for q in mine)
+    return [next(q for q in mine if _follow_depth(ix, q) == deepest)]
 
 
 def compute_gaps(ix: Index, profile: Json) -> list[Json]:

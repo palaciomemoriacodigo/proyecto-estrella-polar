@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Content, Derived, PlayerState, ThemeResult } from '../engine/types';
-import { bestLens, boost, crossedNow, deepHint, echo, paceHint, rankIdeas, styleHint, usage, welcomeBack } from './adapt';
+import { bestLens, boost, crossedNow, deepHint, echo, paceHint, plansWorked, rankIdeas, styleHint, usage, welcomeBack } from './adapt';
 
 const T = (s: string) => ({ es: s });
 const NOW = Date.parse('2026-12-10T12:00:00Z');
@@ -119,5 +119,17 @@ describe('deepHint', () => {
     const skipped = ['f1', 'f2'];
     expect(deepHint(withFollow, state({ skipped, settings: { lang: 'es', style: 'equilibrado', hints: ['deep'] } }))).toBe(false);
     expect(deepHint(withFollow, state({ skipped, settings: { lang: 'es', style: 'equilibrado', deep: 'later' } }))).toBe(false);
+  });
+});
+
+describe('plansWorked', () => {
+  const step = (id: string, prompt: string, done = true) => ({ id, text: id, prompt, created: ago(90), ...(done ? { done: ago(30) } : {}) });
+  it('recuerda los planes cumplidos que sirvieron, lo más reciente antes y sin repetir', () => {
+    const s = state({
+      steps: [step('a', 'f:f.plan.salud:dos'), step('b', 'f:f.plan.ocio:fecha'), step('c', 'f:f.plan.dinero:dos'), step('d', 'f:f.plan.pareja:alguien', false), step('e', 'i.a')],
+      notes: { 'paso:a': 'bien', 'paso:b': 'no', 'paso:c': 'bien', 'paso:d': 'bien', 'paso:e': 'bien' },
+    });
+    expect(plansWorked(s)).toEqual(['dos']);
+    expect(plansWorked(state({ steps: [step('a', 'f:f.plan.salud:dos'), step('b', 'f:f.plan.ocio:fecha')], notes: { 'paso:a': 'bien', 'paso:b': 'bien' } }))).toEqual(['fecha', 'dos']);
   });
 });

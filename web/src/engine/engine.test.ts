@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { derive, indexOf, mulberry32, nextNode } from './engine';
+import { derive, indexOf, mulberry32, nextNode, pendingFollowups } from './engine';
 import type { Content } from './types';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -51,5 +51,25 @@ describe('mulberry32', () => {
   it('coincide con los valores de referencia', () => {
     expect(mulberry32(0)).toBeCloseTo(0.26642920868471265, 15);
     expect(mulberry32(1)).toBeCloseTo(0.6270739405881613, 15);
+  });
+});
+
+describe('preguntas a tu medida en el viaje (D92)', () => {
+  const ix = indexOf(content);
+  const v = (value: number, at = '2') => ({ value, at });
+  const low = { 'q.rueda.salud': v(2, '1'), 'q.rueda.dinero': v(1, '1'), 'q.rueda.carrera': v(5, '1'), 'q.rueda.crecimiento': v(7, '1') };
+  const next = (answers: Record<string, unknown>, asked: string[]) =>
+    pendingFollowups(ix, derive(content, { answers, skipped: [], notes: {} } as never).followups, 'rueda.cimientos', asked);
+  const first = ['f.importa.dinero', 'f.importa.salud'];
+  it('tras la primera tanda sigue un solo hilo, lo más hondo antes, hasta el tope', () => {
+    expect([...next(low, [])].sort()).toEqual(first);
+    const two = { ...low, 'f.importa.salud': v(9), 'f.importa.dinero': v(9) };
+    expect(next(two, first)).toEqual(['f.confia.dinero']);
+    const three = { ...two, 'f.confia.dinero': v(2) };
+    expect(next(three, [...first, 'f.confia.dinero'])).toEqual(['f.freno.dinero']);
+    const four = { ...three, 'f.freno.dinero': { options: ['momento'], at: '3' } };
+    expect(next(four, [...first, 'f.confia.dinero', 'f.freno.dinero'])).toEqual(['f.plan.dinero']);
+    expect(next(four, [...first, 'f.confia.dinero', 'f.freno.dinero', 'f.plan.dinero'])).toEqual([]);
+    expect(next(two, ['f.contraste.cimientos'])).toEqual([]);
   });
 });

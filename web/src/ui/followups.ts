@@ -115,3 +115,16 @@ export function stepText(f: FollowupState): string {
   if (!v.antes || !v.elegido) return '';
   return sentenceCase(kind === 'plan' ? t('follow.step.plan', v) : t('follow.step.practica', v));
 }
+
+/** De qué plan salió un paso: `f:<profundización>:<opción>`, para preguntar luego cómo fue (D92). */
+export function stepPrompt(f: FollowupState): string {
+  const option = game.state?.answers[f.id]?.options?.[0];
+  return option ? `f:${f.id}:${option}` : '';
+}
+
+/** De las opciones de esta pregunta, las que otras veces le sirvieron como plan (D92). */
+export function workedHere(q: Question, worked: string[]): string {
+  if (q.follow?.kind !== 'plan') return '';
+  const mine = q.options.filter((o) => worked.includes(o.id)).map((o) => lower(tx(o.text)));
+  return mine.length ? joinList(mine) : '';
+}

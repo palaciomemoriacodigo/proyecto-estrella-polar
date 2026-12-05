@@ -14,9 +14,9 @@
   import IdeaCard from '../ui/IdeaCard.svelte';
   import { shownIdeas } from '../ui/ideas';
   import { learned } from '../ui/adaptive';
-  import { crossedNow, deepHint, echo, paceHint, styleHint } from '../lib/adapt';
+  import { adaptOff, crossedNow, deepHint, echo, paceHint, plansWorked, styleHint } from '../lib/adapt';
   import { itemName } from '../ui/names';
-  import { parentContext, questionText, reflectText, stepText, whyText } from '../ui/followups';
+  import { parentContext, questionText, reflectText, stepPrompt, stepText, whyText, workedHere } from '../ui/followups';
   import { pendingFollowups } from '../engine/engine';
   import ReadingView from '../ui/ReadingView.svelte';
   import { summarize } from '../ui/summary';
@@ -113,7 +113,7 @@
     } else {
       // Con el nodo respondido ya se sabe qué merece una pregunta más: se añaden al final. Y al
       // responderlas puede tocar alguna que cuelga de ellas (D90), hasta el tope total del nodo.
-      const asked = queue.filter((q) => ix.questions.get(q)?.follow).length;
+      const asked = queue.filter((q) => ix.questions.get(q)?.follow);
       // Quien prefiere encontrarlas en la rama no las recibe en el viaje (D91).
       const later = game.state!.settings.deep === 'later';
       const more = node && !later ? pendingFollowups(ix, game.derived!.followups, node.id, asked) : [];
@@ -255,13 +255,13 @@
     finished || closing
       ? game.derived!.followups
           .filter((f) => queue.includes(f.id) && f.answered)
-          .map((f) => ({ id: f.id, line: reflectText(f), step: stepText(f) }))
+          .map((f) => ({ id: f.id, line: reflectText(f), step: stepText(f), prompt: stepPrompt(f) }))
           .filter((x) => x.line)
       : [],
   );
   // Un plan se puede guardar como pequeño paso (D91): «ok» si entró, «full» si ya hay tres en marcha.
   let kept = $state<Record<string, 'ok' | 'full'>>({});
-  const keep = (id: string, text: string) => (kept[id] = game.addStep(text) ? 'ok' : 'full');
+  const keep = (id: string, text: string, prompt: string) => (kept[id] = game.addStep(text, prompt || undefined) ? 'ok' : 'full');
 
   // Lo que el búho ha notado de ti en este nodo (D88): como mucho una cosa, la que más pesa.
   // Una oferta de cambiar de estilo, un tema que ya se puede cruzar, algo que se repite o el ritmo.
@@ -342,7 +342,7 @@
       {:else if kept[u.id] === 'full'}
         <p class="small kept">{t('steps.full', { n: content.steps.max_active })}</p>
       {:else}
-        <button class="ghost keep" onclick={() => keep(u.id, u.step)}>{t('follow.step.save')}</button>
+        <button class="ghost keep" onclick={() => keep(u.id, u.step, u.prompt)}>{t('follow.step.save')}</button>
       {/if}
     {/if}
   {/each}
@@ -392,10 +392,12 @@
         {#if question.follow}
           <!-- Una pregunta a tu medida (D89): de qué respuesta nace y por qué se hace. -->
           {@const ctx = parentContext(question)}
+          {@const worked = adaptOff(game.state) ? '' : workedHere(question, plansWorked(game.state!))}
           <div class="deep">
             <span class="badge deep-badge">{t('follow.badge')}</span>
             {#if ctx}<p class="small muted deep-ctx">{t('follow.context', { question: ctx.text, answer: ctx.answer })}</p>{/if}
             <p class="small deep-why">{whyText(question)}</p>
+            {#if worked}<p class="small deep-worked">{t('follow.worked', { plan: worked })}</p>{/if}
           </div>
         {/if}
         <QuestionInput {question} {style} bind:draft label={questionText(question)} />
@@ -608,6 +610,7 @@
   .understood p:not(.noticed-kicker) { font-family: var(--f-lore); font-size: 1.08rem; line-height: 1.35; }
   .deep { display: grid; gap: 4px; justify-items: start; }
   .deep p { margin: 0; }
+  .deep-worked { color: var(--estrella); }
   .deep-badge { background: var(--escarcha); color: var(--tinta); border-color: var(--tinta); }
   .deep-why { color: var(--pergamino); }
   .noticed-kicker { font-size: 0.8rem; font-weight: 700; color: var(--escarcha); }

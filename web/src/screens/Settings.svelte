@@ -8,7 +8,8 @@
   import { exportState, importState } from '../state/storage';
   import type { PlayerState, Style } from '../engine/types';
   import { learned } from '../ui/adaptive';
-  import { bestLens } from '../lib/adapt';
+  import { bestLens, plansWorked } from '../lib/adapt';
+  import { itemName, joinList } from '../ui/names';
 
   let pending = $state<PlayerState | null>(null);
   let importError = $state('');
@@ -30,6 +31,9 @@
     const best = bestLens(u);
     if (best) out.push(t('adapt.seen.worked', { lens: lensName(best) }));
     for (const [id, score] of Object.entries(u.lens)) if (score <= -2) out.push(t('adapt.seen.not', { lens: lensName(id) }));
+    const known = game.content!.catalogs.planes?.items ?? [];
+    const plans = plansWorked(s).filter((id) => known.some((i) => i.id === id)).map((id) => itemName('planes', id)).map((n) => n.charAt(0).toLowerCase() + n.slice(1));
+    if (plans.length) out.push(t('adapt.seen.plan', { plan: joinList(plans) }));
     if (u.sessionNodes >= 5) out.push(t('adapt.seen.pace', { n: u.sessionNodes }));
     return out;
   });

@@ -59,6 +59,15 @@ CARE = {**fixture_state("empty"), "answers": {
 # hilo sigue hasta el plan; y quien ha saltado dos preguntas a su medida recibe la oferta de dejarlas.
 PLAN_OPEN = {**DEEP_CHAIN, "answers": {**DEEP_CHAIN["answers"], "f.confia.salud": {"value": 2, "at": "2026-01-01T00:00:02Z"}}}
 SKIPS = {**DEEP_FLOW, "skipped": ["f.importa.salud", "f.importa.carrera"]}
+# El plan guardado como paso, cumplido y valorado (D92): «no encajó» ofrece elegir otro, y «me
+# sirvió» se recuerda cuando llega otro plan.
+_plan_step = lambda how: {  # noqa: E731
+    **fixture_state("with-chain"),
+    "steps": [{"id": "p1", "text": "Salud: si aparece esto, atarlo a algo que ya hago", "prompt": "f:f.plan.salud:anclar", "created": "2026-01-02T00:00:00Z", "done": "2026-01-05T00:00:00Z"}],
+    "notes": {"paso:p1": how},
+}
+PLAN_NO = _plan_step("no")
+PLAN_OK = _plan_step("bien")
 ROUTES = [
     ("portada", None, ""),
     ("portada: rumbo y estilo", None, "click:.primary.big"),
@@ -90,6 +99,10 @@ ROUTES = [
     ("pregunta de coherencia", fixture_state("with-chain"), "#/pregunta/f.coherencia.valores expect:.deep"),
     ("rama con el hilo hasta el plan", fixture_state("with-chain"), "#/rama/rueda expect:.thread"),
     ("cenital con el hilo hasta el plan", fixture_state("with-chain"), "#/cenital expect:.thread"),
+    ("pasos: el plan no encajó", PLAN_NO, "#/pasos expect:.outcome a.change"),
+    ("tu plan: el plan funcionó", PLAN_OK, "#/plan expect:.outcome"),
+    ("plan con lo que otras veces sirvió", PLAN_OK, "#/pregunta/f.plan.salud expect:.deep-worked"),
+    ("ajustes con el plan que sirvió", PLAN_OK, "#/ajustes expect:.seen li"),
     ("rama con lo que pide paso", fixture_state("with-followups"), "#/rama/rueda expect:.asking"),
     ("cenital con lo que pide paso", fixture_state("with-followups"), "#/cenital expect:.asking"),
     ("cenital", FULL, "#/cenital"),

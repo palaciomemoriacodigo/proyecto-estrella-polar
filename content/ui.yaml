@@ -129,6 +129,13 @@ strings:
   gaps.row.conf: { es: "{tema}: un {valor} en algo que te importa un {imp}, y confías un {conf} en moverlo", en: "{tema}: a {valor} in something that matters {imp} to you, and you are {conf} confident you can move it" }
   care.title: { es: Una cosa antes de seguir, en: One thing before you go on }
   care.text: { es: "Varias de tus respuestas vienen bajas a la vez. Esto es un juego y un espejo: no puede acompañarte como lo hace una persona. Si lo que ves aquí te pesa, hablarlo con alguien de confianza o con un profesional suele ayudar más que cualquier mapa.", en: "Several of your answers are low at the same time. This is a game and a mirror: it cannot be with you the way a person can. If what you see here weighs on you, talking it over with someone you trust or with a professional usually helps more than any map." }
+  follow.worked: { es: "Otras veces te ha servido: {plan}." }
+  outcome.plan.bien.next: { es: "Tu plan funcionó. Lo que sale una vez merece una segunda: repítelo esta semana." }
+  outcome.plan.medias.next: { es: "A medias también enseña. Puede que el «entonces» fuera demasiado grande: elige uno más fácil para el mismo obstáculo." }
+  outcome.plan.no.next: { es: "No encajó el plan, no tú. El obstáculo sigue teniendo nombre: prueba otro «entonces»." }
+  outcome.plan.again: { es: Repetirlo esta semana }
+  outcome.plan.change: { es: Elegir otro plan }
+  adapt.seen.plan: { es: "Cuando algo se interpone, te ha servido: {plan}." }
   follow.closing: { es: "Has ido un poco más hondo. Te lo devuelvo con tus palabras." }
   follow.back: { es: Volver }
   follow.step.plan: { es: "{tema}: si aparece esto ({antes}), {elegido}" }

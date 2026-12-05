@@ -3,7 +3,7 @@
   import Say from '../ui/Say.svelte';
   import Guide from '../ui/Guide.svelte';
   import StepOutcome from '../ui/StepOutcome.svelte';
-  import { fromIdea } from '../ui/ideas';
+  import { fromIdea, fromPlan } from '../ui/ideas';
   // Pequeños pasos (Kaizen): de lo que ves a una acción diminuta.
   // Las preguntas pequeñas nacen de tus lecturas; el paso lo escribes tú.
   import { game } from '../state/game.svelte';
@@ -143,7 +143,7 @@
           <span class="stair" aria-hidden="true"></span>
           <span class="entry"><span class="sr">✓</span>{s.text} <span class="muted small">· {date(s.done!)}</span></span>
         </li>
-        {#if i === 0 && fromIdea(s)}
+        {#if i === 0 && (fromIdea(s) || fromPlan(s))}
           <!-- El paso recién cumplido que nació de una idea: ¿cómo te fue? (D68) -->
           <li class="ask"><StepOutcome step={s} /></li>
         {/if}

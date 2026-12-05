@@ -2,7 +2,7 @@
 
 5 de diciembre de 2026 · Alberto Ortiz Becerril
 
-> Cómo y por qué Estrella Polar hace preguntas distintas a cada persona (D89, D90 y D91). Todo el contenido que se describe aquí es un **borrador pendiente de revisión**: los textos, los umbrales y el reparto.
+> Cómo y por qué Estrella Polar hace preguntas distintas a cada persona (D89 a D92). Todo el contenido que se describe aquí es un **borrador pendiente de revisión**: los textos, los umbrales y el reparto.
 
 ## Qué son
 
@@ -122,6 +122,12 @@ Un juego que insiste con preguntas que la persona no quiere deja de ser un espej
 
 **Qué tomamos:** tras saltar dos preguntas a medida, el búho ofrece una vez dejarlas en la página de la rama para cuando se quiera, y hay un ajuste para ello («Durante el viaje» o «Solo en la rama»).
 
+### 18. Un plan que nadie revisa se queda en intención
+
+Entre proponerse algo y conseguirlo está comprobar cómo va. Un metaanálisis de 138 estudios con asignación al azar (19 951 participantes) encontró que las intervenciones que llevan a la gente a seguir su progreso mejoran el logro de sus metas (Harkin et al., 2016).
+
+**Qué tomamos:** el plan guardado como pequeño paso recuerda de qué pregunta salió. Al cumplirlo, el juego pregunta «¿cómo te fue?». Si sirvió, propone repetirlo; si fue a medias o no encajó, dice que lo que falló fue el plan y no la persona, y lleva a elegir otro «entonces» para el mismo obstáculo. Y lo que sirvió se recuerda: la próxima vez que toque un plan, se enseña bajo la pregunta («Otras veces te ha servido…»).
+
 ## Los dieciséis tipos
 
 | Tipo | Cuándo se pregunta | Qué pregunta | Qué hace con la respuesta |
@@ -149,10 +155,11 @@ Un juego que insiste con preguntas que la persona no quiere deja de ser un espej
 - **Primero la base.** El motor decide qué profundizaciones te tocan solo con tus respuestas de base. Después calcula todo lo demás con las respuestas de base más las de las profundizaciones que te tocan. Así, contestar una nunca enciende ni apaga otra, y si cambias la respuesta de origen y ya no toca, la profundización se guarda pero deja de contar.
 - **No dan ventaja ni la quitan.** No aportan evidencia, no encienden nodos y no mueven el progreso de ninguna rama. Sí dan la experiencia de cualquier respuesta.
 - **Cadenas (D90, D91).** Una profundización puede colgar de otra, hasta cuatro seguidas. Le toca si su madre te toca, está respondida y se cumple su condición sobre esa respuesta. El perfil con el que se decide sigue siendo el de las respuestas de base.
-- **Tope por nodo.** Al terminar un nodo se hacen como mucho dos (`max_per_node`), primero las de mayor prioridad y, a igual prioridad, la que nace de la respuesta más extrema. Si al responderlas toca alguna encadenada, se añade hasta un total de tres (`max_total`). El resto queda en la página de la rama («Este nodo tiene una pregunta a tu medida»), por si se quiere.
+- **Tope por nodo, y el hilo primero (D92).** Al terminar un nodo se hacen como mucho dos (`max_per_node`), primero las de mayor prioridad y, a igual prioridad, la que nace de la respuesta más extrema. Después solo sigue el hilo de lo que se acaba de preguntar, de una en una y lo más hondo antes, hasta cinco en el nodo (`max_total`): así un área baja llega a su plan en el mismo viaje, en vez de abrir tres hilos y no cerrar ninguno. El resto queda en la página de la rama («Este nodo tiene una pregunta a tu medida»), por si se quiere.
 - **Desde la rama, el hilo sigue (D91).** Al abrir allí una pregunta a medida, tras responderla llegan las que cuelgan de ella (hasta cuatro en total) y al acabar se devuelve lo entendido, con el botón para guardar el plan como pequeño paso.
 - **El hilo, junto.** «Lo que pide paso» enseña bajo cada área lo más hondo que se ha contado: qué se interpone o, si lo hay, el plan.
 - **Variable `{antes}`.** Además de `{tema}` y `{valor}`, una profundización puede citar lo elegido en su pregunta madre.
+- **Cómo fue el plan (D92).** El paso guarda de qué plan salió (`f:<profundización>:<opción>`); al cumplirlo se pregunta cómo fue y, si no encajó, se vuelve a la pregunta del plan. Lo que sirvió se enseña en los planes siguientes y en Ajustes («Lo que ha notado»).
 - **A tu ritmo.** Con el ajuste «Solo en la rama» (`settings.deep`), ninguna se hace durante el viaje.
 - **Se pueden saltar** como cualquier otra, y no se vuelven a ofrecer en el viaje.
 - **Paridad.** Está en el motor de referencia (Python) y en el del navegador (TypeScript), con fixtures propios (`with-followups`, `with-chain`, `flat-wheel-contrast`).
@@ -161,10 +168,10 @@ Un juego que insiste con preguntas que la persona no quiere deja de ser un espej
 
 `estrella simulate` lo mide (sección 8 de `docs/calibracion.md`):
 
-- Con respuestas **al azar**, que caen en los extremos mucho más que las de una persona, la mediana es de 16 preguntas de más sobre 104.
+- Con respuestas **al azar**, que caen en los extremos mucho más que las de una persona, la mediana es de 17 preguntas de más sobre 104.
 - Con un perfil **moderado** (deslizadores entre 4 y 9, dilemas sin la opción más baja), la mediana es de 10.
 
-Es decir, entre un 10 % y un 15 % más de preguntas. Una de ellas, la de coherencia, le llega a todo el que ordena sus valores; el resto, solo donde hay algo que mirar. Quien las sienta de más puede dejarlas para la rama.
+Es decir, entre un 10 % y un 16 % más de preguntas. Una de ellas, la de coherencia, le llega a todo el que ordena sus valores; el resto, solo donde hay algo que mirar. Quien las sienta de más puede dejarlas para la rama.
 
 ## Red de cuidado
 
@@ -204,6 +211,7 @@ Un juego que pregunta por lo bajo tiene que saber qué hacer cuando casi todo vi
 - Gable, S. L., Reis, H. T., Impett, E. A. y Asher, E. R. (2004). What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events. *Journal of Personality and Social Psychology, 87*(2), 228–245. <https://pubmed.ncbi.nlm.nih.gov/15301629/>
 - Gingerich, W. J. y Peterson, L. T. (2013). Effectiveness of solution-focused brief therapy: a systematic qualitative review of controlled outcome studies. *Research on Social Work Practice, 23*(3), 266–283.
 - Gollwitzer, P. M. y Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis of effects and processes. *Advances in Experimental Social Psychology, 38*, 69–119. <https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes>
+- Harkin, B., Webb, T. L., Chang, B. P. I., Prestwich, A., Conner, M., Kellar, I., Benn, Y. y Sheeran, P. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. *Psychological Bulletin, 142*(2), 198–229. <https://eprints.whiterose.ac.uk/87431>
 - Krosnick, J. A. (1991). Response strategies for coping with the cognitive demands of attitude measures in surveys. *Applied Cognitive Psychology, 5*(3), 213–236.
 - Kross, E., Ayduk, O. y Mischel, W. (2005). When asking «why» does not hurt: distinguishing rumination from reflective processing of negative emotions. *Psychological Science, 16*(9), 709–715. <https://pubmed.ncbi.nlm.nih.gov/16137257/>
 - Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. y Wardle, J. (2010). How are habits formed: modelling habit formation in the real world. *European Journal of Social Psychology, 40*(6), 998–1009. doi:10.1002/ejsp.674

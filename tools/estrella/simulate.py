@@ -54,14 +54,14 @@ def play(content: dict, seed: int, skip_rate: float = 0.05) -> dict:
                 if qid in state["skipped"]:
                     state["skipped"].remove(qid)
         # Al acabar el nodo, las profundizaciones que le tocan (D89), con su mismo tope.
-        here = 0
+        here: list[str] = []
         while True:
             more = pending_followups(ix, derive(content, state)["followups"], nid, here)
             if not more:
                 break
             for fid in more:
                 clock += 1
-                here += 1
+                here.append(fid)
                 asked.append(fid)
                 state["answers"][fid] = {**_answer(rng, ix.questions[fid]), "at": f"{clock:06d}"}
         progress = derive(content, state)["progress"]

@@ -771,15 +771,40 @@ export function describeFollowups(
   });
 }
 
+/** Eslabones desde el banco: 0 para una pregunta de base, 1 para la primera profundización… */
+function followDepth(ix: Index, qid: string): number {
+  const f = ix.questions.get(qid)?.follow;
+  return f ? 1 + Math.max(...f.after.map((p) => followDepth(ix, p))) : 0;
+}
+
+/** ¿Cuelga esta profundización, directa o indirectamente, de alguna de las ya preguntadas? */
+function descends(ix: Index, qid: string, asked: Set<string>): boolean {
+  const stack = [...(ix.questions.get(qid)?.follow?.after ?? [])];
+  while (stack.length) {
+    const p = stack.pop()!;
+    if (asked.has(p)) return true;
+    const f = ix.questions.get(p)?.follow;
+    if (f) stack.push(...f.after);
+  }
+  return false;
+}
+
 /**
  * Las que se preguntan al acabar un nodo: sin responder ni saltar. La primera tanda, hasta
- * `max_per_node`. Después de responderlas pueden tocar otras que cuelgan de ellas (D90):
- * `asked` es cuántas van ya en este nodo y el tope pasa a `max_total`.
+ * `max_per_node`. Después solo sigue el hilo de lo que se acaba de preguntar (D92): de una en
+ * una, primero la más honda, hasta `max_total` en el nodo. Así un hilo llega al plan antes de
+ * que se abran otros; lo demás espera en la rama.
  */
-export function pendingFollowups(ix: Index, followups: FollowupState[], nodeId: string, asked = 0): string[] {
+export function pendingFollowups(ix: Index, followups: FollowupState[], nodeId: string, asked: string[] = []): string[] {
   const cfg = ix.content.followups;
-  const limit = asked === 0 ? (cfg?.max_per_node ?? 2) : Math.max(0, (cfg?.max_total ?? 3) - asked);
-  return followups.filter((f) => f.node === nodeId && !f.answered && !f.skipped).map((f) => f.id).slice(0, limit);
+  const waiting = followups.filter((f) => f.node === nodeId && !f.answered && !f.skipped).map((f) => f.id);
+  if (!asked.length) return waiting.slice(0, cfg?.max_per_node ?? 2);
+  if (asked.length >= (cfg?.max_total ?? 3)) return [];
+  const done = new Set(asked);
+  const mine = waiting.filter((q) => descends(ix, q, done));
+  if (!mine.length) return [];
+  const deepest = Math.max(...mine.map((q) => followDepth(ix, q)));
+  return [mine.find((q) => followDepth(ix, q) === deepest)!];
 }
 
 /**

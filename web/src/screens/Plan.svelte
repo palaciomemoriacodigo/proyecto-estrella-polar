@@ -12,7 +12,7 @@
   import Icon from '../ui/Icon.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
   import StepOutcome from '../ui/StepOutcome.svelte';
-  import { exerciseDone, findingIdeas, fromIdea, outcomeOf, shownIdeas, startHere } from '../ui/ideas';
+  import { exerciseDone, findingIdeas, fromIdea, outcomeOf, shownIdeas, startHere, fromPlan } from '../ui/ideas';
   import { learned } from '../ui/adaptive';
   import CareNote from '../ui/CareNote.svelte';
 
@@ -65,7 +65,7 @@
   const active = $derived(game.activeSteps.filter(fromIdea));
   // Lo probado: pasos cumplidos que nacieron de una idea, del más reciente al más antiguo.
   const tried = $derived(
-    steps.filter((s) => s.done && fromIdea(s)).sort((a, b) => (a.done! < b.done! ? 1 : a.done! > b.done! ? -1 : 0)),
+    steps.filter((s) => s.done && (fromIdea(s) || fromPlan(s))).sort((a, b) => (a.done! < b.done! ? 1 : a.done! > b.done! ? -1 : 0)),
   );
   const helped = $derived(tried.filter((s) => outcomeOf(s.id) === 'bien').length);
   let open = $state<Record<string, boolean>>({});
