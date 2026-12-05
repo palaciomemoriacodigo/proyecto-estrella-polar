@@ -58,6 +58,10 @@ class Index:
         # El camino del mapa, del campamento a la cumbre: regiones y ramas por su `order` (D76).
         group_order = {g["id"]: g.get("order", 0) for g in content.get("groups", [])}
         self.path = sorted(self.active, key=lambda lens: (group_order.get(lens.get("group"), 0), lens.get("order", 0)))
+        # Profundizaciones (D89): preguntas condicionales, por prioridad.
+        self.follow = sorted(
+            (q for q in content["questions"] if q.get("follow")), key=lambda q: (-q["follow"].get("priority", 50), q["id"])
+        )
         # Rama a la que pertenece cada dimensión; si la comparten varias, la primera del camino.
         self.dim_lens: dict[str, str] = {}
         for lens in self.path:
@@ -145,6 +149,8 @@ def compute_evidence(ix: Index, answers: dict[str, Json]) -> dict[str, float]:
     ev: dict[str, float] = {}
     for qid in sorted(answers):
         q = ix.questions[qid]
+        if q.get("follow"):  # las profundizaciones no aportan evidencia (D89)
+            continue
         for d in q["dims"]:
             ev[d] = ev.get(d, 0.0) + q["evidence"]
     return dict(sorted(ev.items()))
@@ -487,19 +493,21 @@ def _var(ref: Json, item: str) -> Json:
     return {"dim": item} if ref.get("dim") else {"catalog": ref["catalog"], "item": item}
 
 
-def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) -> tuple[bool, Json]:
+def _cond(
+    cond: Json, ix: Index, profile: Json, progress: Json, readings: Json, answers: dict[str, Json] | None = None
+) -> tuple[bool, Json]:
     """Evalúa una condición y devuelve (se cumple, variables ligadas)."""
     if "all" in cond:
         binds: Json = {}
         for c in cond["all"]:
-            ok, b = _cond(c, ix, profile, progress, readings)
+            ok, b = _cond(c, ix, profile, progress, readings, answers)
             if not ok:
                 return False, {}
             binds.update(b)
         return True, binds
     if "any" in cond:
         for c in cond["any"]:
-            ok, b = _cond(c, ix, profile, progress, readings)
+            ok, b = _cond(c, ix, profile, progress, readings, answers)
             if ok:
                 return True, b
         return False, {}
@@ -553,6 +561,24 @@ def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) 
         if not items or (item is not None and item not in items):
             return False, {}
         return True, ({cfg["bind"]: _var(ref, item if item is not None else items[0])} if cfg.get("bind") else {})
+    if "answer" in cond:
+        # La respuesta a una pregunta concreta (D89): su valor o alguna de sus opciones.
+        cfg = cond["answer"]
+        a = (answers or {}).get(cfg.get("q"))
+        if a is None:
+            return False, {}
+        if "any" in cfg:
+            return any(o in cfg["any"] for o in a.get("options", [])), {}
+        v = a.get("value")
+        if v is None:
+            return False, {}
+        if "lte" in cfg:
+            return v <= cfg["lte"] + EPS, {}
+        if "lt" in cfg:
+            return v < cfg["lt"] - EPS, {}
+        if "gte" in cfg:
+            return v >= cfg["gte"] - EPS, {}
+        return v > cfg["gt"] + EPS, {}
     if "agree" in cond:
         cfg = cond["agree"]
         a, ref = _reading_field(ix, readings, cfg["a"])
@@ -573,12 +599,14 @@ def _cond(cond: Json, ix: Index, profile: Json, progress: Json, readings: Json) 
     return s > cond["gt"] + EPS, {}
 
 
-def evaluate_rules(ix: Index, profile: Json, progress: Json, readings: Json, limit: int = 3) -> Json:
+def evaluate_rules(
+    ix: Index, profile: Json, progress: Json, readings: Json, limit: int = 3, answers: dict[str, Json] | None = None
+) -> Json:
     fired = []
     for r in ix.content["rules"]:
         if not all(progress[lid]["status"] in LIT_STATUSES for lid in r["requires_lenses"]):
             continue
-        ok, binds = _cond(r["when"], ix, profile, progress, readings)
+        ok, binds = _cond(r["when"], ix, profile, progress, readings, answers)
         if ok:
             fired.append((r, binds))
     fired.sort(key=lambda x: (-x[0]["priority"], x[0]["id"]))
@@ -589,7 +617,9 @@ def evaluate_rules(ix: Index, profile: Json, progress: Json, readings: Json, lim
     return {"coincidences": pick("coincidence"), "tensions": pick("tension")}
 
 
-def evaluate_modifiers(ix: Index, profile: Json, progress: Json, readings: Json, limit: int = 2) -> Json:
+def evaluate_modifiers(
+    ix: Index, profile: Json, progress: Json, readings: Json, limit: int = 2, answers: dict[str, Json] | None = None
+) -> Json:
     """Reflexiones de cada mirada del mundo que se cumplen ahora (la UI decide cuáles mostrar)."""
     out: Json = {}
     for mod in ix.content.get("modifiers", []):
@@ -597,7 +627,7 @@ def evaluate_modifiers(ix: Index, profile: Json, progress: Json, readings: Json,
         for r in mod["reflections"]:
             if not all(progress[lid]["status"] in LIT_STATUSES for lid in r.get("requires_lenses", [])):
                 continue
-            ok, binds = (True, {}) if r.get("when") is None else _cond(r["when"], ix, profile, progress, readings)
+            ok, binds = (True, {}) if r.get("when") is None else _cond(r["when"], ix, profile, progress, readings, answers)
             if ok:
                 fired.append((r, binds))
         fired.sort(key=lambda x: (-x[0]["priority"], x[0]["id"]))
@@ -605,13 +635,15 @@ def evaluate_modifiers(ix: Index, profile: Json, progress: Json, readings: Json,
     return out
 
 
-def evaluate_ideas(ix: Index, profile: Json, progress: Json, readings: Json) -> list[Json]:
+def evaluate_ideas(
+    ix: Index, profile: Json, progress: Json, readings: Json, answers: dict[str, Json] | None = None
+) -> list[Json]:
     """Ideas para probar que se cumplen ahora, de todas las ramas, por prioridad (D67)."""
     fired = []
     for idea in ix.content.get("ideas", []):
         if not all(progress[lid]["status"] in LIT_STATUSES for lid in idea.get("requires_lenses", [])):
             continue
-        ok, binds = (True, {}) if idea.get("when") is None else _cond(idea["when"], ix, profile, progress, readings)
+        ok, binds = (True, {}) if idea.get("when") is None else _cond(idea["when"], ix, profile, progress, readings, answers)
         if ok:
             fired.append((idea, binds))
     fired.sort(key=lambda x: (-x[0].get("priority", 50), x[0]["id"]))
@@ -678,6 +710,86 @@ def compute_themes(ix: Index, profile: Json) -> list[Json]:
     return out
 
 
+# ---------------------------------------------------------------- profundizar
+
+
+def split_answers(ix: Index, answers: dict[str, Json]) -> tuple[dict[str, Json], dict[str, Json]]:
+    """Separa las respuestas de base de las dadas a profundizaciones (D89)."""
+    base = {q: a for q, a in answers.items() if not ix.questions[q].get("follow")}
+    return base, {q: a for q, a in answers.items() if q not in base}
+
+
+def fired_followups(ix: Index, base: dict[str, Json], profile: Json, progress: Json, readings: Json) -> list[Json]:
+    """Profundizaciones que te tocan: sus preguntas madre están respondidas y se cumple su condición.
+
+    Se decide solo con las respuestas de base, para que contestar una profundización nunca
+    pueda encender o apagar otra (ni a sí misma). Orden: prioridad; a igual prioridad, primero
+    la que cuelga de la respuesta más alejada del centro de su escala; luego el id.
+    """
+    out = []
+    for q in ix.follow:
+        f = q["follow"]
+        if not all(p in base for p in f["after"]):
+            continue
+        ok, binds = _cond(f["when"], ix, profile, progress, readings, base)
+        if not ok:
+            continue
+        edge = 0.0
+        if len(f["after"]) == 1:
+            p = ix.questions[f["after"][0]]
+            v = base[p["id"]].get("value")
+            if v is not None:
+                edge = abs(v - (p["min"] + p["max"]) / 2) / (p["max"] - p["min"])
+        out.append((q, binds, edge))
+    out.sort(key=lambda x: (-x[0]["follow"].get("priority", 50), -x[2], x[0]["id"]))
+    return [{"id": q["id"], "vars": binds} for q, binds, _ in out]
+
+
+def describe_followups(
+    ix: Index, fired: list[Json], answers: dict[str, Json], skipped: set[str], profile: Json, progress: Json, readings: Json
+) -> list[Json]:
+    """Estado de cada profundización que te toca y, si está respondida, qué reflejo le corresponde."""
+    out = []
+    for f in fired:
+        q = ix.questions[f["id"]]
+        reflect = None
+        if f["id"] in answers:
+            for i, r in enumerate(q["follow"].get("reflect", [])):
+                if r.get("when") is None or _cond(r["when"], ix, profile, progress, readings, answers)[0]:
+                    reflect = i
+                    break
+        out.append({**f, "node": q["node"], "answered": f["id"] in answers, "skipped": f["id"] in skipped, "reflect": reflect})
+    return out
+
+
+def pending_followups(ix: Index, followups: list[Json], node_id: str) -> list[str]:
+    """Las que se preguntan al acabar un nodo: sin responder ni saltar, hasta `max_per_node`."""
+    limit = (ix.content.get("followups") or {}).get("max_per_node", 2)
+    return [f["id"] for f in followups if f["node"] == node_id and not f["answered"] and not f["skipped"]][:limit]
+
+
+def compute_gaps(ix: Index, profile: Json) -> list[Json]:
+    """Importancia frente a satisfacción (D89), donde se han preguntado las dos.
+
+    `priority`: te importa mucho y hoy lo tienes bajo. `parked`: bajo, pero te importa poco.
+    No se multiplican ni se suman: la importancia solo ordena por dónde empezar.
+    """
+    cfg = (ix.content.get("followups") or {}).get("importance")
+    if not cfg:
+        return []
+    scales = profile["scales"]
+    out = []
+    for dim, imp in cfg["pairs"].items():
+        if dim not in scales or imp not in scales:
+            continue
+        s, i = scales[dim], scales[imp]
+        low = s <= cfg["satisfied"] + EPS
+        state = "priority" if low and i >= cfg["high"] - EPS else "parked" if low and i <= cfg["low"] + EPS else "open"
+        out.append({"dim": dim, "score": s, "importance": i, "gap": i - s, "state": state})
+    out.sort(key=lambda g: (-g["gap"], g["dim"]))
+    return out
+
+
 def evaluate_prompts(ix: Index, readings: Json) -> list[Json]:
     """Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas."""
     out = []
@@ -740,14 +852,22 @@ def compute_progression(
 def derive(content: Json, state: Json) -> Json:
     """Todo lo que ve el jugador, calculado desde cero a partir de contenido + estado."""
     ix = Index(content)
-    answers = normalize_answers(ix, state)
+    # Dos pasadas (D89): con las respuestas de base se decide qué profundizaciones te tocan;
+    # solo las respuestas a esas cuentan después, junto con las de base.
+    base, deep = split_answers(ix, normalize_answers(ix, state))
+    fired: list[Json] = []
+    if ix.follow:
+        b_progress = compute_progress(ix, compute_evidence(ix, base))
+        fired = fired_followups(ix, base, compute_profile(ix, base), b_progress, compute_readings(ix, base, b_progress))
+    active = {f["id"] for f in fired}
+    answers = {**base, **{q: a for q, a in deep.items() if q in active}}
     skipped = normalize_skipped(ix, state, answers)
     profile = compute_profile(ix, answers)
     evidence = compute_evidence(ix, answers)
     progress = compute_progress(ix, evidence)
     nodes = node_states(ix, answers, skipped)
     readings = compute_readings(ix, answers, progress)
-    rules = evaluate_rules(ix, profile, progress, readings)
+    rules = evaluate_rules(ix, profile, progress, readings, answers=answers)
     return {
         "profile": profile,
         "evidence": evidence,
@@ -755,10 +875,12 @@ def derive(content: Json, state: Json) -> Json:
         "nodes": nodes,
         "readings": readings,
         "rules": rules,
-        "modifiers": evaluate_modifiers(ix, profile, progress, readings),
+        "modifiers": evaluate_modifiers(ix, profile, progress, readings, answers=answers),
         "progression": compute_progression(ix, state, answers, nodes, progress, rules),
         "prompts": evaluate_prompts(ix, readings),
-        "ideas": evaluate_ideas(ix, profile, progress, readings),
+        "ideas": evaluate_ideas(ix, profile, progress, readings, answers),
         "themes": compute_themes(ix, profile),
+        "followups": describe_followups(ix, fired, answers, skipped, profile, progress, readings),
+        "gaps": compute_gaps(ix, profile),
         "next": next_node(ix, state),
     }

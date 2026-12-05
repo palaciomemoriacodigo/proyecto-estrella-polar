@@ -1,0 +1,11 @@
+# Motivos: qué sostiene algo que haces. Inspirado en la distinción entre motivos propios
+# y motivos impuestos de la teoría de la autodeterminación (Deci y Ryan) y el modelo de
+# autoconcordancia (Sheldon y Elliot, 1999); la redacción es propia. BORRADOR (D89).
+id: motivos
+name: { es: Motivos, en: Motives }
+items:
+  - { id: gusto, name: { es: Me gusta hacerlo } }
+  - { id: valor, name: { es: "Creo que importa, aunque cueste" } }
+  - { id: deber, name: { es: Sentiría que fallo si lo dejara } }
+  - { id: fuera, name: { es: Es lo que se espera de mí o lo que me da de comer } }
+  - { id: inercia, name: { es: La costumbre } }

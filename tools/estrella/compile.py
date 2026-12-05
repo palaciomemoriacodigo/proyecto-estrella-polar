@@ -12,6 +12,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from . import followups as follow
 from .load import ROOT, Content
 from .validate import question_dims
 
@@ -33,6 +34,19 @@ def compile_content(c: Content) -> dict:
         questions.append(data)
         by_node[q.node].append(data)
 
+    # Profundizaciones (D89): preguntas condicionales. Van con las demás (se responden y puntúan
+    # igual) pero no aportan evidencia ni cuentan para encender su nodo.
+    node_of = {q.id: q.node for q in c.questions}
+    follow_by_node: dict[str, list[str]] = defaultdict(list)
+    for f in follow.expand(c.followups):
+        data = _dump(f)
+        node = node_of[f.after[0]]
+        meta = {k: data.pop(k) for k in ("kind", "after", "when", "priority", "why", "reflect") if k in data}
+        data.pop("each", None)
+        data.update(node=node, evidence=0.0, dims=question_dims(f), follow={"reflect": [], **meta})
+        questions.append(data)
+        follow_by_node[node].append(f.id)
+
     lenses = []
     for lens in sorted(c.lenses, key=lambda x: (x.group, x.order, x.id)):
         data = _dump(lens)
@@ -52,6 +66,7 @@ def compile_content(c: Content) -> dict:
                     "evidence": dict(sorted(evidence.items())),
                     "lenses": sorted(touched),
                     "bridge": len(touched) >= 2,
+                    "followups": follow_by_node.get(n.id, []),
                 }
             )
         data["nodes"] = nodes
@@ -74,6 +89,8 @@ def compile_content(c: Content) -> dict:
         "exercises": [{**_dump(f.exercise), "lens": f.lens} for f in sorted(c.ideas, key=lambda f: f.lens) if f.exercise],
         # Temas que cruzan ramas (D82).
         "themes": _dump(c.themes),
+        # Profundizaciones (D89): cuántas por nodo y los pares importancia-satisfacción.
+        "followups": {"max_per_node": c.followups.max_per_node, **({"importance": _dump(c.followups.importance)} if c.followups.importance else {})},
         "progression": _dump(c.progression),
         "ui": {k: _dump(v) for k, v in sorted(c.ui.strings.items())},
     }

@@ -12,7 +12,7 @@ import random
 import statistics
 from collections import Counter, defaultdict
 
-from .engine import Index, derive, next_node, normalize_answers
+from .engine import Index, derive, next_node, normalize_answers, pending_followups
 
 
 def _answer(rng: random.Random, q: dict) -> dict:
@@ -34,6 +34,7 @@ def play(content: dict, seed: int, skip_rate: float = 0.05) -> dict:
     ix = Index(content)
     state = {"seed": seed, "answers": {}, "skipped": [], "notes": {}}
     milestones: dict[str, int] = {}
+    asked: list[str] = []
     nodes_played = 0
     clock = 0
     while True:
@@ -52,6 +53,11 @@ def play(content: dict, seed: int, skip_rate: float = 0.05) -> dict:
                 state["answers"][qid] = {**_answer(rng, ix.questions[qid]), "at": f"{clock:06d}"}
                 if qid in state["skipped"]:
                     state["skipped"].remove(qid)
+        # Al acabar el nodo, las profundizaciones que le tocan (D89), con su mismo tope.
+        for fid in pending_followups(ix, derive(content, state)["followups"], nid):
+            clock += 1
+            asked.append(fid)
+            state["answers"][fid] = {**_answer(rng, ix.questions[fid]), "at": f"{clock:06d}"}
         progress = derive(content, state)["progress"]
         for lens in ix.active:
             st = progress[lens["id"]]["status"]
@@ -63,13 +69,15 @@ def play(content: dict, seed: int, skip_rate: float = 0.05) -> dict:
             milestones.setdefault("all:provisional", nodes_played)
         if nodes_played > 500:  # salvaguarda contra bucles
             break
-    return {"milestones": milestones, "nodes": nodes_played, "state": state}
+    return {"milestones": milestones, "nodes": nodes_played, "state": state, "asked": asked}
 
 
 def exposure(content: dict) -> dict[str, Counter]:
     """Cuántas opciones del banco apuntan a cada elemento, por dimensión de catálogo."""
     out: dict[str, Counter] = defaultdict(Counter)
     for q in content["questions"]:
+        if q.get("follow"):  # las profundizaciones no son parte del banco de base (D89)
+            continue
         for o in q["options"]:
             for e in o["effects"]:
                 if "item" in e:
@@ -85,8 +93,9 @@ def run(content: dict, players: int = 300) -> str:
     w = lines.append
 
     w(f"# Informe de calibración\n")
+    base_q = [q for q in content["questions"] if not q.get("follow")]
     w(f"Contenido v{content['version']} · {players} jugadores al azar en modo Viaje · "
-      f"{len(content['questions'])} preguntas · {len(ix.node_order)} nodos.\n")
+      f"{len(base_q)} preguntas · {len(ix.follow)} profundizaciones · {len(ix.node_order)} nodos.\n")
     w("Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.\n")
 
     # 1. Ritmo
@@ -199,5 +208,29 @@ def run(content: dict, players: int = 300) -> str:
             n = len({dim_lens[d] for d in th["dims"] if d in dim_lens})
             cells = " | ".join(f"{seen[th['id']][s] * 100 / players:.0f} %" for s in states)
             w(f"| `{th['id']}` | {n} | {cells} |")
+        w("")
+    # 8. Profundizaciones (D89): a cuántos jugadores les toca cada una y cuánta carga añaden.
+    if ix.follow:
+        w("## 8. Profundizaciones\n")
+        w("«Le toca» es que se cumple su condición con la partida completa; «se le pregunta», que además "
+          "entró en el tope por nodo durante el viaje. Con respuestas al azar las condiciones sobre extremos "
+          "saltan más que con personas; lo que hay que vigilar es la carga y las que nunca saltan.\n")
+        extra = sorted(len(r["asked"]) for r in runs)
+        w(f"Preguntas de más por jugador: mediana {extra[len(extra) // 2]}, mínimo {extra[0]}, máximo {extra[-1]} "
+          f"(sobre {len(base_q)} de base).\n")
+        fires = Counter(x["id"] for f in finals for x in f["followups"])
+        asks = Counter(x for r in runs for x in r["asked"])
+        by_kind: dict[str, list[dict]] = defaultdict(list)
+        for q in ix.follow:
+            by_kind[q["follow"]["kind"]].append(q)
+        w("| Tipo | Profundizaciones | Le toca al menos una | Media por jugador (le tocan) | Media por jugador (se le preguntan) |")
+        w("| --- | --- | --- | --- | --- |")
+        for kind in sorted(by_kind):
+            ids = {q["id"] for q in by_kind[kind]}
+            some = sum(1 for f in finals if any(x["id"] in ids for x in f["followups"]))
+            w(f"| {kind} | {len(ids)} | {some * 100 / players:.0f} % | {sum(fires[i] for i in ids) / players:.1f} | {sum(asks[i] for i in ids) / players:.1f} |")
+        never = [q["id"] for q in ix.follow if fires[q["id"]] == 0]
+        if never:
+            w(f"\n⚠ Nunca saltan con jugadores al azar: {', '.join(never)}. Revisa su condición.")
         w("")
     return "\n".join(lines)

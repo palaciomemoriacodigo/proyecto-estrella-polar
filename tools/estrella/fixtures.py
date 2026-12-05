@@ -98,6 +98,26 @@ def scenarios(content: dict) -> dict[str, dict]:
             settings={"lang": "es", "style": "equilibrado", "focus": "no-existe"},
             answers=half,
         ),
+        # Profundizaciones (D89): tres áreas bajas disparan «importancia»; una se responde alta, otra
+        # baja y otra se salta. La de dinero está respondida pero no le toca (un 6): se ignora.
+        "with-followups": _state(
+            answers={
+                **full,
+                "f.importa.salud": {"value": 9, "at": _at(20)},
+                "f.importa.ocio": {"value": 2, "at": _at(21)},
+                "f.importa.dinero": {"value": 10, "at": _at(22)},
+            },
+            skipped=["f.importa.carrera"],
+            notes={"f.importa.salud": "Llevo meses durmiendo mal"},
+        ),
+        # Todo parejo: la elección forzada deshace el empate (D89).
+        "flat-wheel-contrast": _state(
+            answers={
+                **{f"q.rueda.{a}": {"value": 5, "at": _at(i)} for i, a in enumerate(RUEDA)},
+                "f.contraste.cimientos": {"options": ["dinero"], "at": _at(20)},
+                "f.contraste.lazos": {"options": ["igual"], "at": _at(21)},
+            }
+        ),
         "flat-wheel": _state(answers={f"q.rueda.{a}": {"value": 5, "at": _at(i)} for i, a in enumerate(RUEDA)}),
         "garbage-tolerant": _state(
             seed=7,

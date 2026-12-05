@@ -10,6 +10,25 @@
       "area.pareja": 1.0,
       "area.salud": 1.0
     },
+    "followups": [
+      {
+        "answered": false,
+        "id": "f.contraste.cimientos",
+        "node": "rueda.cimientos",
+        "reflect": null,
+        "skipped": false,
+        "vars": {}
+      },
+      {
+        "answered": false,
+        "id": "f.contraste.lazos",
+        "node": "rueda.lazos",
+        "reflect": null,
+        "skipped": false,
+        "vars": {}
+      }
+    ],
+    "gaps": [],
     "ideas": [
       {
         "id": "i.rueda.amistad",

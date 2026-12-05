@@ -119,3 +119,98 @@ def test_validation_catches_themes_that_do_not_cross_branches():
     object.__setattr__(broken, "themes", c.themes.model_copy(update={"themes": [one]}))
     errors, _ = validate(broken)
     assert any("debe cruzar al menos dos ramas" in err for err in errors)
+
+
+# ------------------------------------------------------------ profundizaciones (D89)
+
+
+def _real():
+    from estrella import engine
+
+    content = compile_content(load())
+    return content, engine, engine.Index(content)
+
+
+def _rueda(**values: int) -> dict:
+    base = dict(salud=7, dinero=9, carrera=6, crecimiento=8)  # desparejo a propósito: sin «contraste»
+    return {f"q.rueda.{k}": {"value": v, "at": "1"} for k, v in {**base, **values}.items()}
+
+
+def test_followups_only_exist_for_whoever_meets_their_condition():
+    content, e, ix = _real()
+    assert e.derive(content, {"answers": _rueda()})["followups"] == []
+    fired = e.derive(content, {"answers": _rueda(salud=2, dinero=4)})["followups"]
+    # La respuesta más extrema va primero; las dos cuelgan del nodo de sus preguntas madre.
+    assert [f["id"] for f in fired] == ["f.importa.salud", "f.importa.dinero"]
+    assert {f["node"] for f in fired} == {"rueda.cimientos"}
+    assert e.pending_followups(ix, fired, "rueda.cimientos") == ["f.importa.salud", "f.importa.dinero"]
+    assert e.pending_followups(ix, fired, "rueda.lazos") == []
+
+
+def test_followup_answers_count_only_while_their_condition_holds():
+    content, e, _ = _real()
+    deep = {"f.importa.salud": {"value": 9, "at": "2"}}
+    low = e.derive(content, {"answers": {**_rueda(salud=2), **deep}})
+    assert low["profile"]["scales"]["importa.salud"] == 90
+    assert low["gaps"] == [{"dim": "area.salud", "score": 20.0, "importance": 90.0, "gap": 70.0, "state": "priority"}]
+    assert [(f["answered"], f["reflect"]) for f in low["followups"]] == [(True, 0)]
+    # Si la respuesta madre cambia y ya no toca, la profundización se guarda pero deja de contar.
+    high = e.derive(content, {"answers": {**_rueda(salud=8), **deep}})
+    assert "importa.salud" not in high["profile"]["scales"]
+    assert high["followups"] == [] and high["gaps"] == []
+
+
+def test_followups_never_add_evidence_or_light_nodes():
+    content, e, _ = _real()
+    plain = e.derive(content, {"answers": _rueda(salud=2, dinero=1)})
+    deep = e.derive(content, {"answers": {**_rueda(salud=2, dinero=1), "f.importa.salud": {"value": 9, "at": "2"}}, "skipped": ["f.importa.dinero"]})
+    for key in ("evidence", "progress", "nodes"):
+        assert plain[key] == deep[key], key
+    assert {f["id"]: f["skipped"] for f in deep["followups"]} == {"f.importa.salud": False, "f.importa.dinero": True}
+    assert deep["progression"]["xp"] == plain["progression"]["xp"] + content["progression"]["xp"]["answer"]
+
+
+def test_answering_followups_never_changes_which_ones_fire():
+    """Se decide con las respuestas de base: contestar una no enciende ni apaga otra."""
+    import random
+
+    from estrella.simulate import _answer
+
+    content, e, ix = _real()
+    for seed in range(8):
+        rng = random.Random(seed)
+        base = {q["id"]: {**_answer(rng, q), "at": "1"} for q in content["questions"] if not q.get("follow")}
+        deep = {q["id"]: {**_answer(rng, q), "at": "2"} for q in ix.follow}
+        before = [f["id"] for f in e.derive(content, {"answers": base})["followups"]]
+        after = e.derive(content, {"answers": {**base, **deep}})
+        assert [f["id"] for f in after["followups"]] == before
+        assert all(f["answered"] for f in after["followups"])
+        assert set(after["evidence"]) == set(e.derive(content, {"answers": base})["evidence"])
+
+
+def test_flat_wheel_gets_a_forced_choice_that_breaks_the_tie():
+    content, e, _ = _real()
+    flat = _rueda(salud=5, dinero=5, carrera=5, crecimiento=5)
+    assert [f["id"] for f in e.derive(content, {"answers": flat})["followups"]] == ["f.contraste.cimientos"]
+    d = e.derive(content, {"answers": {**flat, "f.contraste.cimientos": {"options": ["carrera"], "at": "2"}}})
+    assert d["readings"]["rueda"]["lowest"][0] == "area.carrera"
+    assert d["followups"][0]["reflect"] == 1
+
+
+def test_every_followup_tells_why_and_gives_something_back():
+    content, _, ix = _real()
+    assert len(ix.follow) >= 20
+    for q in ix.follow:
+        assert q["follow"]["why"]["es"].strip(), q["id"]
+        assert q["follow"]["reflect"], q["id"]
+        assert q["follow"]["reflect"][-1].get("when") is None, f"{q['id']}: el último reflejo debe valer siempre"
+        assert q["evidence"] == 0 and q["node"] in ix.nodes
+
+
+def test_validation_catches_followups_hanging_from_nothing():
+    c = load()
+    bad = c.followups.followups[0].model_copy(update={"each": [], "after": ["q.no.existe"]})
+    broken = copy.copy(c)
+    object.__setattr__(broken, "followups", c.followups.model_copy(update={"followups": [bad]}))
+    errors, _ = validate(broken)
+    assert any("pregunta inexistente" in err for err in errors)

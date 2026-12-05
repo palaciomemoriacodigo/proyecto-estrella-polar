@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 5 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D88) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D89) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -379,6 +379,17 @@ Además de reflejar, el juego **propone**: cada rama tiene ideas concretas para 
 - **Fuentes (D69):** las ideas y ejercicios que se apoyan en una práctica publicada la enlazan («Para saber más»), verificada antes de añadirla.
 - **¿Cómo te fue? (D68):** al cumplir un paso nacido de una idea, «Me sirvió / A medias / No encajó» lleva a repetirlo más grande, más pequeño o a otra idea de la misma rama.
 
+## Preguntas de profundización (D89)
+
+Las 104 preguntas del banco son iguales para todos; las **profundizaciones** solo las recibe quien ha respondido algo que las justifica. Base, tipos, referencias y límites: `docs/profundizacion.md`.
+
+- **Contenido:** `content/followups.yaml`, 29 preguntas de siete tipos (importancia, apoyo, palanca, excepción, escalera, motivo y contraste). Cada una cuelga de una o varias preguntas del banco (`after`), lleva su condición (`when`, con la condición nueva `answer` sobre una respuesta concreta), dice por qué se hace (`why`) y devuelve un reflejo (`reflect`) con las palabras de quien responde. Con `each`, una definición se copia por cada pregunta madre.
+- **Motor (dos pasadas):** con las respuestas de base se decide qué profundizaciones tocan; solo las respuestas a esas cuentan después. No aportan evidencia, no encienden nodos ni mueven el progreso. Salen en `derive(...)["followups"]` (estado y reflejo) y `["gaps"]` (importancia frente a satisfacción: `priority`, `parked` u `open`).
+- **En el viaje:** al acabar las preguntas de un nodo se añaden como mucho dos (`max_per_node`), con el distintivo «A tu medida», la respuesta de la que nacen y su porqué. La recompensa enseña «Lo que he entendido».
+- **Después:** la rama enseña «Lo que pide paso», «Lo que has contado a fondo» y las que quedaron sin hacer; la vista cenital, «Lo que pide paso» y, en el perfil, en qué te apoyas, qué lo movería y qué te mantiene; «Tu plan» empieza por la idea del área que dijiste que te importa mucho y tienes baja.
+- **La importancia ordena, no pondera:** ninguna nota cambia por lo que digas que te importa.
+- **Carga:** una mediana de 5 preguntas de más con un perfil moderado y de 10 con respuestas al azar (sección 8 de `docs/calibracion.md`).
+
 ## El juego se adapta a ti (D88)
 
 Además de lo que ya sale de las respuestas (lecturas, reglas, temas, ideas), el juego mira **cómo se usa** y cambia con ello lo que dice y lo que propone. Son funciones puras sobre lo que la partida ya guarda (`web/src/lib/adapt.ts`, con tests): las fechas de las respuestas, los matices, los pasos propuestos y cumplidos con su «¿cómo te fue?» y las fuentes abiertas. Sin red, sin IA y sin guardar perfiles.
@@ -554,6 +565,8 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 | `content/lenses/<id>.yaml` | Una rama: estado, constelación, dimensiones con `need`, umbrales, nodos, lectura, créditos |
 | `content/questions/<rama>.yaml` | Preguntas agrupadas por rama de origen |
 | `content/rules.yaml` | Coincidencias y tensiones |
+| `content/followups.yaml` | Preguntas de profundización: condición, porqué y reflejo (D89) |
+| `content/themes.yaml` | Temas que cruzan ramas y sus umbrales (D82) |
 | `content/progression.yaml` | XP, niveles y logros |
 | `content/ui.yaml` | Textos de interfaz |
 
@@ -650,7 +663,7 @@ proyecto-estrella-polar/
 ├── notebooks/          # calibración y simulación
 ├── web/                # Svelte 5 + TS + Vite
 │   └── src/ engine/ state/ i18n/ lib/ screens/ ui/
-├── docs/               # definicion.md, decisiones.md
+├── docs/               # definicion.md, decisiones.md, profundizacion.md, calibracion.md, pruebas.md
 └── .github/workflows/  # ci.yml, deploy.yml
 ```
 
@@ -660,7 +673,7 @@ proyecto-estrella-polar/
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
-- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 54 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 59 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
 - **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 

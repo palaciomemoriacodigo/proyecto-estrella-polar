@@ -115,6 +115,19 @@ strings:
   tree.here: { es: "Estás en {region}, en la rama {branch}.", en: "You are in {region}, on the {branch} branch." }
   tree.locate: { es: "Ver {region} en el mapa", en: "Show {region} on the map" }
   guide.hello: { es: "¿Subimos juntos?", en: "Shall we climb together?" }
+  # Preguntas de profundización (D89). BORRADOR pendiente de revisión.
+  follow.badge: { es: A tu medida, en: Made for you }
+  follow.context: { es: "Antes: «{question}» · {answer}", en: "Earlier: “{question}” · {answer}" }
+  follow.understood: { es: Lo que he entendido, en: What I understood }
+  follow.pending: { es: "Este nodo tiene {n} preguntas a tu medida por lo que respondiste.", en: "This node has {n} questions made for you from what you answered." }
+  follow.pending.one: { es: "Este nodo tiene una pregunta a tu medida por lo que respondiste.", en: "This node has one question made for you from what you answered." }
+  follow.go: { es: Responder, en: Answer }
+  follow.told: { es: Lo que has contado a fondo, en: What you told in depth }
+  gaps.title: { es: Lo que pide paso, en: What asks for room }
+  gaps.help: { es: "Lo tienes bajo y dices que te importa mucho. La importancia no cambia tu nota: solo dice por dónde empezar.", en: "It is low and you say it matters a lot. Importance does not change your score: it only says where to start." }
+  gaps.row: { es: "{tema}: un {valor} en algo que te importa un {imp}", en: "{tema}: a {valor} in something that matters {imp} to you" }
+  gaps.parked: { es: "Aparcado, sin culpa: {list}.", en: "Parked, no guilt: {list}." }
+  plan.why.gap: { es: "Porque te importa mucho y hoy lo tienes bajo", en: "Because it matters a lot to you and it is low today" }
   # El juego se adapta a ti (D88). BORRADOR pendiente de revisión.
   adapt.title: { es: El juego se adapta a ti, en: The game adapts to you }
   adapt.help: { es: "Mira lo que respondes y cómo juegas (si matizas, qué te propones, cómo te fue) para elegir qué decirte y qué proponerte antes. Se calcula en tu navegador con lo que ya guarda tu partida: nada sale de aquí.", en: "It looks at what you answer and how you play (whether you add nuance, what you take on, how it went) to choose what to tell you and what to suggest first. It is computed in your browser from what your save already holds: nothing leaves this device." }

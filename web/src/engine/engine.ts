@@ -6,7 +6,7 @@ import type {
   Answer, Condition, Content, Derived, FiredRule, Idea, Lens, LensProgress, LensStatus, Node, NodeState,
   PillarsReading, PillarsReadingCfg, PlayerState, QuadrantReading, QuadrantReadingCfg, Profile, ProgressionResult, Question,
   RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, ScoreboardReading, ScoreboardReadingCfg, SentenceReading, SentenceReadingCfg,
-  Step, ThemeResult, VennReading, VennReadingCfg,
+  Step, ThemeResult, VennReading, VennReadingCfg, FollowupState, Gap,
 } from './types';
 
 export const EPS = 1e-9;
@@ -41,6 +41,7 @@ export class Index {
   readonly nodeOrder: string[];
   readonly path: Lens[];
   readonly dimLens: Map<string, string>;
+  readonly follow: Question[];
 
   constructor(readonly content: Content) {
     this.dims = new Map(content.dimensions.map((d) => [d.id, d]));
@@ -54,6 +55,10 @@ export class Index {
     this.path = [...this.active].sort(
       (a, b) => (groupOrder.get(a.group ?? '') ?? 0) - (groupOrder.get(b.group ?? '') ?? 0) || (a.order ?? 0) - (b.order ?? 0),
     );
+    // Profundizaciones (D89): preguntas condicionales, por prioridad.
+    this.follow = content.questions
+      .filter((q) => q.follow)
+      .sort((a, b) => (b.follow!.priority ?? 50) - (a.follow!.priority ?? 50) || cmpStr(a.id, b.id));
     // Rama a la que pertenece cada dimensión; si la comparten varias, la primera del camino.
     this.dimLens = new Map();
     for (const lens of this.path) {
@@ -156,6 +161,7 @@ export function computeEvidence(ix: Index, answers: Answers): Record<string, num
   const ev: Record<string, number> = {};
   for (const qid of sortedKeys(answers)) {
     const q = ix.questions.get(qid)!;
+    if (q.follow) continue; // las profundizaciones no aportan evidencia (D89)
     for (const d of q.dims) ev[d] = (ev[d] ?? 0) + q.evidence;
   }
   const out: Record<string, number> = {};
@@ -483,7 +489,7 @@ function readingField(ix: Index, readings: Record<string, Reading>, ref: string)
   return [[], {}];
 }
 
-type Ctx = { ix: Index; profile: Profile; progress: Record<string, LensProgress>; readings: Record<string, Reading> };
+type Ctx = { ix: Index; profile: Profile; progress: Record<string, LensProgress>; readings: Record<string, Reading>; answers?: Answers };
 type Result = [boolean, Record<string, RuleVar>];
 
 function cond(c: Condition, ctx: Ctx): Result {
@@ -546,6 +552,19 @@ function cond(c: Condition, ctx: Ctx): Result {
     if (!items.length || (item !== undefined && !items.includes(item))) return [false, {}];
     return [true, c.has.bind ? { [c.has.bind]: toVar(ref, item ?? items[0]) } : {}];
   }
+  if ('answer' in c) {
+    // La respuesta a una pregunta concreta (D89): su valor o alguna de sus opciones.
+    const cfg = c.answer;
+    const a = cfg.q === undefined ? undefined : ctx.answers?.[cfg.q];
+    if (!a) return [false, {}];
+    if (cfg.any !== undefined) return [(a.options ?? []).some((o) => cfg.any!.includes(o)), {}];
+    const v = a.value;
+    if (v === undefined) return [false, {}];
+    if (cfg.lte !== undefined) return [v <= cfg.lte + EPS, {}];
+    if (cfg.lt !== undefined) return [v < cfg.lt - EPS, {}];
+    if (cfg.gte !== undefined) return [v >= cfg.gte - EPS, {}];
+    return [v > cfg.gt! + EPS, {}];
+  }
   if ('agree' in c) {
     const [a, ref] = readingField(ctx.ix, ctx.readings, c.agree.a);
     const [b] = readingField(ctx.ix, ctx.readings, c.agree.b);
@@ -564,8 +583,9 @@ function cond(c: Condition, ctx: Ctx): Result {
 
 export function evaluateRules(
   ix: Index, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>, limit = 3,
+  answers?: Answers,
 ) {
-  const ctx: Ctx = { ix, profile, progress, readings };
+  const ctx: Ctx = { ix, profile, progress, readings, answers };
   const fired: [Content['rules'][number], Record<string, RuleVar>][] = [];
   for (const r of ix.content.rules) {
     if (!r.requires_lenses.every((l) => LIT.includes(progress[l].status))) continue;
@@ -581,8 +601,9 @@ export function evaluateRules(
 /** Reflexiones de cada mirada del mundo que se cumplen ahora (la UI decide cuáles mostrar). */
 export function evaluateModifiers(
   ix: Index, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>, limit = 2,
+  answers?: Answers,
 ): Record<string, FiredRule[]> {
-  const ctx: Ctx = { ix, profile, progress, readings };
+  const ctx: Ctx = { ix, profile, progress, readings, answers };
   const out: Record<string, FiredRule[]> = {};
   for (const mod of ix.content.modifiers ?? []) {
     const fired: [Content['modifiers'][number]['reflections'][number], Record<string, RuleVar>][] = [];
@@ -600,8 +621,9 @@ export function evaluateModifiers(
 /** Ideas para probar que se cumplen ahora, de todas las ramas, por prioridad (D67). */
 export function evaluateIdeas(
   ix: Index, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>,
+  answers?: Answers,
 ): FiredRule[] {
-  const ctx: Ctx = { ix, profile, progress, readings };
+  const ctx: Ctx = { ix, profile, progress, readings, answers };
   const fired: [Idea, Record<string, RuleVar>][] = [];
   for (const idea of ix.content.ideas ?? []) {
     if (!(idea.requires_lenses ?? []).every((l) => LIT.includes(progress[l].status))) continue;
@@ -675,6 +697,94 @@ export function computeThemes(ix: Index, profile: Profile): ThemeResult[] {
   return out;
 }
 
+// ---------------------------------------------------------------- profundizar (D89)
+
+/** Separa las respuestas de base de las dadas a profundizaciones. */
+export function splitAnswers(ix: Index, answers: Answers): [Answers, Answers] {
+  const base: Answers = {};
+  const deep: Answers = {};
+  for (const [q, a] of Object.entries(answers)) (ix.questions.get(q)!.follow ? deep : base)[q] = a;
+  return [base, deep];
+}
+
+/**
+ * Profundizaciones que te tocan: sus preguntas madre están respondidas y se cumple su condición.
+ * Se decide solo con las respuestas de base, para que contestar una profundización nunca pueda
+ * encender o apagar otra. Orden: prioridad; a igual prioridad, primero la que cuelga de la
+ * respuesta más alejada del centro de su escala; luego el id.
+ */
+export function firedFollowups(
+  ix: Index, base: Answers, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>,
+): FiredRule[] {
+  const ctx: Ctx = { ix, profile, progress, readings, answers: base };
+  const out: { q: Question; binds: Record<string, RuleVar>; edge: number }[] = [];
+  for (const q of ix.follow) {
+    const f = q.follow!;
+    if (!f.after.every((p) => p in base)) continue;
+    const [ok, binds] = cond(f.when, ctx);
+    if (!ok) continue;
+    let edge = 0;
+    if (f.after.length === 1) {
+      const p = ix.questions.get(f.after[0])!;
+      const v = base[p.id].value;
+      if (v !== undefined) edge = Math.abs(v - (p.min + p.max) / 2) / (p.max - p.min);
+    }
+    out.push({ q, binds, edge });
+  }
+  out.sort((a, b) => (b.q.follow!.priority ?? 50) - (a.q.follow!.priority ?? 50) || b.edge - a.edge || cmpStr(a.q.id, b.q.id));
+  return out.map(({ q, binds }) => ({ id: q.id, vars: binds }));
+}
+
+/** Estado de cada profundización que te toca y, si está respondida, qué reflejo le corresponde. */
+export function describeFollowups(
+  ix: Index, fired: FiredRule[], answers: Answers, skipped: Set<string>,
+  profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>,
+): FollowupState[] {
+  const ctx: Ctx = { ix, profile, progress, readings, answers };
+  return fired.map((f) => {
+    const q = ix.questions.get(f.id)!;
+    let reflect: number | null = null;
+    if (f.id in answers) {
+      const list = q.follow!.reflect ?? [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].when === undefined || cond(list[i].when!, ctx)[0]) {
+          reflect = i;
+          break;
+        }
+      }
+    }
+    return { id: f.id, vars: f.vars, node: q.node, answered: f.id in answers, skipped: skipped.has(f.id), reflect };
+  });
+}
+
+/** Las que se preguntan al acabar un nodo: sin responder ni saltar, hasta `max_per_node`. */
+export function pendingFollowups(ix: Index, followups: FollowupState[], nodeId: string): string[] {
+  const limit = ix.content.followups?.max_per_node ?? 2;
+  return followups.filter((f) => f.node === nodeId && !f.answered && !f.skipped).map((f) => f.id).slice(0, limit);
+}
+
+/**
+ * Importancia frente a satisfacción, donde se han preguntado las dos. `priority`: te importa
+ * mucho y hoy lo tienes bajo. `parked`: bajo, pero te importa poco. No se multiplican ni se
+ * suman: la importancia solo ordena por dónde empezar.
+ */
+export function computeGaps(ix: Index, profile: Profile): Gap[] {
+  const cfg = ix.content.followups?.importance;
+  if (!cfg) return [];
+  const scales = profile.scales;
+  const out: Gap[] = [];
+  for (const [dim, imp] of Object.entries(cfg.pairs)) {
+    if (!(dim in scales) || !(imp in scales)) continue;
+    const s = scales[dim];
+    const i = scales[imp];
+    const low = s <= cfg.satisfied + EPS;
+    const state = low && i >= cfg.high - EPS ? 'priority' : low && i <= cfg.low + EPS ? 'parked' : 'open';
+    out.push({ dim, score: s, importance: i, gap: i - s, state });
+  }
+  out.sort((a, b) => b.gap - a.gap || cmpStr(a.dim, b.dim));
+  return out;
+}
+
 /** Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas. */
 export function evaluatePrompts(ix: Index, readings: Record<string, Reading>): FiredRule[] {
   const out: FiredRule[] = [];
@@ -734,14 +844,24 @@ export function computeProgression(
 
 export function derive(content: Content, state: Partial<PlayerState>): Derived {
   const ix = indexOf(content);
-  const answers = normalizeAnswers(ix, state);
+  // Dos pasadas (D89): con las respuestas de base se decide qué profundizaciones te tocan;
+  // solo las respuestas a esas cuentan después, junto con las de base.
+  const [base, deep] = splitAnswers(ix, normalizeAnswers(ix, state));
+  let fired: FiredRule[] = [];
+  if (ix.follow.length) {
+    const bProgress = computeProgress(ix, computeEvidence(ix, base));
+    fired = firedFollowups(ix, base, computeProfile(ix, base), bProgress, computeReadings(ix, base, bProgress));
+  }
+  const active = new Set(fired.map((f) => f.id));
+  const answers: Answers = { ...base };
+  for (const [q, a] of Object.entries(deep)) if (active.has(q)) answers[q] = a;
   const skipped = normalizeSkipped(ix, state, answers);
   const profile = computeProfile(ix, answers);
   const evidence = computeEvidence(ix, answers);
   const progress = computeProgress(ix, evidence);
   const nodes = nodeStates(ix, answers, skipped);
   const readings = computeReadings(ix, answers, progress);
-  const rules = evaluateRules(ix, profile, progress, readings);
+  const rules = evaluateRules(ix, profile, progress, readings, 3, answers);
   return {
     profile,
     evidence,
@@ -749,11 +869,13 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
     nodes,
     readings,
     rules,
-    modifiers: evaluateModifiers(ix, profile, progress, readings),
+    modifiers: evaluateModifiers(ix, profile, progress, readings, 2, answers),
     progression: computeProgression(ix, state, answers, nodes, progress, rules),
     prompts: evaluatePrompts(ix, readings),
-    ideas: evaluateIdeas(ix, profile, progress, readings),
+    ideas: evaluateIdeas(ix, profile, progress, readings, answers),
     themes: computeThemes(ix, profile),
+    followups: describeFollowups(ix, fired, answers, skipped, profile, progress, readings),
+    gaps: computeGaps(ix, profile),
     next: nextNode(ix, state),
   };
 }

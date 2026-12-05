@@ -14,6 +14,7 @@
   import Emblem from '../ui/Emblem.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
   import Themes from '../ui/Themes.svelte';
+  import { questionText } from '../ui/followups';
   import { findingIdea } from '../ui/ideas';
   import { renderCard, shareOrDownload } from '../ui/card';
 
@@ -106,6 +107,9 @@
       .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
       .slice(0, n)
       .map(([k]) => k);
+  // Importancia frente a satisfacción (D89): lo bajo que, según tú, importa mucho.
+  const asking = $derived(d.gaps.filter((g) => g.state === 'priority'));
+  const ten = (x: number) => String(Math.round(x / 10));
   const activeMods = $derived(game.state!.settings.modifiers ?? []);
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, x]) => ix.questions.has(q) && x.trim()).slice(-3),
@@ -216,6 +220,17 @@
         <p class="muted small">{t('cenital.no-tensions')}</p>
       {/if}
 
+      <!-- Lo que pide paso (D89): bajo y, según quien juega, importante. -->
+      {#if asking.length}
+        <h2>{t('gaps.title')}</h2>
+        <ul class="rules">
+          {#each asking as g (g.dim)}
+            <li class="panel asking">{t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) })}</li>
+          {/each}
+        </ul>
+        <p class="muted small">{t('gaps.help')}</p>
+      {/if}
+
       <!-- Temas que cruzan ramas (D82) -->
       <h2>{t('cenital.themes')}</h2>
       <Themes />
@@ -284,6 +299,12 @@
           {/if}
         </div>
       {/if}
+      <!-- Lo que salió de las preguntas a tu medida (D89): apoyos, palancas y motivos. -->
+      {#each ['apoyos', 'palancas', 'motivos'] as dim}
+        {#if topSel(dim, 3).length}
+          <div class="panel"><h3 class="deep-h">{dimName(dim)}</h3><p class="deep-p">{topSel(dim, 3).map((k) => itemName(dim, k)).join(' · ')}</p></div>
+        {/if}
+      {/each}
       {#each shownScales as g}
         <div class="panel scales">
           <h3>{tx(g.lens.name)}</h3>
@@ -335,7 +356,7 @@
       {#if notes.length}
         {#each notes as [qid, text]}
           <blockquote class="panel note">
-            <span class="muted small">{tx(ix.questions.get(qid)!.text)}</span>
+            <span class="muted small">{questionText(ix.questions.get(qid)!)}</span>
             <p class="lore">{text}</p>
           </blockquote>
         {/each}
@@ -431,5 +452,8 @@
   .scale { display: grid; grid-template-columns: 9.5em 1fr 2.2em; gap: 8px; align-items: center; }
   .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ceniza); }
   .note { margin: 0 0 8px; }
+  .asking { box-shadow: inset 4px 0 0 var(--ambar), 0 6px 0 var(--tinta); color: var(--pergamino); }
+  .deep-h { margin-top: 0; }
+  .deep-p { margin: 0; }
   .note .lore { margin: 0.3em 0 0; white-space: pre-wrap; }
 </style>

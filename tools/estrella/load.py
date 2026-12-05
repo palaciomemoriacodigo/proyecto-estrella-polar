@@ -35,6 +35,7 @@ class Content:
     steps: m.Steps
     ideas: list[m.IdeasFile]
     themes: m.ThemesFile
+    followups: m.FollowupsFile
     progression: m.Progression
     ui: m.UiFile
 
@@ -71,6 +72,7 @@ def load(content_dir: Path = CONTENT) -> Content:
     steps = parse(m.Steps, content_dir / "steps.yaml")
     ideas = [parse(m.IdeasFile, p) for p in sorted((content_dir / "ideas").glob("*.yaml"))]
     themes = parse(m.ThemesFile, content_dir / "themes.yaml")
+    followups = parse(m.FollowupsFile, content_dir / "followups.yaml")
     progression = parse(m.Progression, content_dir / "progression.yaml")
     ui = parse(m.UiFile, content_dir / "ui.yaml")
 
@@ -89,6 +91,7 @@ def load(content_dir: Path = CONTENT) -> Content:
         steps=steps,
         ideas=ideas,
         themes=themes,
+        followups=followups,
         progression=progression,
         ui=ui,
     )

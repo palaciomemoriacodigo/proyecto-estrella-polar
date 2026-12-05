@@ -36,6 +36,11 @@ búho recorre igualmente el camino entero, del campamento a la cumbre, pero tu p
 da prioridad a esa constelación y el mapa te deja un atajo para ir allí. El contenido es un borrador en revisión; la guía para probarlo con personas está
 en [`docs/pruebas.md`](docs/pruebas.md). El objetivo final son 28 marcos.
 
+Además, cada persona recibe **preguntas a su medida**: 29 preguntas de profundización que solo
+aparecen según lo que respondes (un área baja, algo que se repite, todo puesto igual), dicen por qué
+se hacen y devuelven lo entendido con tus propias palabras. Su base y sus referencias están en
+[`docs/profundizacion.md`](docs/profundizacion.md).
+
 ## Cómo funciona
 
 ```text

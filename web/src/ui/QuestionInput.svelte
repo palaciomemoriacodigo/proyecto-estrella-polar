@@ -5,7 +5,9 @@
   import type { Draft, Question, Style } from '../engine/types';
   import { game } from '../state/game.svelte';
 
-  let { question, style, draft = $bindable() }: { question: Question; style: Style; draft: Draft } = $props();
+  let { question, style, draft = $bindable(), label }: { question: Question; style: Style; draft: Draft; label?: string } = $props();
+  // El nombre accesible: el texto ya relleno si es una profundización (D89).
+  const name = $derived(label ?? tx(question.text));
 
   const steps = $derived(Array.from({ length: question.max - question.min + 1 }, (_, i) => question.min + i));
   const minLabel = $derived(question.labels ? tx(question.labels.min) : t('slider.min'));
@@ -28,7 +30,7 @@
 
 {#if question.format === 'slider'}
   {#if style === 'explorador'}
-    <div class="taps" role="radiogroup" aria-label={tx(question.text)}>
+    <div class="taps" role="radiogroup" aria-label={name}>
       {#each steps as v}
         <button
           type="button"
@@ -51,7 +53,7 @@
         value={draft.value ?? Math.round((question.min + question.max) / 2)}
         class:untouched={draft.value === undefined}
         style:--fill="{fill}%"
-        aria-label={tx(question.text)}
+        aria-label={name}
         oninput={(e) => (draft = { value: Number((e.currentTarget as HTMLInputElement).value) })}
         onpointerdown={(e) => (draft = { value: Number((e.currentTarget as HTMLInputElement).value) })}
       />

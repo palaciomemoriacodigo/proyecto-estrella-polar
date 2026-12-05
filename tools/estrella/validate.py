@@ -6,6 +6,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from . import followups as follow
 from . import models as m
 from .load import ROOT, Content
 
@@ -24,7 +25,7 @@ def question_dims(q: m.Question) -> list[str]:
 def _count_missing_en(c: Content) -> int:
     """Cuenta los textos sin versión inglesa en todo el contenido."""
     n = 0
-    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.ideas, c.themes, c.progression, c.ui]
+    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.ideas, c.themes, c.followups, c.progression, c.ui]
     while stack:
         x = stack.pop()
         if isinstance(x, m.Text):
@@ -142,7 +143,7 @@ def _reading_ref_errors(where: str, ref: str, lenses: dict[str, m.Lens]) -> list
     return []
 
 
-def _check_rule(r: m.Rule | m.Reflection | m.Idea, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension]) -> list[str]:
+def _check_rule(r: m.Rule | m.Reflection | m.Idea, lenses: dict[str, m.Lens], dims: dict[str, m.Dimension], known: dict | None = None) -> list[str]:
     where = f"{'idea' if isinstance(r, m.Idea) else 'regla'} {r.id}"
     errors: list[str] = []
     for lid in r.requires_lenses:
@@ -206,6 +207,12 @@ def _check_rule(r: m.Rule | m.Reflection | m.Idea, lenses: dict[str, m.Lens], di
             reading_ref(cond.agree.b)
             if cond.agree.bind:
                 bound.add(cond.agree.bind)
+        elif isinstance(cond, m.AnswerCond):
+            target = (known or {}).get(cond.answer.q or "")
+            if target is None:
+                errors.append(f"{where}: `answer` apunta a una pregunta inexistente ({cond.answer.q})")
+            else:
+                errors.extend(_answer_errors(where, cond.answer, target))
     texts = [r.text] + ([r.title] if isinstance(r, m.Idea) else [])
     if isinstance(r, m.Rule) and r.propose:
         texts += [r.propose.title, r.propose.text]
@@ -215,6 +222,126 @@ def _check_rule(r: m.Rule | m.Reflection | m.Idea, lenses: dict[str, m.Lens], di
                 if var not in bound:
                     errors.append(f"{where}: el texto ({lang}) usa {{{var}}}, que ninguna condición liga")
     return errors
+
+
+def _effect_errors(where: str, effects: list, dims: dict[str, m.Dimension], catalogs: dict[str, m.Catalog]) -> list[str]:
+    errors: list[str] = []
+    for e in effects:
+        d = dims.get(e.dim)
+        if d is None:
+            errors.append(f"{where}: dimensión inexistente {e.dim}")
+        elif isinstance(e, m.CatalogEffect):
+            if d.kind == "scale":
+                errors.append(f"{where}: {e.dim} es una escala, no lleva `item`")
+            elif e.item not in {i.id for i in catalogs[d.catalog].items}:
+                errors.append(f"{where}: {e.item} no está en el catálogo {d.catalog}")
+        elif d.kind != "scale":
+            errors.append(f"{where}: {e.dim} es {d.kind}, necesita `item`")
+    return errors
+
+
+def _answer_errors(where: str, a: m.AnswerIs, target) -> list[str]:
+    """¿Encaja la condición `answer` con la pregunta a la que mira?"""
+    if a.any is not None:
+        if target.format == "slider":
+            return [f"{where}: `answer.any` no vale para un slider ({target.id})"]
+        known = {o.id for o in target.options}
+        return [f"{where}: {o} no es una opción de {target.id}" for o in a.any if o not in known]
+    return [] if target.format == "slider" else [f"{where}: {target.id} no es un slider; usa `answer.any`"]
+
+
+def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[str, m.Catalog], node_lens: dict[str, str], lenses: dict[str, m.Lens]) -> tuple[list[str], list[str]]:
+    """Profundizaciones (D89): madres que existen, condiciones admitidas, efectos y variables."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    questions = {q.id: q for q in c.questions}
+    cfg = c.followups
+    try:
+        expanded = follow.expand(cfg)
+    except Exception as e:  # una plantilla mal formada no debe tumbar el resto del informe
+        return [f"profundizaciones: {e}"], warnings
+    errors += _dupes("profundización", [f.id for f in expanded] + list(questions))
+    scale = lambda d: d in dims and dims[d].kind == "scale"  # noqa: E731
+    for f in expanded:
+        where = f"profundización {f.id}"
+        parents = [questions.get(q) for q in f.after]
+        if any(p is None for p in parents):
+            errors.append(f"{where}: `after` apunta a una pregunta inexistente ({', '.join(f.after)})")
+            continue
+        if len({p.node for p in parents}) != 1:
+            errors.append(f"{where}: sus preguntas madre deben ser del mismo nodo")
+        if parents[0].node not in node_lens or lenses[node_lens[parents[0].node]].status != "active":
+            errors.append(f"{where}: su nodo no es de una rama activa")
+        effects = list(f.effects) + [e for o in f.options for e in o.effects]
+        if any(e.dim == "each" for e in effects):
+            errors.append(f"{where}: `dim: each` necesita `each` con su `dim`")
+        else:
+            errors += _effect_errors(where, effects, dims, catalogs)
+        if f.format in ("chips", "rank") and f.pick and f.pick > len(f.options):
+            errors.append(f"{where}: pick mayor que el número de opciones")
+        errors += _dupes(f"opción de {f.id}", [o.id for o in f.options])
+
+        def walk(cond: m.Condition, own: bool, bound: set[str]) -> None:
+            stack = [cond]
+            while stack:
+                x = stack.pop()
+                if isinstance(x, m.All):
+                    stack += x.all
+                elif isinstance(x, m.Any_):
+                    stack += x.any
+                elif isinstance(x, m.Leaf):
+                    if not scale(x.score):
+                        errors.append(f"{where}: {x.score} no es una escala existente")
+                elif isinstance(x, m.SpreadCond):
+                    errors.extend(f"{where}: {d} no es una escala existente" for d in x.spread.dims if not scale(d))
+                    bound.update(b for b in (x.spread.bind_high, x.spread.bind_low) if b)
+                elif isinstance(x, (m.TopSharedCond, m.TopMissingCond)):
+                    ds = x.top_shared.dims if isinstance(x, m.TopSharedCond) else [x.top_missing.source, x.top_missing.absent_in, *x.top_missing.also_in]
+                    errors.extend(f"{where}: {d} no es una afinidad existente" for d in ds if d not in dims or dims[d].kind != "affinity")
+                    bound.add(x.top_shared.bind if isinstance(x, m.TopSharedCond) else x.top_missing.bind)
+                elif isinstance(x, m.AnswerCond):
+                    qid = x.answer.q
+                    if own and qid == f.id:
+                        errors.extend(_answer_errors(where, x.answer, f))
+                    elif qid in f.after:
+                        errors.extend(_answer_errors(where, x.answer, questions[qid]))
+                    else:
+                        errors.append(f"{where}: `answer` solo puede mirar a sus preguntas madre{' o a ella misma' if own else ''}")
+                else:
+                    errors.append(f"{where}: las profundizaciones no admiten condiciones sobre lecturas o estados")
+
+        bound: set[str] = set()
+        walk(f.when, False, bound)
+        parent = parents[0] if len(parents) == 1 else None
+        auto = set()
+        if parent is not None:
+            if any(scale(d) for d in question_dims(parent)):
+                auto.add("tema")
+            if parent.format == "slider":
+                auto.add("valor")
+        own = {"resp"} if f.format == "slider" else {"elegido"}
+
+        def check_text(txt: m.Text, allowed: set[str], what: str) -> None:
+            for lang in ("es", "en"):
+                for var in VAR.findall(getattr(txt, lang) or ""):
+                    if var not in allowed:
+                        errors.append(f"{where}: {what} ({lang}) usa {{{var}}}, que aquí no existe")
+
+        check_text(f.text, bound | auto, "el texto")
+        check_text(f.why, bound | auto, "el porqué")
+        if not f.reflect:
+            warnings.append(f"{where}: no devuelve ningún reflejo")
+        for r in f.reflect:
+            if r.when is not None:
+                walk(r.when, True, set())
+            check_text(r.text, bound | auto | own, "el reflejo")
+    if cfg.importance:
+        imp = cfg.importance
+        if not imp.low < imp.high:
+            errors.append("profundizaciones: en `importance`, `low` debe quedar por debajo de `high`")
+        for a, b in imp.pairs.items():
+            errors.extend(f"profundizaciones: {d} no es una escala existente" for d in (a, b) if not scale(d))
+    return errors, warnings
 
 
 def validate(c: Content) -> tuple[list[str], list[str]]:
@@ -319,16 +446,25 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
                     f"rama {lens.id}: la dimensión {d} necesita {need.need} de evidencia y el banco solo da {evidence[d]}"
                 )
 
+    # Profundizaciones (D89)
+    e2, w2 = _check_followups(c, dims, catalogs, node_lens, lenses)
+    errors += e2
+    warnings += w2
+
     # Reglas
+    try:
+        known = {q.id: q for q in c.questions} | {f.id: f for f in follow.expand(c.followups)}
+    except Exception:
+        known = {q.id: q for q in c.questions}
     for r in c.rules:
-        errors += _check_rule(r, lenses, dims)
+        errors += _check_rule(r, lenses, dims, known)
 
     # Miradas del mundo
     errors += _dupes("mirada", [x.id for x in c.modifiers])
     errors += _dupes("reflexión", [r.id for x in c.modifiers for r in x.reflections] + [r.id for r in c.rules])
     for mod in c.modifiers:
         for r in mod.reflections:
-            errors += _check_rule(r, lenses, dims)
+            errors += _check_rule(r, lenses, dims, known)
 
     # Pequeños pasos (Kaizen)
     errors += _dupes("pregunta pequeña", [p.id for p in c.steps.prompts])
@@ -371,7 +507,7 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
         for i in f.ideas:
             if i.node is not None and i.node not in node_ids:
                 errors.append(f"idea {i.id}: el nodo {i.node} no es de la rama {f.lens}")
-            errors += _check_rule(i, lenses, dims)
+            errors += _check_rule(i, lenses, dims, known)
         if f.exercise:
             errors += _dupes(f"paso del ejercicio {f.exercise.id}", [st.id for st in f.exercise.steps])
 

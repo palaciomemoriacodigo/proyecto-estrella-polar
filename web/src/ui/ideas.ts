@@ -109,6 +109,14 @@ export function startHere(): { shown: Shown; why: string }[] {
       out.push({ shown: x, why });
     }
   };
+  // Lo primero, lo que tú mismo has dicho que te importa mucho y hoy tienes bajo (D89):
+  // la idea cuya condición mira esa escala.
+  const asking = game.derived?.gaps.find((g) => g.state === 'priority');
+  if (asking) {
+    const scored = (i: Idea) => !!i.when && 'score' in i.when && i.when.score === asking.dim;
+    const ids = new Set((c.ideas ?? []).filter(scored).map((i) => i.id));
+    push(ideas.find((x) => ids.has(x.id)), t('plan.why.gap'));
+  }
   push(findings.find((x) => x.kind === 'tension'), t('plan.why.tension'));
   const focus = game.state?.settings.focus;
   const inFocus = focus ? ideas.filter((x) => c.lenses.find((l) => l.id === x.lens)?.group === focus) : [];
@@ -124,7 +132,7 @@ export function startHere(): { shown: Shown; why: string }[] {
   if (usual) push(usual, t('plan.why.usual'));
   else push(ideas.find((x) => x.effort === 'minutos' && !used.has(x.id)), t('plan.why.quick'));
   if (out.length < 3) push(findings.find((x) => !used.has(x.id)), t('plan.why.finding'));
-  return out;
+  return out.slice(0, 3);
 }
 
 // ------------------------------------------------- cómo te fue (D68)

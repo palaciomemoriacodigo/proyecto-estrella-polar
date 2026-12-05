@@ -936,3 +936,26 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 
 **Pendiente de revisión.** Todos los textos `adapt.*`, `tree.back*`, `plan.why.worked` y `plan.why.usual` de `content/ui.yaml`, y los umbrales (40 % de matices, 12 respuestas, 3 repeticiones, 5 nodos, 3 días).
 
+## D89 · Preguntas de profundización: cada persona recibe las suyas
+
+**Contexto.** Tras D88 el juego adaptaba lo que decía y lo que proponía, pero las preguntas seguían siendo las mismas 104 para todos. Quien ponía un 2 en su salud recibía exactamente lo mismo que quien ponía un 9. La petición: que las preguntas se adapten, que lleguen hondo y que se haga con base profesional.
+
+**Decisión.**
+- **Preguntas condicionales** en `content/followups.yaml`, no una rama nueva. Cada una cuelga de preguntas del banco (`after`), tiene una condición (`when`), un porqué visible (`why`) y uno o varios reflejos (`reflect`). Con `each`, una plantilla se copia por pregunta madre (las ocho áreas de la Rueda, las siete escalas clave).
+- **Siete tipos, cada uno con su base** (`docs/profundizacion.md`, con referencias verificadas): importancia (la importancia ordena, no pondera), apoyo y excepción (preguntas de escala y de excepción), palanca (un punto, no diez), escalera (*laddering*: de la actividad al valor), motivo (autoconcordancia) y contraste (elección forzada cuando todo sale igual). La redacción es propia; no se copia ningún ítem.
+- **Motor en dos pasadas**, en Python y TypeScript con paridad: las respuestas de base deciden qué profundizaciones tocan (`fired_followups`); solo las respuestas a esas cuentan después. Así ninguna puede encender o apagar otra, y si la respuesta de origen cambia, la profundización deja de contar sin borrarse. Condición nueva `answer` (valor u opciones de una respuesta concreta), disponible también para reglas e ideas.
+- **No tocan el progreso:** evidencia 0, no encienden nodos y no están en la lista de preguntas del nodo. Dan la experiencia de cualquier respuesta.
+- **Tope de dos por nodo**, por prioridad y, a igualdad, la que nace de la respuesta más extrema. Las demás quedan en la página de la rama.
+- **Importancia frente a satisfacción** (`compute_gaps`): «pide paso» (bajo y te importa mucho), «aparcado» (bajo y te importa poco) u «open». Ninguna nota cambia; solo decide qué va primero en «Tu plan» y qué se enseña en la rama y en la vista cenital.
+- **Tres selecciones nuevas** en el perfil (`apoyos`, `palancas`, `motivos`, con sus catálogos) y ocho escalas `importa.*`. No pertenecen a ninguna rama.
+- **Pantallas:** distintivo «A tu medida», la respuesta de la que nace y el porqué bajo la pregunta; «Lo que he entendido» en la recompensa; «Lo que pide paso», «Lo que has contado a fondo» y las pendientes en la rama.
+- **Simulación:** sección 8 de `docs/calibracion.md`, con la carga por jugador y un aviso si alguna no salta nunca.
+
+**Reglas de redacción.** Sobre lo bajo se pregunta «qué» o «cuándo», nunca «por qué». Un reflejo tiene que contener algo que solo esa persona respondió. Nada de diagnóstico, de síntomas ni de salud mental: el juego sigue siendo un espejo.
+
+**Por qué así.** Es la forma de llegar hondo sin dejar de ser gratis, sin IA y sin sacar nada del navegador: la profundidad está en qué se pregunta, a quién y qué se devuelve, y eso se puede escribir. Y se queda como contenido: una profundización nueva es YAML.
+
+**Lo que hay que saber.** Los estudios en que se apoya son sobre técnicas usadas por profesionales en conversación. Aquí se adaptan a un juego a solas con opciones cerradas: es inspiración razonada, no una intervención validada.
+
+**Pendiente de revisión.** Todo `content/followups.yaml`, los tres catálogos nuevos, los textos `follow.*`, `gaps.*` y `plan.why.gap`, los umbrales (4 o menos, 4 a 6, 3 o menos, 70 y 30 de importancia) y el tope por nodo.
+

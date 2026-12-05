@@ -41,6 +41,11 @@ TRIED = {**FULL, "steps": [
     {"id": "s1", "text": "Una semana de prueba", "prompt": "i.erizo.foco", "created": "2026-01-02T00:00:00Z", "done": "2026-01-09T00:00:00Z"},
     {"id": "s2", "text": "Otra semana", "prompt": "i.vida.habito", "created": "2026-01-10T00:00:00Z", "done": "2026-01-17T00:00:00Z"},
 ], "notes": {**FULL.get("notes", {}), "paso:s1": "bien", "paso:s2": "no"}}
+# Profundizaciones (D89): con la salud baja toca una pregunta a medida; con dos áreas bajas y la
+# última pregunta del nodo por contestar, el viaje las añade y la recompensa devuelve lo entendido.
+_low = lambda **v: {f"q.rueda.{k}": {"value": x, "at": "2026-01-01T00:00:00Z"} for k, x in v.items()}  # noqa: E731
+DEEP = {**fixture_state("empty"), "answers": _low(salud=2, dinero=7, carrera=3, crecimiento=8)}
+DEEP_FLOW = {**fixture_state("empty"), "answers": _low(salud=2, dinero=7, carrera=3)}
 ROUTES = [
     ("portada", None, ""),
     ("portada: rumbo y estilo", None, "click:.primary.big"),
@@ -61,6 +66,11 @@ ROUTES = [
     ("rama con las respuestas de un nodo abiertas", FULL, "#/rama/perma click:.answers summary"),
     ("ajustes con lo que el juego ha notado", TRIED, "#/ajustes expect:.seen li"),
     ("plan adaptado a lo que te sirvió", TRIED, "#/plan"),
+    ("pregunta a tu medida", DEEP, "#/pregunta/f.importa.salud expect:.deep"),
+    ("rama con preguntas a tu medida pendientes", DEEP, "#/rama/rueda expect:.waiting"),
+    ("recompensa con lo entendido", DEEP_FLOW, "answer:#/rama/rueda/subir expect:.understood"),
+    ("rama con lo que pide paso", fixture_state("with-followups"), "#/rama/rueda expect:.asking"),
+    ("cenital con lo que pide paso", fixture_state("with-followups"), "#/cenital expect:.asking"),
     ("cenital", FULL, "#/cenital"),
     ("cenital con un tema abierto rama a rama", FULL, "#/cenital click:.themes .by-lens summary"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),

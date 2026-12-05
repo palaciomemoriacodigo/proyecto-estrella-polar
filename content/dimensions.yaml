@@ -105,3 +105,28 @@ dimensions:
     catalog: styles
     name: { es: Estilo, en: Style }
     description: { es: Cómo haces las cosas cuando te salen bien, en: How you do things when they go well }
+
+  # --- Profundizaciones (D89): no pertenecen a ninguna rama; afinan lo que ya hay. ---
+  - { id: importa.salud, kind: scale, name: { es: "Te importa: salud" } }
+  - { id: importa.dinero, kind: scale, name: { es: "Te importa: dinero" } }
+  - { id: importa.carrera, kind: scale, name: { es: "Te importa: trabajo" } }
+  - { id: importa.crecimiento, kind: scale, name: { es: "Te importa: crecimiento" } }
+  - { id: importa.familia, kind: scale, name: { es: "Te importa: familia" } }
+  - { id: importa.pareja, kind: scale, name: { es: "Te importa: pareja" } }
+  - { id: importa.amistad, kind: scale, name: { es: "Te importa: amistad" } }
+  - { id: importa.ocio, kind: scale, name: { es: "Te importa: ocio" } }
+  - id: apoyos
+    kind: selection
+    catalog: apoyos
+    name: { es: En qué te apoyas, en: What you lean on }
+    description: { es: Lo que ya sostiene lo que funciona }
+  - id: palancas
+    kind: selection
+    catalog: palancas
+    name: { es: Lo que lo movería, en: What would move it }
+    description: { es: Lo que subiría un punto lo que hoy está bajo }
+  - id: motivos
+    kind: selection
+    catalog: motivos
+    name: { es: Lo que te mantiene, en: What keeps you at it }
+    description: { es: "Qué sostiene lo que se te da bien y no te enciende" }

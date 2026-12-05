@@ -1,0 +1,269 @@
+# Preguntas de profundización (D89): solo las recibe quien cumple su condición.
+# Cada una cuelga de una o varias preguntas ya respondidas, dice por qué se hace (`why`)
+# y devuelve un reflejo (`reflect`) con las palabras de quien responde.
+# Base y referencias: docs/profundizacion.md. Redacción propia.
+# BORRADOR pendiente de revisión: textos, umbrales y prioridades.
+#
+# Variables: {tema} y {valor} salen de la pregunta madre (nombre de su escala y valor
+# respondido); {resp} y {elegido}, de la propia respuesta (solo en `reflect`); el resto
+# las liga la condición.
+
+max_per_node: 2
+
+# Importancia frente a satisfacción: la importancia no pondera la nota, solo ordena.
+importance:
+  high: 70       # desde aquí «te importa mucho»
+  low: 30        # hasta aquí «te importa poco ahora»
+  satisfied: 40  # hasta aquí la satisfacción se considera baja
+  pairs:
+    area.salud: importa.salud
+    area.dinero: importa.dinero
+    area.carrera: importa.carrera
+    area.crecimiento: importa.crecimiento
+    area.familia: importa.familia
+    area.pareja: importa.pareja
+    area.amistad: importa.amistad
+    area.ocio: importa.ocio
+
+followups:
+  # ------------------------------------------------------------ importancia
+  # Un área baja puede doler o estar aparcada: no es lo mismo, y solo lo sabe quien responde.
+  - id: f.importa
+    kind: importancia
+    priority: 70
+    each:
+      - { after: q.rueda.salud, dim: importa.salud }
+      - { after: q.rueda.dinero, dim: importa.dinero }
+      - { after: q.rueda.carrera, dim: importa.carrera }
+      - { after: q.rueda.crecimiento, dim: importa.crecimiento }
+      - { after: q.rueda.familia, dim: importa.familia }
+      - { after: q.rueda.pareja, dim: importa.pareja }
+      - { after: q.rueda.amistad, dim: importa.amistad }
+      - { after: q.rueda.ocio, dim: importa.ocio }
+    when: { answer: { lte: 4 } }
+    format: slider
+    labels: { min: { es: Nada }, max: { es: Muchísimo } }
+    text: { es: "{tema}: le has puesto un {valor}. ¿Cuánto te importa ahora mismo?" }
+    why: { es: "No es lo mismo tenerlo bajo y que te importe que tenerlo aparcado. Eso solo lo sabes tú." }
+    effects:
+      - { dim: each }
+    reflect:
+      - when: { answer: { gte: 7 } }
+        text: { es: "{tema}: un {valor} en algo que te importa un {resp}. Esto pide paso." }
+      - when: { answer: { lte: 3 } }
+        text: { es: "{tema}: un {valor}, y hoy te importa poco. Aparcado sin culpa: no todo tiene que ir a la vez." }
+      - text: { es: "{tema}: un {valor}, y te importa un {resp}. Ni urgente ni aparcado." }
+
+  # ------------------------------------------------------------------ apoyo
+  # Antes de mirar lo que falta, lo que ya hay: «¿por qué un 4 y no un 0?». De 4 a 6: hay
+  # algo que sostener. Con 3 o menos se pregunta la palanca, no las dos.
+  - id: f.apoyo
+    kind: apoyo
+    priority: 60
+    each:
+      - { after: q.sdt.aut.dias }
+      - { after: q.competencia.bien }
+      - { after: q.sdt.vinc.entienden }
+      - { after: q.perma.p.ganas }
+      - { after: q.perma.m.sentido }
+      - { after: q.perma.a.metas }
+      - { after: q.sentido.construir }
+    when: { all: [ { answer: { gte: 4 } }, { answer: { lte: 6 } } ] }
+    format: chips
+    pick: 2
+    text: { es: "Has respondido un {valor}, no un 0. ¿Qué es lo que ya sostiene ese {valor}?" }
+    why: { es: "Antes de mirar lo que falta conviene saber con qué cuentas." }
+    options:
+      - { id: personas, text: { es: Gente que tengo cerca }, effects: [ { dim: apoyos, item: personas, weight: 1 } ] }
+      - { id: rutinas, text: { es: Una rutina que cumplo }, effects: [ { dim: apoyos, item: rutinas, weight: 1 } ] }
+      - { id: habilidad, text: { es: Algo que se me da bien }, effects: [ { dim: apoyos, item: habilidad, weight: 1 } ] }
+      - { id: empeno, text: { es: Mi propio empeño }, effects: [ { dim: apoyos, item: empeno, weight: 1 } ] }
+      - { id: sentido, text: { es: Saber para qué lo hago }, effects: [ { dim: apoyos, item: sentido, weight: 1 } ] }
+      - { id: circunstancias, text: { es: "Las circunstancias, de momento" }, effects: [ { dim: apoyos, item: circunstancias, weight: 1 } ] }
+    reflect:
+      - text: { es: "Ese {valor} se apoya en {elegido}. Es con lo que cuentas para moverlo." }
+
+  # ---------------------------------------------------------------- palanca
+  # Un punto, no diez: el siguiente paso más pequeño que se pueda dar.
+  - id: f.palanca
+    kind: palanca
+    priority: 55
+    each:
+      - { after: q.sdt.aut.dias }
+      - { after: q.competencia.bien }
+      - { after: q.sdt.vinc.entienden }
+      - { after: q.perma.p.ganas }
+      - { after: q.perma.m.sentido }
+      - { after: q.perma.a.metas }
+      - { after: q.sentido.construir }
+    when: { answer: { lte: 3 } }
+    format: chips
+    pick: 2
+    text: { es: "Has respondido un {valor}. No hace falta llevarlo a 10: ¿qué lo subiría un solo punto?" }
+    why: { es: "Pensar en un punto, y no en la meta entera, suele dejar ver por dónde empezar." }
+    options:
+      - { id: tiempo, text: { es: Tener un rato fijo para ello }, effects: [ { dim: palancas, item: tiempo, weight: 1 } ] }
+      - { id: conversacion, text: { es: Una conversación pendiente }, effects: [ { dim: palancas, item: conversacion, weight: 1 } ] }
+      - { id: decision, text: { es: Decidirme de una vez }, effects: [ { dim: palancas, item: decision, weight: 1 } ] }
+      - { id: ayuda, text: { es: Pedir ayuda a alguien }, effects: [ { dim: palancas, item: ayuda, weight: 1 } ] }
+      - { id: soltar, text: { es: Dejar de hacer otra cosa }, effects: [ { dim: palancas, item: soltar, weight: 1 } ] }
+      - { id: habito, text: { es: Un gesto pequeño cada día }, effects: [ { dim: palancas, item: habito, weight: 1 } ] }
+      - { id: saber, text: { es: Aprender cómo se hace }, effects: [ { dim: palancas, item: saber, weight: 1 } ] }
+      - { id: medios, text: { es: Dinero o medios que ahora no tengo }, effects: [ { dim: palancas, item: medios, weight: 1 } ] }
+    reflect:
+      - text: { es: "Para subir un punto: {elegido}. Pequeño a propósito." }
+
+  # -------------------------------------------------------------- excepción
+  # Lo que hoy falta casi nunca ha faltado siempre: buscar la última vez que sí estuvo.
+  - id: f.excepcion.momentos
+    kind: excepcion
+    priority: 50
+    after: q.perma.p.momentos
+    when: { answer: { any: [n0] } }
+    format: dilemma
+    text: { es: "¿Cuándo fue el último buen momento que recuerdas, aunque fuera pequeño?" }
+    why: { es: "Una semana floja no cuenta toda la historia. Vale la pena mirar un poco más atrás." }
+    options:
+      - { id: dias, text: { es: Hace unos días }, effects: [] }
+      - { id: semanas, text: { es: Hace unas semanas }, effects: [] }
+      - { id: meses, text: { es: Hace meses }, effects: [] }
+      - { id: nose, text: { es: No me viene ninguno }, effects: [] }
+    reflect:
+      - when: { answer: { any: [dias, semanas] } }
+        text: { es: "No hace tanto de un buen momento. Fíjate en qué había entonces: ahí hay una pista." }
+      - when: { answer: { any: [meses] } }
+        text: { es: "Hace meses del último. Algo había entonces que hoy falta; recordarlo ya es un comienzo." }
+      - text: { es: "Ahora mismo no te viene ninguno. No es un veredicto: a veces basta con buscar uno pequeño esta semana." }
+
+  - id: f.excepcion.reloj
+    kind: excepcion
+    priority: 50
+    after: q.perma.e.reloj
+    when: { answer: { any: [n0] } }
+    format: dilemma
+    text: { es: "¿Y cuándo fue la última vez que algo te absorbió así, aunque no fuera una semana normal?" }
+    why: { es: "Lo que una vez te absorbió dice más de ti que una semana cualquiera." }
+    options:
+      - { id: mes, text: { es: Este último mes }, effects: [] }
+      - { id: ano, text: { es: Este último año }, effects: [] }
+      - { id: hace, text: { es: Hace años }, effects: [] }
+      - { id: nose, text: { es: No lo recuerdo }, effects: [] }
+    reflect:
+      - when: { answer: { any: [mes, ano] } }
+        text: { es: "Hubo algo que te absorbió no hace tanto. Qué era y qué lo hacía posible: eso se puede volver a buscar." }
+      - when: { answer: { any: [hace] } }
+        text: { es: "Hace años de la última vez. Aquello que te absorbía sigue diciendo algo de ti." }
+      - text: { es: "No lo recuerdas. Puede que aún no hayas dado con ello: probar cosas pequeñas es la forma de encontrarlo." }
+
+  # --------------------------------------------------------------- escalera
+  # De lo que haces a lo que te da: detrás de una actividad casi siempre hay un valor.
+  - id: f.escalera.pasion
+    kind: escalera
+    priority: 80
+    after: [q.pasion.flow, q.pasion.sabado, q.pasion.charla, q.pasion.infancia]
+    when: { top_shared: { dims: [pasion], min: 1, top: 1, bind: x } }
+    format: chips
+    pick: 2
+    text: { es: "«{x}» es lo que más se repite en lo que te enciende. Cuando lo haces, ¿qué te llevas?" }
+    why: { es: "La actividad puede cambiar con los años; lo que te da suele quedarse." }
+    options:
+      - { id: aprender, text: { es: Aprender algo nuevo }, effects: [ { dim: valores, item: aprendizaje, weight: 1 } ] }
+      - { id: util, text: { es: Sentirme útil para alguien }, effects: [ { dim: valores, item: servicio, weight: 1 } ] }
+      - { id: libre, text: { es: Sentirme libre }, effects: [ { dim: valores, item: libertad, weight: 1 } ] }
+      - { id: crear, text: { es: Dejar algo hecho que antes no estaba }, effects: [ { dim: valores, item: creatividad, weight: 1 } ] }
+      - { id: bien, text: { es: La satisfacción de hacerlo bien }, effects: [ { dim: valores, item: excelencia, weight: 1 } ] }
+      - { id: gente, text: { es: Estar con otros }, effects: [ { dim: valores, item: comunidad, weight: 1 } ] }
+      - { id: calma, text: { es: Calma }, effects: [ { dim: valores, item: paz, weight: 1 } ] }
+      - { id: ver, text: { es: Que se vea lo que valgo }, effects: [ { dim: valores, item: reconocimiento, weight: 1 } ] }
+    reflect:
+      - text: { es: "Lo que te da «{x}»: {elegido}. Guárdalo: el cómo puede cambiar; eso, menos." }
+
+  # ----------------------------------------------------------------- motivo
+  # Lo que se te da bien y no te enciende: ¿lo sostienes por ti o por lo de fuera?
+  - id: f.motivo.talento
+    kind: motivo
+    priority: 75
+    after: [q.talento.ayuda, q.talento.mejores, q.talento.facil, q.talento.elogio]
+    when:
+      all:
+        - { top_missing: { source: talento, absent_in: pasion, top: 1, bind: x } }
+        - { top_shared: { dims: [pasion], min: 1, top: 1, bind: y } }
+    format: dilemma
+    text: { es: "Se te da bien «{x}», pero no aparece entre lo que te enciende. ¿Qué te mantiene en ello?" }
+    why: { es: "Hacer algo bien no dice por qué se hace. Y el porqué cambia cuánto cuesta sostenerlo." }
+    options:
+      - { id: gusto, text: { es: "En realidad me gusta, aunque no lo haya marcado" }, effects: [ { dim: motivos, item: gusto, weight: 1 } ] }
+      - { id: valor, text: { es: "Creo que importa, aunque me cueste" }, effects: [ { dim: motivos, item: valor, weight: 1 } ] }
+      - { id: deber, text: { es: Sentiría que fallo si lo dejara }, effects: [ { dim: motivos, item: deber, weight: 1 } ] }
+      - { id: fuera, text: { es: Es lo que se espera de mí o lo que me da de comer }, effects: [ { dim: motivos, item: fuera, weight: 1 } ] }
+      - { id: inercia, text: { es: La costumbre }, effects: [ { dim: motivos, item: inercia, weight: 1 } ] }
+    reflect:
+      - when: { answer: { any: [gusto] } }
+        text: { es: "Dices que «{x}» te gusta más de lo que marcaste. Puede que te encienda sin hacer ruido." }
+      - when: { answer: { any: [valor] } }
+        text: { es: "Sostienes «{x}» porque crees que importa. Eso aguanta mucho más que la obligación." }
+      - when: { answer: { any: [deber] } }
+        text: { es: "Sostienes «{x}» para no fallar. Mira si esa exigencia es tuya o la heredaste." }
+      - when: { answer: { any: [fuera] } }
+        text: { es: "A «{x}» lo sostiene lo de fuera: lo que se espera o lo que da de comer. Es legítimo; solo conviene saberlo." }
+      - text: { es: "«{x}» sigue por costumbre. A veces basta con preguntarse si hoy lo volverías a elegir." }
+
+  # -------------------------------------------------------------- contraste
+  # Todo igual no ayuda a elegir: una sola elección forzada deshace el empate.
+  - id: f.contraste.cimientos
+    kind: contraste
+    priority: 65
+    after: [q.rueda.salud, q.rueda.dinero, q.rueda.carrera, q.rueda.crecimiento]
+    when: { spread: { dims: [area.salud, area.dinero, area.carrera, area.crecimiento], lte: 10 } }
+    format: dilemma
+    text: { es: "Lo has puesto todo muy parejo. Si tuvieras que señalar una, ¿cuál pide antes tu atención?" }
+    why: { es: "Cuando todo sale igual, elegir una sola cosa dice más que otra nota." }
+    options:
+      - { id: salud, text: { es: Salud y energía }, effects: [ { dim: area.salud, value: 0, weight: 0.1 } ] }
+      - { id: dinero, text: { es: Dinero }, effects: [ { dim: area.dinero, value: 0, weight: 0.1 } ] }
+      - { id: carrera, text: { es: Trabajo o estudios }, effects: [ { dim: area.carrera, value: 0, weight: 0.1 } ] }
+      - { id: crecimiento, text: { es: Lo que aprendo y cómo crezco }, effects: [ { dim: area.crecimiento, value: 0, weight: 0.1 } ] }
+      - { id: igual, text: { es: De verdad están igual }, effects: [] }
+    reflect:
+      - when: { answer: { any: [igual] } }
+        text: { es: "Dices que están igual de verdad. Vale: aquí la rueda rueda redonda." }
+      - text: { es: "Todo parejo, pero si hay que elegir: {elegido}. Ya hay por dónde empezar." }
+
+  - id: f.contraste.lazos
+    kind: contraste
+    priority: 65
+    after: [q.rueda.familia, q.rueda.pareja, q.rueda.amistad, q.rueda.ocio]
+    when: { spread: { dims: [area.familia, area.pareja, area.amistad, area.ocio], lte: 10 } }
+    format: dilemma
+    text: { es: "Lo has puesto todo muy parejo. Si tuvieras que señalar una, ¿cuál pide antes tu atención?" }
+    why: { es: "Cuando todo sale igual, elegir una sola cosa dice más que otra nota." }
+    options:
+      - { id: familia, text: { es: Familia }, effects: [ { dim: area.familia, value: 0, weight: 0.1 } ] }
+      - { id: pareja, text: { es: "Pareja, o no tenerla" }, effects: [ { dim: area.pareja, value: 0, weight: 0.1 } ] }
+      - { id: amistad, text: { es: Amistades }, effects: [ { dim: area.amistad, value: 0, weight: 0.1 } ] }
+      - { id: ocio, text: { es: Tiempo libre }, effects: [ { dim: area.ocio, value: 0, weight: 0.1 } ] }
+      - { id: igual, text: { es: De verdad están igual }, effects: [] }
+    reflect:
+      - when: { answer: { any: [igual] } }
+        text: { es: "Dices que están igual de verdad. Vale: aquí la rueda rueda redonda." }
+      - text: { es: "Todo parejo, pero si hay que elegir: {elegido}. Ya hay por dónde empezar." }
+
+  # Lo que pesa y no se ve en la propia mano: buscar la parte pequeña que sí lo está.
+  - id: f.palanca.estoico
+    kind: palanca
+    priority: 70
+    after: [q.estoico.mano, q.estoico.semana, q.estoico.hecho]
+    when: { top_missing: { source: estoico.pesa, absent_in: estoico.mano, top: 1, bind: x } }
+    format: dilemma
+    text: { es: "«{x}» te pesa y no lo ves en tu mano. ¿Hay alguna parte pequeña que sí lo esté?" }
+    why: { es: "Casi nada depende entero de uno, pero casi todo tiene una parte que sí." }
+    options:
+      - { id: reaccion, text: { es: Cómo reacciono cuando aparece }, effects: [] }
+      - { id: cabeza, text: { es: Cuánto rato le doy en la cabeza }, effects: [] }
+      - { id: informarme, text: { es: Informarme mejor }, effects: [] }
+      - { id: hablar, text: { es: Hablarlo con alguien }, effects: [] }
+      - { id: nada, text: { es: "Ahora mismo, ninguna" }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nada] } }
+        text: { es: "De «{x}» no ves hoy ninguna parte en tu mano. Soltar lo que no depende de ti también es hacer algo." }
+      - text: { es: "De «{x}», lo que sí está en tu mano: {elegido}. Por ahí se empieza." }

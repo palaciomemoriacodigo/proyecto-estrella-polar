@@ -8,6 +8,7 @@
   import { href } from '../lib/router.svelte';
   import { indexOf } from '../engine/engine';
   import { t, tx } from '../i18n/i18n';
+  import { questionText } from '../ui/followups';
 
   const content = $derived(game.content!);
   const ix = $derived(indexOf(content));
@@ -75,7 +76,7 @@
   {#if notes.length}
     {#each allNotes ? notes : notes.slice(0, 3) as [qid, text] (qid)}
       <article class="panel">
-        <p class="muted small">{tx(ix.questions.get(qid)!.text)}</p>
+        <p class="muted small">{questionText(ix.questions.get(qid)!)}</p>
         <p class="lore">{text}</p>
         <a class="small" href={href({ name: 'question', id: qid })}>{t('journal.edit')}</a>
       </article>

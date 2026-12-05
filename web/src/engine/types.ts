@@ -35,6 +35,18 @@ export interface Question {
   exact: boolean;
   options: Option[];
   dims: string[];
+  /** Solo en las profundizaciones (D89): de qué cuelga, cuándo toca, por qué se pregunta y qué devuelve. */
+  follow?: Follow;
+}
+
+export type FollowKind = 'importancia' | 'apoyo' | 'palanca' | 'excepcion' | 'escalera' | 'motivo' | 'contraste';
+export interface Follow {
+  kind: FollowKind;
+  after: string[];
+  when: Condition;
+  priority?: number;
+  why: Text;
+  reflect: { when?: Condition; text: Text }[];
 }
 
 export interface Node {
@@ -46,6 +58,8 @@ export interface Node {
   evidence: Record<string, number>;
   lenses: string[];
   bridge: boolean;
+  /** Profundizaciones que cuelgan de este nodo (D89). */
+  followups?: string[];
 }
 
 export interface Thresholds { provisional: number; min_dim: number; complete: number }
@@ -148,6 +162,7 @@ export type Condition =
   | { agree: { a: string; b: string; bind?: string } }
   | { spread: { dims: string[]; gte?: number; lte?: number; bind_high?: string; bind_low?: string } }
   | { has: { field: string; item?: string; bind?: string } }
+  | { answer: { q?: string; lte?: number; lt?: number; gte?: number; gt?: number; any?: string[] } }
   | { score: string; lte?: number; lt?: number; gte?: number; gt?: number };
 
 /** Variable ligada por una regla: un elemento de catálogo o una dimensión. */
@@ -241,6 +256,8 @@ export interface Content {
   ideas?: Idea[];
   exercises?: Exercise[];
   themes?: ThemesCfg;
+  /** Profundizaciones (D89): cuántas por nodo y los pares importancia-satisfacción. */
+  followups?: { max_per_node: number; importance?: { high: number; low: number; satisfied: number; pairs: Record<string, string> } };
   progression: Progression;
   ui: Record<string, Text>;
 }
@@ -360,6 +377,12 @@ export interface ThemeResult {
   bottom?: string;
 }
 
+/** Una profundización que te toca: su estado y, si está respondida, qué reflejo le corresponde. */
+export interface FollowupState { id: string; vars: Record<string, RuleVar>; node: string; answered: boolean; skipped: boolean; reflect: number | null }
+
+/** Importancia frente a satisfacción en una escala donde se han preguntado las dos. */
+export interface Gap { dim: string; score: number; importance: number; gap: number; state: 'priority' | 'parked' | 'open' }
+
 export interface ProgressionResult {
   xp: number;
   level: string;
@@ -381,5 +404,7 @@ export interface Derived {
   prompts: FiredRule[];
   ideas: FiredRule[];
   themes: ThemeResult[];
+  followups: FollowupState[];
+  gaps: Gap[];
   next: string | null;
 }

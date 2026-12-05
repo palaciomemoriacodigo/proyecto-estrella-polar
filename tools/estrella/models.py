@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Annotated, Literal, Union
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
 Id = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")]
 
@@ -508,6 +508,29 @@ class AgreeCond(Strict):
     agree: Agree
 
 
+class AnswerIs(Strict):
+    """La respuesta a una pregunta concreta: su valor (slider) o alguna de estas opciones (D89).
+    En una profundización, `q` puede faltar: es la pregunta madre (o, en `reflect`, ella misma)."""
+
+    q: Id | None = None
+    lte: float | None = None
+    lt: float | None = None
+    gte: float | None = None
+    gt: float | None = None
+    any: list[Id] | None = None
+
+    @model_validator(mode="after")
+    def _one_op(self) -> "AnswerIs":
+        ops = [v for v in (self.lte, self.lt, self.gte, self.gt) if v is not None]
+        if len(ops) + (1 if self.any else 0) != 1:
+            raise ValueError("answer: exactamente un operador (lte, lt, gte, gt) o una lista `any`")
+        return self
+
+
+class AnswerCond(Strict):
+    answer: AnswerIs
+
+
 class All(Strict):
     all: list["Condition"]
 
@@ -516,7 +539,7 @@ class Any_(Strict):
     any: list["Condition"]
 
 
-Condition = Union[All, Any_, Leaf, TopSharedCond, TopMissingCond, StatusCond, AgreeCond, SpreadCond, HasCond]
+Condition = Union[All, Any_, Leaf, TopSharedCond, TopMissingCond, StatusCond, AgreeCond, SpreadCond, HasCond, AnswerCond]
 
 # Campos de lectura que se pueden comparar con `agree`, por tipo.
 READING_FIELDS: dict[str, frozenset[str]] = {
@@ -581,6 +604,97 @@ class Modifier(Strict):
 
 
 # ------------------------------------------------------------ pequeños pasos (Kaizen)
+
+
+# ------------------------------------------------------------------ profundizar
+
+
+FollowKind = Literal["importancia", "apoyo", "palanca", "excepcion", "escalera", "motivo", "contraste"]
+
+
+class Reflect(Strict):
+    """Lo que el juego devuelve tras una profundización: la primera cuya condición se cumple."""
+
+    when: Condition | None = None
+    text: Text
+
+
+class FollowEach(Strict):
+    """Una copia de la plantilla: tras qué pregunta y, si hace falta, en qué dimensión puntúa."""
+
+    after: Id
+    dim: Id | None = None
+
+
+class Followup(Strict):
+    """Pregunta de profundización (D89): solo existe para quien cumple `when`.
+
+    Cuelga de una o varias preguntas madre (`after`), que tienen que estar respondidas.
+    Con `each`, la definición es una plantilla y se copia una vez por pregunta madre;
+    el efecto con `dim: each` puntúa en la dimensión de cada copia.
+    No aporta evidencia ni enciende nodos: solo afina el perfil y da pie a un reflejo.
+    """
+
+    id: Id
+    kind: FollowKind
+    after: list[Id] = []
+    each: list[FollowEach] = []
+    when: Condition
+    priority: int = 50
+    format: Format
+    text: Text
+    why: Text
+    min: int = 0
+    max: int = 10
+    labels: SliderLabels | None = None
+    effects: list[ScaleEffect] = []
+    pick: int | None = None
+    exact: bool = False
+    options: list[Option] = []
+    reflect: list[Reflect] = []
+
+    @field_validator("after", mode="before")
+    @classmethod
+    def _one_or_many(cls, v: object) -> object:
+        return [v] if isinstance(v, str) else v
+
+    @model_validator(mode="after")
+    def _shape(self) -> "Followup":
+        if bool(self.after) == bool(self.each):
+            raise ValueError(f"{self.id}: usa `after` o `each`, uno de los dos")
+        if self.format == "slider":
+            if self.options:
+                raise ValueError(f"{self.id}: un slider no lleva `options`")
+            if self.max <= self.min:
+                raise ValueError(f"{self.id}: max debe ser mayor que min")
+            for e in self.effects:
+                if e.value is not None:
+                    raise ValueError(f"{self.id}: en un slider el valor lo pone la respuesta")
+        else:
+            if self.effects or len(self.options) < 2:
+                raise ValueError(f"{self.id}: {self.format} lleva al menos 2 `options` y no `effects`")
+            if self.format in ("chips", "rank") and (self.pick is None or self.pick < 1):
+                raise ValueError(f"{self.id}: {self.format} necesita `pick` >= 1")
+            for o in self.options:
+                for e in o.effects:
+                    if isinstance(e, ScaleEffect) and e.value is None:
+                        raise ValueError(f"{self.id}.{o.id}: un efecto de escala en una opción necesita `value`")
+        return self
+
+
+class Importance(Strict):
+    """Importancia frente a satisfacción: qué escala de importancia acompaña a cada escala."""
+
+    high: Annotated[float, Field(ge=0, le=100)]
+    low: Annotated[float, Field(ge=0, le=100)]
+    satisfied: Annotated[float, Field(ge=0, le=100)]
+    pairs: dict[Id, Id]
+
+
+class FollowupsFile(Strict):
+    max_per_node: Annotated[int, Field(ge=1, le=4)] = 2
+    importance: Importance | None = None
+    followups: list[Followup] = []
 
 
 class ThemeThresholds(Strict):

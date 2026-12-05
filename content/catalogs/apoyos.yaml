@@ -1,0 +1,11 @@
+# Apoyos: en qué se sostiene lo que ya funciona. Lo eligen las profundizaciones de tipo
+# «apoyo» (D89). BORRADOR pendiente de revisión.
+id: apoyos
+name: { es: Apoyos, en: Supports }
+items:
+  - { id: personas, name: { es: Gente que tengo cerca } }
+  - { id: rutinas, name: { es: Una rutina que cumplo } }
+  - { id: habilidad, name: { es: Algo que se me da bien } }
+  - { id: empeno, name: { es: Mi propio empeño } }
+  - { id: sentido, name: { es: Saber para qué lo hago } }
+  - { id: circunstancias, name: { es: "Las circunstancias, de momento" } }

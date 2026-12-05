@@ -16,6 +16,8 @@
   import { learned } from '../ui/adaptive';
   import { crossedNow, echo, paceHint, styleHint } from '../lib/adapt';
   import { itemName } from '../ui/names';
+  import { parentContext, questionText, reflectText, whyText } from '../ui/followups';
+  import { pendingFollowups } from '../engine/engine';
   import ReadingView from '../ui/ReadingView.svelte';
   import { summarize } from '../ui/summary';
   import SceneStrip from '../ui/SceneStrip.svelte';
@@ -41,6 +43,8 @@
   let note = $state('');
   let noteOpen = $state(false);
   let finished = $state(false);
+  // Tras las preguntas del nodo llegan, una vez, las de profundización que le tocan a esta persona (D89).
+  let deepened = false;
   let before = $state.raw<Derived | null>(null);
 
   const style = $derived(game.state!.settings.style);
@@ -63,6 +67,7 @@
 
   function begin() {
     finished = false;
+    deepened = false;
     step = 0;
     before = game.derived;
     if (mode.kind === 'single') {
@@ -88,7 +93,16 @@
     } else if (mode.kind === 'single') {
       history.length > 1 ? history.back() : router.go({ name: 'tree' });
     } else {
-      finished = true;
+      // Con el nodo respondido ya se sabe qué merece una pregunta más: se añaden al final.
+      const more = node && !deepened ? pendingFollowups(ix, game.derived!.followups, node.id) : [];
+      deepened = true;
+      if (more.length) {
+        queue = [...queue, ...more];
+        step += 1;
+        load(queue[step]);
+      } else {
+        finished = true;
+      }
     }
   }
 
@@ -215,6 +229,11 @@
     return t('guide.progress');
   });
 
+  // Lo entendido en las profundizaciones respondidas en este nodo (D89).
+  const understood = $derived(
+    after ? after.followups.filter((f) => queue.includes(f.id) && f.answered).map(reflectText).filter(Boolean) : [],
+  );
+
   // Lo que el búho ha notado de ti en este nodo (D88): como mucho una cosa, la que más pesa.
   // Una oferta de cambiar de estilo, un tema que ya se puede cruzar, algo que se repite o el ritmo.
   type Noticed =
@@ -303,12 +322,21 @@
         <div class="rise">
           {#if regionGroup?.biome}
             <SceneStrip group={regionGroup} seed={node?.id ?? question.node} owl />
-            <div class="speech"><h1 class="q">{tx(question.text)}</h1></div>
+            <div class="speech"><h1 class="q">{questionText(question)}</h1></div>
           {:else}
-            <Say><h1 class="q">{tx(question.text)}</h1></Say>
+            <Say><h1 class="q">{questionText(question)}</h1></Say>
           {/if}
         </div>
-        <QuestionInput {question} {style} bind:draft />
+        {#if question.follow}
+          <!-- Una pregunta a tu medida (D89): de qué respuesta nace y por qué se hace. -->
+          {@const ctx = parentContext(question)}
+          <div class="deep">
+            <span class="badge deep-badge">{t('follow.badge')}</span>
+            {#if ctx}<p class="small muted deep-ctx">{t('follow.context', { question: ctx.text, answer: ctx.answer })}</p>{/if}
+            <p class="small deep-why">{whyText(question)}</p>
+          </div>
+        {/if}
+        <QuestionInput {question} {style} bind:draft label={questionText(question)} />
       {/key}
 
       {#if noteOpen}
@@ -417,6 +445,13 @@
         {/if}
       </aside>
     {/if}
+    {#if understood.length}
+      <!-- Lo que el juego devuelve tras las preguntas a tu medida (D89), con tus propias palabras. -->
+      <aside class="panel noticed understood" aria-label={t('follow.understood')}>
+        <p class="noticed-kicker">{t('follow.understood')}</p>
+        {#each understood as line}<p>{line}</p>{/each}
+      </aside>
+    {/if}
     {#each completedNow as c}
       <!-- La rama queda completa: su lectura, dibujada con lo que has contestado (D80). -->
       <div class="panel reveal" style:--c={content.groups.find((g) => g.id === c.group)?.color ?? 'var(--estrella)'}>
@@ -498,6 +533,13 @@
 <style>
   .noticed { width: 100%; box-sizing: border-box; display: grid; gap: 8px; text-align: left; box-shadow: inset 4px 0 0 var(--escarcha), 0 6px 0 var(--tinta); animation: rise 420ms ease 700ms both; }
   .noticed p { margin: 0; }
+  .understood { box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
+  .understood .noticed-kicker { color: var(--estrella); }
+  .understood p:not(.noticed-kicker) { font-family: var(--f-lore); font-size: 1.08rem; line-height: 1.35; }
+  .deep { display: grid; gap: 4px; justify-items: start; }
+  .deep p { margin: 0; }
+  .deep-badge { background: var(--escarcha); color: var(--tinta); border-color: var(--tinta); }
+  .deep-why { color: var(--pergamino); }
   .noticed-kicker { font-size: 0.8rem; font-weight: 700; color: var(--escarcha); }
   .reward-idea { display: grid; gap: 8px; text-align: left; width: 100%; }
   .reward-idea-title::after { display: none; }

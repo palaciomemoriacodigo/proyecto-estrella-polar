@@ -12,6 +12,7 @@
   import ReadingView from '../ui/ReadingView.svelte';
   import { dimName, joinList } from '../ui/names';
   import type { Question } from '../engine/types';
+  import { questionText, reflectText } from '../ui/followups';
 
   let { id }: { id: string } = $props();
 
@@ -39,6 +40,22 @@
 
   $effect(() => claimScene(lens?.group));
 
+  // Profundizaciones de esta rama (D89): las que te tocan, por nodo, y lo que devolvieron.
+  const deepOf = (nodeId: string) => d.followups.filter((f) => f.node === nodeId);
+  // Importancia frente a satisfacción en las escalas de esta rama.
+  const gaps = $derived(lens ? d.gaps.filter((g) => g.dim in lens.dimensions) : []);
+  const asking = $derived(gaps.filter((g) => g.state === 'priority'));
+  const parked = $derived(gaps.filter((g) => g.state === 'parked'));
+  // Lo que ya se dice en «Lo que pide paso» no se repite en «Lo que has contado a fondo».
+  const inPanel = $derived(new Set([...asking, ...parked].map((g) => content.followups?.importance?.pairs[g.dim])));
+  const said = (qid: string) => (ix.questions.get(qid)?.dims ?? []).some((x) => inPanel.has(x));
+  const told = $derived(
+    lens
+      ? lens.nodes.flatMap((n) => deepOf(n.id)).filter((f) => f.answered && !said(f.id)).map(reflectText).filter(Boolean)
+      : [],
+  );
+  const ten = (x: number) => String(Math.round(x / 10));
+
   function summary(q: Question): string {
     const a = game.state!.answers[q.id];
     if (!a) return game.state!.skipped.includes(q.id) ? t('answer.skipped') : t('answer.none');
@@ -52,7 +69,7 @@
     {#each ids as qid}
       {@const q = ix.questions.get(qid)!}
       <li>
-        <span>{tx(q.text)}</span>
+        <span>{questionText(q)}</span>
         <span class="spread small"><span class="muted">{summary(q)}</span><a href={href({ name: 'question', id: q.id })}>{t('answer.change')}</a></span>
       </li>
     {/each}
@@ -104,6 +121,30 @@
         {/if}
       {/if}
 
+      <!-- Lo que pide paso (D89): bajo y, según tú, importante. La importancia solo ordena. -->
+      {#if asking.length || parked.length}
+        <div class="panel stack asking" style:--rc={region}>
+          {#if asking.length}
+            <h2 class="asking-title">{t('gaps.title')}</h2>
+            <ul>
+              {#each asking as g (g.dim)}<li>{t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) })}</li>{/each}
+            </ul>
+            <p class="muted small">{t('gaps.help')}</p>
+          {/if}
+          {#if parked.length}
+            <p class="muted small">{t('gaps.parked', { list: joinList(parked.map((g) => dimName(g.dim).toLowerCase())) })}</p>
+          {/if}
+        </div>
+      {/if}
+
+      <!-- Lo que el juego entendió de tus respuestas a fondo (D89). -->
+      {#if told.length}
+        <h2>{t('follow.told')}</h2>
+        <ul class="told">
+          {#each told as line}<li class="panel">{line}</li>{/each}
+        </ul>
+      {/if}
+
       <!-- Ideas para probar y ejercicio guiado de esta rama (D67). -->
       {#if ideas.length || exercise}
         <h2>{t('lens.ideas')}</h2>
@@ -129,6 +170,9 @@
       <h2>{t('lens.nodes')}</h2>
       {#each lens.nodes as n}
         {@const ns = d.nodes[n.id]}
+        {@const deep = deepOf(n.id)}
+        {@const waiting = deep.filter((f) => !f.answered)}
+        {@const mine = [...n.questions, ...deep.filter((f) => f.answered).map((f) => f.id)]}
         <div class="panel stack node" class:lit={ns.lit} style:--rc={region}>
           <div class="node-head">
             <Brazier color={region} size={34} state={ns.lit ? 'lit' : ns.answered ? 'embers' : 'off'} frac={ns.answered / ns.total} />
@@ -145,11 +189,18 @@
           <!-- Un nodo encendido guarda sus respuestas plegadas: la página se lee de un vistazo (D83). -->
           {#if ns.lit}
             <details class="answers">
-              <summary>{t('lens.answers', { n: ns.answered })}</summary>
-              {@render answers(n.questions)}
+              <summary>{t('lens.answers', { n: mine.filter((q) => q in game.state!.answers).length })}</summary>
+              {@render answers(mine)}
             </details>
           {:else}
-            {@render answers(n.questions)}
+            {@render answers(mine)}
+          {/if}
+          <!-- Preguntas a tu medida que quedaron sin hacer o que saltaste (D89). -->
+          {#if ns.lit && waiting.length}
+            <div class="waiting">
+              <p class="small">{waiting.length === 1 ? t('follow.pending.one') : t('follow.pending', { n: waiting.length })}</p>
+              <a class="btn" href={href({ name: 'question', id: waiting[0].id })}>{t('follow.go')}</a>
+            </div>
           {/if}
         </div>
       {/each}
@@ -185,6 +236,15 @@
   .node-head :global(.brazier) { margin: -6px 0 0; }
   .node.lit { box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); }
   .also { margin: -4px 0 0; color: var(--escarcha); }
+  .asking { box-shadow: inset 4px 0 0 var(--rc, var(--ambar)), 0 6px 0 var(--tinta); }
+  .asking-title { margin: 0; font-size: 1.25rem; }
+  .asking-title::after { display: none; }
+  .asking ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+  .asking p { margin: 0; }
+  .told { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .told li { font-family: var(--f-lore); font-size: 1.08rem; line-height: 1.35; box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
+  .waiting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-top: 8px; border-top: 1px dashed var(--grieta); }
+  .waiting p { margin: 0; flex: 1 1 14em; color: var(--escarcha); }
   .answers summary { cursor: pointer; color: var(--ceniza); font-size: 0.9rem; list-style: none; padding: 2px 0; }
   .answers summary::before { content: '▸'; display: inline-block; margin-right: 6px; transition: transform 0.2s; }
   .answers[open] summary::before { transform: rotate(90deg); }

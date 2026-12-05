@@ -1,0 +1,13 @@
+# Palancas: lo que movería algo un punto. Lo eligen las profundizaciones de tipo
+# «palanca» (D89). BORRADOR pendiente de revisión.
+id: palancas
+name: { es: Palancas, en: Levers }
+items:
+  - { id: tiempo, name: { es: Tener un rato fijo para ello } }
+  - { id: conversacion, name: { es: Una conversación pendiente } }
+  - { id: decision, name: { es: Decidirme de una vez } }
+  - { id: ayuda, name: { es: Pedir ayuda a alguien } }
+  - { id: soltar, name: { es: Dejar de hacer otra cosa } }
+  - { id: habito, name: { es: Un gesto pequeño cada día } }
+  - { id: saber, name: { es: Aprender cómo se hace } }
+  - { id: medios, name: { es: Dinero o medios que ahora no tengo } }
