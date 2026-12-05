@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 4 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D85) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D86) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -440,7 +440,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 
 | Pantalla | Ruta | Qué muestra |
 | --- | --- | --- |
-| Árbol | `#/` | Estrella, constelaciones, ramas, nodos, % y lista accesible |
+| Árbol | `#/` | Mapa del mundo con el búho, botón «Continuar el viaje» con su destino (D86), resumen del viaje y cuaderno de ruta con las regiones plegables (lista accesible de ramas) |
 | Viaje | `#/viaje` | Preguntas del nodo propuesto y, al terminar, la recompensa. En el móvil, mientras hay pregunta, la barra de responder (Continuar con el contador de elegidas, Matizar, Saltar) ocupa el sitio de las pestañas (D84) |
 | Rama | `#/rama/<id>` | Progreso, lectura, ideas y nodos; las respuestas de un nodo encendido van plegadas («Ver tus respuestas», D83), con «Cambiar» en cada una |
 | Especialización | `#/rama/<id>/subir` | Preguntas de la rama, nodo a nodo |
@@ -640,7 +640,7 @@ proyecto-estrella-polar/
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
-- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 50 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 51 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
 - **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 

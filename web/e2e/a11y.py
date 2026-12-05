@@ -39,6 +39,7 @@ ROUTES = [
     ("portada: rumbo y estilo", None, "click:.primary.big"),
     ("árbol", FULL, "#/"),
     ("árbol a medias", HALF, "#/"),
+    ("árbol con otra región desplegada", HALF, "#/ click:.fold[aria-expanded=false]"),
     # Con rumbo en una región más abajo: el atajo «Ir a…» (D76).
     ("árbol con rumbo", fixture_state("with-focus"), "#/"),
     ("presentación con rumbo", fixture_state("with-focus"), "#/prologo"),

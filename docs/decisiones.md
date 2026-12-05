@@ -888,3 +888,19 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 
 **Por qué.** Es contenido, no motor: «completa» sigue significando lo mismo para todas las ramas y el mapa deja de celebrar un sitio al que no se ha ido. Las partidas guardadas no se rompen: quien ya tenía el Ikigai y no esta rama la verá en provisional, que es lo cierto.
 
+## D86 · El árbol dice adónde vas y pliega lo que no toca
+
+**Contexto.** Segunda parte del recorrido como jugador nuevo (D84): el árbol, que es la pantalla entre nodo y nodo.
+- La tarjeta de la rama en la que estás salía descolocada (el emblema arriba a la derecha, el nombre debajo, la firma cortada): su clase `here` heredaba el punto de color pensado para la frase del búho, que entraba en la rejilla como una celda más.
+- «Continuar el viaje» no decía adónde llevaba.
+- Bajo el mapa, el cuaderno de ruta listaba las doce ramas de las cinco regiones: en un móvil, 2.400 px más después de un mapa que ya enseña lo mismo.
+- En escritorio, con doce opciones, «Continuar» también quedaba fuera de la vista.
+
+**Decisión.**
+- La tarjeta de la rama actual se marca con `now` y recupera su forma.
+- **El botón dice el destino:** «Continuar el viaje» y, debajo, la rama y el nodo («Ikigai · La llama»), tanto en el botón que viaja con el mapa como en el del cuaderno de ruta.
+- **Regiones plegables.** Cada región del cuaderno de ruta es un botón que la abre o la cierra (`aria-expanded`), con su contador de nodos y su «ver en el mapa» siempre a la vista. En pantallas estrechas solo empieza abierta la región en la que estás; en anchas, todas.
+- **Escritorio:** la barra de responder acompaña al bajar (`position: sticky`) y enseña también el contador de elegidas.
+
+**Por qué.** El árbol en el móvil pasa de unos 5.900 px a unos 4.800 px sin quitar nada, y la pregunta «¿y ahora qué?» se contesta en el propio botón.
+

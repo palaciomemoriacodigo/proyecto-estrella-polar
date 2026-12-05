@@ -25,6 +25,16 @@
   // Región y rama del siguiente nodo: «estás aquí».
   const nextLens = $derived(d.next ? active.find((l) => l.nodes.some((n) => n.id === d.next)) : undefined);
   const hereGroup = $derived(nextLens ? content.groups.find((g) => g.id === nextLens.group) : undefined);
+  // Adónde lleva «Continuar el viaje»: la rama y, si se llama distinto, el nodo (D86).
+  const nextStop = $derived.by(() => {
+    const node = nextLens?.nodes.find((n) => n.id === d.next);
+    if (!nextLens || !node) return '';
+    return tx(node.name) === tx(nextLens.name) ? tx(nextLens.name) : `${tx(nextLens.name)} · ${tx(node.name)}`;
+  });
+  // El cuaderno de ruta pliega las regiones (D86): en pantallas estrechas solo se abre la tuya.
+  const wide = typeof matchMedia === 'function' && matchMedia('(min-width: 980px)').matches;
+  let folded = $state<Record<string, boolean>>({});
+  const isOpen = (gid: string) => !(folded[gid] ?? (!wide && gid !== hereGroup?.id));
 
   // Rumbo (D76): el viaje sigue el camino, pero hay un atajo a la constelación elegida
   // mientras le quede algo y el búho no esté ya en ella. Lleva a su primera rama pendiente.
@@ -82,7 +92,7 @@
         <p class="here" style:--c={hereGroup.color}>{t('tree.here', { region: tx(hereGroup.name), branch: tx(nextLens!.name) })}</p>
         {#if hereGroup.guide}<p class="guide-line">{tx(hereGroup.guide)}</p>{/if}
       </Say>
-      <a class="btn primary side-cta" href={href({ name: 'travel' })}>{t('tree.continue')}</a>
+      <a class="btn primary go side-cta" href={href({ name: 'travel' })}><span>{t('tree.continue')}</span>{#if nextStop}<span class="to">{nextStop}</span>{/if}</a>
     {:else if !d.next}
       <!-- Fin del viaje (D75): el mapa está entero; lo siguiente es caminarlo. -->
       <Say mood="happy" size={48}>
@@ -122,18 +132,24 @@
       {@const ids = nodesOf(g.id)}
       <div class="region" style:--c={g.color}>
         <div class="region-head">
-          <h2>{tx(g.name)}</h2>
+          <h2>
+            <button class="fold" aria-expanded={isOpen(g.id)} aria-controls="region-{g.id}" onclick={() => (folded[g.id] = isOpen(g.id))}>
+              <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4 2 l4 4 l-4 4" /></svg>
+              {tx(g.name)}
+            </button>
+          </h2>
           {#if ids.length}<span class="count small">{litOf(ids)}/{ids.length}</span>{/if}
           <button class="ghost locate" onclick={() => goTo(g.id)} aria-label={t('tree.locate', { region: tx(g.name) })}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z" /><circle cx="12" cy="11" r="2.2" /></svg>
           </button>
         </div>
+        <div class="fold-body" id="region-{g.id}" hidden={!isOpen(g.id)}>
         {#if g.description}<p class="muted small desc">{tx(g.description)}</p>{/if}
         <ul class="lenses">
           {#each content.lenses.filter((l) => l.group === g.id) as l (l.id)}
             {@const p = d.progress[l.id]}
             <li>
-              <a class="lens" class:sealed={l.status === 'sealed'} class:here={nextLens?.id === l.id} href={href(l.status === 'sealed' ? { name: 'grimoire', id: l.id } : { name: 'lens', id: l.id })}>
+              <a class="lens" class:sealed={l.status === 'sealed'} class:now={nextLens?.id === l.id} href={href(l.status === 'sealed' ? { name: 'grimoire', id: l.id } : { name: 'lens', id: l.id })}>
                 <Emblem icon={l.icon} color={g.color} glyph={tx(l.name).charAt(0)} state={l.status === 'sealed' ? 'sealed' : p.status === 'complete' ? 'done' : 'active'} size={40} />
                 <span class="lens-body">
                   <span class="spread">
@@ -150,11 +166,12 @@
             </li>
           {/each}
         </ul>
+        </div>
       </div>
     {/each}
   </aside>
   {#if d.next}
-    <div class="cta"><a class="btn primary" href={href({ name: 'travel' })}>{t('tree.continue')}</a></div>
+    <div class="cta"><a class="btn primary go" href={href({ name: 'travel' })}><span>{t('tree.continue')}</span>{#if nextStop}<span class="to">{nextStop}</span>{/if}</a></div>
   {:else if ideaCount}
     <div class="cta"><a class="btn primary" href={href({ name: 'plan' })}>{t('tree.done.plan')}</a></div>
   {/if}
@@ -167,6 +184,9 @@
   .cta { position: sticky; bottom: calc(var(--tabbar) + 14px); z-index: 5; display: flex; justify-content: center; pointer-events: none; }
   .cta a { pointer-events: auto; min-width: 220px; }
   .side-cta { display: none; }
+  /* El botón dice adónde lleva: «Continuar el viaje» y, debajo, la rama y el nodo. */
+  .go { flex-direction: column; gap: 1px; line-height: 1.15; padding-top: 0.5em; padding-bottom: 0.5em; }
+  .go .to { font-family: var(--f-ui); font-size: 0.78rem; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .plan-btn { border-color: var(--ambar); color: var(--ambar); }
   .shortcut { align-self: flex-start; border-color: var(--c); color: var(--c); }
 
@@ -188,6 +208,14 @@
   .region-head { display: flex; align-items: center; gap: 10px; border-bottom: 3px solid var(--c); padding-bottom: 4px; }
   .region-head h2 { margin: 0; flex: 1; }
   .region-head h2::after { display: none; }
+  .fold { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; cursor: pointer; }
+  .fold:focus-visible { outline: 3px solid var(--estrella); outline-offset: 2px; border-radius: 6px; }
+  .chev { flex: none; transition: transform 0.2s; }
+  .chev path { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .fold[aria-expanded='true'] .chev { transform: rotate(90deg); }
+  .fold-body { display: grid; gap: 8px; }
+  .fold-body[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
   .count { font-variant-numeric: tabular-nums; color: var(--ceniza); }
   .locate { min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
   .locate path, .locate circle { fill: none; stroke: var(--c); stroke-width: 2; }
@@ -199,7 +227,7 @@
     box-shadow: inset 0 0 0 1.5px rgba(239, 230, 216, 0.08), 0 4px 0 var(--tinta);
   }
   .lens:hover { background: #241b2e; }
-  .lens.here { box-shadow: inset 0 0 0 2px var(--c), 0 4px 0 var(--tinta); }
+  .lens.now { box-shadow: inset 0 0 0 2px var(--c), 0 4px 0 var(--tinta); }
   .lens-body { display: grid; gap: 5px; min-width: 0; }
   .lens strong { font-family: var(--f-titulo); }
   .byline { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

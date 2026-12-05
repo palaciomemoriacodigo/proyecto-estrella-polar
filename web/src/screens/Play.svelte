@@ -532,7 +532,16 @@
   .adv-pct { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ceniza); }
   .answer { display: grid; gap: 12px; margin-top: 16px; }
   .answer .keys { margin: 0; }
-  .picks { display: none; }
+  .picks {
+    display: inline-block; margin-left: 8px; padding: 0.05em 0.5em; border-radius: 99px;
+    background: var(--tinta); color: var(--pergamino); font-family: var(--f-ui); font-size: 0.8em; font-variant-numeric: tabular-nums;
+  }
+  /* En pantallas grandes los botones acompañan al bajar: con doce opciones quedaban fuera de la vista. */
+  @media (min-width: 641px) {
+    /* Sin caja propia, la barra se pega al pie de toda la pantalla y no solo al de su envoltorio. */
+    .answer { display: contents; }
+    .dock { position: sticky; bottom: 0; z-index: 2; margin-top: 4px; padding: 14px 0 12px; background: linear-gradient(transparent, var(--cielo) 14px); }
+  }
   /* El teclado solo se explica donde lo hay. */
   @media (hover: none) { .keys { display: none; } }
   /* En el móvil los botones de seguir quedan siempre a mano al pie de la pantalla. */
@@ -545,10 +554,7 @@
     .dock button { padding: 0.6em 0.8em; white-space: nowrap; }
     .dock .primary { flex: 1; min-width: 0; }
     @media (max-width: 350px) { .dock { gap: 6px; padding-left: 8px; padding-right: 8px; } .dock button { padding: 0.6em 0.55em; font-size: 0.92rem; } .picks { margin-left: 5px; } }
-    .picks {
-      display: inline-block; margin-left: 8px; padding: 0.05em 0.5em; border-radius: 99px;
-      background: var(--tinta); color: var(--pergamino); font-family: var(--f-ui); font-size: 0.8em; font-variant-numeric: tabular-nums;
-    }
+
     .reward .actions {
       position: sticky; bottom: var(--tabbar); z-index: 2; width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px;
       background: linear-gradient(transparent, var(--cielo) 18px); box-sizing: border-box;
