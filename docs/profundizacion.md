@@ -129,8 +129,8 @@ Un juego que insiste con preguntas que la persona no quiere deja de ser un espej
 | Importancia (8) | Un área de la Rueda con 4 o menos | Cuánto te importa ahora mismo | «Lo que pide paso» en la rama y en la vista cenital; primera propuesta de «Tu plan» |
 | Confianza (8) | Tras la anterior, si te importa 7 o más | Cuánta confianza tienes en poder moverlo un poco este mes | Acompaña a «Lo que pide paso»; el reflejo dice cómo de pequeño ha de ser el paso |
 | Freno (8) | Tras la anterior, si confías 4 o menos | Qué es lo que más se interpone | Selección «Lo que se interpone» en tu perfil |
-| Cuidar (8) | Un área de la Rueda con 9 o 10 | Qué haces tú para que siga así | Suma en «En qué te apoyas» |
 | Plan (8) | Tras la anterior, si se nombró un obstáculo | Qué harás cuando aparezca | Selección «Tu si aparece…, entonces…»; se puede guardar como pequeño paso |
+| Cuidar (8) | Un área de la Rueda con 9 o 10 | Qué haces tú para que siga así | Suma en «En qué te apoyas» |
 | Coherencia (1) | Has ordenado tus tres valores (Círculo Dorado) | Cuánto se pareció tu última semana a ellos | Escala propia; si sale 4 o menos, una palanca pregunta dónde cabría un poco más |
 | Práctica (2) | Un 4 o menos en cuánto practicas cómo quieres ser (La vida buena) | Qué querrías practicar más; qué momento del día te lo pone delante | El reflejo; la segunda se puede guardar como pequeño paso |
 | Huella (1) | Un 7 o más en cuánto te enseñó una dificultad pasada (Las tres vías del sentido) | Qué te dejó | Solo el reflejo |
@@ -146,7 +146,7 @@ Un juego que insiste con preguntas que la persona no quiere deja de ser un espej
 ## Cómo funciona por dentro
 
 - **Son preguntas condicionales**, no una rama nueva. Cada una cuelga de una o varias preguntas del banco (`after`) y lleva una condición (`when`) escrita con el mismo lenguaje que las reglas, más una condición nueva, `answer`, que mira una respuesta concreta.
-- **Dos pasadas.** El motor decide qué profundizaciones te tocan solo con tus respuestas de base. Después calcula todo lo demás con las respuestas de base más las de las profundizaciones que te tocan. Así, contestar una nunca enciende ni apaga otra, y si cambias la respuesta de origen y ya no toca, la profundización se guarda pero deja de contar.
+- **Primero la base.** El motor decide qué profundizaciones te tocan solo con tus respuestas de base. Después calcula todo lo demás con las respuestas de base más las de las profundizaciones que te tocan. Así, contestar una nunca enciende ni apaga otra, y si cambias la respuesta de origen y ya no toca, la profundización se guarda pero deja de contar.
 - **No dan ventaja ni la quitan.** No aportan evidencia, no encienden nodos y no mueven el progreso de ninguna rama. Sí dan la experiencia de cualquier respuesta.
 - **Cadenas (D90, D91).** Una profundización puede colgar de otra, hasta cuatro seguidas. Le toca si su madre te toca, está respondida y se cumple su condición sobre esa respuesta. El perfil con el que se decide sigue siendo el de las respuestas de base.
 - **Tope por nodo.** Al terminar un nodo se hacen como mucho dos (`max_per_node`), primero las de mayor prioridad y, a igual prioridad, la que nace de la respuesta más extrema. Si al responderlas toca alguna encadenada, se añade hasta un total de tres (`max_total`). El resto queda en la página de la rama («Este nodo tiene una pregunta a tu medida»), por si se quiere.
@@ -155,7 +155,7 @@ Un juego que insiste con preguntas que la persona no quiere deja de ser un espej
 - **Variable `{antes}`.** Además de `{tema}` y `{valor}`, una profundización puede citar lo elegido en su pregunta madre.
 - **A tu ritmo.** Con el ajuste «Solo en la rama» (`settings.deep`), ninguna se hace durante el viaje.
 - **Se pueden saltar** como cualquier otra, y no se vuelven a ofrecer en el viaje.
-- **Paridad.** Está en el motor de referencia (Python) y en el del navegador (TypeScript), con fixtures propios (`with-followups`, `flat-wheel-contrast`).
+- **Paridad.** Está en el motor de referencia (Python) y en el del navegador (TypeScript), con fixtures propios (`with-followups`, `with-chain`, `flat-wheel-contrast`).
 
 ## Cuánta carga añade
 
