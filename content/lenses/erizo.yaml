@@ -28,6 +28,10 @@ reading:
   kind: venn
   scope: global
   circles: [pasion, talento, sustento]
+  circle_phrases:
+    pasion: { has: { es: lo amas, en: you love it }, lacks: { es: amarlo, en: loving it } }
+    sustento: { has: { es: te pagarían por ello, en: you could be paid for it }, lacks: { es: que te paguen por ello, en: being paid for it } }
+    talento: { has: { es: se te da bien, en: you are good at it }, lacks: { es: que se te dé bien, en: being good at it } }
   top: 3
   labels:
     best: { es: Tu foco, en: Your focus }

@@ -829,3 +829,16 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 - La prueba de accesibilidad del CI suma esta pantalla: contesta el último nodo de la Rueda y falla si la lectura no aparece.
 
 **Pendiente de decidir.** En el mapa y en la página de la rama, Las cuatro zonas sigue marcando 100 % «Completa» antes de jugar su nodo, porque el estado sale solo de la evidencia. Cambiarlo es tocar el motor (que «completa» exija los nodos propios).
+
+## D81 · El Ikigai como mapa de tus respuestas
+
+**Contexto.** Tras D77, el dibujo de los círculos enseñaba un nombre por círculo (lo que más pesaba) y una ✦ en los cruces que compartían algo; qué compartían, y todo lo demás, se leía en paneles debajo: uno por círculo, otro por cruce y otro por lo que estaba «casi en el centro». El dibujo no era la lectura, y además engañaba un poco: lo que más pesaba en un círculo salía en su lóbulo aunque estuviera también en otros.
+
+**Decisión.**
+- **El dibujo es un mapa.** Cada dominio que está arriba en algún círculo aparece una vez, en la zona que le corresponde por los círculos donde está: lóbulo (uno), cruce entre vecinos (dos), cuña pegada al centro (tres de cuatro) o centro (todos). Con cuatro círculos en corro, dos opuestos solo se tocan en el centro: lo que está solo en esos dos va en los dos lóbulos. Si no caben todos en una zona, el último rótulo dice cuántos faltan («+2»). La lógica vive en `ui/vennMap.ts`, con tests.
+- **Nombres cortos.** Los dominios llevan `short` en su catálogo (una palabra: «Enseñar», «Tecnología»…), que es lo que cabe en un dibujo. Opcional: si falta, se usa el nombre.
+- **Elemento a elemento.** Bajo el dibujo, «Lo tuyo, círculo a círculo» (`ui/VennList.svelte`) sustituye a los paneles por círculo, por cruce y de «casi en el centro»: cada dominio con un punto por círculo (relleno si está), lo que significa ese lugar y una frase natural hecha con `circle_phrases` de la rama («Lo amas, el mundo lo necesita y se te da bien» / «…le falta que te paguen por ello»). Primero los que están en más círculos; los de un solo círculo, plegados. Es también la versión en texto del dibujo para lectores de pantalla.
+- **El Foco** usa el mismo mapa y la misma lista. Su foco se elige por afinidad mínima y puede no estar arriba en los tres círculos: el mapa lo da por presente en todos y lo dibuja en el centro, para no decir a la vez «Tu foco» y «le falta…».
+- **Planos de cuatro zonas** (Las cuatro zonas, La dicotomía del control): cada marca lleva al lado su nombre corto si cabe sin pisar otra marca, otro rótulo ni el borde (`ui/quadLabels.ts`, con tests); si no cabe, se queda sin rótulo y el nombre se lee en las tarjetas. El catálogo de asuntos también lleva `short`.
+
+**Por qué.** Era la petición literal: un Ikigai hecho con lo que se ha respondido y una representación interesante. Y el motor no cambia: todo sale de la lectura que ya se calculaba.

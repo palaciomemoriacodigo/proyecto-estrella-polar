@@ -12,6 +12,13 @@ export function itemName(catalog: string, id: string, usePhrase = false): string
   return usePhrase && item.phrase ? tx(item.phrase) : tx(item.name);
 }
 
+/** Nombre de una palabra para rotular dentro de un dibujo; si no lo hay, el nombre entero. */
+export function itemShort(catalog: string, id: string): string {
+  const item = game.content?.catalogs[catalog]?.items.find((i) => i.id === id);
+  if (!item) return id;
+  return tx(item.short ?? item.name);
+}
+
 /** «a», «a y b», «a, b y c» (o «and» en inglés). */
 export function joinList(items: string[]): string {
   if (items.length <= 1) return items[0] ?? '';

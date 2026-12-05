@@ -46,6 +46,11 @@ reading:
     necesidad: { es: Lo que el mundo necesita, en: What the world needs }
     sustento: { es: Por lo que te pagarían, en: What you can be paid for }
     talento: { es: Lo que sabes hacer bien, en: What you are good at }
+  circle_phrases:
+    pasion: { has: { es: lo amas, en: you love it }, lacks: { es: amarlo, en: loving it } }
+    necesidad: { has: { es: el mundo lo necesita, en: the world needs it }, lacks: { es: que el mundo lo necesite, en: the world needing it } }
+    sustento: { has: { es: te pagarían por ello, en: you could be paid for it }, lacks: { es: que te paguen por ello, en: being paid for it } }
+    talento: { has: { es: se te da bien, en: you are good at it }, lacks: { es: que se te dé bien, en: being good at it } }
   top: 3
   intersections:
     - id: pasion-zona

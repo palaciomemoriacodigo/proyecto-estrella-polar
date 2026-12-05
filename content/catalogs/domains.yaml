@@ -2,20 +2,21 @@
 # (pasion, talento, necesidad, sustento). Propuesta inicial, pendiente de cierre.
 id: domains
 name: { es: Dominios de actividad, en: Activity domains }
+# `short`: una palabra para rotular el dominio dentro de un dibujo (los círculos del Ikigai, D81).
 items:
-  - { id: ensenar, name: { es: Enseñar, en: Teaching } }
-  - { id: crear, name: { es: Crear y diseñar, en: Creating and designing } }
-  - { id: comunicar, name: { es: Escribir y comunicar, en: Writing and communicating } }
-  - { id: analizar, name: { es: Analizar e investigar, en: Analysing and researching } }
-  - { id: ciencia, name: { es: Ciencia, en: Science } }
-  - { id: tecnologia, name: { es: Tecnología y programación, en: Technology and programming } }
-  - { id: construir, name: { es: Construir y reparar, en: Building and repairing } }
-  - { id: cuidar, name: { es: Cuidar y sanar, en: Caring and healing } }
-  - { id: organizar, name: { es: Organizar y gestionar, en: Organising and managing } }
-  - { id: liderar, name: { es: Liderar, en: Leading } }
-  - { id: emprender, name: { es: Emprender y vender, en: Starting ventures and selling } }
-  - { id: comunidad, name: { es: Servir a la comunidad, en: Serving the community } }
-  - { id: naturaleza, name: { es: Naturaleza y medio ambiente, en: Nature and environment } }
-  - { id: explorar, name: { es: Explorar y viajar, en: Exploring and travelling } }
-  - { id: cuerpo, name: { es: Cuerpo y deporte, en: Body and sport } }
-  - { id: filosofia, name: { es: Filosofía y espiritualidad, en: Philosophy and spirituality } }
+  - { id: ensenar, name: { es: Enseñar, en: Teaching }, short: { es: Enseñar, en: Teaching } }
+  - { id: crear, name: { es: Crear y diseñar, en: Creating and designing }, short: { es: Crear, en: Creating } }
+  - { id: comunicar, name: { es: Escribir y comunicar, en: Writing and communicating }, short: { es: Comunicar, en: Writing } }
+  - { id: analizar, name: { es: Analizar e investigar, en: Analysing and researching }, short: { es: Analizar, en: Analysing } }
+  - { id: ciencia, name: { es: Ciencia, en: Science }, short: { es: Ciencia, en: Science } }
+  - { id: tecnologia, name: { es: Tecnología y programación, en: Technology and programming }, short: { es: Tecnología, en: Technology } }
+  - { id: construir, name: { es: Construir y reparar, en: Building and repairing }, short: { es: Construir, en: Building } }
+  - { id: cuidar, name: { es: Cuidar y sanar, en: Caring and healing }, short: { es: Cuidar, en: Caring } }
+  - { id: organizar, name: { es: Organizar y gestionar, en: Organising and managing }, short: { es: Organizar, en: Organising } }
+  - { id: liderar, name: { es: Liderar, en: Leading }, short: { es: Liderar, en: Leading } }
+  - { id: emprender, name: { es: Emprender y vender, en: Starting ventures and selling }, short: { es: Emprender, en: Ventures } }
+  - { id: comunidad, name: { es: Servir a la comunidad, en: Serving the community }, short: { es: Comunidad, en: Community } }
+  - { id: naturaleza, name: { es: Naturaleza y medio ambiente, en: Nature and environment }, short: { es: Naturaleza, en: Nature } }
+  - { id: explorar, name: { es: Explorar y viajar, en: Exploring and travelling }, short: { es: Explorar, en: Exploring } }
+  - { id: cuerpo, name: { es: Cuerpo y deporte, en: Body and sport }, short: { es: Deporte, en: Sport } }
+  - { id: filosofia, name: { es: Filosofía y espiritualidad, en: Philosophy and spirituality }, short: { es: Filosofía, en: Philosophy } }

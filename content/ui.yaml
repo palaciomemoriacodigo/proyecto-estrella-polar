@@ -217,6 +217,11 @@ strings:
   list.and: { es: " y ", en: " and " }
   venn.no-best: { es: Aún no hay un dominio que brille en todos los círculos., en: No domain shines in every circle yet. }
   venn.no-center: { es: Todavía ningún dominio está en todos los círculos. Es normal; mira qué falta., en: No domain is in every circle yet. That's normal; look at what's missing. }
+  venn.items: { es: "Lo tuyo, círculo a círculo", en: "Yours, circle by circle" }
+  venn.in: { es: "Está en: {circles}.", en: "It is in: {circles}." }
+  venn.lacks: { es: "Falta {circle}.", en: "Missing: {circle}." }
+  venn.none-shared: { es: "Todavía nada se repite en dos círculos: cada uno apunta a un sitio distinto.", en: "Nothing repeats in two circles yet: each one points somewhere different." }
+  venn.singles: { es: "En un solo círculo ({n})", en: "In a single circle ({n})" }
 
   radar.drag: { es: "Toca o arrastra sobre un radio para cambiar esa área.", en: "Tap or drag along a spoke to change that area." }
   phrase.make-yours: { es: Hacerla mía, en: Make it mine }

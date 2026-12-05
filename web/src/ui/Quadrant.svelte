@@ -1,9 +1,11 @@
 <script lang="ts">
   // Plano de dos afinidades dividido en cuatro zonas (Zona de Genio y futuras matrices 2×2).
   // Los elementos que caen en el mismo punto se agrupan en una marca con su número;
-  // los nombres se leen en las tarjetas de cada zona (ReadingView), no en el plano.
+  // cada marca lleva al lado un nombre corto si cabe sin pisar nada (D81); los nombres
+  // completos se leen en las tarjetas de cada zona (ReadingView).
   import { tx } from '../i18n/i18n';
-  import { itemName } from './names';
+  import { itemName, itemShort } from './names';
+  import { placeLabels } from './quadLabels';
   import type { QuadrantReading, QuadrantReadingCfg } from '../engine/types';
   import Board from './Board.svelte';
 
@@ -30,6 +32,19 @@
     return [...m.values()];
   });
   const name = (k: string) => itemName(reading.catalog, k);
+  const radius = (k: number) => (k > 1 ? 9 : 5.5);
+  const labels = $derived(
+    placeLabels(
+      groups.map((g) => ({
+        cx: px(g.x),
+        cy: py(g.y),
+        r: radius(g.items.length),
+        text: itemShort(reading.catalog, g.items[0]) + (g.items.length > 1 ? ` +${g.items.length - 1}` : ''),
+        first: g.quadrant === bestId,
+      })),
+      { x0: L + 2, y0: T + 2, x1: L + S - 2, y1: T + S - 2 },
+    ),
+  );
 </script>
 
 <Board>
@@ -53,7 +68,7 @@
 
   <!-- puntos -->
   {#each groups as g}
-    <circle cx={px(g.x)} cy={py(g.y)} r={g.items.length > 1 ? 9 : 5.5} class="pt" class:best={g.quadrant === bestId}>
+    <circle cx={px(g.x)} cy={py(g.y)} r={radius(g.items.length)} class="pt" class:best={g.quadrant === bestId}>
       <title>{g.items.map(name).join(', ')}</title>
     </circle>
   {/each}
@@ -61,6 +76,9 @@
     {#if g.items.length > 1}
       <text x={px(g.x)} y={py(g.y) + 3.5} text-anchor="middle" class="count" aria-hidden="true">{g.items.length}</text>
     {/if}
+  {/each}
+  {#each labels as l, i}
+    {#if l}<text x={l.x} y={l.y} text-anchor={l.anchor} class="plabel" class:best={groups[i].quadrant === bestId} aria-hidden="true">{l.text}</text>{/if}
   {/each}
 </svg>
 </Board>
@@ -74,5 +92,7 @@
   .alabel { font-size: 11px; font-weight: 600; fill: var(--ceniza); }
   .pt { fill: #5d5468; stroke: var(--tinta); stroke-width: 2.5; }
   .pt.best { fill: var(--rc, var(--estrella)); }
+  .plabel { font-size: 10px; font-weight: 600; fill: var(--ceniza); paint-order: stroke; stroke: var(--tinta); stroke-width: 3px; stroke-linejoin: round; }
+  .plabel.best { fill: #fff; font-weight: 700; }
   .count { font-size: 10px; font-weight: 800; fill: var(--tinta); pointer-events: none; }
 </style>

@@ -2,15 +2,15 @@
 id: inquietudes
 name: { es: Asuntos que te ocupan, en: Matters on your mind }
 items:
-  - { id: salud, name: { es: Tu salud, en: Your health } }
-  - { id: dinero, name: { es: El dinero, en: Money } }
-  - { id: trabajo, name: { es: El trabajo o los estudios, en: Work or studies } }
-  - { id: familia, name: { es: La familia, en: Family } }
-  - { id: pareja, name: { es: La pareja, en: Your partner } }
-  - { id: amistades, name: { es: Las amistades, en: Friendships } }
-  - { id: opinion, name: { es: Lo que piensan los demás, en: What others think } }
-  - { id: futuro, name: { es: El futuro, en: The future } }
-  - { id: pasado, name: { es: Errores del pasado, en: Past mistakes } }
-  - { id: tiempo, name: { es: La falta de tiempo, en: Lack of time } }
-  - { id: mundo, name: { es: Las noticias y el mundo, en: The news and the world } }
-  - { id: altura, name: { es: Estar a la altura, en: Measuring up } }
+  - { id: salud, name: { es: Tu salud, en: Your health }, short: { es: Salud, en: Health } }
+  - { id: dinero, name: { es: El dinero, en: Money }, short: { es: Dinero, en: Money } }
+  - { id: trabajo, name: { es: El trabajo o los estudios, en: Work or studies }, short: { es: Trabajo, en: Work } }
+  - { id: familia, name: { es: La familia, en: Family }, short: { es: Familia, en: Family } }
+  - { id: pareja, name: { es: La pareja, en: Your partner }, short: { es: Pareja, en: Partner } }
+  - { id: amistades, name: { es: Las amistades, en: Friendships }, short: { es: Amistades, en: Friends } }
+  - { id: opinion, name: { es: Lo que piensan los demás, en: What others think }, short: { es: Opinión, en: Opinion } }
+  - { id: futuro, name: { es: El futuro, en: The future }, short: { es: Futuro, en: Future } }
+  - { id: pasado, name: { es: Errores del pasado, en: Past mistakes }, short: { es: Pasado, en: Past } }
+  - { id: tiempo, name: { es: La falta de tiempo, en: Lack of time }, short: { es: Tiempo, en: Time } }
+  - { id: mundo, name: { es: Las noticias y el mundo, en: The news and the world }, short: { es: Mundo, en: World } }
+  - { id: altura, name: { es: Estar a la altura, en: Measuring up }, short: { es: Dar la talla, en: Measuring up } }

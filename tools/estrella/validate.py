@@ -89,9 +89,9 @@ def _check_reading(lens: m.Lens, dims: dict[str, m.Dimension]) -> list[str]:
             for d in inter.dims:
                 if d not in r.circles:
                     errors.append(f"{where}: la intersección {inter.id} usa {d}, que no es un círculo")
-        for d in r.circle_names:
+        for d in [*r.circle_names, *r.circle_phrases]:
             if d not in r.circles:
-                errors.append(f"{where}: nombre para {d}, que no es un círculo")
+                errors.append(f"{where}: nombre o frase para {d}, que no es un círculo")
     elif isinstance(r, m.QuadrantReading):
         need(r.x, {"affinity"}, "el eje x")
         need(r.y, {"affinity"}, "el eje y")

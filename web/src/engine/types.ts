@@ -5,7 +5,7 @@ export type Lang = 'es' | 'en';
 /** El español es obligatorio; el inglés es opcional (D16). */
 export type Text = { es: string; en?: string };
 
-export interface CatalogItem { id: string; name: Text; phrase?: Text }
+export interface CatalogItem { id: string; name: Text; phrase?: Text; short?: Text }
 export interface Catalog { id: string; name: Text; items: CatalogItem[] }
 
 export type DimKind = 'scale' | 'affinity' | 'selection';
@@ -77,6 +77,7 @@ export interface VennReadingCfg {
   top: number;
   intersections: { id: string; dims: string[]; name: Text; description?: Text }[];
   circle_names?: Record<string, Text>;
+  circle_phrases?: Record<string, { has: Text; lacks: Text }>;
   labels: { center?: Text; intersections?: Text; near?: Text; best?: Text; emptiest: Text };
 }
 

@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 4 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D80) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D81) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -256,7 +256,7 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 ### Zona de Genio · `quadrant` (constelación El Crisol)
 
 - **Dimensiones:** `talento` y `pasion` (`need` 4), compartidas con Ikigai y Erizo, más tres preguntas propias: lo que harías horas y te sale como a nadie, lo que te sale bien pero te deja vacío y lo que te encanta aunque aún lo hagas con torpeza.
-- **Lectura:** cada dominio en un plano talento × pasión. Las cuatro zonas son genio, excelencia, «por cultivar» (nuestra) y competencia. Las marcas agrupan los dominios que coinciden y los nombres se leen en las tarjetas de cada zona.
+- **Lectura:** cada dominio en un plano talento × pasión. Las cuatro zonas son genio, excelencia, «por cultivar» (nuestra) y competencia. Las marcas agrupan los dominios que coinciden; cada una lleva al lado su nombre corto si cabe sin pisar nada (D81), y los nombres completos se leen en las tarjetas de cada zona.
 - **Crédito honesto:** Hendricks describe las zonas por destreza y disfrute; el plano y la zona «por cultivar» son nuestra forma de dibujarlas, y así lo dice el Grimorio.
 
 ### Las tres vías del sentido · `pillars` (constelación El Santuario)
@@ -299,14 +299,15 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 - **Nodos:** La llama (lo que amas), El don (lo que sabes hacer bien), El clamor (lo que el mundo necesita) y El oficio (por lo que te pagarían). Con los cuatro, la rama queda completa sin depender de otras (D77).
 - **Dimensiones:** `pasion` y `talento` con `need` = 4; `necesidad` y `sustento` con `need` = 3.
 - **Lectura:** dominios que aparecen en el top de las 4 dimensiones (centro) y las 4 intersecciones del diagrama de Zuzunaga: pasión, misión, vocación y profesión. Si un dominio está en 3 de 4, se dice qué círculo falta.
-- **Dibujo:** los círculos van en corro (amas, necesita, pagarían, sabes) para que cada intersección con nombre sea entre vecinos; cada uno lleva su nombre (`circle_names`) y lo que más pesa en él, los cruces que comparten algo llevan ✦ y el centro muestra lo que está en los cuatro (D77).
+- **Dibujo (D77, D81):** los círculos van en corro (amas, necesita, pagarían, sabes) para que cada intersección con nombre sea entre vecinos. Es un mapa de las respuestas: cada dominio que está arriba en algún círculo aparece, con su nombre corto (`short` en el catálogo), en la zona que le toca: su lóbulo si solo está en un círculo, el cruce (Pasión, Misión, Vocación, Profesión) si está en dos vecinos, la cuña pegada al centro si está en tres, y el centro si está en los cuatro.
+- **Elemento a elemento (D81):** bajo el dibujo, cada dominio con cuatro puntos del color de sus círculos, lo que significa ese lugar («Misión», «Casi en el centro: le falta que te paguen por ello») y una frase hecha con `circle_phrases` («Lo amas y se te da bien.»). Los que están en un solo círculo quedan plegados.
 - **Nota del Grimorio:** se presenta como el diagrama occidental, no como «tu ikigai» en sentido japonés.
 
 ### Erizo · `venn`
 
 - **Nodos:** solo El motor (sustento). La pasión y el talento llegan por puentes desde el Ikigai (La llama y El don, donde «podrías ser de los mejores» pesa el doble), justo antes en el camino (D77).
 - **Dimensiones:** `pasion`, `talento` y `sustento`, con `need` = 4.
-- **Lectura:** el dominio con mayor afinidad mínima en los 3 círculos, presentado como tu «concepto erizo». Si ninguno pasa el corte, qué círculo está más vacío.
+- **Lectura:** el dominio con mayor afinidad mínima en los 3 círculos, presentado como tu foco y dibujado en el centro del mapa (el mismo mapa y la misma lista que el Ikigai, D81). Si ninguno pasa el corte, qué círculo está más vacío.
 
 ### PERMA · `pillars`
 

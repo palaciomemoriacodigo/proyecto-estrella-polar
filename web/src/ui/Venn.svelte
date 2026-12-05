@@ -1,32 +1,28 @@
 <script lang="ts">
-  // Círculos que se cruzan (3 para El Foco, 4 para el Ikigai, hasta 5), con lo que has
-  // contestado dentro (D77): en cada círculo, su nombre y lo que más pesa; en cada cruce
-  // que tenga nombre (Misión, Vocación…), ese nombre y lo que comparte; en el centro, lo que
-  // está en todos. Dibujo propio: no reproduce las figuras de los libros.
+  // Círculos que se cruzan (3 para El Foco, 4 para el Ikigai), como un mapa de lo que has
+  // contestado (D81): cada elemento que está arriba en algún círculo aparece en su zona.
+  // Solo en un círculo, en su lóbulo; en dos vecinos, en su cruce (Misión, Vocación…);
+  // en tres de cuatro, pegado al centro; en todos, en el centro.
+  // Dibujo propio: no reproduce las figuras de los libros.
   import { dimName } from './names';
   import { tx } from '../i18n/i18n';
   import type { VennReading, VennReadingCfg } from '../engine/types';
   import Board from './Board.svelte';
-  // Cada círculo es una luz de un color; donde se cruzan, las luces se suman.
-  // El color va con la dimensión, para que «Lo que amas» sea el mismo rojo en el Ikigai y en El Foco.
-  const DIM_HUE: Record<string, string> = { pasion: '#ff4d6d', talento: '#ffb23f', necesidad: '#3ee6cf', sustento: '#8ee05a' };
-  const HUES = ['#ff4d6d', '#ffb23f', '#3ee6cf', '#8ee05a', '#a98bff'];
-  const hueOf = (dim: string, i: number) => DIM_HUE[dim] ?? HUES[i % HUES.length];
+  import { hueOf, vennAll, vennItems, vennZone } from './vennMap';
 
   let {
     reading,
     cfg,
-    itemLabel,
+    itemShort,
     label,
     lit,
-    shown,
   }: {
     reading: VennReading;
     cfg: VennReadingCfg;
-    itemLabel: (item: string) => string;
+    /** Nombre de una palabra de cada elemento: es lo que cabe en el dibujo. */
+    itemShort: (item: string) => string;
     label: string;
     lit: boolean;
-    shown: boolean;
   } = $props();
 
   const S = 360, C = S / 2;
@@ -49,48 +45,61 @@
     if (out.length > lines) return [...out.slice(0, lines - 1), out.slice(lines - 1).join(' ').slice(0, max - 1) + '…'];
     return out;
   }
+  /** Como mucho `max` rótulos; si hay más, el último dice cuántos faltan. */
+  const cap = (items: string[], max: number) =>
+    items.length <= max ? items.map(itemShort) : [...items.slice(0, max - 1).map(itemShort), `+${items.length - max + 1}`];
 
   const circleName = (dim: string) => (cfg.circle_names?.[dim] ? tx(cfg.circle_names[dim]) : dimName(dim));
 
-  // Texto de cada círculo, en su parte que no toca a nadie.
+  // Qué va en cada zona.
+  const placed = $derived.by(() => {
+    const lobe: string[][] = reading.circles.map(() => []);
+    const pair: string[][] = reading.circles.map(() => []);
+    const triple: string[][] = reading.circles.map(() => []);
+    const center: string[] = [];
+    for (const it of vennItems(reading.circles, vennAll(reading, !!cfg.labels.best))) {
+      const z = vennZone(it.in);
+      if (z.kind === 'center') center.push(it.item);
+      else if (z.kind === 'pair') pair[z.a].push(it.item);
+      else if (z.kind === 'triple') triple[z.mid].push(it.item);
+      else for (const i of z.circles) lobe[i].push(it.item);
+    }
+    return { lobe, pair, triple, center };
+  });
+
+  // Cada círculo: su nombre y lo que solo está en él, en la parte que no toca a nadie.
   const lobes = $derived(
     reading.circles.map((c, i) => {
       const a = angle(i);
       const side = Math.abs(Math.cos(a)) > 0.7; // izquierda y derecha: lóbulo estrecho
-      const max = side ? 14 : 18;
       const p = at(a, D + R * (side ? 0.66 : 0.56));
-      return {
-        dim: c.dim,
-        hue: hueOf(c.dim, i),
-        x: p.x,
-        y: p.y,
-        name: wrap(circleName(c.dim), max, 2),
-        item: c.top.length ? wrap(itemLabel(c.top[0].item), max, 2) : [],
-        empty: c.top.length === 0,
-      };
+      return { hue: hueOf(c.dim, i), x: p.x, y: p.y, name: wrap(circleName(c.dim), side ? 14 : 18, 2), items: cap(placed.lobe[i], 3) };
     }),
   );
 
-  // Cruces con nombre entre dos círculos vecinos (en el corro), en su zona de luz compartida.
+  // Cruce de cada círculo con el siguiente: su nombre, si lo tiene, y lo que comparten.
   const crossings = $derived(
-    cfg.intersections
-      .map((it) => {
-        const [a, b] = it.dims.map((d) => reading.circles.findIndex((c) => c.dim === d));
-        if (a < 0 || b < 0) return null;
-        const gap = (b - a + n) % n;
-        if (gap !== 1 && gap !== n - 1) return null; // opuestos: solo se tocan en el centro
-        const mid = gap === 1 ? angle(a) + Math.PI / n : angle(b) + Math.PI / n;
-        const p = at(mid, D * 1.28);
-        const hit = reading.intersections.find((x) => x.id === it.id);
-        // En el dibujo solo cabe el nombre del cruce; lo que comparte va debajo, en su panel.
-        const shared = shown && !!hit && hit.items.length > 0;
-        return { id: it.id, x: p.x, y: p.y, name: tx(it.name), shared };
+    reading.circles
+      .map((c, i) => {
+        const next = reading.circles[(i + 1) % n];
+        const named = cfg.intersections.find((it) => it.dims.includes(c.dim) && it.dims.includes(next.dim) && it.dims.length === 2);
+        const items = cap(placed.pair[i], 2);
+        const p = at(angle(i) + Math.PI / n, D * 1.28);
+        return { x: p.x, y: p.y, name: named ? tx(named.name) : '', items };
       })
-      .filter((x) => x !== null),
+      .filter((x) => x.name || x.items.length),
   );
 
-  const centerItem = $derived(shown && reading.center.length ? wrap(itemLabel(reading.center[0]), 11, 3) : []);
-  const LH = 13;
+  // Con cuatro círculos, lo que está en tres: en la cuña pegada al centro.
+  const triples = $derived(
+    reading.circles
+      .map((_, i) => ({ ...at(angle(i), 44), items: cap(placed.triple[i], 2) }))
+      .filter((x) => x.items.length),
+  );
+
+  const center = $derived(cap(placed.center, 3));
+  const halo = $derived(n === 4 ? 30 : 34);
+  const LH = 13, XH = 11.5;
 </script>
 
 <Board>
@@ -107,21 +116,31 @@
   {/each}
 
   {#each lobes as l}
-    {@const h = (l.name.length + l.item.length) * LH + (l.item.length ? 4 : 0)}
-    <text x={l.x} y={l.y - h / 2 + LH * 0.75} text-anchor="middle" class="lobe" aria-hidden="true">
-      {#each l.name as line, k}<tspan x={l.x} dy={k ? LH : 0} class="cname" style="--h: {l.hue}">{line}</tspan>{/each}
-      {#each l.item as line, k}<tspan x={l.x} dy={k ? LH : LH + 4} class="item">{line}</tspan>{/each}
+    {@const h = (l.name.length + l.items.length) * LH + (l.items.length ? 3 : 0)}
+    <text x={l.x} y={l.y - h / 2 + LH * 0.75} text-anchor="middle" aria-hidden="true">
+      {#each l.name as line, k}<tspan x={l.x} dy={k ? LH : 0} class="cname">{line}</tspan>{/each}
+      {#each l.items as line, k}<tspan x={l.x} dy={k ? LH : LH + 3} class="item">{line}</tspan>{/each}
     </text>
   {/each}
 
   {#each crossings as x}
-    <text x={x.x} y={x.y + 4} text-anchor="middle" class="xname" class:shared={x.shared} aria-hidden="true">{x.shared ? '✦ ' : ''}{x.name}</text>
+    {@const lines = (x.name ? 1 : 0) + x.items.length}
+    <text x={x.x} y={x.y - (lines * XH) / 2 + XH * 0.8} text-anchor="middle" aria-hidden="true">
+      {#if x.name}<tspan x={x.x} class="xname" class:shared={x.items.length > 0}>{x.name}</tspan>{/if}
+      {#each x.items as line, k}<tspan x={x.x} dy={k || x.name ? XH : 0} class="xitem">{line}</tspan>{/each}
+    </text>
   {/each}
 
-  {#if lit}<circle cx={C} cy={C} r={n === 4 ? 30 : 26} class="halo" />{/if}
-  {#if centerItem.length}
-    <text x={C} y={C - (centerItem.length * 12) / 2 + 9} text-anchor="middle" class="center" aria-hidden="true">
-      {#each centerItem as line, k}<tspan x={C} dy={k ? 12 : 0}>{line}</tspan>{/each}
+  {#each triples as z}
+    <text x={z.x} y={z.y - (z.items.length * XH) / 2 + XH * 0.8} text-anchor="middle" aria-hidden="true">
+      {#each z.items as line, k}<tspan x={z.x} dy={k ? XH : 0} class="xitem near">{line}</tspan>{/each}
+    </text>
+  {/each}
+
+  {#if center.length}
+    <circle cx={C} cy={C} r={halo} class="halo" />
+    <text x={C} y={C - (center.length * 12) / 2 + 9.5} text-anchor="middle" class="center" aria-hidden="true">
+      {#each center as line, k}<tspan x={C} dy={k ? 12 : 0}>{line}</tspan>{/each}
     </text>
   {:else}
     <circle cx={C} cy={C} r={lit ? 10 : 5} class="core" class:lit />
@@ -135,12 +154,15 @@
   .ring { fill: var(--h); mix-blend-mode: screen; transition: fill-opacity 500ms ease; }
   .edge { fill: none; stroke: var(--h); stroke-width: 2.5; stroke-opacity: 0.85; }
   text { paint-order: stroke; stroke: var(--tinta); stroke-linejoin: round; }
-  .cname { font-family: var(--f-titulo); font-weight: 700; font-size: 12.5px; fill: var(--pergamino); stroke-width: 4px; }
-  .item { font-size: 12px; font-weight: 600; fill: #fff; stroke-width: 4px; }
-  .xname { font-family: var(--f-titulo); font-weight: 700; font-size: 11.5px; fill: var(--ceniza); stroke-width: 3.5px; letter-spacing: 0.02em; }
+  /* El nombre del círculo, en rótulo; lo tuyo, en blanco y más visible. */
+  .cname { font-family: var(--f-titulo); font-weight: 700; font-size: 11.5px; fill: var(--ceniza); stroke-width: 3.5px; }
+  .item { font-size: 12px; font-weight: 700; fill: #fff; stroke-width: 4px; }
+  .xname { font-family: var(--f-titulo); font-weight: 700; font-size: 10.5px; fill: var(--ceniza); stroke-width: 3.5px; letter-spacing: 0.02em; }
   .xname.shared { fill: var(--pergamino); }
-  .center { font-family: var(--f-titulo); font-weight: 700; font-size: 11.5px; fill: var(--tinta); stroke: none; }
-  .halo { fill: var(--pergamino); opacity: 0.9; }
+  .xitem { font-size: 11px; font-weight: 700; fill: #fff; stroke-width: 3.5px; }
+  .xitem.near { font-size: 10.5px; }
+  .center { font-family: var(--f-titulo); font-weight: 800; font-size: 11.5px; fill: var(--tinta); stroke: none; }
+  .halo { fill: var(--pergamino); opacity: 0.94; }
   .core { fill: var(--piedra); stroke: var(--tinta); stroke-width: 2.5; }
   .core.lit { fill: var(--pergamino); }
 </style>

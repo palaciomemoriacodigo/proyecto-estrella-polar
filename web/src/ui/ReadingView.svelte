@@ -1,10 +1,11 @@
 <script lang="ts">
   // Pinta la lectura de cualquier rama según su tipo. Un tipo nuevo se añade aquí.
   import { t, tx } from '../i18n/i18n';
-  import { dimName, itemName, joinList } from './names';
+  import { dimName, itemName, itemShort, joinList } from './names';
   import Radar from './Radar.svelte';
   import Pillars from './Pillars.svelte';
   import Venn from './Venn.svelte';
+  import VennList from './VennList.svelte';
   import Rings from './Rings.svelte';
   import Quadrant from './Quadrant.svelte';
   import Scoreboard from './Scoreboard.svelte';
@@ -125,17 +126,7 @@
 
 {:else if reading.kind === 'venn' && cfg.kind === 'venn'}
   {@const cat = catalogOf(cfg.circles[0])}
-  <Venn {reading} {cfg} {shown} itemLabel={(k) => itemName(cat, k)} label={t('lens.reading')} lit={cfg.labels.best ? reading.best !== null : reading.center.length > 0} />
-{#if !compact}
-  <div class="circles">
-    {#each reading.circles as c}
-      <div class="panel small">
-        <strong>{cfg.circle_names?.[c.dim] ? tx(cfg.circle_names[c.dim]) : dimName(c.dim)}</strong>
-        <div class="muted">{c.top.length ? joinList(c.top.map((x) => itemName(cat, x.item))) : '—'}</div>
-      </div>
-    {/each}
-  </div>
-  {/if}
+  <Venn {reading} {cfg} itemShort={(k) => itemShort(cat, k)} label={t('lens.reading')} lit={cfg.labels.best ? reading.best !== null : reading.center.length > 0} />
   {#if detail}
     {#if cfg.labels.best}
       <div class="panel hero">
@@ -146,9 +137,8 @@
           <p class="muted">{t('venn.no-best')}</p>
         {/if}
       </div>
-    {/if}
-    {#if cfg.labels.center}
-      <div class="panel" class:hero={!cfg.labels.best}>
+    {:else if cfg.labels.center}
+      <div class="panel hero">
         <h3>{tx(cfg.labels.center)}</h3>
         {#if reading.center.length}
           <p class="big">{joinList(reading.center.map((k) => itemName(cat, k)))}</p>
@@ -157,28 +147,10 @@
         {/if}
       </div>
     {/if}
-    {#if cfg.labels.near && reading.near.length}
-      {#each reading.near.slice(0, 2) as nr}
-        <p class="panel">
-          <strong>{itemName(cat, nr.item)}</strong> · {tx(cfg.labels.near).replace('{circle}', dimName(nr.missing).toLowerCase())}
-        </p>
-      {/each}
-    {/if}
-    {#if cfg.intersections.length}
-      {#if cfg.labels.intersections}<h3>{tx(cfg.labels.intersections)}</h3>{/if}
-      <div class="grid2">
-        {#each cfg.intersections as it}
-          {@const hit = reading.intersections.find((x) => x.id === it.id)}
-          <div class="panel small">
-            <strong>{tx(it.name)}</strong>
-            {#if it.description}<div class="muted">{tx(it.description)}</div>{/if}
-            <div>{hit && hit.items.length ? joinList(hit.items.map((k) => itemName(cat, k))) : '—'}</div>
-          </div>
-        {/each}
-      </div>
-    {/if}
+    <!-- Elemento a elemento: en qué círculos está cada uno y qué le falta. -->
+    <VennList {reading} {cfg} catalog={cat} />
     {#if reading.emptiest && (cfg.labels.best ? !reading.best : !reading.center.length)}
-      <p class="muted small">{tx(cfg.labels.emptiest)}: <strong>{dimName(reading.emptiest)}</strong></p>
+      <p class="muted small">{tx(cfg.labels.emptiest)}: <strong>{cfg.circle_names?.[reading.emptiest] ? tx(cfg.circle_names[reading.emptiest]) : dimName(reading.emptiest)}</strong></p>
     {/if}
   {/if}
 
@@ -232,8 +204,7 @@
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .grid2 h3, .panel h3 { margin-top: 0; }
   .grid2 ul { margin: 0; padding-left: 1.1em; }
-  .circles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
-  .circles .panel, .grid2 .panel.small { padding: 10px 12px; }
+  .grid2 .panel.small { padding: 10px 12px; }
   .hero { border-color: var(--rc); box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); margin: 10px 0; }
   .big { font-family: var(--f-titulo); font-size: 1.35rem; color: var(--pergamino); margin: 0.2em 0; text-decoration: underline 3px; text-decoration-color: var(--rc); text-underline-offset: 4px; }
   .sentence { font-family: var(--f-lore); font-size: 1.3rem; line-height: 1.5; color: var(--pergamino); margin: 12px 0; border-color: var(--rc); box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); }

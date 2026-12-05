@@ -41,6 +41,8 @@ class CatalogItem(Strict):
     id: Id
     name: Text
     phrase: Text | None = None
+    # Nombre de una palabra, para rotular el elemento dentro de un dibujo.
+    short: Text | None = None
 
 
 class Catalog(Strict):
@@ -198,6 +200,11 @@ class VennLabels(Strict):
     emptiest: Text
 
 
+class CirclePhrase(Strict):
+    has: Text
+    lacks: Text
+
+
 class VennReading(Strict):
     """Afinidades que se cruzan entre N círculos (Ikigai, Erizo, Zona de Genio…)."""
 
@@ -208,6 +215,9 @@ class VennReading(Strict):
     intersections: list[Intersection] = []
     # Nombre de cada círculo en el dibujo, si no basta el de su dimensión (Ikigai: «Lo que amas»).
     circle_names: dict[Id, Text] = {}
+    # Cómo se dice, en una frase, que algo está en un círculo («lo amas») o que le falta
+    # («amarlo»): con ellas se cuenta cada elemento («Lo amas y se te da bien. Falta que…»).
+    circle_phrases: dict[Id, "CirclePhrase"] = {}
     labels: VennLabels
 
 
