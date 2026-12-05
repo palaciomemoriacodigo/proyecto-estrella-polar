@@ -96,6 +96,7 @@ export function parseState(raw: unknown): PlayerState {
       ...(settings.motion === 'on' || settings.motion === 'off' ? { motion: settings.motion } : {}),
       ...(settings.adapt === false ? { adapt: false as const } : {}),
       ...(Array.isArray(settings.hints) && settings.hints.length ? { hints: strList(settings.hints) } : {}),
+      ...(settings.deep === 'later' ? { deep: 'later' as const } : {}),
     },
     seed: typeof s.seed === 'number' && Number.isInteger(s.seed) ? s.seed : randomSeed(),
     answers: Object.fromEntries(

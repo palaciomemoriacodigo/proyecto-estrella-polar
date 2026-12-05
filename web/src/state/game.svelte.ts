@@ -49,6 +49,13 @@ class Game {
     else s.adapt = false;
   }
 
+  /** Las preguntas a tu medida (D91): durante el viaje o solo en la rama, cuando tú quieras. */
+  setDeep(later: boolean) {
+    const s = this.state!.settings;
+    if (later) s.deep = 'later';
+    else delete s.deep;
+  }
+
   /** Una sugerencia del búho que no quieres: no vuelve a salir. */
   dismissHint(id: string) {
     const s = this.state!.settings;

@@ -110,6 +110,19 @@ def scenarios(content: dict) -> dict[str, dict]:
             skipped=["f.importa.carrera"],
             notes={"f.importa.salud": "Llevo meses durmiendo mal"},
         ),
+        # Cadenas (D90, D91): importancia → confianza → freno → plan, y la coherencia con su hueco.
+        "with-chain": _state(
+            answers={
+                **full,
+                "q.valores.top": {"options": ["libertad", "familia", "paz"], "at": _at(19)},
+                "f.importa.salud": {"value": 9, "at": _at(20)},
+                "f.confia.salud": {"value": 2, "at": _at(21)},
+                "f.freno.salud": {"options": ["momento", "energia"], "at": _at(22)},
+                "f.plan.salud": {"options": ["anclar"], "at": _at(23)},
+                "f.coherencia.valores": {"value": 3, "at": _at(24)},
+                "f.coherencia.hueco": {"options": ["gente"], "at": _at(25)},
+            },
+        ),
         # Todo parejo: la elección forzada deshace el empate (D89).
         "flat-wheel-contrast": _state(
             answers={

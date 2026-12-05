@@ -1,0 +1,11 @@
+# Planes «si aparece…, entonces…» (D91). BORRADOR pendiente de revisión.
+# Lo que la persona decide hacer cuando llegue el obstáculo que ella misma ha nombrado.
+id: planes
+name: { es: Planes, en: Plans }
+items:
+  - { id: dos, name: { es: Hacer solo dos minutos } }
+  - { id: anclar, name: { es: Atarlo a algo que ya hago cada día } }
+  - { id: fecha, name: { es: Ponerle día y hora } }
+  - { id: alguien, name: { es: Pedir que alguien me acompañe } }
+  - { id: preparar, name: { es: Dejarlo preparado el día antes } }
+  - { id: facil, name: { es: Empezar por la parte más fácil } }

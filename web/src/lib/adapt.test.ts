@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Content, Derived, PlayerState, ThemeResult } from '../engine/types';
-import { bestLens, boost, crossedNow, echo, paceHint, rankIdeas, styleHint, usage, welcomeBack } from './adapt';
+import { bestLens, boost, crossedNow, deepHint, echo, paceHint, rankIdeas, styleHint, usage, welcomeBack } from './adapt';
 
 const T = (s: string) => ({ es: s });
 const NOW = Date.parse('2026-12-10T12:00:00Z');
@@ -105,5 +105,19 @@ describe('lo que cambia con ello', () => {
     const u = { ...base, answered: 5, daysAway: 4 };
     expect(welcomeBack(u, derived({ a: ago(9000), b: ago(6000), c: '' }))).toEqual({ days: 4, node: 'b' });
     expect(welcomeBack({ ...u, daysAway: 2 }, derived({ a: ago(9000) }))).toBeNull();
+  });
+});
+
+describe('deepHint', () => {
+  const withFollow = { ...content, questions: [...content.questions, { ...chips('f1', 'a'), follow: {} }, { ...chips('f2', 'a'), follow: {} }] } as unknown as Content;
+  it('se ofrece dejarlas en la rama a quien salta dos preguntas a su medida', () => {
+    expect(deepHint(withFollow, state({ skipped: ['f1'] }))).toBe(false);
+    expect(deepHint(withFollow, state({ skipped: ['f1', 'q1'] }))).toBe(false);
+    expect(deepHint(withFollow, state({ skipped: ['f1', 'f2'] }))).toBe(true);
+  });
+  it('no insiste: ni tras un «no» ni con el ajuste ya puesto', () => {
+    const skipped = ['f1', 'f2'];
+    expect(deepHint(withFollow, state({ skipped, settings: { lang: 'es', style: 'equilibrado', hints: ['deep'] } }))).toBe(false);
+    expect(deepHint(withFollow, state({ skipped, settings: { lang: 'es', style: 'equilibrado', deep: 'later' } }))).toBe(false);
   });
 });

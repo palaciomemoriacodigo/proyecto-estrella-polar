@@ -14,9 +14,9 @@
   import IdeaCard from '../ui/IdeaCard.svelte';
   import { shownIdeas } from '../ui/ideas';
   import { learned } from '../ui/adaptive';
-  import { crossedNow, echo, paceHint, styleHint } from '../lib/adapt';
+  import { crossedNow, deepHint, echo, paceHint, styleHint } from '../lib/adapt';
   import { itemName } from '../ui/names';
-  import { parentContext, questionText, reflectText, whyText } from '../ui/followups';
+  import { parentContext, questionText, reflectText, stepText, whyText } from '../ui/followups';
   import { pendingFollowups } from '../engine/engine';
   import ReadingView from '../ui/ReadingView.svelte';
   import { summarize } from '../ui/summary';
@@ -83,17 +83,40 @@
 
   onMount(begin);
 
+  // A fondo (D91): abierta desde la rama, una pregunta a tu medida sigue su hilo (la que cuelga de
+  // ella, y la siguiente) y al acabar devuelve lo entendido, en vez de volver sin más.
+  let closing = $state(false);
+  function nextInChain(): string | null {
+    if (!ix.questions.get(queue[0])?.follow || queue.length >= 4) return null;
+    const next = game.derived!.followups.find(
+      (f) => !f.answered && !f.skipped && !queue.includes(f.id) && ix.questions.get(f.id)!.follow!.after.some((a) => queue.includes(a)),
+    );
+    return next?.id ?? null;
+  }
+  const leave = () => (history.length > 1 ? history.back() : router.go({ name: 'tree' }));
+
   function advance() {
     if (step + 1 < queue.length) {
       step += 1;
       load(queue[step]);
     } else if (mode.kind === 'single') {
-      history.length > 1 ? history.back() : router.go({ name: 'tree' });
+      const next = nextInChain();
+      if (next) {
+        queue = [...queue, next];
+        step += 1;
+        load(queue[step]);
+      } else if (game.derived!.followups.some((f) => queue.includes(f.id) && f.answered)) {
+        closing = true;
+      } else {
+        leave();
+      }
     } else {
       // Con el nodo respondido ya se sabe qué merece una pregunta más: se añaden al final. Y al
       // responderlas puede tocar alguna que cuelga de ellas (D90), hasta el tope total del nodo.
       const asked = queue.filter((q) => ix.questions.get(q)?.follow).length;
-      const more = node ? pendingFollowups(ix, game.derived!.followups, node.id, asked) : [];
+      // Quien prefiere encontrarlas en la rama no las recibe en el viaje (D91).
+      const later = game.state!.settings.deep === 'later';
+      const more = node && !later ? pendingFollowups(ix, game.derived!.followups, node.id, asked) : [];
       if (more.length) {
         queue = [...queue, ...more];
         step += 1;
@@ -120,7 +143,7 @@
   }
 
   function onKey(e: KeyboardEvent) {
-    if (finished || !question) return;
+    if (finished || closing || !question) return;
     const typing = (e.target as HTMLElement)?.tagName === 'TEXTAREA';
     if (e.key === 'Escape') router.go({ name: 'tree' });
     if (typing) return;
@@ -159,7 +182,7 @@
   );
   // Mientras hay una pregunta en pantalla, el móvil cambia las pestañas por la barra de responder (D84).
   $effect(() => {
-    if (finished || !question) return;
+    if (finished || closing || !question) return;
     document.documentElement.dataset.play = 'question';
     return () => {
       delete document.documentElement.dataset.play;
@@ -229,23 +252,39 @@
 
   // Lo entendido en las profundizaciones respondidas en este nodo (D89).
   const understood = $derived(
-    after ? after.followups.filter((f) => queue.includes(f.id) && f.answered).map(reflectText).filter(Boolean) : [],
+    finished || closing
+      ? game.derived!.followups
+          .filter((f) => queue.includes(f.id) && f.answered)
+          .map((f) => ({ id: f.id, line: reflectText(f), step: stepText(f) }))
+          .filter((x) => x.line)
+      : [],
   );
+  // Un plan se puede guardar como pequeño paso (D91): «ok» si entró, «full» si ya hay tres en marcha.
+  let kept = $state<Record<string, 'ok' | 'full'>>({});
+  const keep = (id: string, text: string) => (kept[id] = game.addStep(text) ? 'ok' : 'full');
 
   // Lo que el búho ha notado de ti en este nodo (D88): como mucho una cosa, la que más pesa.
   // Una oferta de cambiar de estilo, un tema que ya se puede cruzar, algo que se repite o el ritmo.
   type Noticed =
     | { kind: 'style'; to: 'cronista' | 'equilibrado' }
+    | { kind: 'deep' }
     | { kind: 'theme'; name: string }
     | { kind: 'echo'; item: string; times: number }
     | { kind: 'pace'; nodes: number };
   let styleAnswered = $state(false);
+  let deepAnswered = $state(false);
+  function takeDeep(yes: boolean) {
+    if (yes) game.setDeep(true);
+    else game.dismissHint('deep');
+    deepAnswered = true;
+  }
   const noticed = $derived.by((): Noticed | null => {
     if (!after || !before || !nodeLit) return null;
     const u = learned();
     if (!u) return null;
     const to = styleHint(u, game.state!.settings.style, game.state!.settings.hints);
     if (!styleAnswered && (to === 'cronista' || to === 'equilibrado')) return { kind: 'style', to };
+    if (!deepAnswered && deepHint(content, game.state!)) return { kind: 'deep' };
     const theme = crossedNow(before.themes ?? [], after.themes ?? [])[0];
     const cfg = theme && content.themes?.themes.find((x) => x.id === theme.id);
     if (cfg) return { kind: 'theme', name: tx(cfg.name) };
@@ -294,7 +333,32 @@
 
 <svelte:window onkeydown={onKey} />
 
-{#if !finished}
+{#snippet toldLines()}
+  {#each understood as u (u.id)}
+    <p>{u.line}</p>
+    {#if u.step}
+      {#if kept[u.id] === 'ok'}
+        <p class="small kept">{t('follow.step.saved')}</p>
+      {:else if kept[u.id] === 'full'}
+        <p class="small kept">{t('steps.full', { n: content.steps.max_active })}</p>
+      {:else}
+        <button class="ghost keep" onclick={() => keep(u.id, u.step)}>{t('follow.step.save')}</button>
+      {/if}
+    {/if}
+  {/each}
+{/snippet}
+
+{#if closing}
+  <!-- Fin de un hilo abierto desde la rama (D91): lo entendido, y de vuelta. -->
+  <section class="stack rise closing">
+    <h1>{t('follow.understood')}</h1>
+    <Say mood="happy" size={54}><p>{t('follow.closing')}</p></Say>
+    <div class="panel noticed understood">
+      {@render toldLines()}
+    </div>
+    <button class="primary" onclick={leave}>{t('follow.back')}</button>
+  </section>
+{:else if !finished}
   {#if question}
     <section class="stack rise" style:--region={regionColor}>
       <div class="spread small">
@@ -433,6 +497,12 @@
             <button onclick={() => takeStyle(noticed.to, true)}>{noticed.to === 'cronista' ? t('adapt.style.cronista.yes') : t('adapt.style.equilibrado.yes')}</button>
             <button class="ghost" onclick={() => takeStyle(noticed.to, false)}>{t('adapt.no')}</button>
           </div>
+        {:else if noticed.kind === 'deep'}
+          <p>{t('adapt.deep')}</p>
+          <div class="row">
+            <button onclick={() => takeDeep(true)}>{t('adapt.deep.yes')}</button>
+            <button class="ghost" onclick={() => takeDeep(false)}>{t('adapt.no')}</button>
+          </div>
         {:else if noticed.kind === 'theme'}
           <p>{t('adapt.theme', { theme: noticed.name })}</p>
           <a class="small" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
@@ -447,7 +517,7 @@
       <!-- Lo que el juego devuelve tras las preguntas a tu medida (D89), con tus propias palabras. -->
       <aside class="panel noticed understood" aria-label={t('follow.understood')}>
         <p class="noticed-kicker">{t('follow.understood')}</p>
-        {#each understood as line}<p>{line}</p>{/each}
+        {@render toldLines()}
       </aside>
     {/if}
     {#each completedNow as c}
@@ -533,6 +603,8 @@
   .noticed p { margin: 0; }
   .understood { box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
   .understood .noticed-kicker { color: var(--estrella); }
+  .understood .keep { justify-self: start; }
+  .understood p.small.kept { font-family: inherit; font-size: 0.85rem; color: var(--estrella); }
   .understood p:not(.noticed-kicker) { font-family: var(--f-lore); font-size: 1.08rem; line-height: 1.35; }
   .deep { display: grid; gap: 4px; justify-items: start; }
   .deep p { margin: 0; }

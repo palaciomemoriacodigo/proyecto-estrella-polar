@@ -186,3 +186,13 @@ export function welcomeBack(u: Usage, derived: Derived): { days: number; node: s
     .sort((a, b) => (a[1].lit_at < b[1].lit_at ? 1 : a[1].lit_at > b[1].lit_at ? -1 : a[0] < b[0] ? -1 : 1));
   return { days: u.daysAway, node: lit[0]?.[0] ?? null };
 }
+
+/**
+ * Si salta las preguntas a su medida, se le ofrece dejarlas en la rama (D91): su tiempo y su
+ * decisión. Se pregunta una vez; con un «no» o con el ajuste ya puesto, no vuelve a salir.
+ */
+export function deepHint(content: Content, state: PlayerState): boolean {
+  if (state.settings.deep === 'later' || (state.settings.hints ?? []).includes('deep')) return false;
+  const follow = new Set(content.questions.filter((q) => q.follow).map((q) => q.id));
+  return state.skipped.filter((q) => follow.has(q)).length >= 2;
+}

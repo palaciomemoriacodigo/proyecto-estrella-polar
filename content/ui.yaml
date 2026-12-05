@@ -129,6 +129,18 @@ strings:
   gaps.row.conf: { es: "{tema}: un {valor} en algo que te importa un {imp}, y confías un {conf} en moverlo", en: "{tema}: a {valor} in something that matters {imp} to you, and you are {conf} confident you can move it" }
   care.title: { es: Una cosa antes de seguir, en: One thing before you go on }
   care.text: { es: "Varias de tus respuestas vienen bajas a la vez. Esto es un juego y un espejo: no puede acompañarte como lo hace una persona. Si lo que ves aquí te pesa, hablarlo con alguien de confianza o con un profesional suele ayudar más que cualquier mapa.", en: "Several of your answers are low at the same time. This is a game and a mirror: it cannot be with you the way a person can. If what you see here weighs on you, talking it over with someone you trust or with a professional usually helps more than any map." }
+  follow.closing: { es: "Has ido un poco más hondo. Te lo devuelvo con tus palabras." }
+  follow.back: { es: Volver }
+  follow.step.plan: { es: "{tema}: si aparece esto ({antes}), {elegido}" }
+  follow.step.practica: { es: "Practicar {antes}: {elegido}" }
+  follow.step.save: { es: Guardarlo como pequeño paso }
+  follow.step.saved: { es: Guardado en tus pequeños pasos }
+  adapt.deep: { es: "Has saltado varias preguntas a tu medida. ¿Te las dejo en la rama, para cuando tú quieras?" }
+  adapt.deep.yes: { es: "Sí, déjalas en la rama" }
+  adapt.deep.title: { es: Preguntas a tu medida }
+  adapt.deep.help: { es: "Son las preguntas de más que nacen de lo que respondes. Puedes recibirlas al acabar cada lugar o encontrarlas en la página de la rama cuando tú quieras." }
+  adapt.deep.now: { es: Durante el viaje }
+  adapt.deep.later: { es: Solo en la rama }
   gaps.parked: { es: "Aparcado, sin culpa: {list}.", en: "Parked, no guilt: {list}." }
   plan.why.gap: { es: "Porque te importa mucho y hoy lo tienes bajo", en: "Because it matters a lot to you and it is low today" }
   # El juego se adapta a ti (D88). BORRADOR pendiente de revisión.

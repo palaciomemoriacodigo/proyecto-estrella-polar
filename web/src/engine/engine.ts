@@ -723,7 +723,7 @@ export function firedFollowups(
   const ctx: Ctx = { ix, profile, progress, readings, answers: known };
   const out: { q: Question; binds: Record<string, RuleVar>; edge: number }[] = [];
   const seen = new Set<string>();
-  for (let depth = 0; depth < 3; depth++) {
+  for (let depth = 0; depth < 4; depth++) {
     const level: typeof out = [];
     for (const q of ix.follow) {
       const f = q.follow!;

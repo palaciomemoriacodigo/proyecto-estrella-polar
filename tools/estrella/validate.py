@@ -277,8 +277,8 @@ def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[st
         if f.id not in node_of:
             errors.append(f"{where}: `after` apunta a una pregunta inexistente ({', '.join(f.after)})")
             continue
-        if depth[f.id] > 3:
-            errors.append(f"{where}: cadena demasiado larga (máximo, tres profundizaciones seguidas)")
+        if depth[f.id] > 4:
+            errors.append(f"{where}: cadena demasiado larga (máximo, cuatro profundizaciones seguidas)")
         parents = [questions.get(q) or by_id[q] for q in f.after]
         if len({node_of[p.id] for p in parents}) != 1:
             errors.append(f"{where}: sus preguntas madre deben ser del mismo nodo")
@@ -331,6 +331,8 @@ def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[st
                 auto.add("tema")
             if parent.format == "slider":
                 auto.add("valor")
+            else:
+                auto.add("antes")  # lo elegido en la pregunta madre (D91)
         own = {"resp"} if f.format == "slider" else {"elegido"}
 
         def check_text(txt: m.Text, allowed: set[str], what: str) -> None:

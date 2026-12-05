@@ -14,7 +14,7 @@
   import Emblem from '../ui/Emblem.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
   import Themes from '../ui/Themes.svelte';
-  import { questionText, reflectText } from '../ui/followups';
+  import { questionText, reflectText, threadOf } from '../ui/followups';
   import CareNote from '../ui/CareNote.svelte';
   import { findingIdea } from '../ui/ideas';
   import { renderCard, shareOrDownload } from '../ui/card';
@@ -230,7 +230,8 @@
         <h2>{t('gaps.title')}</h2>
         <ul class="rules">
           {#each asking as g (g.dim)}
-            <li class="panel asking">{g.confidence === null ? t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) }) : t('gaps.row.conf', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance), conf: ten(g.confidence) })}</li>
+            {@const thread = threadOf(g.dim)}
+            <li class="panel asking">{g.confidence === null ? t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) }) : t('gaps.row.conf', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance), conf: ten(g.confidence) })}{#if thread}<span class="thread">{thread}</span>{/if}</li>
           {/each}
         </ul>
         <p class="muted small">{t('gaps.help')}</p>
@@ -305,7 +306,7 @@
         </div>
       {/if}
       <!-- Lo que salió de las preguntas a tu medida (D89): apoyos, palancas y motivos. -->
-      {#each ['apoyos', 'palancas', 'frenos', 'motivos'] as dim}
+      {#each ['apoyos', 'palancas', 'frenos', 'planes', 'motivos'] as dim}
         {#if topSel(dim, 3).length}
           <div class="panel"><h3 class="deep-h">{dimName(dim)}</h3><p class="deep-p">{topSel(dim, 3).map((k) => itemName(dim, k)).join(' · ')}</p></div>
         {/if}
@@ -468,4 +469,5 @@
   .told { font-family: var(--f-lore); font-size: 1.08rem; line-height: 1.35; color: var(--pergamino); box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
   .deep-p { margin: 0; }
   .note .lore { margin: 0.3em 0 0; white-space: pre-wrap; }
+  .thread { display: block; margin-top: 4px; font-size: 0.9rem; opacity: 0.85; }
 </style>

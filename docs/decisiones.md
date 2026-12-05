@@ -977,3 +977,21 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 **Carga.** Mediana de 7 preguntas de más con un perfil moderado y de 13 con respuestas al azar. La red de cuidado no llega a salir con respuestas al azar.
 
 **Pendiente de revisión.** Las 28 profundizaciones nuevas, el catálogo `frenos`, los textos `care.*` y `gaps.row.conf`, los umbrales (7 de importancia para preguntar la confianza, 4 de confianza para el freno, 9 para cuidar, 50 puntos de discrepancia) y las siete señales y el mínimo de la red de cuidado.
+
+## D91 · Del obstáculo al plan, coherencia con los valores y preguntas a tu ritmo
+
+**Contexto.** Tras D90 la cadena se quedaba en nombrar el obstáculo, cuatro ramas seguían sin preguntas propias y el juego no reaccionaba a quien las saltaba. Además, la parte más útil de la cadena casi nunca llegaba en el viaje (por el tope) y desde la rama había que abrirlas de una en una, sin recibir el reflejo.
+
+**Decisión.**
+- **Plan «si aparece…, entonces…».** Cuarto eslabón: tras nombrar qué se interpone, qué harás cuando aparezca. Las cadenas pasan de tres a cuatro (motor en Python y TS, con paridad y fixture `with-chain`). El plan se guarda con un toque como pequeño paso.
+- **Coherencia** (Círculo Dorado): cuánto se pareció la última semana a los tres valores elegidos y, si poco, dónde cabría un poco más. Es la única que recibe todo el que llega ahí.
+- **Práctica** (La vida buena): qué rasgo practicar y en qué momento del día. **Huella** (Las tres vías del sentido): qué dejó una dificultad, solo a quien ya dijo que le enseñó. **Discrepancia** para El Foco (te enciende y no es sustento: ¿hueco o decisión?), para trabajo y logro, y para el sentido.
+- **Desde la rama, el hilo sigue.** Al abrir una pregunta a medida en la rama, llegan seguidas las que cuelgan de ella y al final se devuelve lo entendido. «Lo que pide paso» enseña bajo cada área lo más hondo de su hilo.
+- **A tu ritmo.** Quien salta dos preguntas a medida recibe una vez la oferta de dejarlas en la rama; el ajuste `settings.deep: 'later'` es opcional y no sube el formato del estado (D28).
+- **Variable `{antes}`** en los textos: lo elegido en la pregunta madre.
+
+**Límites que se mantienen.** Nada de diagnóstico; sobre lo bajo, «qué» o «cuándo»; la huella no presupone que una dificultad deba dejar algo. La base y las referencias nuevas (verificadas) están en `docs/profundizacion.md`.
+
+**Carga.** 73 profundizaciones de dieciséis tipos. Mediana de 10 preguntas de más con un perfil moderado y de 16 con respuestas al azar: ha subido con cada vuelta y hay que mirarlo en las pruebas con personas.
+
+**Pendiente de revisión.** Las 16 profundizaciones nuevas, el catálogo `planes`, los textos `follow.step.*`, `follow.closing`, `adapt.deep*`, y los umbrales (55 puntos de discrepancia, 4 de coherencia y de práctica, 7 de huella, dos saltos para la oferta).

@@ -55,6 +55,10 @@ CARE = {**fixture_state("empty"), "answers": {
     **_n0("q.perma.p.momentos", "q.perma.p.risa", "q.perma.r.tal-cual", "q.perma.m.mayor", "q.perma.m.rumbo", "q.perma.a.orgullo", "q.sdt.vinc.grupo", "q.sdt.vinc.cuidar", "q.vinculo.importante"),
     **_v0("q.perma.p.ganas", "q.perma.r.apoyo", "q.perma.m.sentido", "q.perma.a.metas", "q.sdt.vinc.entienden", "q.rueda.salud"),
 }}
+# Tercera vuelta (D91): con la confianza baja ya respondida, desde la rama se abre el freno y el
+# hilo sigue hasta el plan; y quien ha saltado dos preguntas a su medida recibe la oferta de dejarlas.
+PLAN_OPEN = {**DEEP_CHAIN, "answers": {**DEEP_CHAIN["answers"], "f.confia.salud": {"value": 2, "at": "2026-01-01T00:00:02Z"}}}
+SKIPS = {**DEEP_FLOW, "skipped": ["f.importa.salud", "f.importa.carrera"]}
 ROUTES = [
     ("portada", None, ""),
     ("portada: rumbo y estilo", None, "click:.primary.big"),
@@ -81,6 +85,11 @@ ROUTES = [
     ("pregunta encadenada: confianza", DEEP_CHAIN, "#/pregunta/f.confia.salud expect:.deep"),
     ("cenital con la red de cuidado", CARE, "#/cenital expect:.care"),
     ("plan con la red de cuidado", CARE, "#/plan expect:.care"),
+    ("hilo desde la rama hasta el plan", PLAN_OPEN, "answer:#/pregunta/f.freno.salud expect:.closing .keep"),
+    ("recompensa que ofrece dejarlas en la rama", SKIPS, "answer:#/rama/rueda/subir expect:.noticed button"),
+    ("pregunta de coherencia", fixture_state("with-chain"), "#/pregunta/f.coherencia.valores expect:.deep"),
+    ("rama con el hilo hasta el plan", fixture_state("with-chain"), "#/rama/rueda expect:.thread"),
+    ("cenital con el hilo hasta el plan", fixture_state("with-chain"), "#/cenital expect:.thread"),
     ("rama con lo que pide paso", fixture_state("with-followups"), "#/rama/rueda expect:.asking"),
     ("cenital con lo que pide paso", fixture_state("with-followups"), "#/cenital expect:.asking"),
     ("cenital", FULL, "#/cenital"),
@@ -161,14 +170,14 @@ async def main() -> int:
                 await page.wait_for_timeout(300)
             if answer:  # se contesta con el teclado hasta llegar a la recompensa
                 for _ in range(15):
-                    if await page.query_selector(".reward"):
+                    if await page.query_selector(".reward, .closing"):
                         break
                     for key in ("4", "1", "Enter"):
                         await page.keyboard.press(key)
                         await page.wait_for_timeout(80)
                     await page.wait_for_timeout(350)
                 await page.wait_for_timeout(2600)
-                if not await page.query_selector(".reward"):
+                if not await page.query_selector(".reward, .closing"):
                     failures += 1
                     print(f"MAL {name}: no se llegó a la recompensa")
             if expect and not await page.query_selector(expect.strip()):

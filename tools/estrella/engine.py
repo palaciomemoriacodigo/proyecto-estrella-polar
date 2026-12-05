@@ -734,7 +734,7 @@ def fired_followups(
     known = dict(base)
     out = []
     seen: set[str] = set()
-    for _ in range(3):
+    for _ in range(4):
         level = []
         for q in ix.follow:
             f = q["follow"]

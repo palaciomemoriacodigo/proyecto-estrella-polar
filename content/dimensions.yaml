@@ -144,3 +144,10 @@ dimensions:
     catalog: frenos
     name: { es: Lo que se interpone, en: What gets in the way }
     description: { es: Lo que frena lo que te importa y te cuesta mover }
+  # Tercera vuelta (D91): el plan frente al obstáculo y la coherencia entre valores y semana.
+  - id: planes
+    kind: selection
+    catalog: planes
+    name: { es: "Tu «si aparece…, entonces…»", en: Your if-then plan }
+    description: { es: Lo que has decidido hacer cuando llegue el obstáculo }
+  - { id: coherencia.valores, kind: scale, name: { es: Tu semana se parece a lo que valoras } }

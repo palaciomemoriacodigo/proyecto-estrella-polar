@@ -610,7 +610,8 @@ class Modifier(Strict):
 
 
 FollowKind = Literal[
-    "importancia", "confianza", "freno", "apoyo", "cuidar", "palanca", "excepcion", "escalera", "motivo", "contraste", "prueba", "discrepancia"
+    "importancia", "confianza", "freno", "apoyo", "cuidar", "palanca", "excepcion", "escalera", "motivo", "contraste", "prueba", "discrepancia",
+    "plan", "coherencia", "practica", "huella",
 ]
 
 

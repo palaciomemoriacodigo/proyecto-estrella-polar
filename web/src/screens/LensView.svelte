@@ -12,7 +12,7 @@
   import ReadingView from '../ui/ReadingView.svelte';
   import { dimName, joinList } from '../ui/names';
   import type { Question } from '../engine/types';
-  import { questionText, reflectText } from '../ui/followups';
+  import { questionText, reflectText, threadOf } from '../ui/followups';
 
   let { id }: { id: string } = $props();
 
@@ -127,7 +127,10 @@
           {#if asking.length}
             <h2 class="asking-title">{t('gaps.title')}</h2>
             <ul>
-              {#each asking as g (g.dim)}<li>{g.confidence === null ? t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) }) : t('gaps.row.conf', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance), conf: ten(g.confidence) })}</li>{/each}
+              {#each asking as g (g.dim)}
+                {@const thread = threadOf(g.dim)}
+                <li>{g.confidence === null ? t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) }) : t('gaps.row.conf', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance), conf: ten(g.confidence) })}{#if thread}<span class="thread">{thread}</span>{/if}</li>
+              {/each}
             </ul>
             <p class="muted small">{t('gaps.help')}</p>
           {/if}
@@ -251,4 +254,5 @@
   .answers summary::-webkit-details-marker { display: none; }
   .answers[open] summary { margin-bottom: 10px; }
   @media (prefers-reduced-motion: reduce) { .answers summary::before { transition: none; } }
+  .thread { display: block; margin-top: 2px; font-size: 0.9rem; opacity: 0.85; }
 </style>

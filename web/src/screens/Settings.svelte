@@ -133,6 +133,13 @@
     </div>
   {/if}
 
+  <h2>{t('adapt.deep.title')}</h2>
+  <p class="muted small">{t('adapt.deep.help')}</p>
+  <div class="row">
+    <button class="chip" aria-pressed={s.settings.deep !== 'later'} onclick={() => game.setDeep(false)}>{t('adapt.deep.now')}</button>
+    <button class="chip" aria-pressed={s.settings.deep === 'later'} onclick={() => game.setDeep(true)}>{t('adapt.deep.later')}</button>
+  </div>
+
   <h2>{t('settings.sound')}</h2>
   <p class="muted small">{t('settings.sound.help')}</p>
   <div class="row">

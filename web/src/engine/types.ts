@@ -40,7 +40,8 @@ export interface Question {
 }
 
 export type FollowKind =
-  | 'importancia' | 'confianza' | 'freno' | 'apoyo' | 'cuidar' | 'palanca' | 'excepcion' | 'escalera' | 'motivo' | 'contraste' | 'prueba' | 'discrepancia';
+  | 'importancia' | 'confianza' | 'freno' | 'apoyo' | 'cuidar' | 'palanca' | 'excepcion' | 'escalera' | 'motivo' | 'contraste' | 'prueba' | 'discrepancia'
+  | 'plan' | 'coherencia' | 'practica' | 'huella';
 export interface Follow {
   kind: FollowKind;
   after: string[];
@@ -290,7 +291,7 @@ export interface PlayerState {
   /** `gear`: accesorios que lleva el búho (opcional; si falta, todos los ganados). */
   /** `adapt`: false apaga la adaptación a tu forma de jugar (opcional; encendida si falta, D88). */
   /** `hints`: sugerencias del búho que ya has rechazado, para no repetirlas (opcional, D88). */
-  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean; gear?: string[]; motion?: 'on' | 'off'; adapt?: false; hints?: string[] };
+  settings: { lang: Lang; style: Style; modifiers?: string[]; focus?: string; sound?: boolean; gear?: string[]; motion?: 'on' | 'off'; adapt?: false; hints?: string[]; deep?: 'later' };
   seed: number;
   answers: Record<string, Answer>;
   skipped: string[];

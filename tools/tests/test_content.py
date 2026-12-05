@@ -223,6 +223,37 @@ def test_a_followup_can_hang_from_another_one():
     assert (gap["state"], gap["confidence"]) == ("priority", 20.0)
 
 
+def test_the_obstacle_leads_to_an_if_then_plan():
+    """Freno → plan: el cuarto eslabón solo existe si se nombró un obstáculo (D91)."""
+    content, e, ix = _real()
+    v = lambda x: {"value": x, "at": "2"}  # noqa: E731
+    chain = {**_rueda(salud=2), "f.importa.salud": v(9), "f.confia.salud": v(2)}
+    ids = lambda **deep: [f["id"] for f in e.derive(content, {"answers": {**chain, **deep}})["followups"]]  # noqa: E731
+    assert "f.plan.salud" not in ids()
+    assert "f.plan.salud" in ids(**{"f.freno.salud": {"options": ["momento"], "at": "3"}})
+    done = {**chain, "f.freno.salud": {"options": ["momento"], "at": "3"}, "f.plan.salud": {"options": ["dos"], "at": "4"}}
+    d = e.derive(content, {"answers": done})
+    assert d["profile"]["selections"]["planes"] == {"dos": 1.0}
+    plan = next(f for f in d["followups"] if f["id"] == "f.plan.salud")
+    assert plan["answered"] and plan["reflect"] == 1  # el reflejo «si aparece…, entonces…»
+    # Si la confianza sube, el freno y el plan guardados dejan de contar.
+    d = e.derive(content, {"answers": {**done, "f.confia.salud": v(8)}})
+    assert "planes" not in d["profile"]["selections"]
+
+
+def test_values_are_followed_by_how_much_the_week_looked_like_them():
+    """Coherencia: quien ordena sus valores recibe cuánto se pareció su semana; si poco, dónde cabría más (D91)."""
+    content, e, ix = _real()
+    top = {"q.valores.top": {"options": ["libertad", "familia", "paz"], "at": "1"}}
+    ids = lambda **deep: [f["id"] for f in e.derive(content, {"answers": {**top, **deep}})["followups"]]  # noqa: E731
+    assert e.derive(content, {"answers": {}})["followups"] == []
+    assert ids() == ["f.coherencia.valores"]
+    assert ids(**{"f.coherencia.valores": {"value": 8, "at": "2"}}) == ["f.coherencia.valores"]
+    assert ids(**{"f.coherencia.valores": {"value": 3, "at": "2"}}) == ["f.coherencia.valores", "f.coherencia.hueco"]
+    d = e.derive(content, {"answers": {**top, "f.coherencia.valores": {"value": 3, "at": "2"}}})
+    assert d["profile"]["scales"]["coherencia.valores"] == 30.0
+
+
 def test_care_needs_several_low_signals_at_once():
     content, e, ix = _real()
     cfg = content["followups"]["care"]

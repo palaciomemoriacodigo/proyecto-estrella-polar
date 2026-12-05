@@ -464,3 +464,199 @@ followups:
         text: { es: "Sobre tu gente, «{alto}» y «{bajo}» no cuadran, y aún no sabes por qué. Vale como pregunta para llevarte." }
       - text: { es: "Sobre tu gente, «{alto}» y «{bajo}» no cuadran, y tú lo explicas así: {elegido}." }
 
+  # ============================ Tercera vuelta (D91) ============================
+
+  # ------------------------------------------------------------------- plan
+  # Del obstáculo al plan: decidir ahora qué se hará cuando llegue («si X, entonces Y»).
+  - id: f.plan
+    kind: plan
+    priority: 70
+    each:
+      - { after: f.freno.salud }
+      - { after: f.freno.dinero }
+      - { after: f.freno.carrera }
+      - { after: f.freno.crecimiento }
+      - { after: f.freno.familia }
+      - { after: f.freno.pareja }
+      - { after: f.freno.amistad }
+      - { after: f.freno.ocio }
+    when: { answer: { any: [momento, energia, inicio, miedo, otros, aplazar, medios] } }
+    format: dilemma
+    text: { es: "{tema}: cuando aparezca lo que se interpone ({antes}), ¿qué harás?" }
+    why: { es: "Decidir ahora qué harás cuando llegue el obstáculo ahorra tener que decidirlo en el peor momento." }
+    options:
+      - { id: dos, text: { es: Hacer solo dos minutos }, effects: [ { dim: planes, item: dos, weight: 1 } ] }
+      - { id: anclar, text: { es: Hacerlo justo después de algo que ya hago cada día }, effects: [ { dim: planes, item: anclar, weight: 1 } ] }
+      - { id: fecha, text: { es: Ponerle día y hora }, effects: [ { dim: planes, item: fecha, weight: 1 } ] }
+      - { id: alguien, text: { es: Pedirle a alguien que me acompañe }, effects: [ { dim: planes, item: alguien, weight: 1 } ] }
+      - { id: preparar, text: { es: Dejarlo preparado el día antes }, effects: [ { dim: planes, item: preparar, weight: 1 } ] }
+      - { id: facil, text: { es: Empezar por la parte más fácil }, effects: [ { dim: planes, item: facil, weight: 1 } ] }
+      - { id: nose, text: { es: Aún no lo sé }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "{tema}: ya has nombrado lo que se interpone ({antes}). El plan puede esperar un poco; el nombre ya lo tienes." }
+      - text: { es: "{tema}: si aparece esto ({antes}), entonces: {elegido}. Dicho así ya es un plan, no un deseo." }
+
+  # ------------------------------------------------------------- coherencia
+  # Saber qué valoras y vivir conforme a ello son dos preguntas distintas.
+  - id: f.coherencia.valores
+    kind: coherencia
+    priority: 75
+    after: q.valores.top
+    # Siempre que se hayan ordenado los valores: la condición solo comprueba que hay respuesta.
+    when: { answer: { any: [libertad, seguridad, familia, aprendizaje, creatividad, justicia, honestidad, aventura, reconocimiento, servicio, belleza, excelencia, comunidad, tradicion, independencia, salud, alegria, influencia, paz, curiosidad] } }
+    format: slider
+    labels: { min: { es: Nada }, max: { es: Del todo } }
+    text: { es: "Has puesto por delante esto: {antes}. ¿Cuánto se pareció tu última semana a eso?" }
+    why: { es: "Saber qué valoras es una cosa; cuánto cabe en tus días, otra. La distancia entre las dos dice por dónde empezar." }
+    effects:
+      - { dim: coherencia.valores }
+    reflect:
+      - when: { answer: { gte: 7 } }
+        text: { es: "Tus valores ({antes}): tu última semana se les pareció un {resp}. Lo que valoras y lo que haces van juntos." }
+      - when: { answer: { lte: 4 } }
+        text: { es: "Tus valores ({antes}): tu última semana se les pareció un {resp}. No es un fallo: es una distancia, y ya la has medido." }
+      - text: { es: "Tus valores ({antes}): tu última semana se les pareció un {resp}. Están, aunque no del todo." }
+
+  - id: f.coherencia.hueco
+    kind: palanca
+    priority: 74
+    after: f.coherencia.valores
+    when: { answer: { lte: 4 } }
+    format: dilemma
+    text: { es: "Tu semana se pareció un {valor} a lo que valoras. ¿Dónde cabría un poco más esta semana?" }
+    why: { es: "Un valor no se vive entero de golpe: se le hace un hueco, y luego otro." }
+    options:
+      - { id: trabajo, text: { es: En el trabajo o los estudios }, effects: [] }
+      - { id: casa, text: { es: En casa }, effects: [] }
+      - { id: gente, text: { es: Con mi gente }, effects: [] }
+      - { id: libre, text: { es: En mi tiempo libre }, effects: [] }
+      - { id: decision, text: { es: En una decisión que tengo pendiente }, effects: [] }
+      - { id: nose, text: { es: Ahora no lo veo }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "Ahora no ves dónde cabría más de lo que valoras. A veces primero hay que hacer sitio." }
+      - text: { es: "Un poco más de lo que valoras cabría aquí: {elegido}. Con un hueco se empieza." }
+
+  # --------------------------------------------------------------- práctica
+  # El carácter se practica: una cosa con nombre y un momento fijo del día.
+  - id: f.practica.rasgo
+    kind: practica
+    priority: 70
+    after: q.vida.practica
+    when: { answer: { lte: 4 } }
+    format: dilemma
+    text: { es: "Le has puesto un {valor} a cuánto practicas cómo quieres llegar a ser. ¿Qué te gustaría practicar más?" }
+    why: { es: "El carácter no se decide: se practica. Y se practica mejor una sola cosa con nombre." }
+    options:
+      - { id: paciencia, text: { es: La paciencia }, effects: [] }
+      - { id: valentia, text: { es: La valentía }, effects: [] }
+      - { id: generosidad, text: { es: La generosidad }, effects: [] }
+      - { id: constancia, text: { es: La constancia }, effects: [] }
+      - { id: calma, text: { es: La calma }, effects: [] }
+      - { id: sinceridad, text: { es: La sinceridad }, effects: [] }
+      - { id: humor, text: { es: El sentido del humor }, effects: [] }
+      - { id: nose, text: { es: Todavía no lo sé }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "Aún no sabes qué querrías practicar más. Fíjate esta semana en a quién admiras y por qué: suele ser una pista." }
+      - text: { es: "Quieres practicar más: {elegido}. Una vez esta semana ya cuenta: lo que se repite se queda." }
+
+  - id: f.practica.cuando
+    kind: practica
+    priority: 69
+    after: f.practica.rasgo
+    when: { answer: { any: [paciencia, valentia, generosidad, constancia, calma, sinceridad, humor] } }
+    format: dilemma
+    text: { es: "Para practicar {antes}, ¿qué momento de un día normal te lo pone delante?" }
+    why: { es: "Lo que se repite siempre en el mismo momento acaba saliendo solo. Tarda semanas, no días, y saltarse una vez no lo estropea." }
+    options:
+      - { id: manana, text: { es: Al empezar el día }, effects: [] }
+      - { id: trabajo, text: { es: En el trabajo o los estudios }, effects: [] }
+      - { id: gente, text: { es: Cuando estoy con mi gente }, effects: [] }
+      - { id: tension, text: { es: Cuando algo me saca de quicio }, effects: [] }
+      - { id: noche, text: { es: Al acabar el día }, effects: [] }
+    reflect:
+      - text: { es: "Tu práctica: {antes}. Tu momento: {elegido}. Siempre en el mismo sitio se hace sola antes." }
+
+  # ----------------------------------------------------------------- huella
+  # Solo para quien ya ha dicho que una dificultad pasada le enseñó: qué le dejó. Sin presuponer nada.
+  - id: f.huella.dificultad
+    kind: huella
+    priority: 60
+    after: q.sentido.aprendiste
+    when: { answer: { gte: 7 } }
+    format: chips
+    pick: 2
+    text: { es: "Dices que aquella dificultad te enseñó un {valor}. ¿Qué te dejó?" }
+    why: { es: "No todas las dificultades dejan algo, ni tienen por qué. Tú has dicho que esta sí, y solo tú sabes qué." }
+    options:
+      - { id: aguante, text: { es: Saber que aguanto más de lo que creía }, effects: [] }
+      - { id: gente, text: { es: Saber con quién cuento }, effects: [] }
+      - { id: orden, text: { es: Otro orden de lo que importa }, effects: [] }
+      - { id: paciencia, text: { es: Más paciencia }, effects: [] }
+      - { id: camino, text: { es: Un camino que no habría tomado }, effects: [] }
+      - { id: cuidado, text: { es: Más cuidado conmigo }, effects: [] }
+      - { id: nose, text: { es: No sabría ponerle nombre }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "Aquella dificultad te enseñó algo y aún no tiene nombre. No lo necesita para ser tuyo." }
+      - text: { es: "De aquella dificultad te quedó esto: {elegido}. No hacía falta pasar por ello para merecerlo, pero es tuyo." }
+
+  # ------------------------------------------------- discrepancia (más temas)
+  - id: f.discrepancia.foco
+    kind: discrepancia
+    priority: 66
+    after: [q.sustento.repetir, q.sustento.sector, q.sustento.demanda]
+    when: { top_missing: { source: pasion, absent_in: sustento, top: 1, bind: x } }
+    format: dilemma
+    text: { es: "«{x}» te enciende y no aparece en lo que ves como sustento. ¿Qué lo explica mejor?" }
+    why: { es: "Que algo te guste y no te dé de comer puede ser un hueco o una decisión. Solo tú sabes cuál." }
+    options:
+      - { id: como, text: { es: No sé cómo se vive de eso }, effects: [] }
+      - { id: mio, text: { es: Prefiero que siga siendo solo mío }, effects: [] }
+      - { id: intento, text: { es: Lo intenté y no salió }, effects: [] }
+      - { id: nunca, text: { es: No me lo había planteado }, effects: [] }
+      - { id: poco, text: { es: "Da, pero poco" }, effects: [] }
+    reflect:
+      - when: { answer: { any: [mio] } }
+        text: { es: "«{x}» te enciende y prefieres que no sea tu sustento. Eso es una decisión, no un hueco." }
+      - text: { es: "«{x}» te enciende y no está en tu sustento, y tú lo explicas así: {elegido}." }
+
+  - id: f.discrepancia.obra
+    kind: discrepancia
+    priority: 64
+    after: [q.vida.esmero, q.vida.salebien]
+    when: { spread: { dims: [area.carrera, perma.a, sdt.competencia, vida.oficio], gte: 55, bind_high: alto, bind_low: bajo } }
+    format: dilemma
+    text: { es: "Sobre lo que haces y lo que consigues, «{alto}» te sale alto y «{bajo}», bajo. ¿Qué lo explica mejor?" }
+    why: { es: "Cuando dos respuestas sobre lo mismo no cuadran, casi siempre hay una razón, y la sabes tú." }
+    options:
+      - { id: luce, text: { es: Me esfuerzo mucho y se nota poco }, effects: [] }
+      - { id: llena, text: { es: "Se me da bien, pero no me llena" }, effects: [] }
+      - { id: sitio, text: { es: "Depende de dónde: en un sitio sí y en otro no" }, effects: [] }
+      - { id: racha, text: { es: Es cosa de esta temporada }, effects: [] }
+      - { id: nose, text: { es: No sabría decirlo }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "Sobre lo que haces, «{alto}» y «{bajo}» no cuadran, y aún no sabes por qué. Vale como pregunta para llevarte." }
+      - text: { es: "Sobre lo que haces, «{alto}» y «{bajo}» no cuadran, y tú lo explicas así: {elegido}." }
+
+  - id: f.discrepancia.sentido
+    kind: discrepancia
+    priority: 64
+    after: [q.sentido.depende, q.sentido.aprendiste, q.sentido.responder]
+    when: { spread: { dims: [perma.m, sentido.crear, sentido.vivir, sentido.actitud], gte: 55, bind_high: alto, bind_low: bajo } }
+    format: dilemma
+    text: { es: "Sobre el sentido, «{alto}» te sale alto y «{bajo}», bajo. ¿Qué lo explica mejor?" }
+    why: { es: "El sentido rara vez llega por todas partes a la vez. Saber por dónde te llega a ti ya es saber mucho." }
+    options:
+      - { id: via, text: { es: Me llega sobre todo por un lado }, effects: [] }
+      - { id: grande, text: { es: "Lo veo en lo grande, pero no en el día a día" }, effects: [] }
+      - { id: dia, text: { es: "Lo tengo en el día a día, pero no en lo grande" }, effects: [] }
+      - { id: racha, text: { es: Es cosa de esta temporada }, effects: [] }
+      - { id: nose, text: { es: No sabría decirlo }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "Sobre el sentido, «{alto}» y «{bajo}» no cuadran, y aún no sabes por qué. Vale como pregunta para llevarte." }
+      - text: { es: "Sobre el sentido, «{alto}» y «{bajo}» no cuadran, y tú lo explicas así: {elegido}." }
