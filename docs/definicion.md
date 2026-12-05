@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 4 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D83) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D85) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -255,7 +255,8 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 
 ### Zona de Genio · `quadrant` (constelación El Crisol)
 
-- **Dimensiones:** `talento` y `pasion` (`need` 4), compartidas con Ikigai y Erizo, más tres preguntas propias: lo que harías horas y te sale como a nadie, lo que te sale bien pero te deja vacío y lo que te encanta aunque aún lo hagas con torpeza.
+- **Dimensiones:** `talento` y `pasion` (`need` 6, D85), compartidas con Ikigai y Erizo, más tres preguntas propias: lo que harías horas y te sale como a nadie, lo que te sale bien pero te deja vacío y lo que te encanta aunque aún lo hagas con torpeza.
+- **Evidencia (D85):** necesita 6 de talento y 6 de pasión. El Ikigai trae 4 y 4, así que la rama llega con lectura provisional y solo se completa al pasar por su propio nodo.
 - **Lectura:** cada dominio en un plano talento × pasión. Las cuatro zonas son genio, excelencia, «por cultivar» (nuestra) y competencia. Las marcas agrupan los dominios que coinciden; cada una lleva al lado su nombre corto si cabe sin pisar nada (D81), y los nombres completos se leen en las tarjetas de cada zona.
 - **Crédito honesto:** Hendricks describe las zonas por destreza y disfrute; el plano y la zona «por cultivar» son nuestra forma de dibujarlas, y así lo dice el Grimorio.
 
@@ -440,7 +441,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Pantalla | Ruta | Qué muestra |
 | --- | --- | --- |
 | Árbol | `#/` | Estrella, constelaciones, ramas, nodos, % y lista accesible |
-| Viaje | `#/viaje` | Preguntas del nodo propuesto y, al terminar, la recompensa |
+| Viaje | `#/viaje` | Preguntas del nodo propuesto y, al terminar, la recompensa. En el móvil, mientras hay pregunta, la barra de responder (Continuar con el contador de elegidas, Matizar, Saltar) ocupa el sitio de las pestañas (D84) |
 | Rama | `#/rama/<id>` | Progreso, lectura, ideas y nodos; las respuestas de un nodo encendido van plegadas («Ver tus respuestas», D83), con «Cambiar» en cada una |
 | Especialización | `#/rama/<id>/subir` | Preguntas de la rama, nodo a nodo |
 | Cambiar respuesta | `#/pregunta/<id>` | Una pregunta con su respuesta actual |
@@ -485,7 +486,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Cartas** (`.panel`): tinta con contorno grueso y sombra dura.
 - **Botones**: gordos, con sombra dura que se hunde al pulsar; el principal, carmín.
 - **Fichas** (`.chip`): la elegida se vuelve turquesa.
-- **HUD**: retrato del búho con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios. En el móvil (hasta 640 px), la navegación es una barra de pestañas al pie, con el mapa como primera pestaña (D79).
+- **HUD**: retrato del búho con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios. En el móvil (hasta 640 px), la navegación es una barra de pestañas al pie, con el mapa como primera pestaña (D79); mientras se responde una pregunta, esa barra es la de responder (D84).
 - **Mapa del mundo** (`ui/WorldMap.svelte`, `ui/worldLayout.ts`): se lee de arriba abajo (D41). Arriba, el campamento; el camino baja por las regiones (cada una, una franja con su color, su horizonte y un estandarte a la entrada) y al final sube por la ladera de la montaña hasta la cumbre. Los nodos están en el camino y cada rama es un hito con icono, nombre y porcentaje; en los recodos, ilustraciones de su paisaje, y el búho junto al siguiente nodo.
 - **Viñetas de región** (`ui/SceneStrip.svelte`, `ui/scene/`): la pregunta ocurre en un lugar de su región, con el búho de pie y el bocadillo debajo; cada rama abre con su viñeta como portada.
 - **Guía** (`ui/Guide.svelte`, `ui/Say.svelte`): un búho de tinta con bufanda carmín que formula las preguntas en un bocadillo de pergamino, saluda en la portada, celebra la recompensa y acompaña los estados vacíos.

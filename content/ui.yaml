@@ -185,6 +185,8 @@ strings:
   slider.min: { es: Nada, en: Not at all }
   slider.max: { es: Plenamente, en: Completely }
   chips.count: { es: "{n} de {max}", en: "{n} of {max}" }
+  chips.hint: { es: "Elige hasta {max}.", en: "Choose up to {max}." }
+  rank.hint: { es: "Toca tus {max} primeras, por orden.", en: "Tap your top {max}, in order." }
   rank.position: { es: "Puesto {n}", en: "Rank {n}" }
 
   # Recompensa

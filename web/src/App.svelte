@@ -280,6 +280,8 @@
     .tab-only { display: block; }
     .tab-home { display: grid; }
     .toast { bottom: calc(var(--tabbar) + 14px); }
+    /* Con una pregunta en pantalla, la barra de responder ocupa el sitio de las pestañas (D84). */
+    :global(html[data-play]) nav { display: none; }
   }
   @media (max-width: 360px) {
     .xp-next { display: none; }

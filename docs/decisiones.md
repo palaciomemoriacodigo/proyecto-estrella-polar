@@ -865,3 +865,26 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 
 **Por qué.** La página pasa a leerse de un vistazo (un 30 % más corta en «Los cinco pilares») sin perder nada: las respuestas siguen a un toque.
 
+## D84 · En el móvil, responder siempre está a mano
+
+**Contexto.** Al recorrer el viaje como alguien nuevo en un móvil, la pantalla de pregunta fallaba justo en lo que más se repite. En las preguntas de elegir varias (31 de 104, con 9 a 12 opciones) no se decía cuántas se podían elegir hasta llegar al contador, bajo la última opción; y «Continuar» quedaba unos 400 px por debajo de la pantalla, tapado además por la barra de pestañas. Cada una de esas preguntas pedía elegir, bajar, pulsar.
+
+**Decisión.**
+- **La barra de responder ocupa el sitio de las pestañas.** Hasta 640 px, mientras hay una pregunta en pantalla, «Continuar», «Matizar» y «Saltar» van fijos al pie y las pestañas se esconden (se vuelve al mapa con «← Árbol», arriba). En la recompensa vuelven las pestañas. `Play.svelte` marca `html[data-play]` mientras dura la pregunta; la barra va fuera de la sección animada, porque una animación con `transform` la dejaría fija respecto a la sección y no a la pantalla.
+- **El contador viaja en el botón.** Donde se eligen varias, «Continuar» lleva «2/3» en el móvil: se ve cuántas llevas sin subir ni bajar.
+- **La instrucción va antes de las opciones:** «Elige hasta 3.» en las de elegir y «Toca tus 3 primeras, por orden.» en la de ordenar (`chips.hint`, `rank.hint`).
+- **«Matizar» lleva hasta el cuadro de texto** y lo enfoca: con muchas opciones se abría fuera de la pantalla.
+- La línea que explica el teclado solo se enseña donde hay ratón (`hover`).
+
+**Por qué.** Es la pantalla que se ve 104 veces. En escritorio no cambia nada.
+
+**Pendiente de revisión.** Los dos textos nuevos (`chips.hint`, `rank.hint`).
+
+## D85 · Las cuatro zonas se completa al pasar por ella
+
+**Contexto.** La rama necesitaba 4 de talento y 4 de pasión, justo lo que trae el Ikigai. Al terminar el Ikigai, «Las cuatro zonas» aparecía completa en el mapa sin haberla visitado, tres regiones antes de llegar a ella. D80 lo tapaba en la recompensa («terminada» = completa y con sus nodos encendidos), pero el mapa y la página de la rama seguían diciendo 100 %.
+
+**Decisión.** Sube a 6 y 6 (`content/lenses/genio.yaml`): 4 llegan por el Ikigai y 2 por su propio nodo. Tras el Ikigai queda en un 67 %, con lectura provisional; se completa al encender su nodo. Si alguien empieza por ella, el modo rama la lleva después a los nodos del Ikigai que le faltan (D77). Un test recorre el camino y exige que ninguna rama de más adelante esté completa antes de pasar por ella.
+
+**Por qué.** Es contenido, no motor: «completa» sigue significando lo mismo para todas las ramas y el mapa deja de celebrar un sitio al que no se ha ido. Las partidas guardadas no se rompen: quien ya tenía el Ikigai y no esta rama la verá en provisional, que es lo cierto.
+

@@ -86,8 +86,13 @@ def test_every_branch_is_complete_when_the_journey_reaches_its_end():
             for n in lens["nodes"]:
                 for q in n["questions"]:
                     answers[q] = {**_answer(rng, ix.questions[q]), "at": f"{len(answers):04d}"}
-            status = e.derive(c, {"seed": 1, "answers": answers, "skipped": []})["progress"][lens["id"]]["status"]
+            progress = e.derive(c, {"seed": 1, "answers": answers, "skipped": []})["progress"]
+            status = progress[lens["id"]]["status"]
             assert status == "complete", f"{lens['id']} queda {status} al terminarla en el viaje"
+            # Y ninguna rama de más adelante se da por completa antes de pasar por ella (D85).
+            ahead = ix.path[ix.path.index(lens) + 1:]
+            early = [x["id"] for x in ahead if progress[x["id"]]["status"] == "complete"]
+            assert early == [], f"{early} ya están completas sin haber pasado por ellas"
 
 
 def test_every_theme_crosses_branches_once_the_journey_is_done():

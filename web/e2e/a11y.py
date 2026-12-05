@@ -44,7 +44,7 @@ ROUTES = [
     ("presentación con rumbo", fixture_state("with-focus"), "#/prologo"),
     ("árbol con un paso de hace días", {**HALF, "steps": [{"id": "s1", "text": "Apunta en qué se va el dinero", "created": "2020-01-01T00:00:00Z", "prompt": "i.rueda.dinero"}]}, "#/"),
     ("presentación del viaje", HALF, "#/prologo"),
-    ("viaje", HALF, "#/viaje"),
+    ("viaje", HALF, "#/viaje expect:.dock"),
     # Se responde hasta encender el nodo: la pantalla de recompensa con su idea y sus logros.
     ("recompensa", {**fixture_state("first-node-lit"), "seenAchievements": []}, "answer:#/viaje"),
     ("recompensa con la lectura de la rama", ALMOST, "answer:#/rama/rueda/subir expect:.reveal"),

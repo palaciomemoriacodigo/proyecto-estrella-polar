@@ -43,15 +43,6 @@
         }
       },
       {
-        "id": "i.genio.genio",
-        "vars": {
-          "x": {
-            "catalog": "domains",
-            "item": "tecnologia"
-          }
-        }
-      },
-      {
         "id": "i.circulo.que",
         "vars": {
           "x": {
@@ -67,15 +58,6 @@
       {
         "id": "i.flow.foco",
         "vars": {}
-      },
-      {
-        "id": "i.genio.cultivar",
-        "vars": {
-          "x": {
-            "catalog": "domains",
-            "item": "cuidar"
-          }
-        }
       },
       {
         "id": "i.perma.e",
@@ -644,11 +626,11 @@
       },
       "genio": {
         "dims": {
-          "pasion": 1.0,
-          "talento": 0.5
+          "pasion": 0.8333333333333334,
+          "talento": 0.3333333333333333
         },
-        "progress": 0.75,
-        "status": "provisional"
+        "progress": 0.5833333333333334,
+        "status": "open"
       },
       "ikigai": {
         "dims": {
@@ -754,15 +736,6 @@
         "vars": {
           "x": {
             "dim": "sdt.autonomia"
-          }
-        }
-      },
-      {
-        "id": "p.genio",
-        "vars": {
-          "x": {
-            "catalog": "domains",
-            "item": "cuidar"
           }
         }
       }
@@ -1052,7 +1025,7 @@
             "y": 0.0
           }
         ],
-        "status": "provisional",
+        "status": "open",
         "zones": {
           "competencia": [
             "emprender"

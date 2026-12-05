@@ -3,7 +3,7 @@
   import { ICONS, hasIcon } from '../ui/icons';
   // Recorre un nodo pregunta a pregunta y termina con la recompensa.
   // mode: viaje (el juego elige), rama (Especialización) o una sola pregunta (cambiar respuesta).
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { game } from '../state/game.svelte';
   import { router, href } from '../lib/router.svelte';
   import { indexOf } from '../engine/engine';
@@ -126,6 +126,30 @@
       }
     }
   }
+
+  // «Matizar» abre el cuadro y lleva hasta él: con muchas opciones queda fuera de la pantalla.
+  let noteBox = $state<HTMLTextAreaElement>();
+  async function openNote() {
+    noteOpen = true;
+    await tick();
+    noteBox?.focus({ preventScroll: true });
+    noteBox?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
+  }
+
+  // Cuántas llevas elegidas, para verlo en el botón sin tener que subir (solo donde se eligen varias).
+  const picks = $derived(
+    question && (question.format === 'chips' || question.format === 'rank')
+      ? { n: (draft.options ?? []).length, max: question.pick ?? question.options.length }
+      : null,
+  );
+  // Mientras hay una pregunta en pantalla, el móvil cambia las pestañas por la barra de responder (D84).
+  $effect(() => {
+    if (finished || !question) return;
+    document.documentElement.dataset.play = 'question';
+    return () => {
+      delete document.documentElement.dataset.play;
+    };
+  });
 
   // ---- recompensa
   const after = $derived(finished ? game.derived : null);
@@ -259,19 +283,25 @@
       {#if noteOpen}
         <label class="stack small">
           <span class="muted">{t('play.nuance.help')}</span>
-          <textarea bind:value={note} maxlength="2000"></textarea>
+          <textarea bind:this={noteBox} bind:value={note} maxlength="2000"></textarea>
         </label>
       {/if}
 
-      <div class="actions">
-        <button class="primary" disabled={!valid} onclick={confirm}>{t('play.continue')}</button>
+    </section>
+    <!-- En el móvil esta barra ocupa el sitio de las pestañas mientras hay pregunta (D84).
+         Va fuera de la sección: su animación de entrada la dejaría pegada a ella, no a la pantalla. -->
+    <div class="answer">
+      <div class="actions dock">
+        <button class="primary" disabled={!valid} onclick={confirm}>
+          {t('play.continue')}{#if picks}<span class="picks" aria-hidden="true">{picks.n}/{picks.max}</span>{/if}
+        </button>
         {#if !noteOpen}
-          <button class="ghost" onclick={() => (noteOpen = true)}>{t('play.nuance')}</button>
+          <button class="ghost" onclick={openNote}>{t('play.nuance')}</button>
         {/if}
         <button class="ghost" onclick={skip}>{mode.kind === 'single' ? t('play.cancel') : t('play.skip')}</button>
       </div>
-      <p class="muted small">{t('play.keys')}</p>
-    </section>
+      <p class="muted small keys">{t('play.keys')}</p>
+    </div>
   {:else}
     <section class="stack rise center">
       <Say mood="think"><p class="lore">{t('tree.all-lit')}</p></Say>
@@ -500,8 +530,25 @@
   .adv { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
   .adv .bar, .adv .ok { grid-column: 1 / -1; }
   .adv-pct { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ceniza); }
+  .answer { display: grid; gap: 12px; margin-top: 16px; }
+  .answer .keys { margin: 0; }
+  .picks { display: none; }
+  /* El teclado solo se explica donde lo hay. */
+  @media (hover: none) { .keys { display: none; } }
   /* En el móvil los botones de seguir quedan siempre a mano al pie de la pantalla. */
   @media (max-width: 640px) {
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; box-sizing: border-box; min-height: var(--tabbar);
+      flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: var(--abismo); border-top: 3px solid var(--tinta); box-shadow: 0 -4px 0 rgba(10, 7, 13, 0.35);
+    }
+    .dock button { padding: 0.6em 0.8em; white-space: nowrap; }
+    .dock .primary { flex: 1; min-width: 0; }
+    @media (max-width: 350px) { .dock { gap: 6px; padding-left: 8px; padding-right: 8px; } .dock button { padding: 0.6em 0.55em; font-size: 0.92rem; } .picks { margin-left: 5px; } }
+    .picks {
+      display: inline-block; margin-left: 8px; padding: 0.05em 0.5em; border-radius: 99px;
+      background: var(--tinta); color: var(--pergamino); font-family: var(--f-ui); font-size: 0.8em; font-variant-numeric: tabular-nums;
+    }
     .reward .actions {
       position: sticky; bottom: var(--tabbar); z-index: 2; width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px;
       background: linear-gradient(transparent, var(--cielo) 18px); box-sizing: border-box;

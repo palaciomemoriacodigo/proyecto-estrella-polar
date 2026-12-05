@@ -10,9 +10,10 @@ tagline:
   es: Lo que te encanta y además se te da como a casi nadie.
   en: What you love and are also exceptionally good at.
 
+# Más de lo que trae el Ikigai (4 y 4): la rama solo se completa al pasar por su propio nodo (D85).
 dimensions:
-  talento: { need: 4 }
-  pasion: { need: 4 }
+  talento: { need: 6 }
+  pasion: { need: 6 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
 

@@ -70,6 +70,7 @@
     {/each}
   </div>
 {:else}
+  <p class="small muted hint">{question.format === 'rank' ? t('rank.hint', { max: limit }) : t('chips.hint', { max: limit })}</p>
   <div class="tiles">
     {#each question.options as o, i}
       {@const rank = chosen.indexOf(o.id)}
@@ -184,6 +185,7 @@
     border: 2.5px solid var(--tinta);
     font-family: var(--f-titulo); font-weight: 800; font-size: 0.95rem;
   }
+  .hint { margin: 0; }
   .count { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .pips { display: inline-flex; gap: 4px; }
   .pips span { width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--grieta); transform: rotate(45deg); }

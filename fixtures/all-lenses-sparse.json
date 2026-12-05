@@ -488,9 +488,9 @@
       "genio": {
         "dims": {
           "pasion": 0.0,
-          "talento": 0.25
+          "talento": 0.16666666666666666
         },
-        "progress": 0.125,
+        "progress": 0.08333333333333333,
         "status": "open"
       },
       "ikigai": {
