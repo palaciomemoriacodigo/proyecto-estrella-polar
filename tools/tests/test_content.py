@@ -64,3 +64,27 @@ def test_validation_catches_unbound_vars_in_ideas_and_proposals():
     errors, _ = validate(broken)
     assert any("{nadie}" in err for err in errors)
     assert any("{otro}" in err for err in errors)
+
+
+def test_every_branch_is_complete_when_the_journey_reaches_its_end():
+    """Al encender el último nodo de una rama siguiendo el camino, la rama está completa:
+    lo que no pregunta ella misma llega por puentes de ramas anteriores (D77, D78). Así,
+    terminar una rama en el viaje nunca deja un «En camino» que obligue a buscar fuera."""
+    import random
+
+    from estrella import engine as e
+    from estrella.compile import compile_content
+    from estrella.load import load
+    from estrella.simulate import _answer
+
+    c = compile_content(load())
+    ix = e.Index(c)
+    for seed in range(5):
+        rng = random.Random(seed)
+        answers: dict = {}
+        for lens in ix.path:
+            for n in lens["nodes"]:
+                for q in n["questions"]:
+                    answers[q] = {**_answer(rng, ix.questions[q]), "at": f"{len(answers):04d}"}
+            status = e.derive(c, {"seed": 1, "answers": answers, "skipped": []})["progress"][lens["id"]]["status"]
+            assert status == "complete", f"{lens['id']} queda {status} al terminarla en el viaje"

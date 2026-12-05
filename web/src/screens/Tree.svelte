@@ -164,7 +164,7 @@
   .layout { display: grid; gap: 22px; }
   .map-col { min-width: 0; }
   /* El botón de seguir viaja con el mapa mientras se recorre (móvil). */
-  .cta { position: sticky; bottom: 14px; z-index: 5; display: flex; justify-content: center; pointer-events: none; }
+  .cta { position: sticky; bottom: calc(var(--tabbar) + 14px); z-index: 5; display: flex; justify-content: center; pointer-events: none; }
   .cta a { pointer-events: auto; min-width: 220px; }
   .side-cta { display: none; }
   .plan-btn { border-color: var(--ambar); color: var(--ambar); }

@@ -125,12 +125,14 @@
       </div>
     {/if}
     <nav>
+      <!-- En el móvil, el mapa es la primera pestaña; en escritorio se llega por el retrato. -->
+      <a href={href({ name: 'tree' })} class="tab-home" class:on={router.route.name === 'tree'}><Icon name="cumbre" size={20} /><span>{t('nav.tree')}</span></a>
       {#each NAV as n}
         <a href={href({ name: n.route })} class:on={router.route.name === n.route}>
           <Icon name={n.icon} size={20} /><span>{t(n.key)}</span>
         </a>
       {/each}
-      <a href={href({ name: 'settings' })} class:on={router.route.name === 'settings'} aria-label={t('nav.settings')}><Icon name="ajustes" size={20} /></a>
+      <a href={href({ name: 'settings' })} class:on={router.route.name === 'settings'} aria-label={t('nav.settings')}><Icon name="ajustes" size={20} /><span class="tab-only" aria-hidden="true">{t('nav.settings')}</span></a>
     </nav>
   </header>
 
@@ -260,17 +262,28 @@
   }
   nav a:hover, nav a.on { color: var(--estrella); }
   nav a.on { background: var(--piedra); box-shadow: inset 0 -3px 0 var(--estrella); }
-  /* En móviles estrechos el texto queda solo para lectores de pantalla. */
-  @media (max-width: 400px) {
-    .xp-next { display: none; }
-    nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    nav a { padding: 10px 6px; }
+  .tab-only, .tab-home { display: none; }
+  /* En el móvil, la navegación es una barra de pestañas al pie, al alcance del pulgar
+     (D79): arriba quedan el retrato, el nivel entero y la experiencia. */
+  @media (max-width: 640px) {
+    .hud { grid-template-columns: auto 1fr; backdrop-filter: none; background: rgba(18, 13, 24, 0.97); }
+    nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+      padding: 4px 4px env(safe-area-inset-bottom);
+      background: rgba(18, 13, 24, 0.97); border-top: 3px solid var(--tinta);
+      box-shadow: 0 -4px 0 rgba(10, 7, 13, 0.35);
+    }
+    nav a { min-width: 0; padding: 7px 2px 6px; font-size: 0.66rem; line-height: 1.1; text-align: center; border-radius: 8px; }
+    nav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    nav a.on { box-shadow: inset 0 3px 0 var(--estrella); }
+    .tab-only { display: block; }
+    .tab-home { display: grid; }
+    .toast { bottom: calc(var(--tabbar) + 14px); }
   }
-  /* En los más estrechos (hasta 380 px) la navegación baja a su propia fila
-     para que el nombre del nivel y la experiencia no se queden sin sitio. */
-  @media (max-width: 380px) {
-    .hud { grid-template-columns: auto 1fr; row-gap: 6px; padding-bottom: 4px; }
-    nav { grid-column: 1 / -1; justify-content: space-between; }
+  @media (max-width: 360px) {
+    .xp-next { display: none; }
+    nav a { font-size: 0.6rem; }
   }
   footer { margin-top: 48px; text-align: center; border-top: 2px dashed var(--grieta); padding-top: 12px; }
   footer p { margin: 4px 0; }

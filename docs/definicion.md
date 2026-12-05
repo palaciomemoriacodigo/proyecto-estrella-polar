@@ -249,7 +249,7 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 
 ### Flow · `radar` de 5 condiciones (constelación El Crisol)
 
-- **Dimensiones:** `flow.reto`, `flow.metas`, `flow.feedback`, `flow.foco` y `flow.control`, con `need` = 2. Son cinco condiciones que favorecen el flujo según Csikszentmihalyi (1990).
+- **Dimensiones:** `flow.reto`, `flow.metas`, `flow.feedback`, `flow.foco` y `flow.control`, con `need` = 2, salvo `flow.foco`, con 1 (su pregunta propia; el reloj de Los cinco pilares suma, D78). Son cinco condiciones que favorecen el flujo según Csikszentmihalyi (1990).
 - **Puentes:** el reloj de PERMA suma en `flow.foco`, estirar las tareas suma en `perma.e` y reconducir una tarea suma en `sdt.competencia`.
 - **Lectura:** las cinco condiciones, la mejor y la que más falta, con una explicación llana de la que más falta.
 
@@ -310,7 +310,7 @@ Cada rama elige un **tipo de lectura** de un catálogo cerrado (D1). Un marco nu
 
 ### PERMA · `pillars`
 
-- **Dimensiones:** los 5 pilares, con `need` = 3 por pilar.
+- **Dimensiones:** los 5 pilares, con `need` = 3 por pilar, salvo el logro (`perma.a`), con 2: las preguntas que tiene la rama (D78).
 - **Lectura:** las 5 puntuaciones, el pilar más fuerte y el más débil, y una sugerencia de reflexión por pilar.
 
 ### Autodeterminación · `radar` de 3 ejes (triángulo)
@@ -483,7 +483,7 @@ Y su paisaje (`biome`): La Brújula, bosque; El Espejo, lagos; El Crisol, crista
 - **Cartas** (`.panel`): tinta con contorno grueso y sombra dura.
 - **Botones**: gordos, con sombra dura que se hunde al pulsar; el principal, carmín.
 - **Fichas** (`.chip`): la elegida se vuelve turquesa.
-- **HUD**: insignia circular con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios.
+- **HUD**: retrato del búho con el número de nivel, nombre del nivel, barra de experiencia ámbar e iconos propios. En el móvil (hasta 640 px), la navegación es una barra de pestañas al pie, con el mapa como primera pestaña (D79).
 - **Mapa del mundo** (`ui/WorldMap.svelte`, `ui/worldLayout.ts`): se lee de arriba abajo (D41). Arriba, el campamento; el camino baja por las regiones (cada una, una franja con su color, su horizonte y un estandarte a la entrada) y al final sube por la ladera de la montaña hasta la cumbre. Los nodos están en el camino y cada rama es un hito con icono, nombre y porcentaje; en los recodos, ilustraciones de su paisaje, y el búho junto al siguiente nodo.
 - **Viñetas de región** (`ui/SceneStrip.svelte`, `ui/scene/`): la pregunta ocurre en un lugar de su región, con el búho de pie y el bocadillo debajo; cada rama abre con su viñeta como portada.
 - **Guía** (`ui/Guide.svelte`, `ui/Say.svelte`): un búho de tinta con bufanda carmín que formula las preguntas en un bocadillo de pergamino, saluda en la portada, celebra la recompensa y acompaña los estados vacíos.
@@ -633,7 +633,7 @@ proyecto-estrella-polar/
 
 ## Calidad: tests, accesibilidad y rendimiento
 
-- **Python:** tests del motor con contenido sintético calculado a mano, tests de propiedades (el progreso nunca baja ni supera el 100 % y el resultado es determinista) y tests de validación.
+- **Python:** tests del motor con contenido sintético calculado a mano, tests de propiedades (el progreso nunca baja ni supera el 100 % y el resultado es determinista) y tests de validación. Uno de ellos recorre el viaje entero y exige que cada rama esté completa al encender su último nodo (D78).
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.

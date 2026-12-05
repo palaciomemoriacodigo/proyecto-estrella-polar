@@ -384,7 +384,7 @@
   .to-owl {
     position: fixed;
     right: max(16px, calc(50vw - 300px));
-    bottom: 88px;
+    bottom: calc(var(--tabbar) + 88px);
     z-index: 15;
     width: 62px;
     height: 62px;

@@ -13,7 +13,7 @@ dimensions:
   flow.reto: { need: 2 }
   flow.metas: { need: 2 }
   flow.feedback: { need: 2 }
-  flow.foco: { need: 2 }
+  flow.foco: { need: 1 }  # una pregunta propia; la del reloj de Los cinco pilares suma (D78)
   flow.control: { need: 2 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }

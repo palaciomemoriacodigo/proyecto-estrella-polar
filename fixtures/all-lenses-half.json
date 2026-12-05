@@ -635,11 +635,11 @@
         "dims": {
           "flow.control": 0.5,
           "flow.feedback": 0.0,
-          "flow.foco": 0.5,
+          "flow.foco": 1.0,
           "flow.metas": 0.0,
           "flow.reto": 0.5
         },
-        "progress": 0.3,
+        "progress": 0.4,
         "status": "open"
       },
       "genio": {
@@ -680,13 +680,13 @@
       },
       "perma": {
         "dims": {
-          "perma.a": 0.6666666666666666,
+          "perma.a": 1.0,
           "perma.e": 1.0,
           "perma.m": 0.6666666666666666,
           "perma.p": 0.6666666666666666,
           "perma.r": 0.6666666666666666
         },
-        "progress": 0.7333333333333332,
+        "progress": 0.7999999999999999,
         "status": "provisional"
       },
       "rueda": {

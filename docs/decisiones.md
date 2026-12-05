@@ -805,3 +805,15 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 - **El diagrama, con lo tuyo.** En cada círculo, su nombre y lo que más pesa en él; en cada cruce con nombre (Pasión, Misión, Vocación, Profesión), el nombre, marcado con ✦ cuando ese cruce tiene algo; en el centro, lo que está en los cuatro, sobre un disco de luz. Los círculos del Ikigai van en el orden del corro (amas, necesita, pagarían, sabes) para que cada cruce con nombre sea entre vecinos, y llevan nombres propios del Ikigai (`circle_names`: «Lo que amas», «Lo que sabes hacer bien»…). Cada dimensión tiene su color en todas las ramas (lo que amas, rojo; lo que sabes hacer, ámbar…).
 
 **Calidad.** Un test comprueba que el Ikigai se completa con sus cuatro nodos y que El Foco cruza sus puentes hasta completarse. Fixtures y calibración regenerados: el Ikigai se completa en el nodo 4 del viaje (antes, el 6).
+
+## D78 · Cada rama, completa al terminarla en el viaje
+
+**Contexto.** Tras D77 se revisó qué pasa con cada rama al encender sus propios nodos. Dos se quedaban a medias como le pasaba al Ikigai: Los cinco pilares, en 93 % «provisional», porque el logro pedía 3 de evidencia y la rama solo tiene 2 preguntas de logro (la tercera venía de la Autodeterminación, que va después en el camino); y Flow, en 90 %, porque el foco pedía 2 y tiene una pregunta propia (la otra, el reloj de Los cinco pilares, va antes en el camino, así que en el viaje sí llegaba, pero jugándola sola no). El Foco, Círculo Dorado y Las cuatro zonas dependen a propósito de preguntas del Ikigai, que va antes en el camino, y lo explican con su botón «Ir a…» (D77).
+
+**Decisión.** `perma.a` pide 2 y `flow.foco` pide 1: lo que preguntan sus nodos. Las preguntas puente siguen sumando. Un test nuevo recorre el viaje entero con respuestas al azar y exige que cada rama esté completa al encender su último nodo; así, una rama nueva hacia las 28 no puede repetir el problema sin que el CI lo diga.
+
+## D79 · Barra de pestañas al pie en el móvil
+
+**Contexto.** En el móvil, la cabecera llevaba a la vez el retrato, el nivel, la experiencia y seis iconos. A 360–414 px el nombre del nivel se cortaba («Guardián de la…») y, hasta 380 px, los iconos tenían que bajar a una segunda fila (D72). Además, arriba quedan lejos del pulgar.
+
+**Decisión.** Hasta 640 px, la navegación es una barra de pestañas fija al pie: Árbol (el mapa, como primera pestaña), Plan, Cenital, Grimorio, Diario y Ajustes, cada una con icono y nombre. Arriba quedan el retrato, el nombre del nivel entero y la experiencia. En escritorio no cambia nada. Lo que se fija al pie (el botón principal del árbol, los botones de la recompensa, el aviso de logro y «Volver al búho») se apoya ahora encima de la barra con `--tabbar`, su alto, y la página deja ese hueco al final. La cabecera pierde el desenfoque de fondo en el móvil, porque un `backdrop-filter` haría que la barra fija se colocara respecto a la cabecera y no a la pantalla.

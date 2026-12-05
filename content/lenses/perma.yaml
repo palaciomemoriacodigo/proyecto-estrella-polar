@@ -10,12 +10,14 @@ tagline:
   es: Los cinco pilares del bienestar.
   en: The five pillars of well-being.
 
+# Cada pilar pide lo que preguntan los nodos de la rama: al encender los tres, la rama
+# queda completa (D78). El logro tiene dos preguntas propias; la de la Autodeterminación suma.
 dimensions:
   perma.p: { need: 3 }
   perma.e: { need: 3 }
   perma.r: { need: 3 }
   perma.m: { need: 3 }
-  perma.a: { need: 3 }
+  perma.a: { need: 2 }
 
 thresholds: { provisional: 0.6, min_dim: 0.3, complete: 1.0 }
 

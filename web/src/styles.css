@@ -50,6 +50,12 @@ body { min-height: 100vh; background: transparent; }
 html, body { overflow-x: clip; }
 
 #app { max-width: 640px; margin: 0 auto; padding: 12px 16px 48px; }
+/* Barra de pestañas al pie en el móvil (D79): su alto, para que nada quede debajo. */
+:root { --tabbar: 0px; }
+@media (max-width: 640px) {
+  :root { --tabbar: calc(60px + env(safe-area-inset-bottom)); }
+  #app { padding-bottom: calc(48px + var(--tabbar)); }
+}
 /* El mapa aprovecha las pantallas anchas: el cuaderno de ruta va a su lado (D60). */
 @media (min-width: 980px) { #app:has(main.wide) { max-width: 1120px; } }
 

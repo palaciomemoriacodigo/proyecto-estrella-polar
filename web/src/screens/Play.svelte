@@ -477,7 +477,7 @@
   /* En el móvil los botones de seguir quedan siempre a mano al pie de la pantalla. */
   @media (max-width: 640px) {
     .reward .actions {
-      position: sticky; bottom: 0; z-index: 2; width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      position: sticky; bottom: var(--tabbar); z-index: 2; width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px;
       background: linear-gradient(transparent, var(--cielo) 18px); box-sizing: border-box;
       flex-wrap: nowrap;
     }
