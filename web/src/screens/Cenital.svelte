@@ -13,6 +13,7 @@
   import Icon from '../ui/Icon.svelte';
   import Emblem from '../ui/Emblem.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
+  import Themes from '../ui/Themes.svelte';
   import { findingIdea } from '../ui/ideas';
   import { renderCard, shareOrDownload } from '../ui/card';
 
@@ -214,6 +215,10 @@
       {:else}
         <p class="muted small">{t('cenital.no-tensions')}</p>
       {/if}
+
+      <!-- Temas que cruzan ramas (D82) -->
+      <h2>{t('cenital.themes')}</h2>
+      <Themes />
 
       <!-- Pequeños pasos: de lo que ves a lo que haces -->
       <h2>{t('steps.cenital.title')}</h2>

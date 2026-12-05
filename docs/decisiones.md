@@ -842,3 +842,26 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 - **Planos de cuatro zonas** (Las cuatro zonas, La dicotomía del control): cada marca lleva al lado su nombre corto si cabe sin pisar otra marca, otro rótulo ni el borde (`ui/quadLabels.ts`, con tests); si no cabe, se queda sin rótulo y el nombre se lee en las tarjetas. El catálogo de asuntos también lleva `short`.
 
 **Por qué.** Era la petición literal: un Ikigai hecho con lo que se ha respondido y una representación interesante. Y el motor no cambia: todo sale de la lectura que ya se calculaba.
+
+## D82 · Temas que cruzan ramas
+
+**Contexto.** La vista cenital es el final del viaje, y con una partida completa podía quedarse en «Aún no hay coincidencias a la vista» y una tensión: las reglas (D15) solo hablan cuando se cumple una condición concreta. Mientras tanto, la pestaña «Perfil» enseñaba 40 barras, rama por rama, sin cruzarlas, cuando varias miden casi lo mismo con otras palabras: la gente cercana aparece en la Rueda (familia, pareja, amistad), en Los cinco pilares (relaciones), en Autodeterminación (vínculo), en Las tres vías del sentido y en La vida buena.
+
+**Decisión.**
+- **Seis temas declarados** en `content/themes.yaml`: Vínculos, Sentido, Trabajo y logro, Rumbo propio, Disfrute y entrega, y Cuerpo, dinero y hábitos. Cada uno lista las escalas que lo miran; una escala solo puede estar en un tema y un tema tiene que cruzar al menos dos ramas activas (lo comprueba `validate`). Las escalas de «Tres vidas posibles» quedan fuera: comparan vidas imaginadas, no la de hoy.
+- **Una voz por rama.** El motor (`compute_themes` / `computeThemes`, con paridad en los fixtures) hace la media de las escalas de cada rama dentro del tema. Con dos voces o más calcula la media, la distancia entre la más alta y la más baja, y un estado: `agree-high`, `agree-mid`, `agree-low` (distancia ≤ `agree`), `split` (distancia ≥ `split`) o `mixed`. Con menos de dos voces el tema no dice nada. Sale en `derive(...)["themes"]`; no toca progreso, reglas ni estado guardado.
+- **Umbrales en el YAML** (`high` 65, `low` 40, `agree` 25, `split` 55), calibrados con la sección 7 de `docs/calibracion.md`: con respuestas al azar, «chocan» salta en un 15–19 % de las partidas en los temas de tres ramas o más. Las respuestas reales están más correlacionadas, así que debería saltar menos.
+- **En la pantalla** (`ui/Themes.svelte`, pestaña «Hallazgos»): cada tema es una regla de 0 a 10 con un punto por rama, del color de su región, y una banda que une el más bajo con el más alto; debajo, una frase en lenguaje de espejo y «Rama a rama» con las escalas y su nota. Primero los que chocan, luego los que coinciden en un extremo; los que coinciden a media altura se juntan en un panel con una línea por tema (`ui/themes.ts`, con tests).
+
+**Por qué.** Es lo que promete el nombre: mirar todas las ramas a la vez. Siempre hay algo que leer al terminar, sale de respuestas que ya se dieron (ni una pregunta más) y sigue siendo contenido declarado: un tema nuevo es YAML. No es una conexión implícita (D5): solo compara escalas ya calculadas y lo dice a la vista.
+
+**Pendiente de revisión.** Nombres, descripciones y reparto de las escalas entre temas; las cinco frases (`theme.*` en `content/ui.yaml`); los umbrales.
+
+## D83 · Las respuestas de un nodo encendido van plegadas
+
+**Contexto.** La página de una rama listaba todas sus preguntas con su respuesta bajo cada nodo. Con la rama completa, en un móvil eso eran más de 4.000 px («Los cinco pilares») para llegar al final, y la lectura y las ideas quedaban enterradas en una lista que casi nunca se consulta.
+
+**Decisión.** Un nodo encendido enseña su nombre, su estado y «Ver tus respuestas (n)», que despliega la lista con «Cambiar». Un nodo sin encender sigue enseñando sus preguntas abiertas, porque ahí sí hay algo por hacer.
+
+**Por qué.** La página pasa a leerse de un vistazo (un 30 % más corta en «Los cinco pilares») sin perder nada: las respuestas siguen a un toque.
+

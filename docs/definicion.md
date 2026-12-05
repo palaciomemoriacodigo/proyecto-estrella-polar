@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 4 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D81) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D83) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -83,7 +83,7 @@ El perfil combina tres tipos de señal (`content/dimensions.yaml`):
 - **Valores (20):** libertad · seguridad · familia · aprendizaje · creatividad · justicia · honestidad · aventura · reconocimiento · servicio · belleza · excelencia · comunidad · tradición · independencia · salud · alegría · influencia · paz · curiosidad.
 - **Estilos (12):** rigor · imaginación · cercanía · calma · energía · autonomía · en equipo · curiosidad · método · humor · valentía · sencillez. Cada uno lleva una frase («con rigor») para las plantillas (D3).
 
-**Conexiones entre ramas.** Solo hay dos, y las dos son explícitas (D5): las preguntas puente (por ejemplo, una sobre `sdt.vinculo` que también suma en `perma.r` y `area.amistad`) y las reglas de la vista cenital. No hay conexiones implícitas.
+**Conexiones entre ramas.** Solo las declaradas (D5): los temas que cruzan ramas (`content/themes.yaml`, D82), que solo comparan escalas ya calculadas, y dos que mueven el juego: las preguntas puente (por ejemplo, una sobre `sdt.vinculo` que también suma en `perma.r` y `area.amistad`) y las reglas de la vista cenital. No hay conexiones implícitas.
 
 ## Algoritmos: puntuación, progreso y siguiente pregunta
 
@@ -346,6 +346,7 @@ Se calcula solo con reglas fijas, sin LLM: es gratis, reproducible y funciona si
 
 - **Estado:** cuántas ramas tienen lectura y la estrella, que crece con el progreso total. Si hay menos de dos ramas con lectura, se dice qué falta y se invita a seguir.
 - **Coincidencias** y **tensiones:** las reglas que han saltado, con sus variables ya traducidas («Tres caminos apuntan a construir y reparar»). Las tensiones se presentan como lugares donde dos miradas tiran en direcciones distintas, no como fallos.
+- **Temas que cruzan ramas (D82):** seis temas declarados en `content/themes.yaml` (Vínculos, Sentido, Trabajo y logro, Rumbo propio, Disfrute y entrega, Cuerpo, dinero y hábitos) reúnen escalas de marcos distintos que miran lo mismo. Cada rama da una sola voz por tema (la media de sus escalas en él) y pone un punto en una regla de 0 a 10; el motor dice si las ramas coinciden (alto, a media altura o bajo), si hay matices o si chocan (umbrales en el mismo YAML, calibrados con `estrella simulate`). Lo que destaca va en tarjetas con su frase y su «Rama a rama»; lo que coincide a media altura, en una línea por tema. Las escalas de «Tres vidas posibles» no entran: comparan vidas imaginadas.
 - **Una tarjeta por rama:** su lectura resumida en una línea, marcada como provisional o completa.
 - **Perfil común:** los dominios que más se repiten entre las afinidades (con los círculos donde están arriba), los valores y estilos principales, y las escalas de cada rama en barras, sin repetir las que comparten los puentes.
 - **Diario:** los últimos matices, junto a la pregunta que los originó.
@@ -440,7 +441,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | --- | --- | --- |
 | Árbol | `#/` | Estrella, constelaciones, ramas, nodos, % y lista accesible |
 | Viaje | `#/viaje` | Preguntas del nodo propuesto y, al terminar, la recompensa |
-| Rama | `#/rama/<id>` | Progreso, lectura, nodos con sus respuestas y «Cambiar» |
+| Rama | `#/rama/<id>` | Progreso, lectura, ideas y nodos; las respuestas de un nodo encendido van plegadas («Ver tus respuestas», D83), con «Cambiar» en cada una |
 | Especialización | `#/rama/<id>/subir` | Preguntas de la rama, nodo a nodo |
 | Cambiar respuesta | `#/pregunta/<id>` | Una pregunta con su respuesta actual |
 | Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
@@ -450,7 +451,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Tu plan | `#/plan` | Ideas para probar por región, pasos en marcha que salen de ellas, ejercicios guiados y lecturas para profundizar (D67) |
 | Ejercicio guiado | `#/ejercicio/<id>` | Pasos numerados con espacio para escribir, guardados en la partida; imprimible (D67) |
 | Ajustes | `#/ajustes` | Rumbo, estilo, exportar, importar, idioma y borrar todo (con confirmación) |
-| Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
+| Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, temas que cruzan ramas (D82), miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
 
 La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados. Si el nodo deja terminada una rama (completa y con todos sus nodos encendidos), enseña ahí mismo su lectura: el dibujo hecho con las respuestas, una línea de resumen y el enlace para verla con detalle (D80).
 
@@ -638,7 +639,7 @@ proyecto-estrella-polar/
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
-- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 48 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 50 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
 - **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 

@@ -209,6 +209,7 @@ strings:
   lens.reading.pending: { es: Sigue respondiendo para ver tus zonas de luz y de sombra., en: Keep answering to see your areas of light and shadow. }
   lens.mirror: { es: "Es un reflejo de cómo lo ves hoy, no un diagnóstico.", en: "It reflects how you see it today; it is not a diagnosis." }
   lens.nodes: { es: Nodos, en: Nodes }
+  lens.answers: { es: "Ver tus respuestas ({n})", en: "See your answers ({n})" }
   lens.missing: { es: Esta rama no existe., en: This branch does not exist. }
   answer.none: { es: Sin responder, en: Not answered }
   answer.skipped: { es: Saltada, en: Skipped }
@@ -248,6 +249,18 @@ strings:
   cenital.tensions: { es: Tensiones, en: Tensions }
   cenital.tensions.help: { es: "Una tensión no es un fallo: es un lugar donde dos miradas tiran en direcciones distintas.", en: "A tension is not a flaw: it is a place where two perspectives pull in different directions." }
   cenital.no-tensions: { es: "Ninguna tensión a la vista.", en: "No tensions in sight." }
+  # Temas que cruzan ramas (D82). BORRADOR pendiente de revisión.
+  cenital.themes: { es: Temas que cruzan tus ramas, en: Themes that cross your branches }
+  cenital.themes.help: { es: "Varias ramas miran lo mismo con otras palabras. Cada punto es lo que respondiste en una rama: cuanto más juntos, más de acuerdo están.", en: "Several branches look at the same thing in other words. Each dot is what you answered in one branch: the closer together, the more they agree." }
+  cenital.themes.empty: { es: "Cuando dos ramas hablen de lo mismo, aquí verás si coinciden.", en: "Once two branches speak about the same thing, you will see here whether they agree." }
+  cenital.themes.pending: { es: "Aún sin cruzar, falta otra rama: {list}.", en: "Not crossed yet, another branch is needed: {list}." }
+  cenital.themes.detail: { es: Rama a rama, en: Branch by branch }
+  cenital.themes.aria: { es: "{name}: {views}", en: "{name}: {views}" }
+  theme.agree-high: { es: "Tus ramas coinciden: aquí pisas firme.", en: "Your branches agree: you stand on firm ground here." }
+  theme.agree-mid: { es: "Tus ramas coinciden: a media ladera, ni cumbre ni valle.", en: "Your branches agree: halfway up, neither summit nor valley." }
+  theme.agree-low: { es: "Tus ramas coinciden: aquí queda terreno por ganar.", en: "Your branches agree: there is ground to gain here." }
+  theme.mixed: { es: "Con matices: se ve más alto desde {top} y más bajo desde {bottom}.", en: "With nuances: it looks higher from {top} and lower from {bottom}." }
+  theme.split: { es: "Aquí tus ramas no cuentan lo mismo: alto desde {top}, bajo desde {bottom}. ¿Qué hay en un sitio que falta en el otro?", en: "Your branches tell different stories here: high from {top}, low from {bottom}. What is present in one place and missing in the other?" }
   cenital.lenses: { es: Cada rama, en: Each branch }
   cenital.tab.finds: { es: Hallazgos, en: Findings }
   cenital.tab.lenses: { es: Ramas, en: Branches }

@@ -583,6 +583,27 @@ class Modifier(Strict):
 # ------------------------------------------------------------ pequeños pasos (Kaizen)
 
 
+class ThemeThresholds(Strict):
+    high: Annotated[float, Field(ge=0, le=100)]
+    low: Annotated[float, Field(ge=0, le=100)]
+    agree: Annotated[float, Field(ge=0, le=100)]
+    split: Annotated[float, Field(ge=0, le=100)]
+
+
+class Theme(Strict):
+    """Escalas de varias ramas que miran lo mismo desde marcos distintos (D82)."""
+
+    id: Id
+    name: Text
+    description: Text | None = None
+    dims: Annotated[list[Id], Field(min_length=2)]
+
+
+class ThemesFile(Strict):
+    thresholds: ThemeThresholds
+    themes: list[Theme]
+
+
 class StepPrompt(Strict):
     """Pregunta pequeña que nace de una lectura: «rama.campo» rellena {x}."""
 

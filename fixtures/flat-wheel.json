@@ -903,7 +903,99 @@
     "rules": {
       "coincidences": [],
       "tensions": []
-    }
+    },
+    "themes": [
+      {
+        "id": "vinculos",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.familia",
+                "score": 50.0
+              },
+              {
+                "dim": "area.pareja",
+                "score": 50.0
+              },
+              {
+                "dim": "area.amistad",
+                "score": 50.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 50.0
+          }
+        ]
+      },
+      {
+        "id": "sentido",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "obra",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.carrera",
+                "score": 50.0
+              },
+              {
+                "dim": "area.crecimiento",
+                "score": 50.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 50.0
+          }
+        ]
+      },
+      {
+        "id": "rumbo",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "disfrute",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.ocio",
+                "score": 50.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 50.0
+          }
+        ]
+      },
+      {
+        "id": "cimientos",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.salud",
+                "score": 50.0
+              },
+              {
+                "dim": "area.dinero",
+                "score": 50.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 50.0
+          }
+        ]
+      }
+    ]
   },
   "state": {
     "answers": {

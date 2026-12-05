@@ -6,7 +6,7 @@ import type {
   Answer, Condition, Content, Derived, FiredRule, Idea, Lens, LensProgress, LensStatus, Node, NodeState,
   PillarsReading, PillarsReadingCfg, PlayerState, QuadrantReading, QuadrantReadingCfg, Profile, ProgressionResult, Question,
   RadarReading, RadarReadingCfg, Reading, RuleVar, Scope, ScoreboardReading, ScoreboardReadingCfg, SentenceReading, SentenceReadingCfg,
-  Step, VennReading, VennReadingCfg,
+  Step, ThemeResult, VennReading, VennReadingCfg,
 } from './types';
 
 export const EPS = 1e-9;
@@ -40,6 +40,7 @@ export class Index {
   readonly nodes: Map<string, Node>;
   readonly nodeOrder: string[];
   readonly path: Lens[];
+  readonly dimLens: Map<string, string>;
 
   constructor(readonly content: Content) {
     this.dims = new Map(content.dimensions.map((d) => [d.id, d]));
@@ -53,6 +54,11 @@ export class Index {
     this.path = [...this.active].sort(
       (a, b) => (groupOrder.get(a.group ?? '') ?? 0) - (groupOrder.get(b.group ?? '') ?? 0) || (a.order ?? 0) - (b.order ?? 0),
     );
+    // Rama a la que pertenece cada dimensión; si la comparten varias, la primera del camino.
+    this.dimLens = new Map();
+    for (const lens of this.path) {
+      for (const d of Object.keys(lens.dimensions)) if (!this.dimLens.has(d)) this.dimLens.set(d, lens.id);
+    }
   }
 }
 
@@ -617,6 +623,58 @@ export function stepsDone(state: Partial<PlayerState>): number {
   ).length;
 }
 
+/**
+ * Temas que cruzan ramas (D82): escalas de marcos distintos que miran lo mismo.
+ * Cada rama da una sola voz por tema (la media de sus escalas en él). Con dos voces o más
+ * se dice si coinciden (y a qué altura) o si chocan; con menos, el tema queda sin estado.
+ */
+export function computeThemes(ix: Index, profile: Profile): ThemeResult[] {
+  const cfg = ix.content.themes;
+  if (!cfg) return [];
+  const th = cfg.thresholds;
+  const scales = profile.scales;
+  const out: ThemeResult[] = [];
+  for (const theme of cfg.themes) {
+    const byLens = new Map<string, { dim: string; score: number }[]>();
+    for (const d of theme.dims) {
+      const lens = ix.dimLens.get(d);
+      if (lens === undefined || !(d in scales)) continue;
+      if (!byLens.has(lens)) byLens.set(lens, []);
+      byLens.get(lens)!.push({ dim: d, score: scales[d] });
+    }
+    const views: ThemeResult['views'] = [];
+    for (const lens of ix.path) {
+      const dims = byLens.get(lens.id);
+      if (!dims) continue;
+      let total = 0;
+      for (const x of dims) total += x.score;
+      views.push({ lens: lens.id, score: total / dims.length, dims });
+    }
+    const row: ThemeResult = { id: theme.id, views, state: null };
+    if (views.length >= 2) {
+      let total = 0;
+      let top = views[0];
+      let bottom = views[0];
+      for (const v of views) {
+        total += v.score;
+        if (v.score > top.score + EPS) top = v;
+        if (v.score < bottom.score - EPS) bottom = v;
+      }
+      const mean = total / views.length;
+      const spread = top.score - bottom.score;
+      const level = mean >= th.high - EPS ? 'high' : mean <= th.low + EPS ? 'low' : 'mid';
+      row.mean = mean;
+      row.spread = spread;
+      row.level = level;
+      row.state = spread >= th.split - EPS ? 'split' : spread <= th.agree + EPS ? `agree-${level}` : 'mixed';
+      row.top = top.lens;
+      row.bottom = bottom.lens;
+    }
+    out.push(row);
+  }
+  return out;
+}
+
 /** Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas. */
 export function evaluatePrompts(ix: Index, readings: Record<string, Reading>): FiredRule[] {
   const out: FiredRule[] = [];
@@ -695,6 +753,7 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
     progression: computeProgression(ix, state, answers, nodes, progress, rules),
     prompts: evaluatePrompts(ix, readings),
     ideas: evaluateIdeas(ix, profile, progress, readings),
+    themes: computeThemes(ix, profile),
     next: nextNode(ix, state),
   };
 }

@@ -1,6 +1,6 @@
 # Informe de calibración
 
-Contenido v2026.12.58 · 300 jugadores al azar en modo Viaje · 104 preguntas · 29 nodos.
+Contenido v2026.12.62 · 300 jugadores al azar en modo Viaje · 104 preguntas · 29 nodos.
 
 Los jugadores responden al azar, así que **los sesgos que aparecen aquí vienen de la estructura del banco**, no de las personas.
 
@@ -189,4 +189,17 @@ Ideas por jugador: mediana 63, mínimo 52, máximo 70.
 | `i.sentido.obra` | sentido | respaldo | 100 % |
 | `i.sentido.encuentro` | sentido | respaldo | 100 % |
 | `i.sentido.postura` | sentido | respaldo | 100 % |
+
+## 7. Temas que cruzan ramas
+
+Con la partida completa. Con respuestas al azar lo normal es «con matices»; si «chocan» pasa mucho del ~20 %, el umbral `split` de `content/themes.yaml` es demasiado bajo.
+
+| Tema | Ramas | Chocan | Coinciden alto | Coinciden bajo | Con matices | Coinciden a media altura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `vinculos` | 5 | 19 % | 0 % | 3 % | 68 % | 10 % |
+| `sentido` | 2 | 0 % | 5 % | 14 % | 19 % | 61 % |
+| `obra` | 4 | 18 % | 1 % | 2 % | 67 % | 12 % |
+| `rumbo` | 3 | 15 % | 3 % | 8 % | 55 % | 19 % |
+| `disfrute` | 3 | 16 % | 3 % | 5 % | 53 % | 22 % |
+| `cimientos` | 2 | 3 % | 6 % | 16 % | 35 % | 40 % |
 

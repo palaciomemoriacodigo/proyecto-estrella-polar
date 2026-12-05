@@ -301,3 +301,56 @@ def test_ikigai_completes_with_its_own_nodes_and_lens_mode_crosses_bridges():
         play(n["id"])
     assert e.derive(c, st)["progress"]["ikigai"]["status"] == "complete"
     assert e.next_node(ix, st, "ikigai") is None
+
+
+# ---------------------------------------------------------------- temas que cruzan ramas (D82)
+
+
+def _themes(scales: dict[str, float]) -> dict:
+    from types import SimpleNamespace
+
+    ix = SimpleNamespace(
+        content={"themes": {
+            "thresholds": {"high": 65, "low": 40, "agree": 25, "split": 55},
+            "themes": [{"id": "t", "name": text("T"), "dims": ["u.a", "u.b", "d.a", "t.a"]}],
+        }},
+        dim_lens={"u.a": "uno", "u.b": "uno", "d.a": "dos", "t.a": "tres"},
+        path=[{"id": "uno"}, {"id": "dos"}, {"id": "tres"}],
+    )
+    return e.compute_themes(ix, {"scales": scales})[0]
+
+
+def test_theme_needs_two_branches_to_speak():
+    # Dos escalas de la misma rama son una sola voz: no hay nada que cruzar.
+    th = _themes({"u.a": 90, "u.b": 10})
+    assert th["state"] is None
+    assert [v["lens"] for v in th["views"]] == ["uno"]
+    assert th["views"][0]["score"] == pytest.approx(50)
+
+
+def test_theme_each_branch_speaks_once_with_the_mean_of_its_scales():
+    th = _themes({"u.a": 80, "u.b": 60, "d.a": 70})
+    assert [(v["lens"], v["score"]) for v in th["views"]] == [("uno", pytest.approx(70)), ("dos", pytest.approx(70))]
+    assert th["state"] == "agree-high"
+    assert th["mean"] == pytest.approx(70) and th["spread"] == pytest.approx(0)
+
+
+@pytest.mark.parametrize(
+    ("scales", "state", "top", "bottom"),
+    [
+        ({"u.a": 30, "d.a": 20, "t.a": 35}, "agree-low", "tres", "dos"),
+        ({"u.a": 50, "d.a": 60}, "agree-mid", "dos", "uno"),
+        ({"u.a": 90, "d.a": 20, "t.a": 60}, "split", "uno", "dos"),
+        ({"u.a": 80, "d.a": 45}, "mixed", "uno", "dos"),
+        # Justo en los umbrales: 25 de distancia aún coincide y 55 ya choca.
+        ({"u.a": 40, "d.a": 65}, "agree-mid", "dos", "uno"),
+        ({"u.a": 20, "d.a": 75}, "split", "dos", "uno"),
+    ],
+)
+def test_theme_states(scales, state, top, bottom):
+    th = _themes(scales)
+    assert (th["state"], th["top"], th["bottom"]) == (state, top, bottom)
+
+
+def test_themes_are_quiet_without_configuration():
+    assert e.derive(C, state({}))["themes"] == []

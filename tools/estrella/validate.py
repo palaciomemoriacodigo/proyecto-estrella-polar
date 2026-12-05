@@ -24,7 +24,7 @@ def question_dims(q: m.Question) -> list[str]:
 def _count_missing_en(c: Content) -> int:
     """Cuenta los textos sin versión inglesa en todo el contenido."""
     n = 0
-    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.ideas, c.progression, c.ui]
+    stack: list[object] = [c.catalogs, c.dimensions, c.groups, c.lenses, c.questions, c.rules, c.modifiers, c.steps, c.ideas, c.themes, c.progression, c.ui]
     while stack:
         x = stack.pop()
         if isinstance(x, m.Text):
@@ -338,6 +338,25 @@ def validate(c: Content) -> tuple[list[str], list[str]]:
             txt = getattr(p.text, lang)
             if txt is not None and set(VAR.findall(txt)) - {"x"}:
                 errors.append(f"paso {p.id}: solo admite la variable {{x}}")
+
+    # Temas que cruzan ramas (D82)
+    th = c.themes.thresholds
+    if not th.low < th.high:
+        errors.append("temas: el umbral `low` debe quedar por debajo de `high`")
+    if not th.agree < th.split:
+        errors.append("temas: el umbral `agree` debe quedar por debajo de `split`")
+    errors += _dupes("tema", [x.id for x in c.themes.themes])
+    errors += _dupes("escala en temas", [d for x in c.themes.themes for d in x.dims])
+    scale_lens = {d: lens.id for lens in c.lenses if lens.status == "active" for d in lens.dimensions}
+    dim_kind = {d.id: d.kind for d in c.dimensions}
+    for x in c.themes.themes:
+        for d in x.dims:
+            if dim_kind.get(d) != "scale":
+                errors.append(f"tema {x.id}: {d} no es una escala")
+            elif d not in scale_lens:
+                errors.append(f"tema {x.id}: {d} no pertenece a ninguna rama activa")
+        if len({scale_lens[d] for d in x.dims if d in scale_lens}) < 2:
+            errors.append(f"tema {x.id}: debe cruzar al menos dos ramas")
 
     # Ideas y ejercicios (D67)
     errors += _dupes("fichero de ideas", [f.lens for f in c.ideas])

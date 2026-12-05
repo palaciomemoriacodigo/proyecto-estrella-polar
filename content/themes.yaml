@@ -1,0 +1,34 @@
+# Temas que cruzan ramas (D82). Cada tema reúne escalas de varias ramas que miran lo mismo
+# desde marcos distintos; la vista cenital las pone juntas y dice si coinciden o chocan.
+# BORRADOR pendiente de revisión: nombres, reparto de escalas y umbrales.
+# Las escalas de «Tres vidas posibles» no entran: comparan vidas imaginadas, no la de hoy.
+thresholds:
+  high: 65    # media desde la que el tema se ve alto
+  low: 40     # media hasta la que el tema se ve bajo
+  agree: 25   # distancia máxima entre la escala más alta y la más baja para decir que coinciden
+  split: 55   # distancia mínima para decir que chocan (con respuestas al azar salta en ~1 de cada 6)
+themes:
+  - id: vinculos
+    name: { es: Vínculos, en: Bonds }
+    description: { es: La gente con la que cuentas y que cuenta contigo., en: The people you count on and who count on you. }
+    dims: [area.familia, area.pareja, area.amistad, perma.r, sdt.vinculo, sentido.vivir, vida.amistad]
+  - id: sentido
+    name: { es: Sentido, en: Meaning }
+    description: { es: "Para qué haces lo que haces, y cómo respondes a lo que no eliges.", en: "What you do things for, and how you respond to what you don't choose." }
+    dims: [perma.m, sentido.crear, sentido.actitud]
+  - id: obra
+    name: { es: Trabajo y logro, en: Work and achievement }
+    description: { es: "Lo que haces, lo que aprendes y lo que consigues.", en: "What you do, what you learn and what you achieve." }
+    dims: [area.carrera, area.crecimiento, perma.a, sdt.competencia, vida.oficio]
+  - id: rumbo
+    name: { es: Rumbo propio, en: Your own course }
+    description: { es: Cuánto llevas tú el timón de tus días., en: How much you steer your own days. }
+    dims: [sdt.autonomia, flow.metas, flow.control, vida.juicio]
+  - id: disfrute
+    name: { es: Disfrute y entrega, en: Enjoyment and absorption }
+    description: { es: Los buenos ratos y las cosas que te absorben., en: The good moments and the things that absorb you. }
+    dims: [perma.p, perma.e, area.ocio, flow.reto, flow.foco, flow.feedback]
+  - id: cimientos
+    name: { es: "Cuerpo, dinero y hábitos", en: "Body, money and habits" }
+    description: { es: La base que sostiene todo lo demás., en: The base that holds up everything else. }
+    dims: [area.salud, area.dinero, vida.habito, vida.medida]

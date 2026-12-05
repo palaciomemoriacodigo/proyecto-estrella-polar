@@ -58,6 +58,11 @@ class Index:
         # El camino del mapa, del campamento a la cumbre: regiones y ramas por su `order` (D76).
         group_order = {g["id"]: g.get("order", 0) for g in content.get("groups", [])}
         self.path = sorted(self.active, key=lambda lens: (group_order.get(lens.get("group"), 0), lens.get("order", 0)))
+        # Rama a la que pertenece cada dimensión; si la comparten varias, la primera del camino.
+        self.dim_lens: dict[str, str] = {}
+        for lens in self.path:
+            for d in lens["dimensions"]:
+                self.dim_lens.setdefault(d, lens["id"])
 
 
 # ------------------------------------------------------------- estado y respuestas
@@ -624,6 +629,55 @@ def steps_done(state: Json) -> int:
     return sum(1 for s in steps if isinstance(s, dict) and isinstance(s.get("id"), str) and isinstance(s.get("done"), str))
 
 
+def compute_themes(ix: Index, profile: Json) -> list[Json]:
+    """Temas que cruzan ramas (D82): escalas de marcos distintos que miran lo mismo.
+
+    Cada rama da una sola voz por tema (la media de sus escalas en él). Con dos voces o más
+    se dice si coinciden (y a qué altura) o si chocan; con menos, el tema queda sin estado.
+    """
+    cfg = ix.content.get("themes") or {}
+    th = cfg.get("thresholds") or {}
+    scales = profile["scales"]
+    out = []
+    for theme in cfg.get("themes", []):
+        by_lens: dict[str, list[Json]] = {}
+        for d in theme["dims"]:
+            lens = ix.dim_lens.get(d)
+            if lens is not None and d in scales:
+                by_lens.setdefault(lens, []).append({"dim": d, "score": scales[d]})
+        views = []
+        for lens in ix.path:
+            dims = by_lens.get(lens["id"])
+            if not dims:
+                continue
+            total = 0.0
+            for x in dims:
+                total += x["score"]
+            views.append({"lens": lens["id"], "score": total / len(dims), "dims": dims})
+        row: Json = {"id": theme["id"], "views": views, "state": None}
+        if len(views) >= 2:
+            total = 0.0
+            top = bottom = views[0]
+            for v in views:
+                total += v["score"]
+                if v["score"] > top["score"] + EPS:
+                    top = v
+                if v["score"] < bottom["score"] - EPS:
+                    bottom = v
+            mean = total / len(views)
+            spread = top["score"] - bottom["score"]
+            level = "high" if mean >= th["high"] - EPS else "low" if mean <= th["low"] + EPS else "mid"
+            if spread >= th["split"] - EPS:
+                state = "split"
+            elif spread <= th["agree"] + EPS:
+                state = "agree-" + level
+            else:
+                state = "mixed"
+            row.update(mean=mean, spread=spread, level=level, state=state, top=top["lens"], bottom=bottom["lens"])
+        out.append(row)
+    return out
+
+
 def evaluate_prompts(ix: Index, readings: Json) -> list[Json]:
     """Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas."""
     out = []
@@ -705,5 +759,6 @@ def derive(content: Json, state: Json) -> Json:
         "progression": compute_progression(ix, state, answers, nodes, progress, rules),
         "prompts": evaluate_prompts(ix, readings),
         "ideas": evaluate_ideas(ix, profile, progress, readings),
+        "themes": compute_themes(ix, profile),
         "next": next_node(ix, state),
     }

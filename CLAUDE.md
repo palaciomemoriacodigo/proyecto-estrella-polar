@@ -38,5 +38,6 @@ y su porqué: `docs/decisiones.md`.
 - Si cambias el motor, cámbialo en Python **y** en TS, regenera los fixtures con `uv run estrella fixtures` y revisa el diff. Los fixtures `rules-cover-*` se eligen solos para cubrir el máximo de reglas y reflexiones (D23).
 - Cambios pequeños y con tests; el CI tiene que quedar en verde.
 - Una mirada del mundo nueva es un YAML en `content/modifiers/` con crédito verificado y `reflections` (mismo lenguaje que las reglas, `when` opcional).
+- Los temas que cruzan ramas (D82) viven en `content/themes.yaml`: escalas de varias ramas que miran lo mismo, con sus umbrales. Una rama nueva con escalas debería repartirlas entre los temas (o abrir uno); revisa la sección 7 de `docs/calibracion.md`.
 - Cada rama tiene sus ideas para probar y su ejercicio guiado en `content/ideas/<rama>.yaml` (D67): invitaciones, nunca diagnósticos; una rama nueva debe traer las suyas. Se muestran en la recompensa, en la rama y en «Tu plan» (`#/plan`).
 - Un tipo de lectura nuevo se añade al modelo `Reading` (models.py), a `READINGS` (engine.py y engine.ts), a `IMPLEMENTED_READINGS` y como componente en `web/src/ui/`.

@@ -181,4 +181,23 @@ def run(content: dict, players: int = 300) -> str:
         if never:
             w(f"\n⚠ Nunca saltan con jugadores al azar: {', '.join(never)}. Revisa su condición.")
         w("")
+    # 7. Temas que cruzan ramas (D82): en qué estado quedan con la partida completa.
+    themes = (content.get("themes") or {}).get("themes", [])
+    if themes:
+        w("## 7. Temas que cruzan ramas\n")
+        w("Con la partida completa. Con respuestas al azar lo normal es «con matices»; "
+          "si «chocan» pasa mucho del ~20 %, el umbral `split` de `content/themes.yaml` es demasiado bajo.\n")
+        states = ["split", "agree-high", "agree-low", "mixed", "agree-mid"]
+        seen = {th["id"]: Counter() for th in themes}
+        for f in finals:
+            for th in f["themes"]:
+                seen[th["id"]][th["state"]] += 1
+        w("| Tema | Ramas | Chocan | Coinciden alto | Coinciden bajo | Con matices | Coinciden a media altura |")
+        w("| --- | --- | --- | --- | --- | --- | --- |")
+        dim_lens = {d: lens["id"] for lens in reversed(content["lenses"]) if lens["status"] == "active" for d in lens["dimensions"]}
+        for th in themes:
+            n = len({dim_lens[d] for d in th["dims"] if d in dim_lens})
+            cells = " | ".join(f"{seen[th['id']][s] * 100 / players:.0f} %" for s in states)
+            w(f"| `{th['id']}` | {n} | {cells} |")
+        w("")
     return "\n".join(lines)

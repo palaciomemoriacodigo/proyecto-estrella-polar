@@ -47,6 +47,19 @@
   }
 </script>
 
+{#snippet answers(ids: string[])}
+  <ul class="qs">
+    {#each ids as qid}
+      {@const q = ix.questions.get(qid)!}
+      <li>
+        <span>{tx(q.text)}</span>
+        <span class="spread small"><span class="muted">{summary(q)}</span><a href={href({ name: 'question', id: q.id })}>{t('answer.change')}</a></span>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
+
 {#if !lens || !p}
   <p>{t('lens.missing')} <a href={href({ name: 'tree' })}>{t('nav.tree')}</a></p>
 {:else}
@@ -129,15 +142,15 @@
               {t('node.also')} {n.lenses.filter((x) => x !== lens.id).map((x) => tx(ix.lenses.get(x)?.name)).join(' · ')}
             </p>
           {/if}
-          <ul class="qs">
-            {#each n.questions as qid}
-              {@const q = ix.questions.get(qid)!}
-              <li>
-                <span>{tx(q.text)}</span>
-                <span class="spread small"><span class="muted">{summary(q)}</span><a href={href({ name: 'question', id: q.id })}>{t('answer.change')}</a></span>
-              </li>
-            {/each}
-          </ul>
+          <!-- Un nodo encendido guarda sus respuestas plegadas: la página se lee de un vistazo (D83). -->
+          {#if ns.lit}
+            <details class="answers">
+              <summary>{t('lens.answers', { n: ns.answered })}</summary>
+              {@render answers(n.questions)}
+            </details>
+          {:else}
+            {@render answers(n.questions)}
+          {/if}
         </div>
       {/each}
     {/if}
@@ -172,4 +185,10 @@
   .node-head :global(.brazier) { margin: -6px 0 0; }
   .node.lit { box-shadow: inset 0 0 0 2px var(--rc), 0 6px 0 var(--tinta); }
   .also { margin: -4px 0 0; color: var(--escarcha); }
+  .answers summary { cursor: pointer; color: var(--ceniza); font-size: 0.9rem; list-style: none; padding: 2px 0; }
+  .answers summary::before { content: '▸'; display: inline-block; margin-right: 6px; transition: transform 0.2s; }
+  .answers[open] summary::before { transform: rotate(90deg); }
+  .answers summary::-webkit-details-marker { display: none; }
+  .answers[open] summary { margin-bottom: 10px; }
+  @media (prefers-reduced-motion: reduce) { .answers summary::before { transition: none; } }
 </style>

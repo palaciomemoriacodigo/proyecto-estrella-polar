@@ -176,6 +176,12 @@ export interface Modifier {
   reflections: Reflection[];
 }
 
+/** Temas que cruzan ramas (D82): escalas de marcos distintos que miran lo mismo. */
+export interface ThemesCfg {
+  thresholds: { high: number; low: number; agree: number; split: number };
+  themes: { id: string; name: Text; description?: Text | null; dims: string[] }[];
+}
+
 /** Pequeños pasos (Kaizen): no es una rama; sus preguntas nacen de las lecturas. */
 export interface StepsCfg {
   id: string;
@@ -234,6 +240,7 @@ export interface Content {
   steps: StepsCfg;
   ideas?: Idea[];
   exercises?: Exercise[];
+  themes?: ThemesCfg;
   progression: Progression;
   ui: Record<string, Text>;
 }
@@ -337,6 +344,20 @@ export interface ScoreboardReading {
 
 export type Reading = RadarReading | PillarsReading | VennReading | SentenceReading | QuadrantReading | ScoreboardReading;
 
+export type ThemeState = 'agree-high' | 'agree-mid' | 'agree-low' | 'mixed' | 'split';
+
+/** Un tema visto desde cada rama: una voz por rama (la media de sus escalas en el tema). */
+export interface ThemeResult {
+  id: string;
+  views: { lens: string; score: number; dims: { dim: string; score: number }[] }[];
+  state: ThemeState | null;
+  mean?: number;
+  spread?: number;
+  level?: 'high' | 'mid' | 'low';
+  top?: string;
+  bottom?: string;
+}
+
 export interface ProgressionResult {
   xp: number;
   level: string;
@@ -357,5 +378,6 @@ export interface Derived {
   progression: ProgressionResult;
   prompts: FiredRule[];
   ideas: FiredRule[];
+  themes: ThemeResult[];
   next: string | null;
 }

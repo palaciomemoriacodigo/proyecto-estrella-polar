@@ -912,7 +912,99 @@
         }
       ],
       "tensions": []
-    }
+    },
+    "themes": [
+      {
+        "id": "vinculos",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.familia",
+                "score": 90.0
+              },
+              {
+                "dim": "area.pareja",
+                "score": 50.0
+              },
+              {
+                "dim": "area.amistad",
+                "score": 70.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 70.0
+          }
+        ]
+      },
+      {
+        "id": "sentido",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "obra",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.carrera",
+                "score": 40.0
+              },
+              {
+                "dim": "area.crecimiento",
+                "score": 80.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 60.0
+          }
+        ]
+      },
+      {
+        "id": "rumbo",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "disfrute",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.ocio",
+                "score": 20.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 20.0
+          }
+        ]
+      },
+      {
+        "id": "cimientos",
+        "state": null,
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.salud",
+                "score": 30.0
+              },
+              {
+                "dim": "area.dinero",
+                "score": 60.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 45.0
+          }
+        ]
+      }
+    ]
   },
   "state": {
     "answers": {

@@ -88,3 +88,29 @@ def test_every_branch_is_complete_when_the_journey_reaches_its_end():
                     answers[q] = {**_answer(rng, ix.questions[q]), "at": f"{len(answers):04d}"}
             status = e.derive(c, {"seed": 1, "answers": answers, "skipped": []})["progress"][lens["id"]]["status"]
             assert status == "complete", f"{lens['id']} queda {status} al terminarla en el viaje"
+
+
+def test_every_theme_crosses_branches_once_the_journey_is_done():
+    """Con la partida completa, todos los temas tienen dos voces o más (D82)."""
+    import random
+
+    from estrella import engine
+    from estrella.simulate import _answer
+
+    content = compile_content(load())
+    rng = random.Random(4)
+    answers = {q["id"]: {**_answer(rng, q), "at": "2026-01-01T00:00:00Z"} for q in content["questions"]}
+    themes = engine.derive(content, {"answers": answers})["themes"]
+    assert len(themes) == len(content["themes"]["themes"]) >= 5
+    for th in themes:
+        assert th["state"] is not None, th["id"]
+        assert len(th["views"]) >= 2, th["id"]
+
+
+def test_validation_catches_themes_that_do_not_cross_branches():
+    c = load()
+    one = c.themes.themes[0].model_copy(update={"dims": ["area.salud", "area.dinero"]})
+    broken = copy.copy(c)
+    object.__setattr__(broken, "themes", c.themes.model_copy(update={"themes": [one]}))
+    errors, _ = validate(broken)
+    assert any("debe cruzar al menos dos ramas" in err for err in errors)

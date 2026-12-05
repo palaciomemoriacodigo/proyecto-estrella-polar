@@ -819,7 +819,39 @@
     "rules": {
       "coincidences": [],
       "tensions": []
-    }
+    },
+    "themes": [
+      {
+        "id": "vinculos",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "sentido",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "obra",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "rumbo",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "disfrute",
+        "state": null,
+        "views": []
+      },
+      {
+        "id": "cimientos",
+        "state": null,
+        "views": []
+      }
+    ]
   },
   "state": {
     "answers": {},

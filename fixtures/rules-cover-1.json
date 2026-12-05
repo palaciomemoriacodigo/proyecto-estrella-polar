@@ -1634,7 +1634,305 @@
           "vars": {}
         }
       ]
-    }
+    },
+    "themes": [
+      {
+        "bottom": "sdt",
+        "id": "vinculos",
+        "level": "low",
+        "mean": 37.17,
+        "spread": 50.91666666666667,
+        "state": "mixed",
+        "top": "sentido",
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.familia",
+                "score": 70.0
+              },
+              {
+                "dim": "area.pareja",
+                "score": 30.0
+              },
+              {
+                "dim": "area.amistad",
+                "score": 41.5
+              }
+            ],
+            "lens": "rueda",
+            "score": 47.166666666666664
+          },
+          {
+            "dims": [
+              {
+                "dim": "perma.r",
+                "score": 28.600000000000005
+              }
+            ],
+            "lens": "perma",
+            "score": 28.600000000000005
+          },
+          {
+            "dims": [
+              {
+                "dim": "sdt.vinculo",
+                "score": 15.75
+              }
+            ],
+            "lens": "sdt",
+            "score": 15.75
+          },
+          {
+            "dims": [
+              {
+                "dim": "sentido.vivir",
+                "score": 66.66666666666667
+              }
+            ],
+            "lens": "sentido",
+            "score": 66.66666666666667
+          },
+          {
+            "dims": [
+              {
+                "dim": "vida.amistad",
+                "score": 27.666666666666668
+              }
+            ],
+            "lens": "eudaimonia",
+            "score": 27.666666666666668
+          }
+        ]
+      },
+      {
+        "bottom": "sentido",
+        "id": "sentido",
+        "level": "high",
+        "mean": 68.21666666666667,
+        "spread": 8.766666666666652,
+        "state": "agree-high",
+        "top": "perma",
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "perma.m",
+                "score": 72.6
+              }
+            ],
+            "lens": "perma",
+            "score": 72.6
+          },
+          {
+            "dims": [
+              {
+                "dim": "sentido.crear",
+                "score": 64.33333333333334
+              },
+              {
+                "dim": "sentido.actitud",
+                "score": 63.333333333333336
+              }
+            ],
+            "lens": "sentido",
+            "score": 63.83333333333334
+          }
+        ]
+      },
+      {
+        "bottom": "rueda",
+        "id": "obra",
+        "level": "mid",
+        "mean": 49.770833333333336,
+        "spread": 57.5,
+        "state": "split",
+        "top": "eudaimonia",
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.carrera",
+                "score": 0.0
+              },
+              {
+                "dim": "area.crecimiento",
+                "score": 25.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 12.5
+          },
+          {
+            "dims": [
+              {
+                "dim": "perma.a",
+                "score": 52.333333333333336
+              }
+            ],
+            "lens": "perma",
+            "score": 52.333333333333336
+          },
+          {
+            "dims": [
+              {
+                "dim": "sdt.competencia",
+                "score": 64.25
+              }
+            ],
+            "lens": "sdt",
+            "score": 64.25
+          },
+          {
+            "dims": [
+              {
+                "dim": "vida.oficio",
+                "score": 70.0
+              }
+            ],
+            "lens": "eudaimonia",
+            "score": 70.0
+          }
+        ]
+      },
+      {
+        "bottom": "sdt",
+        "id": "rumbo",
+        "level": "low",
+        "mean": 37.5,
+        "spread": 34.0,
+        "state": "mixed",
+        "top": "flow",
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "sdt.autonomia",
+                "score": 21.0
+              }
+            ],
+            "lens": "sdt",
+            "score": 21.0
+          },
+          {
+            "dims": [
+              {
+                "dim": "flow.metas",
+                "score": 15.0
+              },
+              {
+                "dim": "flow.control",
+                "score": 95.0
+              }
+            ],
+            "lens": "flow",
+            "score": 55.0
+          },
+          {
+            "dims": [
+              {
+                "dim": "vida.juicio",
+                "score": 36.5
+              }
+            ],
+            "lens": "eudaimonia",
+            "score": 36.5
+          }
+        ]
+      },
+      {
+        "bottom": "rueda",
+        "id": "disfrute",
+        "level": "high",
+        "mean": 66.12222222222222,
+        "spread": 47.33333333333333,
+        "state": "mixed",
+        "top": "flow",
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.ocio",
+                "score": 40.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 40.0
+          },
+          {
+            "dims": [
+              {
+                "dim": "perma.p",
+                "score": 76.66666666666666
+              },
+              {
+                "dim": "perma.e",
+                "score": 65.4
+              }
+            ],
+            "lens": "perma",
+            "score": 71.03333333333333
+          },
+          {
+            "dims": [
+              {
+                "dim": "flow.reto",
+                "score": 100.0
+              },
+              {
+                "dim": "flow.foco",
+                "score": 83.5
+              },
+              {
+                "dim": "flow.feedback",
+                "score": 78.5
+              }
+            ],
+            "lens": "flow",
+            "score": 87.33333333333333
+          }
+        ]
+      },
+      {
+        "bottom": "eudaimonia",
+        "id": "cimientos",
+        "level": "high",
+        "mean": 72.5,
+        "spread": 45.0,
+        "state": "mixed",
+        "top": "rueda",
+        "views": [
+          {
+            "dims": [
+              {
+                "dim": "area.salud",
+                "score": 100.0
+              },
+              {
+                "dim": "area.dinero",
+                "score": 90.0
+              }
+            ],
+            "lens": "rueda",
+            "score": 95.0
+          },
+          {
+            "dims": [
+              {
+                "dim": "vida.habito",
+                "score": 80.0
+              },
+              {
+                "dim": "vida.medida",
+                "score": 20.0
+              }
+            ],
+            "lens": "eudaimonia",
+            "score": 50.0
+          }
+        ]
+      }
+    ]
   },
   "state": {
     "answers": {

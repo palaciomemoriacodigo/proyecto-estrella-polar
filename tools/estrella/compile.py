@@ -72,6 +72,8 @@ def compile_content(c: Content) -> dict:
         # Ideas y ejercicios de todas las ramas, cada uno con su rama (D67).
         "ideas": [{**_dump(i), "lens": f.lens} for f in sorted(c.ideas, key=lambda f: f.lens) for i in f.ideas],
         "exercises": [{**_dump(f.exercise), "lens": f.lens} for f in sorted(c.ideas, key=lambda f: f.lens) if f.exercise],
+        # Temas que cruzan ramas (D82).
+        "themes": _dump(c.themes),
         "progression": _dump(c.progression),
         "ui": {k: _dump(v) for k, v in sorted(c.ui.strings.items())},
     }
