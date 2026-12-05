@@ -8,6 +8,7 @@ Guía para probar Estrella Polar con 5–10 personas antes de dar la v1.0 por ce
 2. **¿Sirve?** Si al terminar una rama, la vista cenital o los pequeños pasos le dicen algo útil a la persona sobre su vida o sobre una decisión.
 3. **¿Suena bien?** Si las preguntas y los textos suenan a espejo y no a diagnóstico, y si alguna resulta incómoda, confusa o repetida.
 4. **¿Engancha?** Si dan ganas de volver: XP, logros, la estrella y el rumbo.
+5. **¿Las preguntas a su medida se sienten como interés o como insistencia?** Si se entiende por qué llegan, si lo que el juego devuelve se siente propio y si son demasiadas (base y límites en `docs/profundizacion.md`).
 
 ## A quién invitar
 
@@ -36,6 +37,14 @@ Pide que piensen en voz alta. Intervén lo menos posible: si preguntan «¿y aho
 | 6 | «Busca una vista que lo junte todo.» | ¿Encuentran la vista cenital? ¿Qué coincidencia o tensión les llama la atención? |
 | 7 | «Proponte un pequeño paso.» | ¿Entienden las preguntas pequeñas? ¿El paso que escriben es de verdad pequeño? |
 | 8 | (Si tienen una decisión) «Juega Tres vidas posibles.» | ¿Imaginan tres vidas distintas? ¿La tabla les ayuda o les agobia? |
+| 9 | (Cuando salga una pregunta con el distintivo «A tu medida») «Cuéntame qué te está preguntando y por qué crees que te lo pregunta.» | ¿Leen de qué respuesta nace y el porqué? ¿La contestan o la saltan? Cuenta cuántas reciben en la sesión. |
+| 10 | (Tras ellas, en la recompensa) «Lee “Lo que he entendido”.» | ¿Se reconocen en la frase o les suena a frase hecha? Apunta la frase exacta si no encaja. |
+| 11 | (Si llegan a un plan) «Guárdalo como pequeño paso.» | ¿Entienden «si aparece…, entonces…»? ¿Es algo que harían de verdad esta semana? |
+| 12 | «Abre Ajustes y mira “El juego se adapta a ti”.» | ¿Lo que ha notado les parece cierto? ¿Les tranquiliza o les incomoda que el juego mire cómo juegan? |
+
+Las preguntas a medida dependen de lo que cada persona responda: no las fuerces. Si a alguien no le sale ninguna en la sesión, apúntalo también.
+
+La nota de cuidado (la que aparece cuando casi todo sale muy bajo) no se prueba con personas: su texto se revisa en frío.
 
 Si la persona se incomoda con algo, para, quita importancia y pasa a otra cosa. Apunta qué fue.
 
@@ -47,6 +56,8 @@ Si la persona se incomoda con algo, para, quita importancia y pasa a otra cosa. 
 4. ¿Algo te sonó a test o a que te estaban juzgando?
 5. ¿Volverías a abrirlo? ¿Cuándo o para qué?
 6. Del 1 al 5, ¿cuánto te ha servido? ¿Qué lo subiría un punto?
+7. De las preguntas «a tu medida», ¿alguna sobraba? ¿Habrías querido más, menos o las mismas?
+8. Lo que el juego te devolvió con tus palabras, ¿lo sentiste tuyo?
 
 ## Cómo apuntarlo
 
@@ -64,6 +75,8 @@ Los ids de las preguntas están en `content/questions/*.yaml`; también se ven e
 - **Una regla que «no me pega»:** si varias personas no se reconocen en una coincidencia o tensión, endurécela o quítala (ver la guía de calibración en `CLAUDE.md`).
 - **Algo que nadie encuentra:** es un problema de interfaz, no de contenido; anótalo como tal.
 - **Una lectura que no se entiende:** suele bastar con mejorar sus `labels`, `explanations` o `reflections` en el YAML de la rama.
+- **Una pregunta a tu medida que sobra, no se entiende o llega a demasiada gente:** se corrige en `content/followups.yaml` (su texto, su `why`, su umbral o se quita). Después, mira la carga por jugador en la sección 8 de `docs/calibracion.md`.
+- **Un reflejo que suena a frase hecha:** tiene que contener algo que solo esa persona respondió; si no, se reescribe.
 - Apunta las decisiones nuevas en `docs/decisiones.md`.
 
 ## Para dar la v1.0 por cerrada
@@ -73,3 +86,6 @@ Los ids de las preguntas están en `content/questions/*.yaml`; también se ven e
 - [ ] Ninguna pregunta ha incomodado a más de una persona sin haberse cambiado.
 - [ ] La mayoría sabe decir para qué sirve el juego (pregunta final 1).
 - [ ] Los textos en borrador están revisados (preguntas, lecturas, reglas, miradas, pasos y rumbos).
+- [ ] La mayoría siente como propio lo que el juego le devuelve tras las preguntas a su medida (pregunta final 8).
+- [ ] Nadie ha recibido más preguntas a su medida de las que quería sin poder dejarlas para después (pregunta final 7).
+- [ ] Están cerradas las decisiones y revisiones de `docs/revision.md`.

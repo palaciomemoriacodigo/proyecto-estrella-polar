@@ -87,4 +87,4 @@ Estrella Polar no está afiliado a ninguno de ellos (ver [NOTICE.md](NOTICE.md))
 La licencia MIT cubre solo el código; el contenido escrito tiene su propia
 licencia y el material de terceros conserva la suya.
 
-Documentación: [definición del proyecto](docs/definicion.md) · [decisiones](docs/decisiones.md) · [contribuir](CONTRIBUTING.md)
+Documentación: [definición del proyecto](docs/definicion.md) · [decisiones](docs/decisiones.md) · [qué queda por revisar](docs/revision.md) · [contribuir](CONTRIBUTING.md)
