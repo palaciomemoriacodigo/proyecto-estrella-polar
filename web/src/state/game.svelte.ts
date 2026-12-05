@@ -42,6 +42,19 @@ class Game {
     else delete s.focus;
   }
 
+  /** La adaptación a tu forma de jugar (D88): encendida salvo que la apagues. */
+  setAdapt(on: boolean) {
+    const s = this.state!.settings;
+    if (on) delete s.adapt;
+    else s.adapt = false;
+  }
+
+  /** Una sugerencia del búho que no quieres: no vuelve a salir. */
+  dismissHint(id: string) {
+    const s = this.state!.settings;
+    if (!(s.hints ?? []).includes(id)) s.hints = [...(s.hints ?? []), id];
+  }
+
   setSound(on: boolean) {
     const s = this.state!.settings;
     if (on) s.sound = true;

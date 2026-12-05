@@ -34,6 +34,13 @@ HALF = fixture_state("all-lenses-half")
 # A la Rueda le falta su último nodo: al contestarlo, la recompensa enseña la lectura completa (D80).
 RUEDA_LAST = ("q.rueda.familia", "q.rueda.pareja", "q.rueda.amistad", "q.rueda.ocio")
 ALMOST = {**FULL, "answers": {k: v for k, v in FULL["answers"].items() if k not in RUEDA_LAST}}
+# Quien matiza casi todo: al encender un nodo, el búho ofrece dejar el cuadro abierto (D88).
+NOTES = {**ALMOST, "notes": {**ALMOST.get("notes", {}), **{k: "Depende de la semana." for k in ALMOST["answers"]}}}
+# Con pasos cumplidos y cómo fueron: «Ajustes» enseña lo que el juego ha notado (D88).
+TRIED = {**FULL, "steps": [
+    {"id": "s1", "text": "Una semana de prueba", "prompt": "i.erizo.foco", "created": "2026-01-02T00:00:00Z", "done": "2026-01-09T00:00:00Z"},
+    {"id": "s2", "text": "Otra semana", "prompt": "i.vida.habito", "created": "2026-01-10T00:00:00Z", "done": "2026-01-17T00:00:00Z"},
+], "notes": {**FULL.get("notes", {}), "paso:s1": "bien", "paso:s2": "no"}}
 ROUTES = [
     ("portada", None, ""),
     ("portada: rumbo y estilo", None, "click:.primary.big"),
@@ -49,8 +56,11 @@ ROUTES = [
     # Se responde hasta encender el nodo: la pantalla de recompensa con su idea y sus logros.
     ("recompensa", {**fixture_state("first-node-lit"), "seenAchievements": []}, "answer:#/viaje"),
     ("recompensa con la lectura de la rama", ALMOST, "answer:#/rama/rueda/subir expect:.reveal"),
+    ("recompensa: el búho ha notado que matizas", NOTES, "answer:#/rama/rueda/subir expect:.noticed button"),
     *[(f"rama {x}", FULL, f"#/rama/{x}") for x in ["rueda", "ikigai", "erizo", "circulo", "perma", "sdt", "flow", "genio", "odisea", "sentido", "estoico", "eudaimonia"]],
     ("rama con las respuestas de un nodo abiertas", FULL, "#/rama/perma click:.answers summary"),
+    ("ajustes con lo que el juego ha notado", TRIED, "#/ajustes expect:.seen li"),
+    ("plan adaptado a lo que te sirvió", TRIED, "#/plan"),
     ("cenital", FULL, "#/cenital"),
     ("cenital con un tema abierto rama a rama", FULL, "#/cenital click:.themes .by-lens summary"),
     ("cenital vacía", {**FULL, "answers": {}}, "#/cenital"),

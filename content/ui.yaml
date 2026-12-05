@@ -54,6 +54,8 @@ strings:
   plan.why.focus: { es: "Porque {group} es tu rumbo", en: "Because {group} is your heading" }
   plan.why.top: { es: "Porque es lo que más destaca de tus respuestas", en: "Because it stands out most in your answers" }
   plan.why.quick: { es: "Para empezar hoy: son unos minutos", en: "To start today: it takes a few minutes" }
+  plan.why.worked: { es: "Porque lo de {lens} te sirvió", en: "Because the {lens} idea worked for you" }
+  plan.why.usual: { es: "Porque es del tamaño que sueles proponerte", en: "Because it's the size you usually take on" }
   plan.why.finding: { es: "Porque sale de un hallazgo de tu vista cenital", en: "Because it comes from a finding in your overview" }
   plan.findings: { es: Lo que proponen tus hallazgos, en: What your findings suggest }
   plan.regions: { es: Región a región, en: Region by region }
@@ -113,6 +115,34 @@ strings:
   tree.here: { es: "Estás en {region}, en la rama {branch}.", en: "You are in {region}, on the {branch} branch." }
   tree.locate: { es: "Ver {region} en el mapa", en: "Show {region} on the map" }
   guide.hello: { es: "¿Subimos juntos?", en: "Shall we climb together?" }
+  # El juego se adapta a ti (D88). BORRADOR pendiente de revisión.
+  adapt.title: { es: El juego se adapta a ti, en: The game adapts to you }
+  adapt.help: { es: "Mira lo que respondes y cómo juegas (si matizas, qué te propones, cómo te fue) para elegir qué decirte y qué proponerte antes. Se calcula en tu navegador con lo que ya guarda tu partida: nada sale de aquí.", en: "It looks at what you answer and how you play (whether you add nuance, what you take on, how it went) to choose what to tell you and what to suggest first. It is computed in your browser from what your save already holds: nothing leaves this device." }
+  adapt.on: { es: Que se adapte, en: Adapt }
+  adapt.off: { es: Igual para todos, en: Same for everyone }
+  adapt.seen: { es: Lo que ha notado, en: What it has noticed }
+  adapt.seen.none: { es: "Aún es pronto. Cuando juegues un poco más, aquí verás qué ha notado y qué cambia con ello.", en: "It's early. Play a bit more and you'll see here what it has noticed and what changes because of it." }
+  adapt.seen.notes.often: { es: "Matizas a menudo: el búho te ofrece dejar el cuadro de matizar siempre abierto.", en: "You often add nuance: the owl offers to keep the nuance box always open." }
+  adapt.seen.notes.never: { es: "Tienes el cuadro de matizar siempre abierto y llevas un tiempo sin usarlo: el búho te ofrece recogerlo.", en: "The nuance box is always open and you haven't used it for a while: the owl offers to tuck it away." }
+  adapt.seen.sources: { es: "Sueles abrir las fuentes del Grimorio: «Para profundizar» te espera abierto en tu plan.", en: "You tend to open the Grimoire's sources: “Further reading” waits open in your plan." }
+  adapt.seen.effort.minutos: { es: "Sueles proponerte cosas de unos minutos: tu plan las pone antes.", en: "You usually take on things that take a few minutes: your plan shows them first." }
+  adapt.seen.effort.rato: { es: "Sueles proponerte cosas de un rato: tu plan las pone antes.", en: "You usually take on things that take a while: your plan shows them first." }
+  adapt.seen.effort.semana: { es: "Sueles proponerte cosas de una semana: tu plan las pone antes.", en: "You usually take on week-long things: your plan shows them first." }
+  adapt.seen.worked: { es: "Lo que probaste de {lens} te sirvió: tu plan trae antes las ideas de esa rama.", en: "What you tried from {lens} worked: your plan brings that branch's ideas up." }
+  adapt.seen.not: { es: "Lo que probaste de {lens} no te encajó: sus ideas bajan en tu plan.", en: "What you tried from {lens} didn't fit: its ideas move down in your plan." }
+  adapt.seen.pace: { es: "Llevas {n} nodos de una sentada: el búho te recuerda de vez en cuando que el mapa no se va.", en: "You've lit {n} nodes in one sitting: the owl reminds you now and then that the map isn't going anywhere." }
+  adapt.kicker: { es: El búho ha notado, en: The owl has noticed }
+  adapt.no: { es: "No, gracias", en: "No, thanks" }
+  adapt.style.cronista: { es: "Matizas a menudo. ¿Te dejo el cuadro de matizar siempre abierto?", en: "You often add nuance. Shall I keep the nuance box always open?" }
+  adapt.style.cronista.yes: { es: "Sí, déjalo abierto", en: "Yes, keep it open" }
+  adapt.style.equilibrado: { es: "Llevas un tiempo sin matizar. ¿Recojo el cuadro? Seguirá a un toque, en «Matizar».", en: "You haven't added nuance for a while. Shall I tuck the box away? It stays one tap away, under “Add nuance”." }
+  adapt.style.equilibrado.yes: { es: "Sí, recógelo", en: "Yes, tuck it away" }
+  adapt.theme: { es: "Con esto ya puedo cruzar «{theme}» entre tus ramas. Míralo cuando quieras en la vista cenital.", en: "With this I can now cross “{theme}” between your branches. Look at it whenever you like in the overview." }
+  adapt.echo: { es: "Vuelve a salir «{item}»: ya lo has elegido en {n} preguntas distintas.", en: "“{item}” comes up again: you've now chosen it in {n} different questions." }
+  adapt.pace: { es: "Llevas {n} nodos de una sentada. El mapa no se va: lo que has visto también necesita reposar.", en: "You've lit {n} nodes in one sitting. The map isn't going anywhere: what you've seen needs time to settle too." }
+  tree.back: { es: "Han pasado {n} días. Lo último que encendiste fue «{node}», en {lens}.", en: "It's been {n} days. The last thing you lit was “{node}”, in {lens}." }
+  tree.back.short: { es: "{n} días fuera · lo último: «{node}»", en: "{n} days away · last: “{node}”" }
+  tree.back.plain: { es: "Han pasado {n} días. Sigues donde lo dejaste.", en: "It's been {n} days. You are where you left off." }
   settings.sound: { es: Sonido, en: Sound }
   settings.sound.help: { es: "Efectos cortos al responder, encender nodos y subir de nivel. Apagados salvo que los enciendas.", en: "Short effects when answering, lighting nodes and levelling up. Off unless you turn them on." }
   settings.sound.off: { es: Sin sonido, en: No sound }

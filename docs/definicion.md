@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 5 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D87) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D88) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -379,6 +379,26 @@ Además de reflejar, el juego **propone**: cada rama tiene ideas concretas para 
 - **Fuentes (D69):** las ideas y ejercicios que se apoyan en una práctica publicada la enlazan («Para saber más»), verificada antes de añadirla.
 - **¿Cómo te fue? (D68):** al cumplir un paso nacido de una idea, «Me sirvió / A medias / No encajó» lleva a repetirlo más grande, más pequeño o a otra idea de la misma rama.
 
+## El juego se adapta a ti (D88)
+
+Además de lo que ya sale de las respuestas (lecturas, reglas, temas, ideas), el juego mira **cómo se usa** y cambia con ello lo que dice y lo que propone. Son funciones puras sobre lo que la partida ya guarda (`web/src/lib/adapt.ts`, con tests): las fechas de las respuestas, los matices, los pasos propuestos y cumplidos con su «¿cómo te fue?» y las fuentes abiertas. Sin red, sin IA y sin guardar perfiles.
+
+| Señal | Qué cambia |
+| --- | --- |
+| Matizas a menudo (4 de cada 10 de tus últimas respuestas) sin el cuadro siempre abierto | En la recompensa, el búho ofrece el estilo Cronista. A la inversa, con el cuadro abierto y 12 respuestas sin usarlo, ofrece Equilibrado. Solo ofrece; un «no» se recuerda |
+| Lo que eliges se repite (un mismo elemento en 3 preguntas distintas o más) | El búho lo devuelve al encender el nodo: «Vuelve a salir «enseñar»…» |
+| Un nodo hace que un tema ya se pueda cruzar entre ramas (D82) | El búho lo avisa y enlaza la vista cenital |
+| El tamaño de lo que te propones (minutos, rato, semana; cumplido cuenta doble) | Tu plan sube las ideas de ese tamaño y lo usa en «Por dónde empezar» |
+| Cómo te fue con las ideas de cada rama («Me sirvió», «No encajó») | Suben o bajan las ideas de esa rama; «Por dónde empezar» dice «Porque lo de … te sirvió» |
+| Cinco nodos o más de una sentada (respuestas con menos de 30 minutos entre sí) | El búho recuerda, cada cinco, que el mapa no se va |
+| Tres días o más sin jugar | El árbol saluda con los días y el último nodo encendido |
+| Por dónde vas en el viaje | «Tu plan» abre esa región (si no hay rumbo) |
+| Sueles abrir las fuentes del Grimorio | «Para profundizar» espera abierto en tu plan |
+
+- **Como mucho una cosa por recompensa**, en un panel aparte («El búho ha notado»), por este orden: oferta de estilo, tema cruzado, eco, ritmo.
+- **A la vista y apagable:** en Ajustes, «El juego se adapta a ti» lista lo que ha notado y qué cambia con ello, y permite dejarlo «igual para todos» (`settings.adapt: false`). Las ofertas rechazadas se guardan en `settings.hints`. Los dos son ajustes opcionales: no cambian el formato del estado (D28).
+- **Lo que no hace:** no cambia el orden del viaje (D76), ni las puntuaciones, ni las lecturas, y no saca conclusiones sobre la persona: solo ordena y elige entre lo que ya existe.
+
 ## Catálogo de reglas
 
 Cada regla es una condición declarativa sobre el perfil y las lecturas, más un texto con huecos. Solo se evalúa si todas sus ramas tienen al menos resultado provisional, y se muestran como mucho 3 coincidencias y 3 tensiones, por prioridad. Los textos describen, nunca prescriben.
@@ -451,7 +471,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Pequeños pasos | `#/pasos` | Preguntas pequeñas nacidas de tus lecturas, hasta 3 pasos en marcha («Hecho» o «Dejarlo», sin culpa) y bitácora de pasos cumplidos (D26) |
 | Tu plan | `#/plan` | Ideas para probar por región, pasos en marcha que salen de ellas, ejercicios guiados y lecturas para profundizar (D67) |
 | Ejercicio guiado | `#/ejercicio/<id>` | Pasos numerados con espacio para escribir, guardados en la partida; imprimible (D67) |
-| Ajustes | `#/ajustes` | Rumbo, estilo, exportar, importar, idioma y borrar todo (con confirmación) |
+| Ajustes | `#/ajustes` | Rumbo, estilo, «El juego se adapta a ti» (qué ha notado y apagarlo, D88), exportar, importar, idioma y borrar todo (con confirmación) |
 | Vista cenital | `#/cenital` | Ramas con lectura, coincidencias, tensiones, temas que cruzan ramas (D82), miradas del mundo, una línea por rama, perfil común y últimos matices; tarjeta resumen descargable (PNG) e imprimir o guardar en PDF |
 
 La recompensa de nodo muestra el nodo encendido y su lore, la XP ganada, las ramas que avanzaron (antes → después), el nivel nuevo y los logros desbloqueados. Si el nodo deja terminada una rama (completa y con todos sus nodos encendidos), enseña ahí mismo su lectura: el dibujo hecho con las respuestas, una línea de resumen y el enlace para verla con detalle (D80).
@@ -640,7 +660,7 @@ proyecto-estrella-polar/
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
-- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 51 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 54 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
 - **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 

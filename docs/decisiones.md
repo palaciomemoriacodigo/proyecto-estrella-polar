@@ -921,3 +921,18 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 
 **Por qué.** El Diario pasa de unos 4.200 px a unos 3.300 px con todo abierto, y lo que es del jugador deja de estar escondido detrás de lo que es del juego.
 
+## D88 · El juego se adapta a quien lo juega
+
+**Contexto.** Lo que el juego decía ya dependía de las respuestas (lecturas, reglas, temas, ideas con condición), pero **cómo** lo decía y en qué orden era igual para todos: el mismo búho, el mismo plan ordenado por una prioridad fija y las mismas pantallas para quien escribe en cada pregunta y para quien no escribe nunca, para quien vuelve a diario y para quien vuelve al mes. La petición es explícita: tiene que adaptarse a cada persona según lo que responde y según cómo lo usa.
+
+**Decisión.**
+- **Una capa propia**, `web/src/lib/adapt.ts`: funciones puras (contenido, estado, derivado, ahora) que leen lo que la partida ya guarda y devuelven señales (`usage`) y decisiones (`styleHint`, `paceHint`, `rankIdeas`, `bestLens`, `echo`, `crossedNow`, `welcomeBack`). No vive en el motor: depende del reloj y decide presentación, como ya hacía `ui/ideas.ts`. Tiene tests con contenido sintético.
+- **Señales:** matices en las últimas 12 respuestas; nodos encendidos en la sentada (respuestas con menos de 30 minutos entre sí); días desde la última respuesta o paso; tamaño de lo que te propones (un paso cumplido cuenta doble); cómo te fue con las ideas de cada rama (+2 «me sirvió», +1 cumplido o a medias, −2 «no encajó»); fuentes abiertas.
+- **Qué cambia** (tabla completa en `docs/definicion.md`): el búho ofrece Cronista a quien matiza y Equilibrado a quien tiene el cuadro abierto y no lo usa; devuelve lo que se repite en lo que eliges; avisa cuando un nodo deja cruzar un tema; recuerda el ritmo en sentadas largas; saluda al volver tras tres días. «Tu plan» ordena las ideas por su prioridad más lo aprendido (+8 por tu tamaño, hasta +12 o −18 por cómo te fue con esa rama), explica el porqué en «Por dónde empezar», abre la región por la que vas y deja «Para profundizar» abierto a quien abre las fuentes.
+- **Reglas de la casa.** Como mucho una cosa por recompensa y en un panel aparte, para que se distinga de lo que es el juego. Ofrece, nunca cambia solo: el estilo se cambia con un botón y un «no» no vuelve a preguntarse (`settings.hints`). Todo lo que ha notado se lee en Ajustes, con su consecuencia, y se puede apagar (`settings.adapt: false`). Son ajustes opcionales: no suben el formato del estado (D28).
+- **Lo que no toca:** el orden del viaje (D76), las puntuaciones, las lecturas ni el motor. No infiere nada sobre la persona: solo ordena y elige entre lo que ya existe, con umbrales fijos.
+
+**Por qué.** Es adaptación de verdad sin romper las tres restricciones: 0 €, sin IA y sin que nada salga del navegador. Y es explicable: cada cambio tiene una señal contable detrás que el jugador puede leer.
+
+**Pendiente de revisión.** Todos los textos `adapt.*`, `tree.back*`, `plan.why.worked` y `plan.why.usual` de `content/ui.yaml`, y los umbrales (40 % de matices, 12 respuestas, 3 repeticiones, 5 nodos, 3 días).
+

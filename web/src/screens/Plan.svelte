@@ -13,6 +13,7 @@
   import IdeaCard from '../ui/IdeaCard.svelte';
   import StepOutcome from '../ui/StepOutcome.svelte';
   import { exerciseDone, findingIdeas, fromIdea, outcomeOf, shownIdeas, startHere } from '../ui/ideas';
+  import { learned } from '../ui/adaptive';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
@@ -35,6 +36,15 @@
       })
       .filter((r) => r.ideas.length || r.exercises.length),
   );
+  // Qué región se abre al entrar (D88): tu rumbo; si no, la región por la que vas en el viaje;
+  // si no, la primera. Y «Para profundizar» espera abierto a quien suele abrir las fuentes.
+  const openRegion = $derived.by(() => {
+    const has = (id: string | undefined) => !!id && regions.some((r) => r.group.id === id);
+    const u = learned();
+    const here = u ? content.lenses.find((l) => l.nodes.some((n) => n.id === d.next))?.group : undefined;
+    return has(focus) ? focus : has(here) ? here : regions[0]?.group.id;
+  });
+  const reader = $derived((learned()?.sources ?? 0) >= 2);
   // Lecturas: el crédito de cada rama que ya te propone algo (siempre desbloqueado).
   const reading = $derived(
     content.lenses.filter((l) => ideas.some((x) => x.lens === l.id) && l.credits.links.length),
@@ -141,8 +151,8 @@
     {#each regions as r, k (r.group.id)}
       {@const rest = r.ideas.filter((x) => !startIds.has(x.id))}
       {@const more = rest.length - SHOW}
-      <!-- Cada región se pliega: abierta la de tu rumbo (o la primera). -->
-      <details class="region" style:--c={r.group.color} open={focus ? r.group.id === focus : k === 0}>
+      <!-- Cada región se pliega: abierta la de tu rumbo, la del viaje o la primera (D88). -->
+      <details class="region" style:--c={r.group.color} open={r.group.id === openRegion}>
         <summary>
           <span class="r-name">{tx(r.group.name)}</span>
           <span class="r-count small">{r.exercises.length === 1 ? t('plan.region.count.one', { n: rest.length }) : t('plan.region.count', { n: rest.length, m: r.exercises.length })}</span>
@@ -180,7 +190,7 @@
     {/each}
 
     {#if reading.length || practices.length}
-      <details class="deeper-box">
+      <details class="deeper-box" open={reader}>
         <summary><Icon name="grimorio" size={20} /> <span>{t('plan.deeper')}</span> <span class="r-count small">{t('plan.deeper.count', { n: reading.length + practices.length })}</span></summary>
         {#if practices.length}
           <h3 class="ex-title">{t('plan.practices')}</h3>

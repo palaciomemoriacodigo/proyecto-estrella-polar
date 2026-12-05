@@ -77,6 +77,12 @@ describe('estado', () => {
     expect(parseState({ ...base, settings: { ...base.settings, motion: 'on' } }).settings.motion).toBe('on');
     expect(parseState({ ...base, settings: { ...base.settings, motion: 'quizá' } }).settings).not.toHaveProperty('motion');
     expect(parseState(base).settings).not.toHaveProperty('motion');
+    // La adaptación (D88): solo se guarda si se apaga, y las sugerencias rechazadas, como lista de textos.
+    expect(parseState(base).settings).not.toHaveProperty('adapt');
+    expect(parseState({ ...base, settings: { ...base.settings, adapt: false } }).settings.adapt).toBe(false);
+    expect(parseState({ ...base, settings: { ...base.settings, adapt: 'no' } }).settings).not.toHaveProperty('adapt');
+    expect(parseState({ ...base, settings: { ...base.settings, hints: ['style:cronista', 7] } }).settings.hints).toEqual(['style:cronista']);
+    expect(parseState(base).settings).not.toHaveProperty('hints');
   });
 
   it('repara campos corruptos sin perder lo válido', () => {

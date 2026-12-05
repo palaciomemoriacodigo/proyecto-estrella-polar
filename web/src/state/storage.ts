@@ -94,6 +94,8 @@ export function parseState(raw: unknown): PlayerState {
       ...(settings.sound === true ? { sound: true } : {}),
       ...(Array.isArray(settings.gear) ? { gear: strList(settings.gear) } : {}),
       ...(settings.motion === 'on' || settings.motion === 'off' ? { motion: settings.motion } : {}),
+      ...(settings.adapt === false ? { adapt: false as const } : {}),
+      ...(Array.isArray(settings.hints) && settings.hints.length ? { hints: strList(settings.hints) } : {}),
     },
     seed: typeof s.seed === 'number' && Number.isInteger(s.seed) ? s.seed : randomSeed(),
     answers: Object.fromEntries(

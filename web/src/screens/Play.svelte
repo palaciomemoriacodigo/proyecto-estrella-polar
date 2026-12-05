@@ -13,6 +13,9 @@
   import Brazier from '../ui/Brazier.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
   import { shownIdeas } from '../ui/ideas';
+  import { learned } from '../ui/adaptive';
+  import { crossedNow, echo, paceHint, styleHint } from '../lib/adapt';
+  import { itemName } from '../ui/names';
   import ReadingView from '../ui/ReadingView.svelte';
   import { summarize } from '../ui/summary';
   import SceneStrip from '../ui/SceneStrip.svelte';
@@ -212,6 +215,34 @@
     return t('guide.progress');
   });
 
+  // Lo que el búho ha notado de ti en este nodo (D88): como mucho una cosa, la que más pesa.
+  // Una oferta de cambiar de estilo, un tema que ya se puede cruzar, algo que se repite o el ritmo.
+  type Noticed =
+    | { kind: 'style'; to: 'cronista' | 'equilibrado' }
+    | { kind: 'theme'; name: string }
+    | { kind: 'echo'; item: string; times: number }
+    | { kind: 'pace'; nodes: number };
+  let styleAnswered = $state(false);
+  const noticed = $derived.by((): Noticed | null => {
+    if (!after || !before || !nodeLit) return null;
+    const u = learned();
+    if (!u) return null;
+    const to = styleHint(u, game.state!.settings.style, game.state!.settings.hints);
+    if (!styleAnswered && (to === 'cronista' || to === 'equilibrado')) return { kind: 'style', to };
+    const theme = crossedNow(before.themes ?? [], after.themes ?? [])[0];
+    const cfg = theme && content.themes?.themes.find((x) => x.id === theme.id);
+    if (cfg) return { kind: 'theme', name: tx(cfg.name) };
+    const again = node ? echo(content, game.state!, node.id) : null;
+    if (again) return { kind: 'echo', item: itemName(again.catalog, again.item).toLowerCase(), times: again.times };
+    if (paceHint(u)) return { kind: 'pace', nodes: u.sessionNodes };
+    return null;
+  });
+  function takeStyle(to: 'cronista' | 'equilibrado', yes: boolean) {
+    if (yes) game.state!.settings.style = to;
+    else game.dismissHint(`style:${to}`);
+    styleAnswered = true;
+  }
+
   // Sonido de la recompensa (si está encendido) y rastro para que el búho camine en el mapa.
   $effect(() => {
     if (!finished) return;
@@ -366,6 +397,26 @@
     {#if owlLine}
       <div class="owl-says"><Say mood={nodeLit ? 'happy' : 'idle'} size={54}><p>{owlLine}</p></Say></div>
     {/if}
+    {#if noticed}
+      <!-- El juego se adapta a ti (D88): lo que ha notado en lo que respondes o en cómo juegas. -->
+      <aside class="panel noticed" aria-label={t('adapt.kicker')}>
+        <p class="noticed-kicker">{t('adapt.kicker')}</p>
+        {#if noticed.kind === 'style'}
+          <p>{noticed.to === 'cronista' ? t('adapt.style.cronista') : t('adapt.style.equilibrado')}</p>
+          <div class="row">
+            <button onclick={() => takeStyle(noticed.to, true)}>{noticed.to === 'cronista' ? t('adapt.style.cronista.yes') : t('adapt.style.equilibrado.yes')}</button>
+            <button class="ghost" onclick={() => takeStyle(noticed.to, false)}>{t('adapt.no')}</button>
+          </div>
+        {:else if noticed.kind === 'theme'}
+          <p>{t('adapt.theme', { theme: noticed.name })}</p>
+          <a class="small" href={href({ name: 'cenital' })}>{t('tree.cenital')}</a>
+        {:else if noticed.kind === 'echo'}
+          <p>{t('adapt.echo', { item: noticed.item, n: noticed.times })}</p>
+        {:else}
+          <p>{t('adapt.pace', { n: noticed.nodes })}</p>
+        {/if}
+      </aside>
+    {/if}
     {#each completedNow as c}
       <!-- La rama queda completa: su lectura, dibujada con lo que has contestado (D80). -->
       <div class="panel reveal" style:--c={content.groups.find((g) => g.id === c.group)?.color ?? 'var(--estrella)'}>
@@ -445,6 +496,9 @@
 {/if}
 
 <style>
+  .noticed { width: 100%; box-sizing: border-box; display: grid; gap: 8px; text-align: left; box-shadow: inset 4px 0 0 var(--escarcha), 0 6px 0 var(--tinta); animation: rise 420ms ease 700ms both; }
+  .noticed p { margin: 0; }
+  .noticed-kicker { font-size: 0.8rem; font-weight: 700; color: var(--escarcha); }
   .reward-idea { display: grid; gap: 8px; text-align: left; width: 100%; }
   .reward-idea-title::after { display: none; }
   .reward-idea-title { margin: 6px 0 0; text-align: center; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; color: var(--ambar); }

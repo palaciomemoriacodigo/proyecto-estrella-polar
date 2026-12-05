@@ -7,12 +7,32 @@
   import { t, tx } from '../i18n/i18n';
   import { exportState, importState } from '../state/storage';
   import type { PlayerState, Style } from '../engine/types';
+  import { learned } from '../ui/adaptive';
+  import { bestLens } from '../lib/adapt';
 
   let pending = $state<PlayerState | null>(null);
   let importError = $state('');
   let confirmDelete = $state(false);
 
   const s = $derived(game.state!);
+  // Lo que el juego ha notado de tu forma de jugar y qué cambia con ello (D88).
+  const lensName = (id: string) => tx(game.content!.lenses.find((l) => l.id === id)?.name);
+  const seen = $derived.by(() => {
+    const u = learned();
+    if (!u) return [];
+    const out: string[] = [];
+    if (u.recent >= 8 && u.recentNotes / u.recent >= 0.4) out.push(t('adapt.seen.notes.often'));
+    else if (s.settings.style === 'cronista' && u.recent >= 12 && u.recentNotes === 0) out.push(t('adapt.seen.notes.never'));
+    if (u.sources >= 2) out.push(t('adapt.seen.sources'));
+    if (u.favouriteEffort === 'minutos') out.push(t('adapt.seen.effort.minutos'));
+    if (u.favouriteEffort === 'rato') out.push(t('adapt.seen.effort.rato'));
+    if (u.favouriteEffort === 'semana') out.push(t('adapt.seen.effort.semana'));
+    const best = bestLens(u);
+    if (best) out.push(t('adapt.seen.worked', { lens: lensName(best) }));
+    for (const [id, score] of Object.entries(u.lens)) if (score <= -2) out.push(t('adapt.seen.not', { lens: lensName(id) }));
+    if (u.sessionNodes >= 5) out.push(t('adapt.seen.pace', { n: u.sessionNodes }));
+    return out;
+  });
   // Accesorios del búho: uno por nivel que lo trae (D47).
   const gearLevels = $derived(
     game.content!.progression.levels.map((l, i) => ({ ...l, n: i + 1 })).filter((l) => l.gear),
@@ -96,6 +116,23 @@
     <button class="chip" aria-pressed={s.settings.motion === 'off'} onclick={() => game.setMotion('off')}>{t('settings.motion.off')}</button>
   </div>
 
+  <h2>{t('adapt.title')}</h2>
+  <p class="muted small">{t('adapt.help')}</p>
+  <div class="row">
+    <button class="chip" aria-pressed={s.settings.adapt !== false} onclick={() => game.setAdapt(true)}>{t('adapt.on')}</button>
+    <button class="chip" aria-pressed={s.settings.adapt === false} onclick={() => game.setAdapt(false)}>{t('adapt.off')}</button>
+  </div>
+  {#if s.settings.adapt !== false}
+    <div class="panel stack seen">
+      <strong>{t('adapt.seen')}</strong>
+      {#if seen.length}
+        <ul>{#each seen as line}<li>{line}</li>{/each}</ul>
+      {:else}
+        <p class="muted small">{t('adapt.seen.none')}</p>
+      {/if}
+    </div>
+  {/if}
+
   <h2>{t('settings.sound')}</h2>
   <p class="muted small">{t('settings.sound.help')}</p>
   <div class="row">
@@ -147,6 +184,8 @@
 </section>
 
 <style>
+  .seen ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .seen p { margin: 0; }
   .motion-note { color: var(--ambar); font-weight: 600; }
   .owl-dress { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
   .locked { border-style: dashed; padding: 0.45em 0.8em; font-size: 0.8rem; }

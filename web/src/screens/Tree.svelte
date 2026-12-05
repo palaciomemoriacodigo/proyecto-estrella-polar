@@ -9,6 +9,8 @@
   import { calm } from '../lib/motion';
   import WorldMap from '../ui/WorldMap.svelte';
   import { findingIdeas, shownIdeas } from '../ui/ideas';
+  import { learned } from '../ui/adaptive';
+  import { welcomeBack } from '../lib/adapt';
   import { indexOf, nextNode } from '../engine/engine';
 
   const content = $derived(game.content!);
@@ -45,6 +47,15 @@
     return ix.path.find((l) => l.group === focusGroup.id && nextNode(ix, game.state!, l.id) !== null);
   });
 
+  // De vuelta tras unos días (D88): cuántos, y lo último que encendiste.
+  const back = $derived.by(() => {
+    const u = learned();
+    const w = u ? welcomeBack(u, d) : null;
+    if (!w) return null;
+    const lens = w.node ? active.find((l) => l.nodes.some((n) => n.id === w.node)) : undefined;
+    const node = lens?.nodes.find((n) => n.id === w.node);
+    return { days: w.days, node: node ? tx(node.name) : '', lens: lens ? tx(lens.name) : '' };
+  });
   const ideaCount = $derived(shownIdeas().length + findingIdeas().length);
   // Un paso en marcha desde hace una semana o más: el búho pregunta cómo va (D69).
   const stale = $derived.by(() => {
@@ -87,6 +98,11 @@
       </div>
     </div>
 
+    {#if back}
+      <Say mood="happy" size={44}>
+        <p>{back.node ? t('tree.back', { n: back.days, node: back.node, lens: back.lens }) : t('tree.back.plain', { n: back.days })}</p>
+      </Say>
+    {/if}
     {#if d.next && hereGroup}
       <Say size={48}>
         <p class="here" style:--c={hereGroup.color}>{t('tree.here', { region: tx(hereGroup.name), branch: tx(nextLens!.name) })}</p>
@@ -171,7 +187,10 @@
     {/each}
   </aside>
   {#if d.next}
-    <div class="cta"><a class="btn primary go" href={href({ name: 'travel' })}><span>{t('tree.continue')}</span>{#if nextStop}<span class="to">{nextStop}</span>{/if}</a></div>
+    <div class="cta">
+      {#if back}<p class="back-pill">{back.node ? t('tree.back.short', { n: back.days, node: back.node }) : t('tree.back.plain', { n: back.days })}</p>{/if}
+      <a class="btn primary go" href={href({ name: 'travel' })}><span>{t('tree.continue')}</span>{#if nextStop}<span class="to">{nextStop}</span>{/if}</a>
+    </div>
   {:else if ideaCount}
     <div class="cta"><a class="btn primary" href={href({ name: 'plan' })}>{t('tree.done.plan')}</a></div>
   {/if}
@@ -181,7 +200,11 @@
   .layout { display: grid; gap: 22px; }
   .map-col { min-width: 0; }
   /* El botón de seguir viaja con el mapa mientras se recorre (móvil). */
-  .cta { position: sticky; bottom: calc(var(--tabbar) + 14px); z-index: 5; display: flex; justify-content: center; pointer-events: none; }
+  .cta { position: sticky; bottom: calc(var(--tabbar) + 14px); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+  .back-pill {
+    margin: 0; max-width: 100%; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; text-align: center;
+    background: var(--abismo); color: var(--pergamino); border: 2px solid var(--tinta); box-shadow: inset 0 0 0 1px rgba(239, 230, 216, 0.14);
+  }
   .cta a { pointer-events: auto; min-width: 220px; }
   .side-cta { display: none; }
   /* El botón dice adónde lleva: «Continuar el viaje» y, debajo, la rama y el nodo. */

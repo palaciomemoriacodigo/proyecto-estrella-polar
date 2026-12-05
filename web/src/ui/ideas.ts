@@ -5,6 +5,8 @@ import { sentenceCase } from './text';
 import { game } from '../state/game.svelte';
 import { t, tx } from '../i18n/i18n';
 import { varName } from './summary';
+import { learned } from './adaptive';
+import { bestLens, rankIdeas } from '../lib/adapt';
 import type { Effort, Exercise, Idea, RuleVar, Step, Text } from '../engine/types';
 
 /** Lo que se enseña en una tarjeta: una idea de rama o la propuesta de un hallazgo. */
@@ -29,6 +31,7 @@ const fill = (txt: Text, vars: Record<string, RuleVar>) =>
 /**
  * Ideas de rama visibles ahora, por prioridad: las de un nodo solo cuando has respondido
  * algo de ese nodo; las genéricas (sin condición) solo si ese nodo no tiene otra mejor.
+ * La prioridad se ajusta con lo que te propones y cómo te fue (D88).
  */
 export function shownIdeas(): Shown[] {
   const c = game.content;
@@ -40,7 +43,8 @@ export function shownIdeas(): Shown[] {
     .filter((x): x is { idea: Idea; vars: Record<string, RuleVar> } => !!x.idea)
     .filter((x) => !x.idea.node || (d.nodes[x.idea.node]?.answered ?? 0) > 0);
   const specific = new Set(fired.filter((x) => x.idea.when && x.idea.node).map((x) => x.idea.node));
-  return fired
+  const u = learned();
+  const list: Shown[] = fired
     .filter((x) => x.idea.when || !x.idea.node || !specific.has(x.idea.node))
     .map(({ idea, vars }) => ({
       id: idea.id,
@@ -52,6 +56,7 @@ export function shownIdeas(): Shown[] {
       text: fill(idea.text, vars),
       source: idea.source,
     }));
+  return u ? rankIdeas(list, u) : list;
 }
 
 /** Lo que proponen los hallazgos de la vista cenital (tensiones primero). */
@@ -107,9 +112,17 @@ export function startHere(): { shown: Shown; why: string }[] {
   push(findings.find((x) => x.kind === 'tension'), t('plan.why.tension'));
   const focus = game.state?.settings.focus;
   const inFocus = focus ? ideas.filter((x) => c.lenses.find((l) => l.id === x.lens)?.group === focus) : [];
+  // Lo aprendido de ti (D88): la rama cuyas ideas te sirvieron y el tamaño que sueles proponerte.
+  const u = learned();
+  const worked = u ? bestLens(u) : null;
+  const fromWorked = worked ? ideas.find((x) => x.lens === worked) : undefined;
   if (inFocus.length) push(inFocus[0], t('plan.why.focus', { group: tx(c.groups.find((g) => g.id === focus)?.name) }));
+  else if (fromWorked) push(fromWorked, t('plan.why.worked', { lens: tx(c.lenses.find((l) => l.id === worked)?.name) }));
   else push(ideas.find((x) => !used.has(x.id)), t('plan.why.top'));
-  push(ideas.find((x) => x.effort === 'minutos' && !used.has(x.id)), t('plan.why.quick'));
+  const size = u?.favouriteEffort && u.favouriteEffort !== 'minutos' ? u.favouriteEffort : null;
+  const usual = size ? ideas.find((x) => x.effort === size && !used.has(x.id)) : undefined;
+  if (usual) push(usual, t('plan.why.usual'));
+  else push(ideas.find((x) => x.effort === 'minutos' && !used.has(x.id)), t('plan.why.quick'));
   if (out.length < 3) push(findings.find((x) => !used.has(x.id)), t('plan.why.finding'));
   return out;
 }
