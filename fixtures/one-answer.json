@@ -1,5 +1,6 @@
 {
   "expected": {
+    "care": false,
     "evidence": {
       "area.salud": 1.0
     },

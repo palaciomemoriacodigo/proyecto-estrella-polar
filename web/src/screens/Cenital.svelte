@@ -14,7 +14,8 @@
   import Emblem from '../ui/Emblem.svelte';
   import IdeaCard from '../ui/IdeaCard.svelte';
   import Themes from '../ui/Themes.svelte';
-  import { questionText } from '../ui/followups';
+  import { questionText, reflectText } from '../ui/followups';
+  import CareNote from '../ui/CareNote.svelte';
   import { findingIdea } from '../ui/ideas';
   import { renderCard, shareOrDownload } from '../ui/card';
 
@@ -110,6 +111,8 @@
   // Importancia frente a satisfacción (D89): lo bajo que, según tú, importa mucho.
   const asking = $derived(d.gaps.filter((g) => g.state === 'priority'));
   const ten = (x: number) => String(Math.round(x / 10));
+  // Todo lo que el juego entendió en las preguntas a tu medida (D89, D90), junto.
+  const told = $derived(d.followups.filter((f) => f.answered).map(reflectText).filter(Boolean));
   const activeMods = $derived(game.state!.settings.modifiers ?? []);
   const notes = $derived(
     Object.entries(game.state!.notes).filter(([q, x]) => ix.questions.has(q) && x.trim()).slice(-3),
@@ -121,7 +124,7 @@
     { id: 'lenses', key: 'cenital.tab.lenses', icon: 'brote', count: withReading.length },
     { id: 'profile', key: 'cenital.tab.profile', icon: 'cenital' },
     { id: 'world', key: 'cenital.tab.world', icon: 'sendas', count: activeMods.length },
-    { id: 'notes', key: 'cenital.tab.notes', icon: 'diario', count: notes.length },
+    { id: 'notes', key: 'cenital.tab.notes', icon: 'diario', count: notes.length + told.length },
   ]);
   // Teclado de pestañas: flechas, Inicio y Fin (patrón ARIA).
   function keyTab(e: KeyboardEvent, i: number) {
@@ -144,6 +147,8 @@
       <p class="lore">{t('cenital.intro')}</p>
     </div>
   </header>
+
+  <CareNote />
 
   <div class="panel">
     <div class="spread">
@@ -225,7 +230,7 @@
         <h2>{t('gaps.title')}</h2>
         <ul class="rules">
           {#each asking as g (g.dim)}
-            <li class="panel asking">{t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) })}</li>
+            <li class="panel asking">{g.confidence === null ? t('gaps.row', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance) }) : t('gaps.row.conf', { tema: dimName(g.dim), valor: ten(g.score), imp: ten(g.importance), conf: ten(g.confidence) })}</li>
           {/each}
         </ul>
         <p class="muted small">{t('gaps.help')}</p>
@@ -300,7 +305,7 @@
         </div>
       {/if}
       <!-- Lo que salió de las preguntas a tu medida (D89): apoyos, palancas y motivos. -->
-      {#each ['apoyos', 'palancas', 'motivos'] as dim}
+      {#each ['apoyos', 'palancas', 'frenos', 'motivos'] as dim}
         {#if topSel(dim, 3).length}
           <div class="panel"><h3 class="deep-h">{dimName(dim)}</h3><p class="deep-p">{topSel(dim, 3).map((k) => itemName(dim, k)).join(' · ')}</p></div>
         {/if}
@@ -351,6 +356,12 @@
   </div>
 
   <div class="tabpanel stack" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden={tab !== 'notes'}>
+      {#if told.length}
+        <h2>{t('follow.told')}</h2>
+        <ul class="rules">
+          {#each told as line}<li class="panel told">{line}</li>{/each}
+        </ul>
+      {/if}
       <!-- Diario -->
       <h2>{t('journal.notes')}</h2>
       {#if notes.length}
@@ -454,6 +465,7 @@
   .note { margin: 0 0 8px; }
   .asking { box-shadow: inset 4px 0 0 var(--ambar), 0 6px 0 var(--tinta); color: var(--pergamino); }
   .deep-h { margin-top: 0; }
+  .told { font-family: var(--f-lore); font-size: 1.08rem; line-height: 1.35; color: var(--pergamino); box-shadow: inset 4px 0 0 var(--estrella), 0 6px 0 var(--tinta); }
   .deep-p { margin: 0; }
   .note .lore { margin: 0.3em 0 0; white-space: pre-wrap; }
 </style>

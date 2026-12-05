@@ -262,15 +262,27 @@ def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[st
         return [f"profundizaciones: {e}"], warnings
     errors += _dupes("profundización", [f.id for f in expanded] + list(questions))
     scale = lambda d: d in dims and dims[d].kind == "scale"  # noqa: E731
+    # Una profundización puede colgar de otra (D90): se resuelven nodo, raíz y profundidad.
+    by_id = {f.id: f for f in expanded}
+    node_of = {q.id: q.node for q in c.questions}
+    root_of = {q.id: q for q in c.questions}
+    depth = {q.id: 0 for q in c.questions}
+    for _ in range(len(expanded) + 1):
+        for f in expanded:
+            if f.id not in node_of and f.after and all(p in node_of for p in f.after):
+                node_of[f.id], root_of[f.id] = node_of[f.after[0]], root_of[f.after[0]]
+                depth[f.id] = 1 + max(depth[p] for p in f.after)
     for f in expanded:
         where = f"profundización {f.id}"
-        parents = [questions.get(q) for q in f.after]
-        if any(p is None for p in parents):
+        if f.id not in node_of:
             errors.append(f"{where}: `after` apunta a una pregunta inexistente ({', '.join(f.after)})")
             continue
-        if len({p.node for p in parents}) != 1:
+        if depth[f.id] > 3:
+            errors.append(f"{where}: cadena demasiado larga (máximo, tres profundizaciones seguidas)")
+        parents = [questions.get(q) or by_id[q] for q in f.after]
+        if len({node_of[p.id] for p in parents}) != 1:
             errors.append(f"{where}: sus preguntas madre deben ser del mismo nodo")
-        if parents[0].node not in node_lens or lenses[node_lens[parents[0].node]].status != "active":
+        if node_of[f.id] not in node_lens or lenses[node_lens[node_of[f.id]]].status != "active":
             errors.append(f"{where}: su nodo no es de una rama activa")
         effects = list(f.effects) + [e for o in f.options for e in o.effects]
         if any(e.dim == "each" for e in effects):
@@ -304,7 +316,7 @@ def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[st
                     if own and qid == f.id:
                         errors.extend(_answer_errors(where, x.answer, f))
                     elif qid in f.after:
-                        errors.extend(_answer_errors(where, x.answer, questions[qid]))
+                        errors.extend(_answer_errors(where, x.answer, questions.get(qid) or by_id[qid]))
                     else:
                         errors.append(f"{where}: `answer` solo puede mirar a sus preguntas madre{' o a ella misma' if own else ''}")
                 else:
@@ -315,7 +327,7 @@ def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[st
         parent = parents[0] if len(parents) == 1 else None
         auto = set()
         if parent is not None:
-            if any(scale(d) for d in question_dims(parent)):
+            if any(scale(d) for d in question_dims(root_of[f.id])):  # {tema} sale de la pregunta de origen
                 auto.add("tema")
             if parent.format == "slider":
                 auto.add("valor")
@@ -339,8 +351,15 @@ def _check_followups(c: Content, dims: dict[str, m.Dimension], catalogs: dict[st
         imp = cfg.importance
         if not imp.low < imp.high:
             errors.append("profundizaciones: en `importance`, `low` debe quedar por debajo de `high`")
-        for a, b in imp.pairs.items():
+        for a, b in [*imp.pairs.items(), *imp.confidence.items()]:
             errors.extend(f"profundizaciones: {d} no es una escala existente" for d in (a, b) if not scale(d))
+        errors.extend(f"profundizaciones: confianza para {d}, que no tiene par de importancia" for d in imp.confidence if d not in imp.pairs)
+    if cfg.care:
+        errors.extend(f"profundizaciones: la señal de cuidado {s.score} no es una escala existente" for s in cfg.care.signals if not scale(s.score))
+        if cfg.care.min > len(cfg.care.signals):
+            errors.append("profundizaciones: `care.min` supera el número de señales")
+    if cfg.max_total < cfg.max_per_node:
+        errors.append("profundizaciones: `max_total` no puede ser menor que `max_per_node`")
     return errors, warnings
 
 

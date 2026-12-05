@@ -1,0 +1,12 @@
+# Frenos: lo que se interpone cuando algo importa y cuesta moverlo. Lo eligen las
+# profundizaciones de tipo «freno» (D90). BORRADOR pendiente de revisión.
+id: frenos
+name: { es: Frenos, en: Obstacles }
+items:
+  - { id: momento, name: { es: No encuentro el momento } }
+  - { id: energia, name: { es: Llego sin energía } }
+  - { id: inicio, name: { es: No sé por dónde empezar } }
+  - { id: miedo, name: { es: Miedo a que salga mal } }
+  - { id: otros, name: { es: Depende de otra persona } }
+  - { id: aplazar, name: { es: Lo voy dejando } }
+  - { id: medios, name: { es: No me llegan los medios } }

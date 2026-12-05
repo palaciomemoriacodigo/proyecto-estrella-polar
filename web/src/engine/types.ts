@@ -39,7 +39,8 @@ export interface Question {
   follow?: Follow;
 }
 
-export type FollowKind = 'importancia' | 'apoyo' | 'palanca' | 'excepcion' | 'escalera' | 'motivo' | 'contraste';
+export type FollowKind =
+  | 'importancia' | 'confianza' | 'freno' | 'apoyo' | 'cuidar' | 'palanca' | 'excepcion' | 'escalera' | 'motivo' | 'contraste' | 'prueba' | 'discrepancia';
 export interface Follow {
   kind: FollowKind;
   after: string[];
@@ -257,7 +258,12 @@ export interface Content {
   exercises?: Exercise[];
   themes?: ThemesCfg;
   /** Profundizaciones (D89): cuántas por nodo y los pares importancia-satisfacción. */
-  followups?: { max_per_node: number; importance?: { high: number; low: number; satisfied: number; pairs: Record<string, string> } };
+  followups?: {
+    max_per_node: number;
+    max_total?: number;
+    importance?: { high: number; low: number; satisfied: number; pairs: Record<string, string>; confidence?: Record<string, string> };
+    care?: { min: number; signals: Condition[] };
+  };
   progression: Progression;
   ui: Record<string, Text>;
 }
@@ -381,7 +387,7 @@ export interface ThemeResult {
 export interface FollowupState { id: string; vars: Record<string, RuleVar>; node: string; answered: boolean; skipped: boolean; reflect: number | null }
 
 /** Importancia frente a satisfacción en una escala donde se han preguntado las dos. */
-export interface Gap { dim: string; score: number; importance: number; gap: number; state: 'priority' | 'parked' | 'open' }
+export interface Gap { dim: string; score: number; importance: number; gap: number; state: 'priority' | 'parked' | 'open'; confidence: number | null }
 
 export interface ProgressionResult {
   xp: number;
@@ -406,5 +412,7 @@ export interface Derived {
   themes: ThemeResult[];
   followups: FollowupState[];
   gaps: Gap[];
+  /** Red de cuidado (D90): varias señales bajas a la vez. No es un diagnóstico. */
+  care: boolean;
   next: string | null;
 }

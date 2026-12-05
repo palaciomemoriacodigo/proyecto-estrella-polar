@@ -38,9 +38,20 @@ def compile_content(c: Content) -> dict:
     # igual) pero no aportan evidencia ni cuentan para encender su nodo.
     node_of = {q.id: q.node for q in c.questions}
     follow_by_node: dict[str, list[str]] = defaultdict(list)
-    for f in follow.expand(c.followups):
+    # Las encadenadas (D90) cuelgan de otra profundización: primero las que ya tienen nodo.
+    todo = follow.expand(c.followups)
+    ordered = []
+    while todo:
+        ready = [f for f in todo if f.after[0] in node_of]
+        if not ready:
+            break
+        for f in ready:
+            node_of[f.id] = node_of[f.after[0]]
+        ordered += ready
+        todo = [f for f in todo if f not in ready]
+    for f in ordered:
         data = _dump(f)
-        node = node_of[f.after[0]]
+        node = node_of[f.id]
         meta = {k: data.pop(k) for k in ("kind", "after", "when", "priority", "why", "reflect") if k in data}
         data.pop("each", None)
         data.update(node=node, evidence=0.0, dims=question_dims(f), follow={"reflect": [], **meta})
@@ -90,7 +101,12 @@ def compile_content(c: Content) -> dict:
         # Temas que cruzan ramas (D82).
         "themes": _dump(c.themes),
         # Profundizaciones (D89): cuántas por nodo y los pares importancia-satisfacción.
-        "followups": {"max_per_node": c.followups.max_per_node, **({"importance": _dump(c.followups.importance)} if c.followups.importance else {})},
+        "followups": {
+            "max_per_node": c.followups.max_per_node,
+            "max_total": c.followups.max_total,
+            **({"importance": _dump(c.followups.importance)} if c.followups.importance else {}),
+            **({"care": _dump(c.followups.care)} if c.followups.care else {}),
+        },
         "progression": _dump(c.progression),
         "ui": {k: _dump(v) for k, v in sorted(c.ui.strings.items())},
     }

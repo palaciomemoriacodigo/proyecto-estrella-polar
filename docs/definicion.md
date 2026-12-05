@@ -2,7 +2,7 @@
 
 1 de diciembre de 2026, actualizado el 5 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D89) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D90) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -379,16 +379,18 @@ Además de reflejar, el juego **propone**: cada rama tiene ideas concretas para 
 - **Fuentes (D69):** las ideas y ejercicios que se apoyan en una práctica publicada la enlazan («Para saber más»), verificada antes de añadirla.
 - **¿Cómo te fue? (D68):** al cumplir un paso nacido de una idea, «Me sirvió / A medias / No encajó» lleva a repetirlo más grande, más pequeño o a otra idea de la misma rama.
 
-## Preguntas de profundización (D89)
+## Preguntas de profundización (D89, D90)
 
 Las 104 preguntas del banco son iguales para todos; las **profundizaciones** solo las recibe quien ha respondido algo que las justifica. Base, tipos, referencias y límites: `docs/profundizacion.md`.
 
-- **Contenido:** `content/followups.yaml`, 29 preguntas de siete tipos (importancia, apoyo, palanca, excepción, escalera, motivo y contraste). Cada una cuelga de una o varias preguntas del banco (`after`), lleva su condición (`when`, con la condición nueva `answer` sobre una respuesta concreta), dice por qué se hace (`why`) y devuelve un reflejo (`reflect`) con las palabras de quien responde. Con `each`, una definición se copia por cada pregunta madre.
-- **Motor (dos pasadas):** con las respuestas de base se decide qué profundizaciones tocan; solo las respuestas a esas cuentan después. No aportan evidencia, no encienden nodos ni mueven el progreso. Salen en `derive(...)["followups"]` (estado y reflejo) y `["gaps"]` (importancia frente a satisfacción: `priority`, `parked` u `open`).
-- **En el viaje:** al acabar las preguntas de un nodo se añaden como mucho dos (`max_per_node`), con el distintivo «A tu medida», la respuesta de la que nacen y su porqué. La recompensa enseña «Lo que he entendido».
-- **Después:** la rama enseña «Lo que pide paso», «Lo que has contado a fondo» y las que quedaron sin hacer; la vista cenital, «Lo que pide paso» y, en el perfil, en qué te apoyas, qué lo movería y qué te mantiene; «Tu plan» empieza por la idea del área que dijiste que te importa mucho y tienes baja.
+- **Contenido:** `content/followups.yaml`, 57 preguntas de doce tipos (importancia, confianza, freno, apoyo, cuidar, palanca, excepción, escalera, motivo, contraste, prueba y discrepancia). Cada una cuelga de una o varias preguntas del banco, o de otra profundización (`after`), lleva su condición (`when`, con la condición nueva `answer` sobre una respuesta concreta), dice por qué se hace (`why`) y devuelve un reflejo (`reflect`) con las palabras de quien responde. Con `each`, una definición se copia por cada pregunta madre.
+- **Motor (por niveles):** con las respuestas de base se decide qué profundizaciones tocan; solo las respuestas a esas cuentan después. Una profundización puede colgar de otra, hasta tres seguidas (importancia → confianza → freno): le toca si su madre te toca, está respondida y cumple su condición. No aportan evidencia, no encienden nodos ni mueven el progreso. Salen en `derive(...)["followups"]` (estado y reflejo) y `["gaps"]` (importancia frente a satisfacción: `priority`, `parked` u `open`, con la confianza si se preguntó) y `["care"]` (la red de cuidado).
+- **En el viaje:** al acabar las preguntas de un nodo se añaden como mucho dos (`max_per_node`) y, si al responderlas toca alguna encadenada, hasta tres en total (`max_total`), con el distintivo «A tu medida», la respuesta de la que nacen y su porqué. La recompensa enseña «Lo que he entendido».
+- **Después:** la rama enseña «Lo que pide paso», «Lo que has contado a fondo» y las que quedaron sin hacer; la vista cenital, «Lo que pide paso» y, en el perfil, en qué te apoyas, qué lo movería, qué se interpone y qué te mantiene, y en «Matices» todo lo que has contado a fondo; «Tu plan» empieza por la idea del área que dijiste que te importa mucho y tienes baja.
 - **La importancia ordena, no pondera:** ninguna nota cambia por lo que digas que te importa.
-- **Carga:** una mediana de 5 preguntas de más con un perfil moderado y de 10 con respuestas al azar (sección 8 de `docs/calibracion.md`).
+- **También lo que va bien (D90):** un 9 o un 10 en un área de la Rueda trae «¿qué haces tú para que siga así?», que suma en los mismos apoyos.
+- **Red de cuidado (D90):** si coinciden cuatro o más de siete señales muy bajas (`care` en `content/followups.yaml`), la vista cenital y «Tu plan» enseñan una nota tranquila: esto es un juego, y hablarlo con alguien de confianza o con un profesional suele ayudar más. No calcula ninguna nota, no nombra ningún problema y no guarda nada.
+- **Carga:** una mediana de 7 preguntas de más con un perfil moderado y de 13 con respuestas al azar (sección 8 de `docs/calibracion.md`).
 
 ## El juego se adapta a ti (D88)
 
@@ -673,7 +675,7 @@ proyecto-estrella-polar/
 - **TypeScript:** paridad con los fixtures de Python, mulberry32, estado (importar ficheros corruptos) y disposición del árbol con 28 ramas.
 - **Simulación** (`uv run estrella simulate`, informe en `docs/calibracion.md`): jugadores aleatorios para detectar ramas que no se completan, reglas o ideas que no saltan y dominios que siempre ganan.
 - **Accesibilidad:** objetivo WCAG 2.1 AA, con teclado completo, alternativa en lista al árbol SVG y `prefers-reduced-motion`.
-- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 59 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
+- **Accesibilidad automatizada (D20):** `web/e2e/a11y.py` pasa axe-core (WCAG 2.1 A/AA y buenas prácticas) en 62 pantallas y estados, y comprueba que ningún texto se sale por un lado a 320 px (D72); el CI falla con cualquier violación.
 - **Sin conexión (D19):** `web/e2e/offline.py` carga la web, corta la red y juega la primera pregunta.
 - **Rendimiento:** en la v0.1, unos 37 KB de JS comprimido (el objetivo es menos de 200 KB), fuentes WOFF2 locales y funcionamiento sin conexión una vez cargada.
 

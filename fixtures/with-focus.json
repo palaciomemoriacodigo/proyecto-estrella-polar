@@ -1,5 +1,6 @@
 {
   "expected": {
+    "care": false,
     "evidence": {
       "area.carrera": 1.0,
       "area.crecimiento": 1.0,

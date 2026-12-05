@@ -130,3 +130,17 @@ dimensions:
     catalog: motivos
     name: { es: Lo que te mantiene, en: What keeps you at it }
     description: { es: "Qué sostiene lo que se te da bien y no te enciende" }
+  # Confianza en poder moverlo (D90): acompaña a la importancia.
+  - { id: confia.salud, kind: scale, name: { es: "Confías en moverlo: salud" } }
+  - { id: confia.dinero, kind: scale, name: { es: "Confías en moverlo: dinero" } }
+  - { id: confia.carrera, kind: scale, name: { es: "Confías en moverlo: trabajo" } }
+  - { id: confia.crecimiento, kind: scale, name: { es: "Confías en moverlo: crecimiento" } }
+  - { id: confia.familia, kind: scale, name: { es: "Confías en moverlo: familia" } }
+  - { id: confia.pareja, kind: scale, name: { es: "Confías en moverlo: pareja" } }
+  - { id: confia.amistad, kind: scale, name: { es: "Confías en moverlo: amistad" } }
+  - { id: confia.ocio, kind: scale, name: { es: "Confías en moverlo: ocio" } }
+  - id: frenos
+    kind: selection
+    catalog: frenos
+    name: { es: Lo que se interpone, en: What gets in the way }
+    description: { es: Lo que frena lo que te importa y te cuesta mover }

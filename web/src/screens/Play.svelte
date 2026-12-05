@@ -43,8 +43,6 @@
   let note = $state('');
   let noteOpen = $state(false);
   let finished = $state(false);
-  // Tras las preguntas del nodo llegan, una vez, las de profundización que le tocan a esta persona (D89).
-  let deepened = false;
   let before = $state.raw<Derived | null>(null);
 
   const style = $derived(game.state!.settings.style);
@@ -67,7 +65,6 @@
 
   function begin() {
     finished = false;
-    deepened = false;
     step = 0;
     before = game.derived;
     if (mode.kind === 'single') {
@@ -93,9 +90,10 @@
     } else if (mode.kind === 'single') {
       history.length > 1 ? history.back() : router.go({ name: 'tree' });
     } else {
-      // Con el nodo respondido ya se sabe qué merece una pregunta más: se añaden al final.
-      const more = node && !deepened ? pendingFollowups(ix, game.derived!.followups, node.id) : [];
-      deepened = true;
+      // Con el nodo respondido ya se sabe qué merece una pregunta más: se añaden al final. Y al
+      // responderlas puede tocar alguna que cuelga de ellas (D90), hasta el tope total del nodo.
+      const asked = queue.filter((q) => ix.questions.get(q)?.follow).length;
+      const more = node ? pendingFollowups(ix, game.derived!.followups, node.id, asked) : [];
       if (more.length) {
         queue = [...queue, ...more];
         step += 1;

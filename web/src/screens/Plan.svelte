@@ -14,6 +14,7 @@
   import StepOutcome from '../ui/StepOutcome.svelte';
   import { exerciseDone, findingIdeas, fromIdea, outcomeOf, shownIdeas, startHere } from '../ui/ideas';
   import { learned } from '../ui/adaptive';
+  import CareNote from '../ui/CareNote.svelte';
 
   const content = $derived(game.content!);
   const d = $derived(game.derived!);
@@ -78,6 +79,7 @@
   <PlaceStrip place="campamento" />
   <h1>{t('plan.title')}</h1>
   <p class="lore">{t('plan.intro')}</p>
+  <CareNote />
 
   {#if !ideas.length && !findings.length}
     <Say mood="think" size={52}><p>{t('plan.empty')}</p></Say>

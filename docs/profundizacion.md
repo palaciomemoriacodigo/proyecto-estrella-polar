@@ -14,7 +14,7 @@ Cada una hace tres cosas:
 2. **Pregunta una sola cosa**, con opciones cerradas o un deslizador, como el resto del juego.
 3. **Devuelve un reflejo**: una frase hecha con las palabras de quien responde («Salud: un 2 en algo que te importa un 9. Esto pide paso.»).
 
-Viven en `content/followups.yaml`. Hoy hay 29, de siete tipos.
+Viven en `content/followups.yaml`. Hoy hay 57, de doce tipos, y una puede colgar de otra: la respuesta a una decide si se hace la siguiente (D90).
 
 ## En qué se apoya
 
@@ -74,13 +74,36 @@ Las descripciones vagas y halagadoras se aceptan como muy acertadas aunque sean 
 
 **Qué tomamos:** un reflejo tiene que contener algo que solo esa persona respondió (su número, su elección, su dominio). Si una frase podría decírsele a cualquiera, no es un reflejo.
 
-## Los siete tipos
+### 10. Importancia y confianza: hacen falta las dos
+
+En la entrevista motivacional se usan dos reglas de 0 a 10, una de importancia y otra de confianza, porque querer cambiar algo y creer que se puede son cosas distintas, y lo que sigue a cada número («¿por qué no uno más bajo?», «¿qué haría falta para uno más?») es lo que da pie a hablar del cambio (Miller y Rollnick, 2002). La confianza en la propia capacidad es el centro de la teoría de la autoeficacia, que señala la experiencia de lograr algo como su fuente más fuerte (Bandura, 1977).
+
+**Qué tomamos:** una cadena. Si un área está baja se pregunta cuánto importa; si importa mucho, cuánta confianza hay en poder moverla un poco este mes; y si la confianza es poca, qué se interpone. El reflejo cambia con la combinación: con importancia y confianza, «falta ponerle día»; con importancia y poca confianza, «el primer paso tiene que ser tan pequeño que no pueda salir mal».
+
+### 11. Lo que va bien también enseña
+
+Mirar solo lo que falla da un retrato torcido. La investigación sobre lo que hacemos cuando las cosas van bien muestra que atender a lo positivo, y contarlo, se asocia con más bienestar, más allá del efecto del propio hecho (Gable, Reis, Impett y Asher, 2004).
+
+**Qué tomamos:** el tipo *cuidar*. Un 9 o un 10 en un área de la Rueda trae una pregunta: «¿qué haces tú para que siga así?». La respuesta suma en los mismos apoyos que el tipo *apoyo*, de modo que el perfil dice en qué se sostiene la persona, no solo qué le falta.
+
+### 12. Cuando dos respuestas sobre lo mismo no cuadran
+
+Los temas que cruzan ramas (D82) detectan cuándo dos marcos hablan de lo mismo y dan resultados lejanos. El juego puede señalarlo, pero la explicación solo la tiene quien respondió.
+
+**Qué tomamos:** el tipo *discrepancia*. Si las escalas sobre la gente cercana quedan a 50 puntos o más, se pregunta qué lo explica mejor (pocas personas pero muy cerca, mucha gente y poca hondura, va por rachas…). Y el reflejo usa esa explicación, no una nuestra.
+
+## Los doce tipos
 
 | Tipo | Cuándo se pregunta | Qué pregunta | Qué hace con la respuesta |
 | --- | --- | --- | --- |
 | Importancia (8) | Un área de la Rueda con 4 o menos | Cuánto te importa ahora mismo | «Lo que pide paso» en la rama y en la vista cenital; primera propuesta de «Tu plan» |
+| Confianza (8) | Tras la anterior, si te importa 7 o más | Cuánta confianza tienes en poder moverlo un poco este mes | Acompaña a «Lo que pide paso»; el reflejo dice cómo de pequeño ha de ser el paso |
+| Freno (8) | Tras la anterior, si confías 4 o menos | Qué es lo que más se interpone | Selección «Lo que se interpone» en tu perfil |
+| Cuidar (8) | Un área de la Rueda con 9 o 10 | Qué haces tú para que siga así | Suma en «En qué te apoyas» |
+| Prueba (1) | La vida libre te atrae mucho más que la que llevas (Tres vidas posibles) | Qué prueba pequeña de esa vida cabría este mes | Solo el reflejo |
+| Discrepancia (1) | Tus escalas sobre la gente cercana, a 50 puntos o más | Qué lo explica mejor | Solo el reflejo |
 | Apoyo (7) | Un 4, 5 o 6 en siete escalas clave | Qué sostiene ya ese número | Selección «En qué te apoyas» en tu perfil |
-| Palanca (8) | Un 3 o menos en esas siete escalas; algo que te pesa y no ves en tu mano | Qué lo subiría un punto; qué parte pequeña sí depende de ti | Selección «Lo que lo movería» en tu perfil |
+| Palanca (10) | Un 3 o menos en esas siete escalas; algo que te pesa y no ves en tu mano; el reto te aburre o te supera (Flow) | Qué lo subiría un punto; qué parte pequeña sí depende de ti; por dónde subirías o acercarías el reto | Selección «Lo que lo movería» en tu perfil, o solo el reflejo |
 | Excepción (2) | «Casi ninguno» o «Nunca» en dos preguntas de Los cinco pilares | Cuándo fue la última vez | Solo el reflejo |
 | Escalera (1) | Un dominio encabeza lo que te enciende | Qué te llevas cuando lo haces | Suma en tus valores |
 | Motivo (1) | Algo se te da bien y no te enciende | Qué te mantiene en ello | Selección «Lo que te mantiene» en tu perfil |
@@ -91,7 +114,8 @@ Las descripciones vagas y halagadoras se aceptan como muy acertadas aunque sean 
 - **Son preguntas condicionales**, no una rama nueva. Cada una cuelga de una o varias preguntas del banco (`after`) y lleva una condición (`when`) escrita con el mismo lenguaje que las reglas, más una condición nueva, `answer`, que mira una respuesta concreta.
 - **Dos pasadas.** El motor decide qué profundizaciones te tocan solo con tus respuestas de base. Después calcula todo lo demás con las respuestas de base más las de las profundizaciones que te tocan. Así, contestar una nunca enciende ni apaga otra, y si cambias la respuesta de origen y ya no toca, la profundización se guarda pero deja de contar.
 - **No dan ventaja ni la quitan.** No aportan evidencia, no encienden nodos y no mueven el progreso de ninguna rama. Sí dan la experiencia de cualquier respuesta.
-- **Tope por nodo.** Al terminar un nodo se hacen como mucho dos (`max_per_node`), primero las de mayor prioridad y, a igual prioridad, la que nace de la respuesta más extrema. El resto queda en la página de la rama («Este nodo tiene una pregunta a tu medida»), por si se quiere.
+- **Cadenas (D90).** Una profundización puede colgar de otra, hasta tres seguidas. Le toca si su madre te toca, está respondida y se cumple su condición sobre esa respuesta. El perfil con el que se decide sigue siendo el de las respuestas de base.
+- **Tope por nodo.** Al terminar un nodo se hacen como mucho dos (`max_per_node`), primero las de mayor prioridad y, a igual prioridad, la que nace de la respuesta más extrema. Si al responderlas toca alguna encadenada, se añade hasta un total de tres (`max_total`). El resto queda en la página de la rama («Este nodo tiene una pregunta a tu medida»), por si se quiere.
 - **Se pueden saltar** como cualquier otra, y no se vuelven a ofrecer en el viaje.
 - **Paridad.** Está en el motor de referencia (Python) y en el del navegador (TypeScript), con fixtures propios (`with-followups`, `flat-wheel-contrast`).
 
@@ -99,10 +123,17 @@ Las descripciones vagas y halagadoras se aceptan como muy acertadas aunque sean 
 
 `estrella simulate` lo mide (sección 8 de `docs/calibracion.md`):
 
-- Con respuestas **al azar**, que caen en los extremos mucho más que las de una persona, la mediana es de 10 preguntas de más sobre 104.
-- Con un perfil **moderado** (deslizadores entre 4 y 9, dilemas sin la opción más baja), la mediana es de 5.
+- Con respuestas **al azar**, que caen en los extremos mucho más que las de una persona, la mediana es de 13 preguntas de más sobre 104.
+- Con un perfil **moderado** (deslizadores entre 4 y 9, dilemas sin la opción más baja), la mediana es de 7.
 
-Es decir, entre un 5 % y un 10 % más de preguntas, y solo donde hay algo que mirar.
+Es decir, entre un 7 % y un 13 % más de preguntas, y solo donde hay algo que mirar.
+
+## Red de cuidado
+
+Un juego que pregunta por lo bajo tiene que saber qué hacer cuando casi todo viene bajo. Si coinciden cuatro o más de siete señales muy bajas (emoción positiva, relaciones, sentido, logro, vínculo, autonomía y salud), la vista cenital y «Tu plan» enseñan una nota tranquila: esto es un juego y un espejo, no puede acompañar como una persona, y si lo que se ve pesa, hablarlo con alguien de confianza o con un profesional suele ayudar más que cualquier mapa.
+
+- **No es un diagnóstico ni un cribado:** no se calcula ninguna nota, no se nombra ningún problema y no se guarda nada. Es una remisión, como la que haría cualquier herramienta responsable.
+- Las señales y el mínimo están en `care`, dentro de `content/followups.yaml`. Con respuestas al azar no llega a enseñarse.
 
 ## Lo que no hace, a propósito
 
@@ -123,18 +154,22 @@ Es decir, entre un 5 % y un 10 % más de preguntas, y solo donde hay algo que mi
 
 - Revisión de todos los textos por una persona (y, si se puede, por alguien con formación en psicología).
 - Probarlas con 5–10 personas (`docs/pruebas.md`): si se entienden, si molestan y si los reflejos se sienten propios.
-- Profundizaciones para las ramas que aún no tienen (Flow, Tres vidas posibles, La vida buena, Círculo Dorado) y para los temas que chocan en la vista cenital (D82).
+- Profundizaciones para las ramas que aún no tienen (La vida buena, Las tres vías del sentido, Círculo Dorado, El Foco) y para el resto de temas que chocan en la vista cenital (D82); hoy solo lo tiene el de la gente cercana.
+- La nota de la red de cuidado: revisar su texto y decidir si debe enlazar algún recurso concreto.
 
 ## Referencias
 
+- Bandura, A. (1977). Self-efficacy: toward a unifying theory of behavioral change. *Psychological Review, 84*(2), 191–215.
 - Cross, A. y Sheffield, D. (2019). Mental contrasting for health behaviour change: a systematic review and meta-analysis of effects and moderator variables. *Health Psychology Review, 13*(2), 209–225. <https://pubmed.ncbi.nlm.nih.gov/30879403/>
 - Forer, B. R. (1949). The fallacy of personal validation: a classroom demonstration of gullibility. *Journal of Abnormal and Social Psychology, 44*, 118–123.
+- Gable, S. L., Reis, H. T., Impett, E. A. y Asher, E. R. (2004). What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events. *Journal of Personality and Social Psychology, 87*(2), 228–245. <https://pubmed.ncbi.nlm.nih.gov/15301629/>
 - Gingerich, W. J. y Peterson, L. T. (2013). Effectiveness of solution-focused brief therapy: a systematic qualitative review of controlled outcome studies. *Research on Social Work Practice, 23*(3), 266–283.
 - Gollwitzer, P. M. y Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis of effects and processes. *Advances in Experimental Social Psychology, 38*, 69–119. <https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes>
 - Krosnick, J. A. (1991). Response strategies for coping with the cognitive demands of attitude measures in surveys. *Applied Cognitive Psychology, 5*(3), 213–236.
 - Kross, E., Ayduk, O. y Mischel, W. (2005). When asking «why» does not hurt: distinguishing rumination from reflective processing of negative emotions. *Psychological Science, 16*(9), 709–715. <https://pubmed.ncbi.nlm.nih.gov/16137257/>
 - Magill, M., Gaume, J., Apodaca, T. R., et al. (2014). The technical hypothesis of motivational interviewing: a meta-analysis of MI's key causal model. *Journal of Consulting and Clinical Psychology*. doi:10.1037/a0036833. <https://escholarship.org/uc/item/8fp6k4pv>
 - Magill, M., Apodaca, T. R., Borsari, B., et al. (2018). A meta-analysis of motivational interviewing process: technical, relational, and conditional process models of change. *Journal of Consulting and Clinical Psychology, 86*(2), 140–157. <https://pubmed.ncbi.nlm.nih.gov/29265832/>
+- Miller, W. R. y Rollnick, S. (2002). *Motivational interviewing: preparing people for change* (2.ª ed.). Guilford Press. Reglas de importancia y confianza: <https://guilford.com/add/miller11_old/change_r.pdf>
 - Reynolds, T. J. y Gutman, J. (1988). Laddering theory, method, analysis, and interpretation. *Journal of Advertising Research*, febrero-marzo de 1988.
 - Sezer et al. (2024). Goal motives, goal-regulatory processes, psychological needs, and well-being: a systematic review and meta-analysis. *Motivation Science*. <https://eprints.soton.ac.uk/493985>
 - Sheldon, K. M. y Elliot, A. J. (1999). Goal striving, need satisfaction, and longitudinal well-being: the self-concordance model. *Journal of Personality and Social Psychology, 76*(3), 482–497. <https://pubmed.ncbi.nlm.nih.gov/10101878/>

@@ -1,9 +1,19 @@
 {
   "expected": {
+    "care": false,
     "evidence": {
       "area.salud": 1.0
     },
-    "followups": [],
+    "followups": [
+      {
+        "answered": false,
+        "id": "f.cuidar.salud",
+        "node": "rueda.cimientos",
+        "reflect": null,
+        "skipped": false,
+        "vars": {}
+      }
+    ],
     "gaps": [],
     "ideas": [
       {

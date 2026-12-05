@@ -46,6 +46,15 @@ TRIED = {**FULL, "steps": [
 _low = lambda **v: {f"q.rueda.{k}": {"value": x, "at": "2026-01-01T00:00:00Z"} for k, x in v.items()}  # noqa: E731
 DEEP = {**fixture_state("empty"), "answers": _low(salud=2, dinero=7, carrera=3, crecimiento=8)}
 DEEP_FLOW = {**fixture_state("empty"), "answers": _low(salud=2, dinero=7, carrera=3)}
+# Encadenadas (D90): con la importancia alta ya respondida, toca la de confianza.
+DEEP_CHAIN = {**DEEP, "answers": {**DEEP["answers"], "f.importa.salud": {"value": 9, "at": "2026-01-01T00:00:01Z"}}}
+# Red de cuidado (D90): varias escalas muy bajas a la vez.
+_n0 = lambda *qs: {q: {"options": ["n0"], "at": "2026-01-01T00:00:00Z"} for q in qs}  # noqa: E731
+_v0 = lambda *qs: {q: {"value": 0, "at": "2026-01-01T00:00:00Z"} for q in qs}  # noqa: E731
+CARE = {**fixture_state("empty"), "answers": {
+    **_n0("q.perma.p.momentos", "q.perma.p.risa", "q.perma.r.tal-cual", "q.perma.m.mayor", "q.perma.m.rumbo", "q.perma.a.orgullo", "q.sdt.vinc.grupo", "q.sdt.vinc.cuidar", "q.vinculo.importante"),
+    **_v0("q.perma.p.ganas", "q.perma.r.apoyo", "q.perma.m.sentido", "q.perma.a.metas", "q.sdt.vinc.entienden", "q.rueda.salud"),
+}}
 ROUTES = [
     ("portada", None, ""),
     ("portada: rumbo y estilo", None, "click:.primary.big"),
@@ -69,6 +78,9 @@ ROUTES = [
     ("pregunta a tu medida", DEEP, "#/pregunta/f.importa.salud expect:.deep"),
     ("rama con preguntas a tu medida pendientes", DEEP, "#/rama/rueda expect:.waiting"),
     ("recompensa con lo entendido", DEEP_FLOW, "answer:#/rama/rueda/subir expect:.understood"),
+    ("pregunta encadenada: confianza", DEEP_CHAIN, "#/pregunta/f.confia.salud expect:.deep"),
+    ("cenital con la red de cuidado", CARE, "#/cenital expect:.care"),
+    ("plan con la red de cuidado", CARE, "#/plan expect:.care"),
     ("rama con lo que pide paso", fixture_state("with-followups"), "#/rama/rueda expect:.asking"),
     ("cenital con lo que pide paso", fixture_state("with-followups"), "#/cenital expect:.asking"),
     ("cenital", FULL, "#/cenital"),

@@ -32,7 +32,10 @@ function fill(txt: Text | undefined, q: Question): string {
   const auto: Record<string, string> = {};
   const parent = parentOf(q);
   if (parent) {
-    const dim = parent.dims.find((d) => game.content?.dimensions.find((x) => x.id === d)?.kind === 'scale');
+    // {tema} sale de la pregunta de origen, aunque esta cuelgue de otra profundización (D90).
+    let root = parent;
+    for (let up = parentOf(root); up; up = parentOf(root)) root = up;
+    const dim = root.dims.find((d) => game.content?.dimensions.find((x) => x.id === d)?.kind === 'scale');
     if (dim) auto.tema = dimName(dim);
     const v = answers[parent.id]?.value;
     if (v !== undefined) auto.valor = String(v);
@@ -63,5 +66,5 @@ export function reflectText(f: FollowupState): string {
 /** De qué respuesta nace: la pregunta madre y lo que se contestó en ella. */
 export function parentContext(q: Question): { text: string; answer: string } | null {
   const parent = parentOf(q);
-  return parent ? { text: tx(parent.text), answer: answerText(parent) } : null;
+  return parent ? { text: questionText(parent), answer: answerText(parent) } : null;
 }

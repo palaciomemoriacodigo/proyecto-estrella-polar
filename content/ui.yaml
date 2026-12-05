@@ -126,6 +126,9 @@ strings:
   gaps.title: { es: Lo que pide paso, en: What asks for room }
   gaps.help: { es: "Lo tienes bajo y dices que te importa mucho. La importancia no cambia tu nota: solo dice por dónde empezar.", en: "It is low and you say it matters a lot. Importance does not change your score: it only says where to start." }
   gaps.row: { es: "{tema}: un {valor} en algo que te importa un {imp}", en: "{tema}: a {valor} in something that matters {imp} to you" }
+  gaps.row.conf: { es: "{tema}: un {valor} en algo que te importa un {imp}, y confías un {conf} en moverlo", en: "{tema}: a {valor} in something that matters {imp} to you, and you are {conf} confident you can move it" }
+  care.title: { es: Una cosa antes de seguir, en: One thing before you go on }
+  care.text: { es: "Varias de tus respuestas vienen bajas a la vez. Esto es un juego y un espejo: no puede acompañarte como lo hace una persona. Si lo que ves aquí te pesa, hablarlo con alguien de confianza o con un profesional suele ayudar más que cualquier mapa.", en: "Several of your answers are low at the same time. This is a game and a mirror: it cannot be with you the way a person can. If what you see here weighs on you, talking it over with someone you trust or with a professional usually helps more than any map." }
   gaps.parked: { es: "Aparcado, sin culpa: {list}.", en: "Parked, no guilt: {list}." }
   plan.why.gap: { es: "Porque te importa mucho y hoy lo tienes bajo", en: "Because it matters a lot to you and it is low today" }
   # El juego se adapta a ti (D88). BORRADOR pendiente de revisión.

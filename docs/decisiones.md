@@ -959,3 +959,21 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 
 **Pendiente de revisión.** Todo `content/followups.yaml`, los tres catálogos nuevos, los textos `follow.*`, `gaps.*` y `plan.why.gap`, los umbrales (4 o menos, 4 a 6, 3 o menos, 70 y 30 de importancia) y el tope por nodo.
 
+## D90 · Profundizaciones encadenadas, lo que va bien y una red de cuidado
+
+**Contexto.** D89 llegaba a un solo nivel: una respuesta baja traía una pregunta y ahí acababa. Faltaban tres cosas que cualquier profesional haría: seguir el hilo de lo que se acaba de decir, preguntar también por lo que funciona, y saber qué hacer cuando casi todo viene bajo.
+
+**Decisión.**
+- **Cadenas de hasta tres.** Una profundización puede colgar de otra. La primera: área baja → cuánto te importa → (si 7 o más) cuánta confianza tienes en moverla un poco este mes → (si 4 o menos) qué se interpone. Importancia y confianza son las dos reglas de la entrevista motivacional; la confianza es autoeficacia, y por eso el reflejo de «importa mucho, confío poco» pide un paso tan pequeño que no pueda salir mal.
+- **Motor por niveles** (Python y TS, con paridad): se resuelve nivel a nivel, y una hija solo toca si su madre toca, está respondida y cumple su condición. El perfil que decide sigue saliendo solo de las respuestas de base.
+- **Tope:** dos por nodo y, si aparecen encadenadas al responder, hasta tres en total (`max_total`). El resto queda en la rama.
+- **Cuidar.** Un 9 o un 10 en un área de la Rueda pregunta qué haces tú para que siga así. Suma en los mismos apoyos que el tipo *apoyo*: el perfil dice en qué te sostienes, no solo qué te falta.
+- **Ramas nuevas cubiertas:** Flow (el reto aburre o supera), Tres vidas posibles (qué prueba pequeña de la vida libre cabe este mes) y el tema de la gente cercana cuando dos ramas no cuadran (*discrepancia*: la explicación la da quien responde).
+- **Red de cuidado.** Con cuatro o más de siete señales muy bajas a la vez, la vista cenital y «Tu plan» enseñan una nota: esto es un juego y un espejo, y hablarlo con alguien de confianza o con un profesional suele ayudar más. Una vez, sin insistir, sin nota y sin nombre.
+- **Pantallas:** la confianza acompaña a «Lo que pide paso»; «Lo que se interpone» en el perfil; «Lo que has contado a fondo», todo junto, en «Matices» de la vista cenital.
+
+**Sobre la regla «nada de salud mental».** La red de cuidado no la rompe, pero la roza, y por eso queda señalada: no evalúa, no clasifica y no guarda nada; solo evita que el juego responda con un «prueba esta idea» a quien lo ha puesto casi todo al mínimo. Si se prefiere, se apaga quitando `care` del YAML.
+
+**Carga.** Mediana de 7 preguntas de más con un perfil moderado y de 13 con respuestas al azar. La red de cuidado no llega a salir con respuestas al azar.
+
+**Pendiente de revisión.** Las 28 profundizaciones nuevas, el catálogo `frenos`, los textos `care.*` y `gaps.row.conf`, los umbrales (7 de importancia para preguntar la confianza, 4 de confianza para el freno, 9 para cuidar, 50 puntos de discrepancia) y las siete señales y el mínimo de la red de cuidado.

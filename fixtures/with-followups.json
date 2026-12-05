@@ -1,5 +1,6 @@
 {
   "expected": {
+    "care": false,
     "evidence": {
       "area.amistad": 1.0,
       "area.carrera": 1.0,
@@ -11,6 +12,14 @@
       "area.salud": 1.0
     },
     "followups": [
+      {
+        "answered": false,
+        "id": "f.confia.salud",
+        "node": "rueda.cimientos",
+        "reflect": null,
+        "skipped": false,
+        "vars": {}
+      },
       {
         "answered": true,
         "id": "f.importa.ocio",
@@ -34,10 +43,19 @@
         "reflect": null,
         "skipped": true,
         "vars": {}
+      },
+      {
+        "answered": false,
+        "id": "f.cuidar.familia",
+        "node": "rueda.lazos",
+        "reflect": null,
+        "skipped": false,
+        "vars": {}
       }
     ],
     "gaps": [
       {
+        "confidence": null,
         "dim": "area.salud",
         "gap": 60.0,
         "importance": 90.0,
@@ -45,6 +63,7 @@
         "state": "priority"
       },
       {
+        "confidence": null,
         "dim": "area.ocio",
         "gap": 0.0,
         "importance": 20.0,

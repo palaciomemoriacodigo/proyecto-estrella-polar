@@ -24,6 +24,32 @@ importance:
     area.pareja: importa.pareja
     area.amistad: importa.amistad
     area.ocio: importa.ocio
+  # Confianza en poder moverlo (D90): no cambia el estado; dice cómo de pequeño ha de ser el paso.
+  confidence:
+    area.salud: confia.salud
+    area.dinero: confia.dinero
+    area.carrera: confia.carrera
+    area.crecimiento: confia.crecimiento
+    area.familia: confia.familia
+    area.pareja: confia.pareja
+    area.amistad: confia.amistad
+    area.ocio: confia.ocio
+
+# Tope total por nodo, contando las encadenadas (las que nacen de otra profundización).
+max_total: 3
+
+# Red de cuidado (D90): si vienen bajas a la vez `min` de estas señales, el juego recuerda,
+# sin diagnosticar, que hablarlo con alguien ayuda más que un mapa.
+care:
+  min: 4
+  signals:
+    - { score: perma.p, lte: 25 }
+    - { score: perma.r, lte: 25 }
+    - { score: perma.m, lte: 25 }
+    - { score: perma.a, lte: 25 }
+    - { score: sdt.vinculo, lte: 25 }
+    - { score: sdt.autonomia, lte: 20 }
+    - { score: area.salud, lte: 20 }
 
 followups:
   # ------------------------------------------------------------ importancia
@@ -267,3 +293,174 @@ followups:
       - when: { answer: { any: [nada] } }
         text: { es: "De «{x}» no ves hoy ninguna parte en tu mano. Soltar lo que no depende de ti también es hacer algo." }
       - text: { es: "De «{x}», lo que sí está en tu mano: {elegido}. Por ahí se empieza." }
+
+  # ============================ Segunda vuelta (D90) ============================
+
+  # -------------------------------------------------------------- confianza
+  # Importancia y confianza: para moverse hacen falta las dos, y saber cuál falta cambia el paso.
+  - id: f.confia
+    kind: confianza
+    priority: 72
+    each:
+      - { after: f.importa.salud, dim: confia.salud }
+      - { after: f.importa.dinero, dim: confia.dinero }
+      - { after: f.importa.carrera, dim: confia.carrera }
+      - { after: f.importa.crecimiento, dim: confia.crecimiento }
+      - { after: f.importa.familia, dim: confia.familia }
+      - { after: f.importa.pareja, dim: confia.pareja }
+      - { after: f.importa.amistad, dim: confia.amistad }
+      - { after: f.importa.ocio, dim: confia.ocio }
+    when: { answer: { gte: 7 } }
+    format: slider
+    labels: { min: { es: Ninguna }, max: { es: Toda } }
+    text: { es: "{tema}: te importa un {valor}. ¿Cuánta confianza tienes en poder moverlo un poco este mes?" }
+    why: { es: "Para moverse hacen falta dos cosas: que importe y creer que se puede. Saber cuál falta cambia por dónde empezar." }
+    effects:
+      - { dim: each }
+    reflect:
+      - when: { answer: { gte: 7 } }
+        text: { es: "{tema}: te importa y confías en moverlo (un {resp}). No faltan ganas ni fuerzas: falta ponerle día." }
+      - when: { answer: { lte: 3 } }
+        text: { es: "{tema}: te importa mucho y hoy confías poco en moverlo (un {resp}). Entonces el primer paso tiene que ser tan pequeño que no pueda salir mal." }
+      - text: { es: "{tema}: te importa, y confías a medias en moverlo (un {resp}). Un paso pequeño y ver qué pasa." }
+
+  # ------------------------------------------------------------------ freno
+  # Si importa y cuesta creer que se puede, nombrar lo que de verdad se interpone.
+  - id: f.freno
+    kind: freno
+    priority: 71
+    each:
+      - { after: f.confia.salud }
+      - { after: f.confia.dinero }
+      - { after: f.confia.carrera }
+      - { after: f.confia.crecimiento }
+      - { after: f.confia.familia }
+      - { after: f.confia.pareja }
+      - { after: f.confia.amistad }
+      - { after: f.confia.ocio }
+    when: { answer: { lte: 4 } }
+    format: chips
+    pick: 2
+    text: { es: "{tema}: confías un {valor} en moverlo. ¿Qué es lo que más se interpone?" }
+    why: { es: "Nombrar el obstáculo de verdad, y no el de siempre, es la mitad del plan." }
+    options:
+      - { id: momento, text: { es: No encuentro el momento }, effects: [ { dim: frenos, item: momento, weight: 1 } ] }
+      - { id: energia, text: { es: Llego sin energía }, effects: [ { dim: frenos, item: energia, weight: 1 } ] }
+      - { id: inicio, text: { es: No sé por dónde empezar }, effects: [ { dim: frenos, item: inicio, weight: 1 } ] }
+      - { id: miedo, text: { es: Miedo a que salga mal }, effects: [ { dim: frenos, item: miedo, weight: 1 } ] }
+      - { id: otros, text: { es: Depende de otra persona }, effects: [ { dim: frenos, item: otros, weight: 1 } ] }
+      - { id: aplazar, text: { es: Lo voy dejando }, effects: [ { dim: frenos, item: aplazar, weight: 1 } ] }
+      - { id: medios, text: { es: No me llegan los medios }, effects: [ { dim: frenos, item: medios, weight: 1 } ] }
+    reflect:
+      - text: { es: "{tema}: lo que se interpone es esto: {elegido}. Ahora el primer paso ya sabe contra qué va." }
+
+  # ----------------------------------------------------------------- cuidar
+  # Lo que va muy bien también enseña: suele decir qué le funciona a esa persona.
+  - id: f.cuidar
+    kind: cuidar
+    priority: 45
+    each:
+      - { after: q.rueda.salud }
+      - { after: q.rueda.dinero }
+      - { after: q.rueda.carrera }
+      - { after: q.rueda.crecimiento }
+      - { after: q.rueda.familia }
+      - { after: q.rueda.pareja }
+      - { after: q.rueda.amistad }
+      - { after: q.rueda.ocio }
+    when: { answer: { gte: 9 } }
+    format: chips
+    pick: 2
+    text: { es: "{tema}: un {valor}. ¿Qué haces tú para que siga así?" }
+    why: { es: "Lo que va bien no suele ser casualidad, y lo que te funciona ahí puede servirte en otro sitio." }
+    options:
+      - { id: personas, text: { es: Gente que tengo cerca }, effects: [ { dim: apoyos, item: personas, weight: 1 } ] }
+      - { id: rutinas, text: { es: Una rutina que cumplo }, effects: [ { dim: apoyos, item: rutinas, weight: 1 } ] }
+      - { id: habilidad, text: { es: Algo que se me da bien }, effects: [ { dim: apoyos, item: habilidad, weight: 1 } ] }
+      - { id: empeno, text: { es: Mi propio empeño }, effects: [ { dim: apoyos, item: empeno, weight: 1 } ] }
+      - { id: sentido, text: { es: Saber para qué lo hago }, effects: [ { dim: apoyos, item: sentido, weight: 1 } ] }
+      - { id: circunstancias, text: { es: "Las circunstancias, de momento" }, effects: [ { dim: apoyos, item: circunstancias, weight: 1 } ] }
+    reflect:
+      - when: { answer: { any: [circunstancias] } }
+        text: { es: "{tema} va bien, y lo pones en parte en las circunstancias ({elegido}). Disfrutarlo mientras dura también cuenta." }
+      - text: { es: "{tema} va bien, y no por casualidad: {elegido}. Eso es tuyo, y sirve para lo demás." }
+
+  # ---------------------------------------------- el reto y la capacidad (Flow)
+  - id: f.reto.aburro
+    kind: palanca
+    priority: 60
+    after: q.flow.encaje
+    when: { answer: { any: [aburro] } }
+    format: dilemma
+    text: { es: "Dices que te sobra capacidad. Si pudieras subir el listón tú, ¿por dónde lo harías?" }
+    why: { es: "El aburrimiento suele ser capacidad sin reto, y el reto casi siempre se puede subir desde dentro." }
+    options:
+      - { id: dificil, text: { es: Hacerlo más difícil a propósito }, effects: [] }
+      - { id: nuevo, text: { es: Aprender algo nuevo dentro de lo mismo }, effects: [] }
+      - { id: ensenar, text: { es: Enseñárselo a alguien }, effects: [] }
+      - { id: cargo, text: { es: Pedir más responsabilidad }, effects: [] }
+      - { id: fuera, text: { es: Buscarlo fuera de lo de cada día }, effects: [] }
+    reflect:
+      - text: { es: "Te aburres porque te sobra capacidad. Tu forma de subir el listón: {elegido}." }
+
+  - id: f.reto.agobio
+    kind: palanca
+    priority: 60
+    after: q.flow.encaje
+    when: { answer: { any: [agobio] } }
+    format: dilemma
+    text: { es: "Dices que el reto te supera. ¿Qué lo acercaría a tu medida?" }
+    why: { es: "El agobio suele ser reto sin recursos todavía. Se puede bajar el reto o subir los recursos." }
+    options:
+      - { id: trozos, text: { es: Partirlo en trozos más pequeños }, effects: [] }
+      - { id: ayuda, text: { es: Pedir ayuda o que me enseñen }, effects: [] }
+      - { id: quitar, text: { es: Quitarme algo de encima }, effects: [] }
+      - { id: tiempo, text: { es: Más tiempo para lo mismo }, effects: [] }
+      - { id: bajar, text: { es: "Bajar el listón, de momento" }, effects: [] }
+    reflect:
+      - text: { es: "Hoy el reto te supera. Para acercarlo a tu medida: {elegido}." }
+
+  # ---------------------------------------------- probar en pequeño (Tres vidas)
+  - id: f.prueba.libre
+    kind: prueba
+    priority: 70
+    after: [q.odisea.c.recursos, q.odisea.c.agrado, q.odisea.c.confianza, q.odisea.c.coherencia]
+    when:
+      all:
+        - { answer: { q: q.odisea.c.agrado, gte: 8 } }
+        - { score: odisea.a.agrado, lte: 60 }
+    format: dilemma
+    text: { es: "La vida libre te atrae más que la que llevas. ¿Qué prueba pequeña de esa vida cabría este mes?" }
+    why: { es: "Una vida no se decide pensándola: se prueba en pequeño y se ve qué pasa." }
+    options:
+      - { id: hablar, text: { es: Hablar con alguien que ya vive así }, effects: [] }
+      - { id: probar, text: { es: Probarla un día o un fin de semana }, effects: [] }
+      - { id: numeros, text: { es: Hacer los números }, effects: [] }
+      - { id: contar, text: { es: Contárselo a alguien cercano }, effects: [] }
+      - { id: nada, text: { es: "Ninguna todavía: solo quiero mirarla" }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nada] } }
+        text: { es: "La vida libre te atrae y aún no quieres probarla. Mirarla ya es algo; no tiene por qué ser hoy." }
+      - text: { es: "La vida libre te atrae más que la que llevas. Tu prueba pequeña: {elegido}." }
+
+  # ------------------------------------------------------------ discrepancia
+  # Dos ramas hablan de tu gente y no cuentan lo mismo: quien lo explica eres tú.
+  - id: f.discrepancia.gente
+    kind: discrepancia
+    priority: 68
+    after: [q.sdt.vinc.entienden, q.sdt.vinc.grupo, q.sdt.vinc.cuidar]
+    when: { spread: { dims: [area.familia, area.amistad, perma.r, sdt.vinculo], gte: 50, bind_high: alto, bind_low: bajo } }
+    format: dilemma
+    text: { es: "Sobre tu gente, «{alto}» te sale alto y «{bajo}», bajo. ¿Qué lo explica mejor?" }
+    why: { es: "Cuando dos respuestas sobre lo mismo no cuadran, casi siempre hay una razón, y la sabes tú." }
+    options:
+      - { id: pocas, text: { es: "Tengo pocas personas, pero muy cerca" }, effects: [] }
+      - { id: muchas, text: { es: Tengo mucha gente y poca hondura }, effects: [] }
+      - { id: rachas, text: { es: Va por rachas }, effects: [] }
+      - { id: quien, text: { es: Depende mucho de con quién }, effects: [] }
+      - { id: nose, text: { es: No sabría decirlo }, effects: [] }
+    reflect:
+      - when: { answer: { any: [nose] } }
+        text: { es: "Sobre tu gente, «{alto}» y «{bajo}» no cuadran, y aún no sabes por qué. Vale como pregunta para llevarte." }
+      - text: { es: "Sobre tu gente, «{alto}» y «{bajo}» no cuadran, y tú lo explicas así: {elegido}." }
+

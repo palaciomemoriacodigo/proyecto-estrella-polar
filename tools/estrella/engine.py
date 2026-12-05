@@ -719,30 +719,46 @@ def split_answers(ix: Index, answers: dict[str, Json]) -> tuple[dict[str, Json],
     return base, {q: a for q, a in answers.items() if q not in base}
 
 
-def fired_followups(ix: Index, base: dict[str, Json], profile: Json, progress: Json, readings: Json) -> list[Json]:
-    """Profundizaciones que te tocan: sus preguntas madre están respondidas y se cumple su condición.
+def fired_followups(
+    ix: Index, base: dict[str, Json], deep: dict[str, Json], profile: Json, progress: Json, readings: Json
+) -> tuple[list[Json], dict[str, Json]]:
+    """Profundizaciones que te tocan y las respuestas que cuentan (las de base más las suyas).
 
-    Se decide solo con las respuestas de base, para que contestar una profundización nunca
-    pueda encender o apagar otra (ni a sí misma). Orden: prioridad; a igual prioridad, primero
-    la que cuelga de la respuesta más alejada del centro de su escala; luego el id.
+    El perfil con el que se decide es siempre el de las respuestas de base, para que contestar
+    una profundización no pueda cambiar ese perfil y, con él, encender o apagar otras. Una
+    profundización sí puede colgar de otra (D90): le toca si su madre te toca, está respondida y
+    se cumple su condición sobre esa respuesta. Se resuelve por niveles, hasta tres.
+    Orden: prioridad; a igual prioridad, primero la que cuelga de la respuesta más alejada del
+    centro de su escala; luego el id.
     """
+    known = dict(base)
     out = []
-    for q in ix.follow:
-        f = q["follow"]
-        if not all(p in base for p in f["after"]):
-            continue
-        ok, binds = _cond(f["when"], ix, profile, progress, readings, base)
-        if not ok:
-            continue
-        edge = 0.0
-        if len(f["after"]) == 1:
-            p = ix.questions[f["after"][0]]
-            v = base[p["id"]].get("value")
-            if v is not None:
-                edge = abs(v - (p["min"] + p["max"]) / 2) / (p["max"] - p["min"])
-        out.append((q, binds, edge))
+    seen: set[str] = set()
+    for _ in range(3):
+        level = []
+        for q in ix.follow:
+            f = q["follow"]
+            if q["id"] in seen or not all(p in known for p in f["after"]):
+                continue
+            ok, binds = _cond(f["when"], ix, profile, progress, readings, known)
+            if not ok:
+                continue
+            edge = 0.0
+            if len(f["after"]) == 1:
+                p = ix.questions[f["after"][0]]
+                v = known[p["id"]].get("value")
+                if v is not None:
+                    edge = abs(v - (p["min"] + p["max"]) / 2) / (p["max"] - p["min"])
+            level.append((q, binds, edge))
+        if not level:
+            break
+        for q, _, _ in level:
+            seen.add(q["id"])
+            if q["id"] in deep:
+                known[q["id"]] = deep[q["id"]]
+        out += level
     out.sort(key=lambda x: (-x[0]["follow"].get("priority", 50), -x[2], x[0]["id"]))
-    return [{"id": q["id"], "vars": binds} for q, binds, _ in out]
+    return [{"id": q["id"], "vars": binds} for q, binds, _ in out], known
 
 
 def describe_followups(
@@ -762,9 +778,14 @@ def describe_followups(
     return out
 
 
-def pending_followups(ix: Index, followups: list[Json], node_id: str) -> list[str]:
-    """Las que se preguntan al acabar un nodo: sin responder ni saltar, hasta `max_per_node`."""
-    limit = (ix.content.get("followups") or {}).get("max_per_node", 2)
+def pending_followups(ix: Index, followups: list[Json], node_id: str, asked: int = 0) -> list[str]:
+    """Las que se preguntan al acabar un nodo: sin responder ni saltar.
+
+    La primera tanda, hasta `max_per_node`. Después de responderlas pueden tocar otras que
+    cuelgan de ellas (D90): `asked` es cuántas van ya en este nodo y el tope pasa a `max_total`.
+    """
+    cfg = ix.content.get("followups") or {}
+    limit = cfg.get("max_per_node", 2) if asked == 0 else max(0, cfg.get("max_total", 3) - asked)
     return [f["id"] for f in followups if f["node"] == node_id and not f["answered"] and not f["skipped"]][:limit]
 
 
@@ -785,9 +806,26 @@ def compute_gaps(ix: Index, profile: Json) -> list[Json]:
         s, i = scales[dim], scales[imp]
         low = s <= cfg["satisfied"] + EPS
         state = "priority" if low and i >= cfg["high"] - EPS else "parked" if low and i <= cfg["low"] + EPS else "open"
-        out.append({"dim": dim, "score": s, "importance": i, "gap": i - s, "state": state})
+        conf = scales.get(cfg.get("confidence", {}).get(dim))
+        out.append({"dim": dim, "score": s, "importance": i, "gap": i - s, "state": state, "confidence": conf})
     out.sort(key=lambda g: (-g["gap"], g["dim"]))
     return out
+
+
+def needs_care(ix: Index, profile: Json) -> bool:
+    """Red de cuidado (D90): ¿vienen bajas a la vez varias de las señales declaradas?
+
+    No es un diagnóstico ni una nota: solo decide si se enseña un recordatorio de que
+    hablarlo con alguien ayuda más que un mapa.
+    """
+    cfg = (ix.content.get("followups") or {}).get("care")
+    if not cfg:
+        return False
+    low = 0
+    for s in cfg["signals"]:
+        if _cond(s, ix, profile, {}, {})[0]:
+            low += 1
+    return low >= cfg["min"]
 
 
 def evaluate_prompts(ix: Index, readings: Json) -> list[Json]:
@@ -858,9 +896,11 @@ def derive(content: Json, state: Json) -> Json:
     fired: list[Json] = []
     if ix.follow:
         b_progress = compute_progress(ix, compute_evidence(ix, base))
-        fired = fired_followups(ix, base, compute_profile(ix, base), b_progress, compute_readings(ix, base, b_progress))
-    active = {f["id"] for f in fired}
-    answers = {**base, **{q: a for q, a in deep.items() if q in active}}
+        fired, answers = fired_followups(
+            ix, base, deep, compute_profile(ix, base), b_progress, compute_readings(ix, base, b_progress)
+        )
+    else:
+        answers = base
     skipped = normalize_skipped(ix, state, answers)
     profile = compute_profile(ix, answers)
     evidence = compute_evidence(ix, answers)
@@ -882,5 +922,6 @@ def derive(content: Json, state: Json) -> Json:
         "themes": compute_themes(ix, profile),
         "followups": describe_followups(ix, fired, answers, skipped, profile, progress, readings),
         "gaps": compute_gaps(ix, profile),
+        "care": needs_care(ix, profile),
         "next": next_node(ix, state),
     }

@@ -708,31 +708,45 @@ export function splitAnswers(ix: Index, answers: Answers): [Answers, Answers] {
 }
 
 /**
- * Profundizaciones que te tocan: sus preguntas madre están respondidas y se cumple su condición.
- * Se decide solo con las respuestas de base, para que contestar una profundización nunca pueda
- * encender o apagar otra. Orden: prioridad; a igual prioridad, primero la que cuelga de la
- * respuesta más alejada del centro de su escala; luego el id.
+ * Profundizaciones que te tocan y las respuestas que cuentan (las de base más las suyas).
+ * El perfil con el que se decide es siempre el de las respuestas de base, para que contestar
+ * una profundización no pueda cambiar ese perfil y, con él, encender o apagar otras. Una
+ * profundización sí puede colgar de otra (D90): le toca si su madre te toca, está respondida y
+ * se cumple su condición sobre esa respuesta. Se resuelve por niveles, hasta tres.
+ * Orden: prioridad; a igual prioridad, primero la que cuelga de la respuesta más alejada del
+ * centro de su escala; luego el id.
  */
 export function firedFollowups(
-  ix: Index, base: Answers, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>,
-): FiredRule[] {
-  const ctx: Ctx = { ix, profile, progress, readings, answers: base };
+  ix: Index, base: Answers, deep: Answers, profile: Profile, progress: Record<string, LensProgress>, readings: Record<string, Reading>,
+): [FiredRule[], Answers] {
+  const known: Answers = { ...base };
+  const ctx: Ctx = { ix, profile, progress, readings, answers: known };
   const out: { q: Question; binds: Record<string, RuleVar>; edge: number }[] = [];
-  for (const q of ix.follow) {
-    const f = q.follow!;
-    if (!f.after.every((p) => p in base)) continue;
-    const [ok, binds] = cond(f.when, ctx);
-    if (!ok) continue;
-    let edge = 0;
-    if (f.after.length === 1) {
-      const p = ix.questions.get(f.after[0])!;
-      const v = base[p.id].value;
-      if (v !== undefined) edge = Math.abs(v - (p.min + p.max) / 2) / (p.max - p.min);
+  const seen = new Set<string>();
+  for (let depth = 0; depth < 3; depth++) {
+    const level: typeof out = [];
+    for (const q of ix.follow) {
+      const f = q.follow!;
+      if (seen.has(q.id) || !f.after.every((p) => p in known)) continue;
+      const [ok, binds] = cond(f.when, ctx);
+      if (!ok) continue;
+      let edge = 0;
+      if (f.after.length === 1) {
+        const p = ix.questions.get(f.after[0])!;
+        const v = known[p.id].value;
+        if (v !== undefined) edge = Math.abs(v - (p.min + p.max) / 2) / (p.max - p.min);
+      }
+      level.push({ q, binds, edge });
     }
-    out.push({ q, binds, edge });
+    if (!level.length) break;
+    for (const { q } of level) {
+      seen.add(q.id);
+      if (q.id in deep) known[q.id] = deep[q.id];
+    }
+    out.push(...level);
   }
   out.sort((a, b) => (b.q.follow!.priority ?? 50) - (a.q.follow!.priority ?? 50) || b.edge - a.edge || cmpStr(a.q.id, b.q.id));
-  return out.map(({ q, binds }) => ({ id: q.id, vars: binds }));
+  return [out.map(({ q, binds }) => ({ id: q.id, vars: binds })), known];
 }
 
 /** Estado de cada profundización que te toca y, si está respondida, qué reflejo le corresponde. */
@@ -757,9 +771,14 @@ export function describeFollowups(
   });
 }
 
-/** Las que se preguntan al acabar un nodo: sin responder ni saltar, hasta `max_per_node`. */
-export function pendingFollowups(ix: Index, followups: FollowupState[], nodeId: string): string[] {
-  const limit = ix.content.followups?.max_per_node ?? 2;
+/**
+ * Las que se preguntan al acabar un nodo: sin responder ni saltar. La primera tanda, hasta
+ * `max_per_node`. Después de responderlas pueden tocar otras que cuelgan de ellas (D90):
+ * `asked` es cuántas van ya en este nodo y el tope pasa a `max_total`.
+ */
+export function pendingFollowups(ix: Index, followups: FollowupState[], nodeId: string, asked = 0): string[] {
+  const cfg = ix.content.followups;
+  const limit = asked === 0 ? (cfg?.max_per_node ?? 2) : Math.max(0, (cfg?.max_total ?? 3) - asked);
   return followups.filter((f) => f.node === nodeId && !f.answered && !f.skipped).map((f) => f.id).slice(0, limit);
 }
 
@@ -779,10 +798,25 @@ export function computeGaps(ix: Index, profile: Profile): Gap[] {
     const i = scales[imp];
     const low = s <= cfg.satisfied + EPS;
     const state = low && i >= cfg.high - EPS ? 'priority' : low && i <= cfg.low + EPS ? 'parked' : 'open';
-    out.push({ dim, score: s, importance: i, gap: i - s, state });
+    const conf = cfg.confidence?.[dim];
+    out.push({ dim, score: s, importance: i, gap: i - s, state, confidence: conf !== undefined && conf in scales ? scales[conf] : null });
   }
   out.sort((a, b) => b.gap - a.gap || cmpStr(a.dim, b.dim));
   return out;
+}
+
+/**
+ * Red de cuidado (D90): ¿vienen bajas a la vez varias de las señales declaradas? No es un
+ * diagnóstico ni una nota: solo decide si se enseña un recordatorio de que hablarlo con
+ * alguien ayuda más que un mapa.
+ */
+export function needsCare(ix: Index, profile: Profile): boolean {
+  const cfg = ix.content.followups?.care;
+  if (!cfg) return false;
+  const ctx: Ctx = { ix, profile, progress: {}, readings: {} };
+  let low = 0;
+  for (const s of cfg.signals) if (cond(s, ctx)[0]) low += 1;
+  return low >= cfg.min;
 }
 
 /** Preguntas pequeñas (Kaizen) que nacen de lecturas ya provisionales o completas. */
@@ -848,13 +882,11 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
   // solo las respuestas a esas cuentan después, junto con las de base.
   const [base, deep] = splitAnswers(ix, normalizeAnswers(ix, state));
   let fired: FiredRule[] = [];
+  let answers: Answers = base;
   if (ix.follow.length) {
     const bProgress = computeProgress(ix, computeEvidence(ix, base));
-    fired = firedFollowups(ix, base, computeProfile(ix, base), bProgress, computeReadings(ix, base, bProgress));
+    [fired, answers] = firedFollowups(ix, base, deep, computeProfile(ix, base), bProgress, computeReadings(ix, base, bProgress));
   }
-  const active = new Set(fired.map((f) => f.id));
-  const answers: Answers = { ...base };
-  for (const [q, a] of Object.entries(deep)) if (active.has(q)) answers[q] = a;
   const skipped = normalizeSkipped(ix, state, answers);
   const profile = computeProfile(ix, answers);
   const evidence = computeEvidence(ix, answers);
@@ -876,6 +908,7 @@ export function derive(content: Content, state: Partial<PlayerState>): Derived {
     themes: computeThemes(ix, profile),
     followups: describeFollowups(ix, fired, answers, skipped, profile, progress, readings),
     gaps: computeGaps(ix, profile),
+    care: needsCare(ix, profile),
     next: nextNode(ix, state),
   };
 }

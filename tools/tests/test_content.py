@@ -132,7 +132,7 @@ def _real():
 
 
 def _rueda(**values: int) -> dict:
-    base = dict(salud=7, dinero=9, carrera=6, crecimiento=8)  # desparejo a propósito: sin «contraste»
+    base = dict(salud=7, dinero=8, carrera=5, crecimiento=7)  # desparejo y sin extremos: no toca nada
     return {f"q.rueda.{k}": {"value": v, "at": "1"} for k, v in {**base, **values}.items()}
 
 
@@ -152,8 +152,14 @@ def test_followup_answers_count_only_while_their_condition_holds():
     deep = {"f.importa.salud": {"value": 9, "at": "2"}}
     low = e.derive(content, {"answers": {**_rueda(salud=2), **deep}})
     assert low["profile"]["scales"]["importa.salud"] == 90
-    assert low["gaps"] == [{"dim": "area.salud", "score": 20.0, "importance": 90.0, "gap": 70.0, "state": "priority"}]
-    assert [(f["answered"], f["reflect"]) for f in low["followups"]] == [(True, 0)]
+    assert low["gaps"] == [
+        {"dim": "area.salud", "score": 20.0, "importance": 90.0, "gap": 70.0, "state": "priority", "confidence": None}
+    ]
+    # Al importarle mucho, ahora le toca también la de confianza, que cuelga de esta (D90).
+    assert {f["id"]: (f["answered"], f["reflect"]) for f in low["followups"]} == {
+        "f.importa.salud": (True, 0),
+        "f.confia.salud": (False, None),
+    }
     # Si la respuesta madre cambia y ya no toca, la profundización se guarda pero deja de contar.
     high = e.derive(content, {"answers": {**_rueda(salud=8), **deep}})
     assert "importa.salud" not in high["profile"]["scales"]
@@ -166,26 +172,64 @@ def test_followups_never_add_evidence_or_light_nodes():
     deep = e.derive(content, {"answers": {**_rueda(salud=2, dinero=1), "f.importa.salud": {"value": 9, "at": "2"}}, "skipped": ["f.importa.dinero"]})
     for key in ("evidence", "progress", "nodes"):
         assert plain[key] == deep[key], key
-    assert {f["id"]: f["skipped"] for f in deep["followups"]} == {"f.importa.salud": False, "f.importa.dinero": True}
+    assert {f["id"]: f["skipped"] for f in deep["followups"]} == {
+        "f.importa.salud": False, "f.importa.dinero": True, "f.confia.salud": False,
+    }
     assert deep["progression"]["xp"] == plain["progression"]["xp"] + content["progression"]["xp"]["answer"]
 
 
-def test_answering_followups_never_changes_which_ones_fire():
-    """Se decide con las respuestas de base: contestar una no enciende ni apaga otra."""
+def test_answering_followups_never_changes_the_base_profile_they_are_decided_with():
+    """Se decide con el perfil de las respuestas de base: contestar profundizaciones solo puede
+    añadir las que cuelgan de ellas (D90), nunca quitar ni cambiar las de primer nivel."""
     import random
 
     from estrella.simulate import _answer
 
     content, e, ix = _real()
+    chained = {q["id"] for q in ix.follow if any(p.startswith("f.") for p in q["follow"]["after"])}
+    assert chained, "tiene que haber alguna encadenada"
     for seed in range(8):
         rng = random.Random(seed)
         base = {q["id"]: {**_answer(rng, q), "at": "1"} for q in content["questions"] if not q.get("follow")}
         deep = {q["id"]: {**_answer(rng, q), "at": "2"} for q in ix.follow}
-        before = [f["id"] for f in e.derive(content, {"answers": base})["followups"]]
+        before = e.derive(content, {"answers": base})
         after = e.derive(content, {"answers": {**base, **deep}})
-        assert [f["id"] for f in after["followups"]] == before
+        first = [f["id"] for f in before["followups"]]
+        assert not chained & set(first)
+        assert [f["id"] for f in after["followups"] if f["id"] not in chained] == first
         assert all(f["answered"] for f in after["followups"])
-        assert set(after["evidence"]) == set(e.derive(content, {"answers": base})["evidence"])
+        assert after["evidence"] == before["evidence"] and after["nodes"] == before["nodes"]
+
+
+def test_a_followup_can_hang_from_another_one():
+    """Importancia → confianza → freno: cada una solo toca si la anterior se respondió así (D90)."""
+    content, e, ix = _real()
+    base = _rueda(salud=2)
+    ids = lambda **deep: [f["id"] for f in e.derive(content, {"answers": {**base, **deep}})["followups"]]  # noqa: E731
+    v = lambda x: {"value": x, "at": "2"}  # noqa: E731
+    assert ids() == ["f.importa.salud"]
+    assert ids(**{"f.importa.salud": v(3)}) == ["f.importa.salud"]  # le importa poco: no se pregunta más
+    assert ids(**{"f.importa.salud": v(9)}) == ["f.confia.salud", "f.importa.salud"]
+    assert ids(**{"f.importa.salud": v(9), "f.confia.salud": v(8)}) == ["f.confia.salud", "f.importa.salud"]
+    assert ids(**{"f.importa.salud": v(9), "f.confia.salud": v(2)}) == ["f.confia.salud", "f.freno.salud", "f.importa.salud"]
+    # Una respuesta guardada a una encadenada no cuenta si su madre ya no la justifica.
+    d = e.derive(content, {"answers": {**base, "f.importa.salud": v(3), "f.confia.salud": v(2)}})
+    assert "confia.salud" not in d["profile"]["scales"]
+    # El tope: dos en la primera tanda y, después, hasta tres en total por nodo.
+    two = e.derive(content, {"answers": {**_rueda(salud=2, dinero=1), "f.importa.salud": v(9), "f.importa.dinero": v(9)}})
+    assert len(e.pending_followups(ix, two["followups"], "rueda.cimientos", asked=2)) == 1
+    assert e.pending_followups(ix, two["followups"], "rueda.cimientos", asked=3) == []
+    gap = next(g for g in e.derive(content, {"answers": {**base, "f.importa.salud": v(9), "f.confia.salud": v(2)}})["gaps"])
+    assert (gap["state"], gap["confidence"]) == ("priority", 20.0)
+
+
+def test_care_needs_several_low_signals_at_once():
+    content, e, ix = _real()
+    cfg = content["followups"]["care"]
+    low = {"scales": {s["score"]: 0.0 for s in cfg["signals"][: cfg["min"]]}}
+    assert e.needs_care(ix, low) is True
+    assert e.needs_care(ix, {"scales": {s["score"]: 0.0 for s in cfg["signals"][: cfg["min"] - 1]}}) is False
+    assert e.derive(content, {"answers": {}})["care"] is False
 
 
 def test_flat_wheel_gets_a_forced_choice_that_breaks_the_tie():

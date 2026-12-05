@@ -54,10 +54,16 @@ def play(content: dict, seed: int, skip_rate: float = 0.05) -> dict:
                 if qid in state["skipped"]:
                     state["skipped"].remove(qid)
         # Al acabar el nodo, las profundizaciones que le tocan (D89), con su mismo tope.
-        for fid in pending_followups(ix, derive(content, state)["followups"], nid):
-            clock += 1
-            asked.append(fid)
-            state["answers"][fid] = {**_answer(rng, ix.questions[fid]), "at": f"{clock:06d}"}
+        here = 0
+        while True:
+            more = pending_followups(ix, derive(content, state)["followups"], nid, here)
+            if not more:
+                break
+            for fid in more:
+                clock += 1
+                here += 1
+                asked.append(fid)
+                state["answers"][fid] = {**_answer(rng, ix.questions[fid]), "at": f"{clock:06d}"}
         progress = derive(content, state)["progress"]
         for lens in ix.active:
             st = progress[lens["id"]]["status"]
@@ -229,6 +235,8 @@ def run(content: dict, players: int = 300) -> str:
             ids = {q["id"] for q in by_kind[kind]}
             some = sum(1 for f in finals if any(x["id"] in ids for x in f["followups"]))
             w(f"| {kind} | {len(ids)} | {some * 100 / players:.0f} % | {sum(fires[i] for i in ids) / players:.1f} | {sum(asks[i] for i in ids) / players:.1f} |")
+        care = sum(1 for f in finals if f.get("care"))
+        w(f"\nRed de cuidado: se enseña al {care * 100 / players:.0f} % de los jugadores al azar.")
         never = [q["id"] for q in ix.follow if fires[q["id"]] == 0]
         if never:
             w(f"\n⚠ Nunca saltan con jugadores al azar: {', '.join(never)}. Revisa su condición.")

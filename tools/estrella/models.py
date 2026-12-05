@@ -609,7 +609,9 @@ class Modifier(Strict):
 # ------------------------------------------------------------------ profundizar
 
 
-FollowKind = Literal["importancia", "apoyo", "palanca", "excepcion", "escalera", "motivo", "contraste"]
+FollowKind = Literal[
+    "importancia", "confianza", "freno", "apoyo", "cuidar", "palanca", "excepcion", "escalera", "motivo", "contraste", "prueba", "discrepancia"
+]
 
 
 class Reflect(Strict):
@@ -689,11 +691,24 @@ class Importance(Strict):
     low: Annotated[float, Field(ge=0, le=100)]
     satisfied: Annotated[float, Field(ge=0, le=100)]
     pairs: dict[Id, Id]
+    # Confianza en poder moverlo (D90): escala que acompaña a cada par, si se ha preguntado.
+    confidence: dict[Id, Id] = {}
+
+
+class Care(Strict):
+    """Red de cuidado (D90): si se cumplen a la vez `min` de estas señales, el juego recuerda,
+    sin diagnosticar, que hablarlo con alguien ayuda más que un mapa."""
+
+    min: Annotated[int, Field(ge=1)]
+    signals: Annotated[list[Leaf], Field(min_length=1)]
 
 
 class FollowupsFile(Strict):
     max_per_node: Annotated[int, Field(ge=1, le=4)] = 2
+    # Tope total por nodo contando las encadenadas (las que nacen de otra profundización).
+    max_total: Annotated[int, Field(ge=1, le=6)] = 3
     importance: Importance | None = None
+    care: Care | None = None
     followups: list[Followup] = []
 
 
