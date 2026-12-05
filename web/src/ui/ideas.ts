@@ -1,6 +1,7 @@
 // Ideas para probar, propuestas de los hallazgos y ejercicios guiados (D67, D68):
 // qué se enseña, en qué orden y cómo se escribe. El motor dice qué se cumple;
 // aquí se decide qué tiene sentido enseñar ya.
+import { sentenceCase } from './text';
 import { game } from '../state/game.svelte';
 import { t, tx } from '../i18n/i18n';
 import { varName } from './summary';
@@ -23,7 +24,7 @@ export interface Shown {
 }
 
 const fill = (txt: Text, vars: Record<string, RuleVar>) =>
-  tx(txt).replace(/\{([a-z0-9_]+)\}/g, (_, k: string) => (vars[k] ? varName(vars[k]) : '…'));
+  sentenceCase(tx(txt).replace(/\{([a-z0-9_]+)\}/g, (_, k: string) => (vars[k] ? varName(vars[k]) : '…')));
 
 /**
  * Ideas de rama visibles ahora, por prioridad: las de un nodo solo cuando has respondido

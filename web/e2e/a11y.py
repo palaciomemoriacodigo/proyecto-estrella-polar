@@ -95,6 +95,7 @@ OVERFLOW = """() => {
   const W = document.documentElement.clientWidth, out = [];
   for (const e of document.querySelectorAll('body *')) {
     if (e.closest('svg, [aria-hidden="true"], .no-print[hidden]')) continue;
+    if (e.parentElement && e.parentElement.closest('[data-scroll-x]')) continue;  // tira que se desliza a propósito
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
     if (r.right > W + 1 || r.left < -1) out.push(e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]);

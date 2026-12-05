@@ -59,7 +59,9 @@
   .lore { font-family: var(--f-lore); font-size: 1rem; line-height: 1.25; color: var(--ceniza); }
   .compact .body { padding: 6px 8px 8px; gap: 2px; }
   .compact .name { font-size: 0.98rem; }
-  .compact .lens { font-size: 0.62rem; }
+  .compact .lens { font-size: 0.62rem; min-width: 0; }
+  /* Nombres de una sola palabra larga («Autodeterminación») se parten en vez de cortarse. */
+  .compact .lens { hyphens: auto; overflow-wrap: anywhere; }
   .back {
     display: grid; place-items: center;
     background:

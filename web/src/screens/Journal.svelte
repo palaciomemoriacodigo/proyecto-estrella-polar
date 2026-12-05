@@ -35,14 +35,58 @@
   );
   const cardsLit = $derived(album.reduce((k, x) => k + x.cards.filter((c) => c.lit).length, 0));
   const cardsTotal = $derived(album.reduce((k, x) => k + x.cards.length, 0));
+  // Los matices, del más reciente al más antiguo; de entrada, los tres últimos.
   const notes = $derived(
-    Object.entries(game.state!.notes).filter(([q, text]) => ix.questions.has(q) && text.trim()),
+    Object.entries(game.state!.notes).filter(([q, text]) => ix.questions.has(q) && text.trim()).reverse(),
   );
+  let allNotes = $state(false);
+  const hasWritten = $derived(phrases.length > 0 || notes.length > 0);
+
+  // Una tira que se desliza tiene que poder recibir el foco para moverla con el teclado;
+  // si todo cabe, no hace falta una parada más.
+  function scrollable(el: HTMLElement) {
+    const check = () => {
+      if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+      else el.removeAttribute('tabindex');
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return { destroy: () => ro.disconnect() };
+  }
   const levelIdx = $derived(content.progression.levels.findIndex((l) => l.id === prog.level) + 1);
   const activeLenses = $derived(content.lenses.filter((l) => l.status === 'active'));
   const branchesDone = $derived(activeLenses.filter((l) => d.progress[l.id].status === 'complete').length);
   const stepsDone = $derived(game.state!.steps.filter((x) => x.done).length);
 </script>
+
+{#snippet written()}
+  {#if phrases.length}
+    <h2>{t('journal.phrases')}</h2>
+    {#each phrases as ph}
+      <blockquote class="panel">
+        <span class="muted small">{tx(ph.lens?.name)}</span>
+        <p class="lore">{ph.text}</p>
+      </blockquote>
+    {/each}
+  {/if}
+
+  <h2>{t('journal.notes')}</h2>
+  {#if notes.length}
+    {#each allNotes ? notes : notes.slice(0, 3) as [qid, text] (qid)}
+      <article class="panel">
+        <p class="muted small">{tx(ix.questions.get(qid)!.text)}</p>
+        <p class="lore">{text}</p>
+        <a class="small" href={href({ name: 'question', id: qid })}>{t('journal.edit')}</a>
+      </article>
+    {/each}
+    {#if notes.length > 3 && !allNotes}
+      <button class="ghost more" onclick={() => (allNotes = true)}>{t('journal.notes.all', { n: notes.length })}</button>
+    {/if}
+  {:else}
+    <Say mood="think" size={52}><p>{t('journal.empty')}</p></Say>
+  {/if}
+{/snippet}
 
 <section class="stack rise">
   <a class="small" href={href({ name: 'tree' })}>← {t('nav.tree')}</a>
@@ -82,6 +126,9 @@
     <a class="btn ghost" href={href({ name: 'steps' })}>{tx(content.steps.name)}</a>
   </div>
 
+  <!-- Lo que has escrito es el diario: va antes que las vitrinas (D87). -->
+  {#if hasWritten}{@render written()}{/if}
+
   <h2>{t('journal.achievements')}</h2>
   <p class="muted small">{t('journal.medals', { n: prog.achievements.length, total: content.progression.achievements.length })}</p>
   <!-- Vitrina de medallas: las conseguidas en color, las demás en silueta. -->
@@ -100,7 +147,12 @@
   <h2>{t('journal.album')}</h2>
   <p class="muted small">{t('journal.album.count', { n: cardsLit, total: cardsTotal })}</p>
   {#each album as reg}
-    <h3 class="album-region" style:--c={reg.group.color ?? 'var(--estrella)'}>{tx(reg.group.name)}</h3>
+    <h3 class="album-region" style:--c={reg.group.color ?? 'var(--estrella)'}>
+      {tx(reg.group.name)}
+      <span class="album-n">{reg.cards.filter((c) => c.lit).length}/{reg.cards.length}</span>
+    </h3>
+    <!-- En el móvil, cada región es una tira que se desliza de lado (D87). -->
+    <div class="album-scroll" data-scroll-x role="group" aria-label={t('journal.album.region', { region: tx(reg.group.name) })} use:scrollable>
     <ul class="album">
       {#each reg.cards as c (c.node.id)}
         <li>
@@ -109,30 +161,11 @@
         </li>
       {/each}
     </ul>
+    </div>
   {/each}
 
-  {#if phrases.length}
-    <h2>{t('journal.phrases')}</h2>
-    {#each phrases as ph}
-      <blockquote class="panel">
-        <span class="muted small">{tx(ph.lens?.name)}</span>
-        <p class="lore">{ph.text}</p>
-      </blockquote>
-    {/each}
-  {/if}
-
-  <h2>{t('journal.notes')}</h2>
-  {#if notes.length}
-    {#each notes as [qid, text]}
-      <article class="panel">
-        <p class="muted small">{tx(ix.questions.get(qid)!.text)}</p>
-        <p class="lore">{text}</p>
-        <a class="small" href={href({ name: 'question', id: qid })}>{t('journal.edit')}</a>
-      </article>
-    {/each}
-  {:else}
-    <Say mood="think" size={52}><p>{t('journal.empty')}</p></Say>
-  {/if}
+  <!-- Sin nada escrito aún, la invitación a matizar va al final. -->
+  {#if !hasWritten}{@render written()}{/if}
 </section>
 
 <style>
@@ -167,6 +200,18 @@
   .stats dd { order: 1; margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
   .album-region { display: flex; align-items: center; gap: 8px; margin: 1em 0 0.5em; }
   .album-region::before { content: ''; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: var(--c); border: 2px solid var(--tinta); }
+  .album-n { font-family: var(--f-ui); font-size: 0.8rem; font-weight: 500; color: var(--ceniza); font-variant-numeric: tabular-nums; }
+  .more { justify-self: start; }
+  @media (max-width: 640px) {
+    .album-scroll {
+      overflow-x: auto; margin: 0 -16px; padding: 2px 16px 10px; scroll-snap-type: x proximity; scroll-padding-left: 16px;
+      scrollbar-width: none; overscroll-behavior-x: contain;
+    }
+    .album-scroll::-webkit-scrollbar { display: none; }
+    .album-scroll:focus-visible { outline: 3px solid var(--estrella); outline-offset: -3px; border-radius: 12px; }
+    .album-scroll .album { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%; gap: 10px; }
+    .album-scroll .album li { scroll-snap-align: start; }
+  }
   .album { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; }
   .lvl { font-family: var(--f-titulo); color: var(--estrella); font-size: 1.2rem; }
   .vitrina { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 10px; }

@@ -904,3 +904,20 @@ El rumbo deja de reordenar el viaje: «Tu plan» le sigue dando prioridad y el �
 
 **Por qué.** El árbol en el móvil pasa de unos 5.900 px a unos 4.800 px sin quitar nada, y la pregunta «¿y ahora qué?» se contesta en el propio botón.
 
+## D87 · El diario empieza por lo que has escrito
+
+**Contexto.** Tercera parte del recorrido en el móvil (D84, D86): «Tu plan» y el Diario.
+- En el Diario, lo único que escribe el jugador (sus frases y sus matices) quedaba al final, tras las diez medallas y las 29 cartas: unos 3.800 px más abajo.
+- El álbum, en rejilla de tres, ocupaba él solo unos 2.500 px.
+- En las cartas pequeñas, el nombre de rama «Autodeterminación» salía cortado.
+- En «Tu plan», una región con un ejercicio decía «1 ejercicios», y las ideas que empiezan por un hueco salían con minúscula inicial («el dinero» te pesa…).
+
+**Decisión.**
+- **Lo escrito, primero.** Si hay frases o matices, van justo después de la ficha del viajero; los matices, del más reciente al más antiguo, tres de entrada y un botón para ver todos. Si aún no hay nada escrito, la invitación a matizar sigue al final.
+- **Álbum en tiras.** Hasta 640 px, cada región es una fila que se desliza de lado, con la cuarta carta asomando y su contador («7/7»). La tira solo recibe el foco del teclado si de verdad se desliza. En pantallas anchas sigue la rejilla.
+- La comprobación de desbordamiento a 320 px ignora lo que va dentro de una tira marcada con `data-scroll-x`: deslizarse de lado ahí es a propósito.
+- El nombre de rama de las cartas pequeñas se parte con guion en vez de cortarse.
+- `plan.region.count.one` para el singular, y `sentenceCase` (`ui/text.ts`, con tests) pone la mayúscula cuando una frase empieza por un hueco entre comillas, en ideas, reglas y preguntas pequeñas.
+
+**Por qué.** El Diario pasa de unos 4.200 px a unos 3.300 px con todo abierto, y lo que es del jugador deja de estar escondido detrás de lo que es del juego.
+

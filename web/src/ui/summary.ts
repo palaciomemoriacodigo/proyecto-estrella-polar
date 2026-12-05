@@ -1,4 +1,5 @@
 // Resúmenes en una línea de cada lectura y textos de reglas, para la vista cenital.
+import { sentenceCase } from './text';
 import { game } from '../state/game.svelte';
 import { t, tx } from '../i18n/i18n';
 import { dimName, itemName, joinList } from './names';
@@ -38,14 +39,14 @@ export function varName(v: RuleVar): string {
 export function promptText(fired: FiredRule): string {
   const p = game.content!.steps.prompts.find((x) => x.id === fired.id);
   if (!p) return '';
-  return tx(p.text).replace(/\{x\}/g, fired.vars.x ? varName(fired.vars.x) : '…');
+  return sentenceCase(tx(p.text).replace(/\{x\}/g, fired.vars.x ? varName(fired.vars.x) : '…'));
 }
 
 export function ruleText(fired: FiredRule): string {
   const c = game.content!;
   const rule = c.rules.find((r) => r.id === fired.id) ?? c.modifiers.flatMap((m) => m.reflections).find((r) => r.id === fired.id);
   if (!rule) return '';
-  return tx(rule.text).replace(/\{([a-z0-9_]+)\}/g, (_, k: string) => (fired.vars[k] ? varName(fired.vars[k]) : '…'));
+  return sentenceCase(tx(rule.text).replace(/\{([a-z0-9_]+)\}/g, (_, k: string) => (fired.vars[k] ? varName(fired.vars[k]) : '…')));
 }
 
 /** ¿La lectura tiene algo concreto que contar (no solo «aún no hay…»)? */

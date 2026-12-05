@@ -59,6 +59,7 @@ strings:
   plan.regions: { es: Región a región, en: Region by region }
   plan.regions.help: { es: "Todas tus ideas, agrupadas por la región del mapa de la que nacen. Abre la que quieras.", en: "All your ideas, grouped by the map region they come from. Open whichever you like." }
   plan.region.count: { es: "{n} ideas · {m} ejercicios", en: "{n} ideas · {m} exercises" }
+  plan.region.count.one: { es: "{n} ideas · 1 ejercicio", en: "{n} ideas · 1 exercise" }
   plan.findings.help: { es: "Cada coincidencia o tensión de tu vista cenital trae algo que puedes probar.", en: "Each agreement or tension in your overview comes with something you can try." }
   plan.from.tension: { es: Tensión, en: Tension }
   plan.from.coincidence: { es: Coincidencia, en: Agreement }
@@ -152,6 +153,8 @@ strings:
   reward.gear: { es: "Nuevo accesorio para el búho: {gear}", en: "New accessory for your owl: {gear}" }
   journal.album: { es: "Álbum de cartas", en: "Card album" }
   journal.album.count: { es: "{n} de {total} cartas", en: "{n} of {total} cards" }
+  journal.album.region: { es: "Cartas de {region}", en: "{region} cards" }
+  journal.notes.all: { es: "Ver los {n} matices", en: "See all {n} nuances" }
   card.locked: { es: "Carta por descubrir", en: "Card yet to discover" }
   card.stat.level: { es: "nivel", en: "level" }
   card.stat.medals: { es: "medallas", en: "medals" }

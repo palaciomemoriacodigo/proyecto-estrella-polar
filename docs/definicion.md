@@ -1,8 +1,8 @@
 # Estrella Polar — Documento de definición
 
-1 de diciembre de 2026, actualizado el 4 de diciembre · Alberto Ortiz Becerril
+1 de diciembre de 2026, actualizado el 5 de diciembre · Alberto Ortiz Becerril
 
-> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D86) y refleja lo que hay construido.
+> Versión del repositorio. Integra las decisiones de `docs/decisiones.md` (D1–D87) y refleja lo que hay construido.
 
 > **Nombres en el juego (D32).** Este documento usa a menudo el nombre original de cada marco. Cuando ese nombre figura como marca, la rama lleva otro nombre en el juego y el original solo aparece en el crédito: Rueda de la vida → **Rueda del equilibrio**; Erizo (Hedgehog Concept) → **El Foco**; PERMA → **Los cinco pilares**; Zona de Genio → **Las cuatro zonas** (su zona alta, **Donde brillas**); Planes Odisea → **Tres vidas posibles**. Los ids internos no cambian.
 
@@ -446,7 +446,7 @@ Un jugador nuevo debe estar respondiendo su primera pregunta en menos de 30 segu
 | Especialización | `#/rama/<id>/subir` | Preguntas de la rama, nodo a nodo |
 | Cambiar respuesta | `#/pregunta/<id>` | Una pregunta con su respuesta actual |
 | Grimorio | `#/grimorio(/<id>)` | Una página por rama: autoría, obra, idea, enlaces |
-| Diario | `#/diario` | Nivel, XP, logros, frases propias y notas de «Matizar» |
+| Diario | `#/diario` | Ficha del viajero, lo que has escrito (frases propias y los últimos matices, D87), vitrina de logros y álbum de cartas por región |
 | Tu evolución | `#/evolucion` | Guardar instantáneas con nombre y comparar el presente con una de ellas: escalas que más se movieron, pequeños pasos cumplidos desde entonces, coincidencias y tensiones que aparecen o se van, lecturas que cambiaron |
 | Pequeños pasos | `#/pasos` | Preguntas pequeñas nacidas de tus lecturas, hasta 3 pasos en marcha («Hecho» o «Dejarlo», sin culpa) y bitácora de pasos cumplidos (D26) |
 | Tu plan | `#/plan` | Ideas para probar por región, pasos en marcha que salen de ellas, ejercicios guiados y lecturas para profundizar (D67) |

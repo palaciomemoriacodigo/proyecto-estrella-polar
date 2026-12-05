@@ -145,7 +145,7 @@
       <details class="region" style:--c={r.group.color} open={focus ? r.group.id === focus : k === 0}>
         <summary>
           <span class="r-name">{tx(r.group.name)}</span>
-          <span class="r-count small">{t('plan.region.count', { n: rest.length, m: r.exercises.length })}</span>
+          <span class="r-count small">{r.exercises.length === 1 ? t('plan.region.count.one', { n: rest.length }) : t('plan.region.count', { n: rest.length, m: r.exercises.length })}</span>
         </summary>
         {#if r.group.propose}<p class="propose">{tx(r.group.propose)}</p>{/if}
         <div class="ideas">
